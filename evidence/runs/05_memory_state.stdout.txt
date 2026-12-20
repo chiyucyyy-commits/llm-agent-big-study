@@ -1,0 +1,140 @@
+{
+  "candidate_results": {
+    "c1": {
+      "id": "c1",
+      "status": "pending",
+      "reason": "awaiting_human"
+    },
+    "c1_model_confirm": {
+      "ok": false,
+      "reason": "human_only"
+    },
+    "c1_human_confirm": {
+      "ok": true,
+      "memory_id": "c1"
+    },
+    "c2_no_evidence": {
+      "id": "c2",
+      "status": "rejected",
+      "reason": "no_evidence"
+    },
+    "c3_sensitive": {
+      "id": "c3",
+      "status": "rejected",
+      "reason": "sensitive_blocked"
+    },
+    "c4": {
+      "id": "c4",
+      "status": "pending",
+      "reason": "awaiting_human"
+    },
+    "c4_confirm": {
+      "ok": true,
+      "memory_id": "c4"
+    },
+    "c5": {
+      "id": "c5",
+      "status": "pending",
+      "reason": "awaiting_human"
+    },
+    "c5_confirm": {
+      "ok": true,
+      "memory_id": "c5"
+    },
+    "retrieval_day_5": [
+      {
+        "score": 0.4767,
+        "id": "c4",
+        "text": "偏好线下办公",
+        "status": "active"
+      },
+      {
+        "score": 0.4411,
+        "id": "c5",
+        "text": "周末不投递",
+        "status": "active"
+      }
+    ],
+    "c_model_promote": {
+      "ok": false,
+      "reason": "human_only"
+    },
+    "c_human_promote": {
+      "ok": true,
+      "rule_count": 1,
+      "rollback_point": "rp-001"
+    },
+    "agents_after_promote": [
+      {
+        "id": "rule-c4",
+        "text": "主动规则：线下",
+        "source_memory": "c4",
+        "rollback": "rp-001"
+      }
+    ],
+    "restore": {
+      "ok": true,
+      "rule_count": 0
+    },
+    "forgotten_day_100": [
+      "c4",
+      "c5"
+    ],
+    "retrieval_day_100": []
+  },
+  "memory": [
+    {
+      "id": "c1",
+      "text": "偏好远程岗位",
+      "status": "superseded",
+      "slot": "work_mode",
+      "value": "远程"
+    },
+    {
+      "id": "c4",
+      "text": "偏好线下办公",
+      "status": "expired",
+      "slot": "work_mode",
+      "value": "线下"
+    },
+    {
+      "id": "c5",
+      "text": "周末不投递",
+      "status": "expired",
+      "slot": "weekend",
+      "value": "不投递"
+    }
+  ],
+  "conflicts": [
+    {
+      "slot": "work_mode",
+      "old_id": "c1",
+      "new_id": "c4",
+      "old_value": "远程",
+      "new_value": "线下",
+      "day": 2
+    }
+  ],
+  "rules": {
+    "AGENTS": "主动规则",
+    "MEMORY": "被动经验",
+    "USER": "判断偏好"
+  },
+  "audit_actions": [
+    "propose_candidate",
+    "deny_confirm",
+    "confirm_candidate",
+    "reject_candidate",
+    "reject_candidate",
+    "propose_candidate",
+    "supersede",
+    "confirm_candidate",
+    "propose_candidate",
+    "confirm_candidate",
+    "deny_promote",
+    "promote_to_agents",
+    "restore_agents",
+    "expire",
+    "expire"
+  ]
+}

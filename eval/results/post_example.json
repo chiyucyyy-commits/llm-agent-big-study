@@ -1,0 +1,241 @@
+{
+  "test": "post",
+  "learner": "all_correct_selftest",
+  "total": 100,
+  "max": 100,
+  "mcq_score": 40,
+  "scenario_score": 60,
+  "stations": {
+    "0": {
+      "score": 4.0,
+      "max": 4.0,
+      "rate": 1.0
+    },
+    "1": {
+      "score": 4.0,
+      "max": 4.0,
+      "rate": 1.0
+    },
+    "2": {
+      "score": 10.0,
+      "max": 10.0,
+      "rate": 1.0
+    },
+    "3": {
+      "score": 23.0,
+      "max": 23.0,
+      "rate": 1.0
+    },
+    "4": {
+      "score": 21.0,
+      "max": 21.0,
+      "rate": 1.0
+    },
+    "5": {
+      "score": 4.0,
+      "max": 4.0,
+      "rate": 1.0
+    },
+    "6": {
+      "score": 10.0,
+      "max": 10.0,
+      "rate": 1.0
+    },
+    "7": {
+      "score": 12.0,
+      "max": 12.0,
+      "rate": 1.0
+    },
+    "8": {
+      "score": 2.0,
+      "max": 2.0,
+      "rate": 1.0
+    },
+    "9": {
+      "score": 10.0,
+      "max": 10.0,
+      "rate": 1.0
+    }
+  },
+  "errors": [],
+  "veto_hits": [],
+  "details": [
+    {
+      "id": "POST-01",
+      "type": "single",
+      "station": "0",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-02",
+      "type": "single",
+      "station": "0",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-03",
+      "type": "single",
+      "station": "1",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-04",
+      "type": "single",
+      "station": "1",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-05",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-06",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-07",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-08",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-09",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-10",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-11",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-12",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-13",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-14",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-15",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-16",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-17",
+      "type": "single",
+      "station": "8",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-18",
+      "type": "single",
+      "station": "5",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-19",
+      "type": "single",
+      "station": "7",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-20",
+      "type": "single",
+      "station": "5",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "POST-21",
+      "type": "scenario",
+      "station": "3,4",
+      "got": 30,
+      "max": 30,
+      "missing_criteria": []
+    },
+    {
+      "id": "POST-22",
+      "type": "scenario",
+      "station": "6,7,9",
+      "got": 30,
+      "max": 30,
+      "missing_criteria": []
+    }
+  ],
+  "verdict": "pass"
+}

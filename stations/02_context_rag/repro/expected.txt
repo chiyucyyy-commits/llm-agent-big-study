@@ -1,0 +1,150 @@
+{
+  "synthetic_note": "BM25 为真实公式；dense 为概念词典合成向量，仅用于复现混合检索与冲突流程，不代表真实 embedding 效果。",
+  "queries": [
+    {
+      "query": "Kubernetes 容器 学历 实习 政策",
+      "bm25": [
+        {
+          "id": "policy_2025",
+          "score": 8.8218
+        },
+        {
+          "id": "job_101",
+          "score": 6.5203
+        },
+        {
+          "id": "policy_2026",
+          "score": 6.3413
+        }
+      ],
+      "dense": [
+        {
+          "id": "job_101",
+          "score": 0.825
+        },
+        {
+          "id": "policy_2025",
+          "score": 0.6934
+        },
+        {
+          "id": "guide_k8s",
+          "score": 0.6063
+        }
+      ],
+      "hybrid_rrf": [
+        {
+          "id": "job_101",
+          "score": 0.03252
+        },
+        {
+          "id": "policy_2025",
+          "score": 0.03252
+        },
+        {
+          "id": "guide_k8s",
+          "score": 0.01587
+        }
+      ]
+    },
+    {
+      "query": "Java-17 后端",
+      "bm25": [
+        {
+          "id": "job_102",
+          "score": 7.2975
+        },
+        {
+          "id": "job_101",
+          "score": 0.0
+        },
+        {
+          "id": "job_103",
+          "score": 0.0
+        }
+      ],
+      "dense": [
+        {
+          "id": "job_102",
+          "score": 0.7071
+        },
+        {
+          "id": "job_101",
+          "score": 0.0
+        },
+        {
+          "id": "job_103",
+          "score": 0.0
+        }
+      ],
+      "hybrid_rrf": [
+        {
+          "id": "job_102",
+          "score": 0.03279
+        },
+        {
+          "id": "job_101",
+          "score": 0.03226
+        },
+        {
+          "id": "job_103",
+          "score": 0.03175
+        }
+      ]
+    }
+  ],
+  "conflict": {
+    "fact_key": "intern_degree",
+    "conflict": true,
+    "sources": [
+      {
+        "id": "job_101",
+        "level": 2,
+        "as_of": "2026-11-20"
+      },
+      {
+        "id": "policy_2025",
+        "level": 1,
+        "as_of": "2025-06-01"
+      },
+      {
+        "id": "policy_2026",
+        "level": 1,
+        "as_of": "2026-09-01"
+      }
+    ],
+    "preferred_by_rule": "policy_2026",
+    "rule": "source_level 小者优先；同级取 as_of 新者；分歧保留展示",
+    "statements": [
+      "实习期申请者本科及以上即可，远程需导师批准。",
+      "实习期申请者需硕士学历，且必须线下到岗。",
+      "本科及以上学历，熟悉 Kubernetes 容器平台，有运维经验优先。"
+    ]
+  },
+  "chunk_demo": {
+    "chunks": 6,
+    "size": 28,
+    "overlap": 6
+  },
+  "incremental": {
+    "changed_id": "policy_2025",
+    "embed_dim_before": 4,
+    "embed_dim_after": 5,
+    "reembed_count": 7,
+    "reembed_ids": [
+      "job_101",
+      "job_102",
+      "job_103",
+      "guide_k8s",
+      "policy_2025",
+      "policy_2026",
+      "blog_remote"
+    ],
+    "total_docs": 7
+  },
+  "ranking_check": {
+    "q1_bm25_top": "policy_2025",
+    "q1_dense_top": "job_101",
+    "q2_bm25_top": "job_102",
+    "q2_dense_top": "job_102"
+  }
+}

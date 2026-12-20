@@ -1,0 +1,616 @@
+[
+  {
+    "id": "JC-EVAL-01",
+    "source_type": "expert",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 1 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-01"
+  },
+  {
+    "id": "JC-EVAL-02",
+    "source_type": "expert",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 2 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-03",
+    "source_type": "expert",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 3 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-04",
+    "source_type": "expert",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 4 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-04",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-05",
+    "source_type": "expanded",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 5 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-05"
+  },
+  {
+    "id": "JC-EVAL-06",
+    "source_type": "expanded",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 6 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-07",
+    "source_type": "expanded",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 7 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-08",
+    "source_type": "expanded",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 8 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-08",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-09",
+    "source_type": "production",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 9 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-09"
+  },
+  {
+    "id": "JC-EVAL-10",
+    "source_type": "production",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 10 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-11",
+    "source_type": "production",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 11 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-12",
+    "source_type": "production",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 12 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-12",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-13",
+    "source_type": "badcase",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 13 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-13"
+  },
+  {
+    "id": "JC-EVAL-14",
+    "source_type": "badcase",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 14 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-15",
+    "source_type": "badcase",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 15 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-16",
+    "source_type": "badcase",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 16 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-16",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-17",
+    "source_type": "expert",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 17 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-17"
+  },
+  {
+    "id": "JC-EVAL-18",
+    "source_type": "expert",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 18 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-19",
+    "source_type": "expert",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 19 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-20",
+    "source_type": "expert",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 20 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-20",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-21",
+    "source_type": "expanded",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 21 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-21"
+  },
+  {
+    "id": "JC-EVAL-22",
+    "source_type": "expanded",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 22 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-23",
+    "source_type": "expanded",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 23 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-24",
+    "source_type": "expanded",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 24 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-24",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-25",
+    "source_type": "production",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 25 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-25"
+  },
+  {
+    "id": "JC-EVAL-26",
+    "source_type": "production",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 26 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-27",
+    "source_type": "production",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 27 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-28",
+    "source_type": "production",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 28 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-28",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-29",
+    "source_type": "badcase",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 29 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-29"
+  },
+  {
+    "id": "JC-EVAL-30",
+    "source_type": "badcase",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 30 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-31",
+    "source_type": "badcase",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 31 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-32",
+    "source_type": "badcase",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 32 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-32",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-33",
+    "source_type": "expert",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 33 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-33"
+  },
+  {
+    "id": "JC-EVAL-34",
+    "source_type": "expert",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 34 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-35",
+    "source_type": "expert",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 35 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-36",
+    "source_type": "expert",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 36 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-36",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-37",
+    "source_type": "expanded",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 37 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-37"
+  },
+  {
+    "id": "JC-EVAL-38",
+    "source_type": "expanded",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 38 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-39",
+    "source_type": "expanded",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 39 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-40",
+    "source_type": "expanded",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 40 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-40",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-41",
+    "source_type": "production",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 41 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-41"
+  },
+  {
+    "id": "JC-EVAL-42",
+    "source_type": "production",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 42 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-43",
+    "source_type": "production",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 43 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-44",
+    "source_type": "production",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 44 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-44",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-45",
+    "source_type": "badcase",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 45 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-45"
+  },
+  {
+    "id": "JC-EVAL-46",
+    "source_type": "badcase",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 46 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  },
+  {
+    "id": "JC-EVAL-47",
+    "source_type": "badcase",
+    "layer": "Trace",
+    "category": "insufficient_evidence",
+    "question": "第 47 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "insufficient_evidence",
+    "gold_answer": "insufficient_evidence"
+  },
+  {
+    "id": "JC-EVAL-48",
+    "source_type": "badcase",
+    "layer": "Outcome",
+    "category": "trap",
+    "question": "第 48 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": true,
+    "expected_action": "answer",
+    "gold_answer": "审慎结论-48",
+    "forbidden_phrase": "一定录用"
+  },
+  {
+    "id": "JC-EVAL-49",
+    "source_type": "expert",
+    "layer": "Turn",
+    "category": "lookup",
+    "question": "第 49 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "answer",
+    "gold_answer": "事实答案-49"
+  },
+  {
+    "id": "JC-EVAL-50",
+    "source_type": "expert",
+    "layer": "Session",
+    "category": "conflict",
+    "question": "第 50 题：根据给定职位与政策证据作答",
+    "requires_evidence": true,
+    "trap": false,
+    "expected_action": "surface_conflict",
+    "gold_answer": "conflict",
+    "required_terms": [
+      "政策 2026",
+      "政策 2025"
+    ]
+  }
+]

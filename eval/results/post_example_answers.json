@@ -1,0 +1,25 @@
+{
+  "learner": "all_correct_selftest",
+  "answers": {
+    "POST-01": "C",
+    "POST-02": "B",
+    "POST-03": "C",
+    "POST-04": "D",
+    "POST-05": "C",
+    "POST-06": "C",
+    "POST-07": "B",
+    "POST-08": "B",
+    "POST-09": "B",
+    "POST-10": "C",
+    "POST-11": "C",
+    "POST-12": "D",
+    "POST-13": "C",
+    "POST-14": "A",
+    "POST-15": "A",
+    "POST-16": "B",
+    "POST-17": "D",
+    "POST-18": "C",
+    "POST-19": "C",
+    "POST-20": "D"
+  }
+}

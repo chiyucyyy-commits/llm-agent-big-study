@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0",
+  "checked": "2026-12-20",
+  "schema_note": "节点字段沿用 参考项目 docs/智能体技能图谱_2026-10-28.md；关系只用 depends_on / verifies / produces / governs / repairs / maps_to。",
+  "nodes": [
+    {
+      "id": "C01",
+      "title": "一次 LLM 调用的解剖",
+      "domain": "基线",
+      "purpose": "把自然语言请求拆成 messages、system、采样参数、token 预算、成本与流式事件，建立后面所有机制的共同坐标系。",
+      "trigger": "拿到任意 LLM 调用代码或 API 请求，需要判断输入、限制与费用。",
+      "inputs": [
+        "messages 数组",
+        "system / developer 指令",
+        "temperature 与 max_tokens",
+        "模型单价与上下文窗口"
+      ],
+      "outputs": [
+        "调用结构表",
+        "成本估算",
+        "可复现的最小调用与失败边界判断"
+      ],
+      "evidence": "stations/00_baseline/repro/llm_call_anatomy.py + evidence/repro_runs.json",
+      "status": "认知",
+      "source": "S16, S17, S18, JC:ai/client.py:244-415,1228-1299, JC:ai/model_registry.py:107-123,627-656, JC:ai/pricing.py:123-168,191-250"
+    },
+    {
+      "id": "C02",
+      "title": "Transformer 能力边界",
+      "domain": "基线",
+      "purpose": "只讲到能解释上下文窗口、注意力成本、幻觉与 token 计费，不做数学推导。",
+      "trigger": "需要判断为什么长上下文变贵、为什么模型会编造、为什么上下文不是越多越好。",
+      "inputs": [
+        "注意力机制的二次复杂度",
+        "自回归生成",
+        "参数记忆与外部检索的差别"
+      ],
+      "outputs": [
+        "能解释三类现象的口头模型",
+        "知道何时停止追问数学细节"
+      ],
+      "evidence": "stations/00_baseline/讲义.md + stations/00_baseline/quiz.md",
+      "status": "认知",
+      "source": "S26, S17, S09"
+    },
+    {
+      "id": "C03",
+      "title": "Prompt 契约与确定性边界",
+      "domain": "Prompt",
+      "purpose": "把指令、格式、示例、约束写成可测试契约，并承认 Prompt 不能保证确定性。",
+      "trigger": "同一任务在不同输入上输出漂移，或改一句 prompt 后需要判断是否真的变好。",
+      "inputs": [
+        "任务目标",
+        "输入边界与反例",
+        "输出格式与拒答条件"
+      ],
+      "outputs": [
+        "版本化 Prompt",
+        "同一套题的前后对照记录",
+        "确定性与非确定性边界说明"
+      ],
+      "evidence": "stations/01_prompt/repro/prompt_ab.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S16, S19, JC:ai/prompts.py:37-40,338-389"
+    },
+    {
+      "id": "C04",
+      "title": "结构化输出校验",
+      "domain": "Prompt",
+      "purpose": "让模型输出可解析、可拒绝、可回退，不把 JSON 解析成功当成内容正确。",
+      "trigger": "模型输出需要进入下游程序、工具或评分器。",
+      "inputs": [
+        "JSON Schema 或字段契约",
+        "合法与非法样例",
+        "拒答与降级策略"
+      ],
+      "outputs": [
+        "校验器",
+        "失败分类",
+        "格式通过但语义错误的负例"
+      ],
+      "evidence": "stations/01_prompt/repro/prompt_ab.py + stations/01_prompt/quiz.md",
+      "status": "核心",
+      "source": "S19, S16, JC:ai/prompts.py:359-389, JC:ai/orchestrator.py:147-163"
+    },
+    {
+      "id": "C05",
+      "title": "上下文预算与装配",
+      "domain": "Context",
+      "purpose": "在有限上下文里按优先级裁切、保留锚点与证据，并显式记录丢了什么。",
+      "trigger": "对话超过轮数或字符预算，或需要把多源材料装进一次请求。",
+      "inputs": [
+        "system 与任务锚点",
+        "近期对话",
+        "可检索证据",
+        "token 与字符预算"
+      ],
+      "outputs": [
+        "装配后的 messages",
+        "裁剪明细",
+        "上下文重置点"
+      ],
+      "evidence": "stations/02_context_rag/repro/mini_rag.py + JC:ai/context.py:16-78",
+      "status": "核心",
+      "source": "S17, S05, JC:ai/context.py:16-78, JC:ai/context_segments.py:26-162"
+    },
+    {
+      "id": "C06",
+      "title": "检索与融合",
+      "domain": "Context",
+      "purpose": "理解 BM25、稠密向量与混合检索的分工，能复现并解释排序差异。",
+      "trigger": "需要让模型使用外部知识，且不能把整库塞进上下文。",
+      "inputs": [
+        "查询",
+        "切块后的文档",
+        "元数据与来源层级",
+        "召回与融合参数"
+      ],
+      "outputs": [
+        "Top-k 结果与分数",
+        "通道差异分析",
+        "召回失败的边界说明"
+      ],
+      "evidence": "stations/02_context_rag/repro/mini_rag.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S09, S10, JC:rag/bm25.py:15-68, JC:rag/retriever.py:27-45,129-173"
+    },
+    {
+      "id": "C07",
+      "title": "知识整理与来源冲突",
+      "domain": "Context",
+      "purpose": "把知识库成本放回整理、来源分层、冲突显式化与增量维护，而不是只盯检索器。",
+      "trigger": "同一事实有多个来源、过期版本或互相冲突的说法。",
+      "inputs": [
+        "带来源与日期的文档",
+        "预处理规则",
+        "冲突政策"
+      ],
+      "outputs": [
+        "来源层级记录",
+        "冲突条目",
+        "可回读的引用事实"
+      ],
+      "evidence": "stations/02_context_rag/repro/mini_rag.py + JC:rag/sources.py:116-151",
+      "status": "核心",
+      "source": "S09, S17, JC:rag/sources.py:116-151, JC:rag/preprocess.py:54-182, JC:docs/调研_知识库与评测基准三篇拆解_2026-12-11.md:173-184"
+    },
+    {
+      "id": "C08",
+      "title": "工具契约",
+      "domain": "Harness",
+      "purpose": "把工具写成模型能理解、程序能校验、失败能返回的契约。",
+      "trigger": "模型需要查询数据库、调用 API、读写文件或触发外部动作。",
+      "inputs": [
+        "工具名称与说明",
+        "参数 schema",
+        "权限与副作用声明"
+      ],
+      "outputs": [
+        "可调用工具",
+        "参数校验结果",
+        "结构化错误"
+      ],
+      "evidence": "stations/03_tools_interfaces/repro/mini_tool_loop.py + JC:reference-project_mcp/tool_specs.py:1-70",
+      "status": "核心",
+      "source": "S02, S19, S20, JC:reference-project_mcp/tool_specs.py:1-70, JC:ai/hooks.py:111-346"
+    },
+    {
+      "id": "C09",
+      "title": "工具循环与韧性",
+      "domain": "Harness",
+      "purpose": "手写 tool loop，处理参数错误、超时、重试、幂等、重复调用与审计。",
+      "trigger": "一次工具调用可能失败、超时或产生重复副作用。",
+      "inputs": [
+        "模型动作",
+        "工具执行器",
+        "重试与超时策略",
+        "幂等键"
+      ],
+      "outputs": [
+        "可控循环",
+        "错误分类",
+        "工具审计日志"
+      ],
+      "evidence": "stations/03_tools_interfaces/repro/mini_tool_loop.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S19, S16, JC:ai/hooks.py:111-346, JC:ai/tool_audit.py:61-134, JC:ai/fallback.py:24-161"
+    },
+    {
+      "id": "C10",
+      "title": "接口三层：CLI / MCP / SKILL",
+      "domain": "Harness",
+      "purpose": "分清原子操作、标准工具协议与流程编排，知道何时用哪一层。",
+      "trigger": "需要把一项能力开放给 Agent，或判断一个“技能”是否真的可调用。",
+      "inputs": [
+        "操作的可恢复性",
+        "跨客户端复用需求",
+        "流程知识与验收条款"
+      ],
+      "outputs": [
+        "接口选型说明",
+        "读写边界",
+        "可调用性证据"
+      ],
+      "evidence": "stations/03_tools_interfaces/anchor.md + stations/06_multi_agent_graph/anchor.md",
+      "status": "核心",
+      "source": "S20, S16, JC:reference-project_mcp/tool_specs.py:1-274, JC:docs/智能体技能图谱_2026-10-28.md:1-58"
+    },
+    {
+      "id": "C11",
+      "title": "Agent Loop",
+      "domain": "Loop",
+      "purpose": "理解 ReAct、规划、反思与停止条件，能写一个不靠口头宣布停止的最小循环。",
+      "trigger": "单次模型调用不足以完成任务，需要多步观察、行动与修正。",
+      "inputs": [
+        "任务目标",
+        "工具集",
+        "循环预算",
+        "停止判据"
+      ],
+      "outputs": [
+        "轨迹",
+        "最终答案或明确失败",
+        "循环终止原因"
+      ],
+      "evidence": "stations/04_loop_harness/repro/mini_harness.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S01, S03, S06, S16, JC:ai/orchestrator.py:341-430"
+    },
+    {
+      "id": "C12",
+      "title": "Harness 与 Loop Engineering",
+      "domain": "Loop",
+      "purpose": "在 Agent Loop 外加需求、执行、验证、迭代的外循环，用上下文重置、状态机与预算阻止错误级联。",
+      "trigger": "Agent 能跑一轮但改不对，或同一错误在重试中越来越严重。",
+      "inputs": [
+        "需求规格",
+        "评估器",
+        "状态与检查点",
+        "每轮预算与上限"
+      ],
+      "outputs": [
+        "受控多轮迭代",
+        "每轮独立上下文",
+        "证据与终止报告"
+      ],
+      "evidence": "stations/04_loop_harness/repro/mini_harness.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S17, S18, JC:ai/orchestrator.py:341-430, JC:kernel/bus.py:27-118, JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md:166-200"
+    },
+    {
+      "id": "C13",
+      "title": "记忆全生命周期",
+      "domain": "Context",
+      "purpose": "把记忆当作准入、检索、遗忘、冲突与审计流程，而不是无限追加聊天记录。",
+      "trigger": "需要跨会话保留用户偏好、事实或经验。",
+      "inputs": [
+        "候选记忆",
+        "证据引用",
+        "敏感信息规则",
+        "检索查询与过期策略"
+      ],
+      "outputs": [
+        "准入或拒绝决定",
+        "可召回记忆",
+        "遗忘与冲突记录"
+      ],
+      "evidence": "stations/05_memory_state/repro/memory_lifecycle.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S04, S05, S06, JC:ai/memory.py:15-206, JC:ai/memory_candidates.py:18-229"
+    },
+    {
+      "id": "C14",
+      "title": "三文件意识层与人工升格",
+      "domain": "Graph",
+      "purpose": "区分主动规则、被动经验与用户偏好；MEMORY 升格为 AGENTS 必须由人确认。",
+      "trigger": "一次会话结束 Loop 就停止，需要判断哪些经验能进入下一轮长期规则。",
+      "inputs": [
+        "AGENTS 主动规则",
+        "MEMORY 被动经验",
+        "USER 判断偏好",
+        "人工审批记录"
+      ],
+      "outputs": [
+        "三文件更新建议",
+        "人工升格记录",
+        "回滚点"
+      ],
+      "evidence": "stations/05_memory_state/repro/memory_lifecycle.py + JC:ai/memory_candidates.py:122-229",
+      "status": "核心",
+      "source": "JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md:111-134, JC:docs/context_audit/SOP_指令面治理_20261215.md:37-65, JC:ai/memory_candidates.py:122-229"
+    },
+    {
+      "id": "C15",
+      "title": "多角色分工与 handoff",
+      "domain": "Graph",
+      "purpose": "用角色分工让错误可归因、权限可分配，并控制共享上下文与交接格式。",
+      "trigger": "一个角色同时生成、检查、拍板，错误无法归因或权限过大。",
+      "inputs": [
+        "角色职责",
+        "共享事实",
+        "交接摘要",
+        "确定性冲突检测"
+      ],
+      "outputs": [
+        "分角色结论",
+        "交叉复核记录",
+        "冲突与分歧列表"
+      ],
+      "evidence": "stations/06_multi_agent_graph/repro/mini_graph.py + JC:ai/orchestrator.py:54-250",
+      "status": "核心",
+      "source": "S07, S08, S18, JC:ai/orchestrator.py:60-109,174-249, JC:ai/personas.py:26-34,113-133"
+    },
+    {
+      "id": "C16",
+      "title": "Graph 治理与防跑偏",
+      "domain": "Graph",
+      "purpose": "分开生成权、评测权与判定权，识别自评自嗨和只讨好评测集两种病。",
+      "trigger": "Loop 开始自己给自己打分，或分数上升但真实任务变差。",
+      "inputs": [
+        "角色权限矩阵",
+        "独立评测器",
+        "硬门禁与反例",
+        "冻结基线"
+      ],
+      "outputs": [
+        "权限分离的治理图",
+        "被拦截的自批结论",
+        "跑偏告警"
+      ],
+      "evidence": "stations/06_multi_agent_graph/repro/mini_graph.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "JC:docs/调研_阿里系58篇总纲_2026-12-09.md:117-180, JC:docs/research/大厂文章十一篇_深度拆解与参考项目落地_2026-12-18.md:602-619, S18"
+    },
+    {
+      "id": "C17",
+      "title": "四层评测与 Rubric",
+      "domain": "评测",
+      "purpose": "在 Turn、Session、Trace、Outcome 四层观测上，用规则主判、LLM 辅助、人工兜底打分，并区分 pass@N 与 pass^N。",
+      "trigger": "要判断一个 Agent 是否可靠，而不只是“跑通一次”。",
+      "inputs": [
+        "黄金集",
+        "规则与 rubric",
+        "多次重复运行",
+        "人工复核记录"
+      ],
+      "outputs": [
+        "四层指标",
+        "硬门禁与加权分",
+        "pass@N / pass^N 对照",
+        "覆盖率与错题分布"
+      ],
+      "evidence": "stations/07_eval_evidence/repro/mini_eval.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S11, S12, S13, S14, S15, JC:matcher/evaluation.py:572-631, JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md:425-462"
+    },
+    {
+      "id": "C18",
+      "title": "证据体系与基线对账",
+      "domain": "评测",
+      "purpose": "用预注册、盲法、证据标签、冻结环境、尺子指纹、RCA 与回归对账，把结论从自述变成可复核证据。",
+      "trigger": "要比较两个版本、宣称提升了效果，或复盘一次失败。",
+      "inputs": [
+        "预注册判据",
+        "冻结基线",
+        "候选报告",
+        "证据强度台账"
+      ],
+      "outputs": [
+        "回归对账报告",
+        "RCA 责任模块",
+        "证据等级与未核实清单"
+      ],
+      "evidence": "stations/07_eval_evidence/repro/mini_eval.py + JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72",
+      "status": "核心",
+      "source": "JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72, JC:docs/reviews/证据强度台账.md:1-22, JC:docs/reviews/返工回滚共同根因复盘_2026-11-25.md:45-76, S12"
+    },
+    {
+      "id": "C19",
+      "title": "框架核心循环与重写",
+      "domain": "元能力",
+      "purpose": "固定 commit 读核心循环，把第 3、4 站的最小复现用框架重写，写清框架代做与额外成本。",
+      "trigger": "考虑用 LangGraph、smolagents 等框架承载 Agent，需要判断抽象是否值得。",
+      "inputs": [
+        "固定 commit 的框架源码",
+        "最小工具循环需求",
+        "重写对照记录"
+      ],
+      "outputs": [
+        "框架重写复现",
+        "代做/多付清单",
+        "版本锚点"
+      ],
+      "evidence": "stations/08_frameworks_finetune/repro/smolagents_repro.py + langgraph_repro.py + evidence/framework_runs.json",
+      "status": "认知",
+      "source": "S22, S23, S24, S25, S16"
+    },
+    {
+      "id": "C20",
+      "title": "微调决策边界",
+      "domain": "元能力",
+      "purpose": "只判断何时用 Prompt、RAG、工具，何时才轮到微调；不做训练实操。",
+      "trigger": "模型表现不好，团队第一反应是“微调一下”。",
+      "inputs": [
+        "失败原因分类",
+        "知识时效",
+        "行为格式约束",
+        "数据与成本"
+      ],
+      "outputs": [
+        "决策树结论",
+        "不做微调的理由",
+        "升级条件"
+      ],
+      "evidence": "stations/08_frameworks_finetune/quiz.md + stations/08_frameworks_finetune/讲义.md",
+      "status": "认知",
+      "source": "S16, S17, S18, S09"
+    },
+    {
+      "id": "C21",
+      "title": "结业可评小项目",
+      "domain": "集成",
+      "purpose": "在 参考项目 副本上完成一个可评的小项目，用第 7 站判据评自己。",
+      "trigger": "0–8 站完成，需要把分层能力合成一次可验证的工程交付。",
+      "inputs": [
+        "参考项目 副本",
+        "工具与 20 题评测或 50 条黄金集评测器",
+        "第 7 站 rubric"
+      ],
+      "outputs": [
+        "变更副本",
+        "评测报告",
+        "证据包",
+        "复盘"
+      ],
+      "evidence": "stations/09_capstone/repro/capstone_evaluator.py + stations/09_capstone/repro/dry_run.ps1",
+      "status": "核心",
+      "source": "JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72, JC:docs/reviews/授权闸fail_closed评审_20261214.md:17-62, S11, S12"
+    }
+  ],
+  "relations": [
+    {
+      "from": "C01",
+      "to": "C02",
+      "type": "depends_on",
+      "note": "先知道模型能力边界，才解释得清调用约束。"
+    },
+    {
+      "from": "C03",
+      "to": "C01",
+      "type": "depends_on",
+      "note": "Prompt 是 messages 的一部分，不是悬浮的咒语。"
+    },
+    {
+      "from": "C04",
+      "to": "C03",
+      "type": "depends_on",
+      "note": "结构化输出先要有稳定契约。"
+    },
+    {
+      "from": "C05",
+      "to": "C03",
+      "type": "depends_on",
+      "note": "上下文装配接收 Prompt 契约与任务锚点。"
+    },
+    {
+      "from": "C06",
+      "to": "C05",
+      "type": "depends_on",
+      "note": "检索结果只有在上下文预算内才有用。"
+    },
+    {
+      "from": "C07",
+      "to": "C06",
+      "type": "repairs",
+      "note": "来源分层、冲突显式化与整理修复检索源头的坏数据。"
+    },
+    {
+      "from": "C08",
+      "to": "C04",
+      "type": "depends_on",
+      "note": "工具 schema 是结构化输出契约的特殊形态。"
+    },
+    {
+      "from": "C09",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "没有可靠工具契约，工具循环只会更快地出错。"
+    },
+    {
+      "from": "C10",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "MCP/CLI/SKILL 都建立在可调用、可校验的工具之上。"
+    },
+    {
+      "from": "C10",
+      "to": "C09",
+      "type": "maps_to",
+      "note": "接口层最终由工具循环消费，三层分工映射到同一执行链。"
+    },
+    {
+      "from": "C11",
+      "to": "C09",
+      "type": "depends_on",
+      "note": "Agent Loop 由工具循环、观察与停止条件组成。"
+    },
+    {
+      "from": "C11",
+      "to": "C05",
+      "type": "depends_on",
+      "note": "每一轮观察都要重新进入上下文。"
+    },
+    {
+      "from": "C12",
+      "to": "C11",
+      "type": "depends_on",
+      "note": "外循环管理内循环的需求、验证与重置。"
+    },
+    {
+      "from": "C12",
+      "to": "C18",
+      "type": "produces",
+      "note": "每轮运行留下 trace 与证据，供对账与 RCA。"
+    },
+    {
+      "from": "C13",
+      "to": "C05",
+      "type": "depends_on",
+      "note": "长期记忆是跨会话上下文来源，必须服从上下文预算。"
+    },
+    {
+      "from": "C14",
+      "to": "C13",
+      "type": "depends_on",
+      "note": "三文件意识层管理记忆与规则的边界。"
+    },
+    {
+      "from": "C14",
+      "to": "C13",
+      "type": "governs",
+      "note": "MEMORY 升格 AGENTS 由人批准，模型不能自升格。"
+    },
+    {
+      "from": "C15",
+      "to": "C11",
+      "type": "depends_on",
+      "note": "每个角色都是一个受控 Loop。"
+    },
+    {
+      "from": "C15",
+      "to": "C14",
+      "type": "depends_on",
+      "note": "共享上下文与交接依赖清晰的经验与偏好边界。"
+    },
+    {
+      "from": "C16",
+      "to": "C12",
+      "type": "governs",
+      "note": "Graph 治理约束 Loop 的判定权、评测权与生成权。"
+    },
+    {
+      "from": "C16",
+      "to": "C15",
+      "type": "governs",
+      "note": "角色权限由治理图分配与审计。"
+    },
+    {
+      "from": "C17",
+      "to": "C03",
+      "type": "verifies",
+      "note": "Prompt 改动用同一套题前后对照。"
+    },
+    {
+      "from": "C17",
+      "to": "C05",
+      "type": "verifies",
+      "note": "上下文装配效果要通过检索与任务评测。"
+    },
+    {
+      "from": "C17",
+      "to": "C09",
+      "type": "verifies",
+      "note": "工具循环的契约、幂等与失败恢复要可测。"
+    },
+    {
+      "from": "C17",
+      "to": "C11",
+      "type": "verifies",
+      "note": "循环质量按 Trace 与 Outcome 四层观测。"
+    },
+    {
+      "from": "C17",
+      "to": "C12",
+      "type": "verifies",
+      "note": "多轮改进必须证明不是只讨好评测集。"
+    },
+    {
+      "from": "C17",
+      "to": "C13",
+      "type": "verifies",
+      "note": "记忆是否帮助任务、是否引入冲突要可测。"
+    },
+    {
+      "from": "C17",
+      "to": "C15",
+      "type": "verifies",
+      "note": "角色分工的收益与归因靠评测确认。"
+    },
+    {
+      "from": "C17",
+      "to": "C16",
+      "type": "verifies",
+      "note": "治理规则本身也要有反例与盲评。"
+    },
+    {
+      "from": "C17",
+      "to": "C18",
+      "type": "produces",
+      "note": "评测运行产出证据与报告。"
+    },
+    {
+      "from": "C18",
+      "to": "C17",
+      "type": "governs",
+      "note": "预注册、冻结、盲法与证据强度规则约束评测本身。"
+    },
+    {
+      "from": "C18",
+      "to": "C12",
+      "type": "repairs",
+      "note": "RCA 找到责任模块后回修 Harness/Loop。"
+    },
+    {
+      "from": "C19",
+      "to": "C11",
+      "type": "depends_on",
+      "note": "读框架前先能手写最小循环。"
+    },
+    {
+      "from": "C19",
+      "to": "C10",
+      "type": "depends_on",
+      "note": "框架重写要用到工具与接口契约。"
+    },
+    {
+      "from": "C19",
+      "to": "C12",
+      "type": "maps_to",
+      "note": "LangGraph 的状态图与 smolagents 的循环对应 Harness/Loop 的工程化表达。"
+    },
+    {
+      "from": "C20",
+      "to": "C19",
+      "type": "depends_on",
+      "note": "先排除 Prompt/Context/工具/框架层问题，才轮到微调。"
+    },
+    {
+      "from": "C20",
+      "to": "C06",
+      "type": "depends_on",
+      "note": "知识过时优先用检索与来源治理解决。"
+    },
+    {
+      "from": "C21",
+      "to": "C12",
+      "type": "depends_on",
+      "note": "结业项目需要一个受控 Harness。"
+    },
+    {
+      "from": "C21",
+      "to": "C16",
+      "type": "depends_on",
+      "note": "结业项目要遵守权限与判定分离。"
+    },
+    {
+      "from": "C21",
+      "to": "C17",
+      "type": "depends_on",
+      "note": "结业项目必须按第 7 站判据评分。"
+    },
+    {
+      "from": "C21",
+      "to": "C18",
+      "type": "depends_on",
+      "note": "结业项目要留证据包与可复算报告。"
+    },
+    {
+      "from": "C21",
+      "to": "C18",
+      "type": "produces",
+      "note": "结业项目产出可复核证据与复盘。"
+    },
+    {
+      "from": "C21",
+      "to": "C12",
+      "type": "maps_to",
+      "note": "结业交付把五层地图映射为一次完整工程实践。"
+    }
+  ]
+}

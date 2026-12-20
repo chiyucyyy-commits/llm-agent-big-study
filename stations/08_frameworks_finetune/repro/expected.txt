@@ -1,0 +1,19 @@
+{
+  "station": "08_frameworks_finetune",
+  "note": "完整输出见 smolagents_expected.txt 与 langgraph_expected.txt；本文件汇总关键预期值",
+  "smolagents": {
+    "version": "1.26.1",
+    "model_calls": 2,
+    "tools_exposed_to_model": ["search_policy", "final_answer"],
+    "steps": 3,
+    "final_answer_contains": "南昌"
+  },
+  "langgraph": {
+    "version": "1.2.25",
+    "stream_snapshots": 4,
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "checkpoint_threads": ["demo-thread-1"],
+    "recursion_limit_stop": "GraphRecursionError"
+  }
+}

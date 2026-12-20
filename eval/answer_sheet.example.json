@@ -1,0 +1,25 @@
+{
+  "learner": "example_learner",
+  "answers": {
+    "PRE-01": "C",
+    "PRE-02": "B",
+    "PRE-03": "B",
+    "PRE-04": "D",
+    "PRE-05": "B",
+    "PRE-06": "B",
+    "PRE-07": "A",
+    "PRE-08": "C",
+    "PRE-09": "C",
+    "PRE-10": "D",
+    "PRE-11": "A",
+    "PRE-12": "A",
+    "PRE-13": "A",
+    "PRE-14": "A",
+    "PRE-15": "B",
+    "PRE-16": "B",
+    "PRE-17": "B",
+    "PRE-18": "D",
+    "PRE-19": "D",
+    "PRE-20": "B"
+  }
+}

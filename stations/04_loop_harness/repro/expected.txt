@@ -1,0 +1,88 @@
+{
+  "limits": {
+    "max_rounds": 3,
+    "repeated_error_limit": 2,
+    "patches_per_round": 1
+  },
+  "without_reset": {
+    "reset": false,
+    "status": "failed_repeated_error",
+    "rounds_used": 3,
+    "final_workspace": {
+      "retries": 4,
+      "timeout": 1,
+      "idempotent": false
+    },
+    "remaining_issues": [
+      "retries_must_be_2",
+      "timeout_must_be_5",
+      "idempotent_must_be_true"
+    ],
+    "context_chars_last": 517
+  },
+  "with_reset": {
+    "reset": true,
+    "status": "done",
+    "rounds_used": 3,
+    "final_workspace": {
+      "retries": 2,
+      "timeout": 5,
+      "idempotent": true
+    },
+    "remaining_issues": [],
+    "context_chars_last": 196
+  },
+  "with_reset_trace": [
+    {
+      "round": 1,
+      "state": "EXECUTE->VERIFY",
+      "reset": true,
+      "context_chars": 238,
+      "issues_before": [
+        "retries_must_be_2",
+        "timeout_must_be_5",
+        "idempotent_must_be_true"
+      ],
+      "patch": {
+        "retries": 2
+      },
+      "reason": "修复验证器指出的 retries_must_be_2",
+      "issues_after": [
+        "timeout_must_be_5",
+        "idempotent_must_be_true"
+      ]
+    },
+    {
+      "round": 2,
+      "state": "EXECUTE->VERIFY",
+      "reset": true,
+      "context_chars": 217,
+      "issues_before": [
+        "timeout_must_be_5",
+        "idempotent_must_be_true"
+      ],
+      "patch": {
+        "timeout": 5
+      },
+      "reason": "修复验证器指出的 timeout_must_be_5",
+      "issues_after": [
+        "idempotent_must_be_true"
+      ]
+    },
+    {
+      "round": 3,
+      "state": "EXECUTE->VERIFY",
+      "reset": true,
+      "context_chars": 196,
+      "issues_before": [
+        "idempotent_must_be_true"
+      ],
+      "patch": {
+        "idempotent": true
+      },
+      "reason": "修复验证器指出的 idempotent_must_be_true",
+      "issues_after": []
+    }
+  ],
+  "takeaway": "验证器决定是否继续；重置清掉失败尝试噪声，只保留任务、工作区与未决问题。"
+}

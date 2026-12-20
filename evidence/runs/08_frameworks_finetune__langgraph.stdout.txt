@@ -1,0 +1,55 @@
+{
+  "framework": "langgraph",
+  "version": "1.2.25",
+  "note": "计划核对的 1.3.5 在 PyPI 与镜像均不可得，实际安装并运行 1.2.25。",
+  "stream_snapshots": [
+    {
+      "query": "南昌 应届生 落户 政策"
+    },
+    {
+      "llm_calls": 1,
+      "pending_tool": "search_policy",
+      "query": "南昌 应届生 落户 政策"
+    },
+    {
+      "llm_calls": 1,
+      "pending_tool": "",
+      "query": "南昌 应届生 落户 政策",
+      "tool_calls": 1,
+      "tool_result": "南昌 2026 应届生落户政策：本科及以上可直接申请，需毕业两年内。"
+    },
+    {
+      "answer": "依据工具结果：南昌 2026 应届生落户要求本科及以上、毕业两年内可申请。",
+      "llm_calls": 2,
+      "pending_tool": "",
+      "query": "南昌 应届生 落户 政策",
+      "tool_calls": 1,
+      "tool_result": "南昌 2026 应届生落户政策：本科及以上可直接申请，需毕业两年内。"
+    }
+  ],
+  "checkpoint_final_state": {
+    "answer": "依据工具结果：南昌 2026 应届生落户要求本科及以上、毕业两年内可申请。",
+    "llm_calls": 2,
+    "pending_tool": "",
+    "query": "南昌 应届生 落户 政策",
+    "tool_calls": 1,
+    "tool_result": "南昌 2026 应届生落户政策：本科及以上可直接申请，需毕业两年内。"
+  },
+  "checkpoint_threads": [
+    "demo-thread-1"
+  ],
+  "recursion_limit_stop": {
+    "error": "GraphRecursionError",
+    "message": "Recursion limit of 4 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limi"
+  },
+  "framework_did_for_you": [
+    "显式状态图与条件边",
+    "checkpointer 持久化每一步状态",
+    "recursion_limit 作为内置停止条件"
+  ],
+  "what_you_paid": [
+    "节点契约与状态合并需要自己建模",
+    "checkpoint 体积与序列化成本",
+    "错误仍会在节点函数内冒泡"
+  ]
+}

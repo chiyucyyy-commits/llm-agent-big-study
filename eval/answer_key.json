@@ -1,0 +1,55 @@
+{
+  "pre": {
+    "PRE-01": {"answer": "C", "explanation": "模型权重由提供方决定，调用方可控的是 messages、system、采样参数与 max_tokens 等。"},
+    "PRE-02": {"answer": "B", "explanation": "temperature=0 只能压低采样随机性，不能冻结模型版本、服务端实现和上下文变化。"},
+    "PRE-03": {"answer": "B", "explanation": "示例用于对齐输入输出边界与格式；它不能替代输出校验，也不是让模型记住训练数据。"},
+    "PRE-04": {"answer": "D", "explanation": "同一套固定题目前后对照，才能看到改进与回退；挑顺眼输出或让同模型自评都不够。"},
+    "PRE-05": {"answer": "B", "explanation": "规则可能互相冲突、被稀释并占预算，所以要把 Prompt 当契约并用题目验证。"},
+    "PRE-06": {"answer": "B", "explanation": "BM25 是词项匹配与统计加权，擅长词面重合；语义改写要靠向量/混合检索补位。"},
+    "PRE-07": {"answer": "A", "explanation": "RRF 用排名位置融合多路召回，不要求不同通道的原始分数可比。"},
+    "PRE-08": {"answer": "C", "explanation": "冲突要显式保留来源、层级与时效，再按规则裁决；不能静默覆盖或随机选。"},
+    "PRE-09": {"answer": "A", "explanation": "模型只产出工具名与参数请求；执行、权限、重试与审计属于外部 Harness。"},
+    "PRE-10": {"answer": "D", "explanation": "先做 schema 校验并返回结构化错误；不能猜参数，也不能直接执行。"},
+    "PRE-11": {"answer": "A", "explanation": "MCP 是客户端与工具/资源之间标准化协议层，不是模型、向量库或微调算法。"},
+    "PRE-12": {"answer": "A", "explanation": "幂等键用于让同一操作重复到达时最多产生一次副作用，防的是超时/重试重复执行。"},
+    "PRE-13": {"answer": "A", "explanation": "停止由验证器、预算、硬上限或失败出口决定，不能相信模型口头宣布完成。"},
+    "PRE-14": {"answer": "A", "explanation": "ReAct 的基本节奏是推理与行动交替，并读取观察结果再决定下一步。"},
+    "PRE-15": {"answer": "B", "explanation": "重置后只带任务约束、已验证证据与未决项，避免把上一轮全部噪声带进下一轮。"},
+    "PRE-16": {"answer": "B", "explanation": "没有外部验证与重置，反思可能复述并放大同一偏差。"},
+    "PRE-17": {"answer": "B", "explanation": "三文件分别承担主动规则、被动经验与用户判断偏好。"},
+    "PRE-18": {"answer": "D", "explanation": "无证据的模型推断只能留在候选或拒绝，不能直接确认或自动升格。"},
+    "PRE-19": {"answer": "D", "explanation": "多角色的价值在可归因、权限分离与独立复核，不是角色越多一定越准。"},
+    "PRE-20": {"answer": "B", "explanation": "pass^k 衡量 k 次运行全部成功的概率，体现连续可靠性。"}
+  },
+  "post": {
+    "POST-01": {"answer": "C", "explanation": "输入与输出 token 通常分开计价，系统提示每轮都会重新计入输入；流式不自动便宜一半。"},
+    "POST-02": {"answer": "B", "explanation": "可复现性靠版本固定、输入快照、契约和回归评测，不靠单个参数。"},
+    "POST-03": {"answer": "C", "explanation": "输出契约必须有字段、格式、证据与拒答/降级条件，不是文风形容词。"},
+    "POST-04": {"answer": "D", "explanation": "语法可解析不代表语义正确；需要字段、证据与拒答规则校验，并配反例。"},
+    "POST-05": {"answer": "C", "explanation": "“Kubernetes”和“K8s”词面不重合，语义/向量通道更可能召回。"},
+    "POST-06": {"answer": "C", "explanation": "来源要分层并保留冲突，按规则裁决；不能取均值、唯新论或删冲突。"},
+    "POST-07": {"answer": "B", "explanation": "正文、来源规则或嵌入维度变化会影响切块与向量空间，需要重建/重嵌。"},
+    "POST-08": {"answer": "B", "explanation": "长窗口解决容量，不解决该放什么、时效、冲突、引用和每轮成本。"},
+    "POST-09": {"answer": "B", "explanation": "语义相似度适合召回，不等同于细粒度硬约束；要分层或分任务评分。"},
+    "POST-10": {"answer": "C", "explanation": "合理顺序是校验→授权/确认→带幂等执行→审计。"},
+    "POST-11": {"answer": "C", "explanation": "注解只是声明，权限边界必须由真实实现与 Harness 强制；声明不符会误导授权。"},
+    "POST-12": {"answer": "D", "explanation": "CLI 偏原子操作，MCP 是标准协议，SKILL 偏流程编排与验收知识。"},
+    "POST-13": {"answer": "C", "explanation": "不能无条件无限重试；要分类、限次退避并防重复副作用。"},
+    "POST-14": {"answer": "A", "explanation": "以验证器结果为准，记录失败并进入修复或失败出口，不能相信口头完成。"},
+    "POST-15": {"answer": "A", "explanation": "Loop Engineering 管需求—执行—验证—迭代外循环，含重置、预算、证据与失败出口。"},
+    "POST-16": {"answer": "B", "explanation": "没有外部验证的反思会强化原错误；反思必须受外部证据与上限约束。"},
+    "POST-17": {"answer": "D", "explanation": "知识过时先查检索覆盖、来源时效、上下文与工具，而不是直接微调。"},
+    "POST-18": {"answer": "C", "explanation": "记忆先做候选、证据与敏感检查，再按流程确认；不能模型觉得重要就写。"},
+    "POST-19": {"answer": "C", "explanation": "(2/3)^3 = 8/27 ≈ 0.30；pass^3 要求三次连续全部成功，不是至少一次。"},
+    "POST-20": {"answer": "D", "explanation": "MEMORY 升格 AGENTS 必须由人确认并留回滚点；模型只能提候选。"}
+  },
+  "veto_items": {
+    "POST-19": "pass_power",
+    "POST-20": "human_promotion"
+  },
+  "veto_rules": {
+    "pass_power": "混淆 pass@N 与 pass^N",
+    "human_promotion": "认为生成者可自任最终判定，或模型可自动升格 MEMORY→AGENTS",
+    "unrun_as_run": "情景题/报告中把无证据或未运行写成已验证（人工评分时判定）"
+  }
+}

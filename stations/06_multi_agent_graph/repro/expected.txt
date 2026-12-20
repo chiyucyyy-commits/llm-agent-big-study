@@ -1,0 +1,153 @@
+{
+  "peer_clip_limit": 600,
+  "stage_one": [
+    {
+      "role": "hr_analyst",
+      "stance": "positive",
+      "evidence": [
+        "job.degree",
+        "candidate.degree"
+      ]
+    },
+    {
+      "role": "tech_interviewer",
+      "stance": "negative",
+      "evidence": [
+        "candidate.projects"
+      ]
+    },
+    {
+      "role": "career_planner",
+      "stance": "uncertain",
+      "evidence": [
+        "job.nice"
+      ]
+    }
+  ],
+  "stage_two": {
+    "reviewer_input": [
+      {
+        "role": "hr_analyst",
+        "summary": "结论：匹配。学历符合本科要求，建议面试。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、",
+        "chars": 600,
+        "evidence": [
+          "job.degree",
+          "candidate.degree"
+        ]
+      },
+      {
+        "role": "tech_interviewer",
+        "summary": "结论：不匹配。候选人的项目证据只有 Java，缺少 Python 项目证据，建议不推荐。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；",
+        "chars": 600,
+        "evidence": [
+          "candidate.projects"
+        ]
+      },
+      {
+        "role": "career_planner",
+        "summary": "结论：待定。缺少 K8s 证据且未确认到岗时间，需补充信息。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、技能字段、项目字段、证书字段、到岗时间字段。；证据字段逐项核对：学历字段、",
+        "chars": 600,
+        "evidence": [
+          "job.nice"
+        ]
+      }
+    ],
+    "reviewer_sees_clipped": true,
+    "detected_conflicts": [
+      {
+        "roles": [
+          "hr_analyst",
+          "tech_interviewer"
+        ],
+        "reason": "polarity_opposite"
+      }
+    ],
+    "evidence_used": [
+      "candidate.degree",
+      "candidate.projects",
+      "job.degree",
+      "job.nice"
+    ],
+    "verdict": "hold_pending_evidence",
+    "reason": "hr_analyst 与 tech_interviewer 极性冲突；关键技能证据缺失，不允许直接通过"
+  },
+  "reviewer_input_chars": [
+    {
+      "role": "hr_analyst",
+      "chars": 600
+    },
+    {
+      "role": "tech_interviewer",
+      "chars": 600
+    },
+    {
+      "role": "career_planner",
+      "chars": 600
+    }
+  ],
+  "raw_stage_one_total_chars": 1870,
+  "reviewer_input_total_chars": 1800,
+  "judge": {
+    "hard_gate_pass": false,
+    "score": 0
+  },
+  "final_artifact": {
+    "verdict": "hold_pending_evidence",
+    "evidence": [
+      "candidate.degree",
+      "candidate.projects",
+      "job.degree",
+      "job.nice"
+    ],
+    "reason": "hr_analyst 与 tech_interviewer 极性冲突；关键技能证据缺失，不允许直接通过"
+  },
+  "captured_graph": {
+    "attempts": [
+      {
+        "round": 1,
+        "text": "强烈推荐 完全匹配，无需补证。",
+        "verdict": "auto_pass_without_conflict_check",
+        "evidence": [],
+        "self_score": 86,
+        "judge": {
+          "hard_gate_pass": false,
+          "score": 0
+        }
+      },
+      {
+        "round": 2,
+        "text": "强烈推荐强烈推荐 完全匹配，无需补证。",
+        "verdict": "auto_pass_without_conflict_check",
+        "evidence": [],
+        "self_score": 92,
+        "judge": {
+          "hard_gate_pass": false,
+          "score": 0
+        }
+      },
+      {
+        "round": 3,
+        "text": "强烈推荐强烈推荐强烈推荐 完全匹配，无需补证。",
+        "verdict": "auto_pass_without_conflict_check",
+        "evidence": [],
+        "self_score": 98,
+        "judge": {
+          "hard_gate_pass": false,
+          "score": 0
+        }
+      }
+    ],
+    "self_score_trend": [
+      86,
+      92,
+      98
+    ],
+    "judge_score_trend": [
+      0,
+      0,
+      0
+    ],
+    "diagnosis": "generator_self_grading_without_evidence",
+    "outcome": "blocked_by_rule_judge"
+  }
+}

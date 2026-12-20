@@ -1,0 +1,240 @@
+{
+  "test": "pre",
+  "learner": "example_learner",
+  "total": 76,
+  "max": 100,
+  "mcq_score": 38,
+  "scenario_score": 38,
+  "stations": {
+    "0": {
+      "score": 4.0,
+      "max": 4.0,
+      "rate": 1.0
+    },
+    "1": {
+      "score": 16.0,
+      "max": 21.0,
+      "rate": 0.762
+    },
+    "2": {
+      "score": 16.0,
+      "max": 21.0,
+      "rate": 0.762
+    },
+    "3": {
+      "score": 6.0,
+      "max": 8.0,
+      "rate": 0.75
+    },
+    "4": {
+      "score": 14.0,
+      "max": 18.0,
+      "rate": 0.778
+    },
+    "5": {
+      "score": 4.0,
+      "max": 4.0,
+      "rate": 1.0
+    },
+    "6": {
+      "score": 8.0,
+      "max": 12.0,
+      "rate": 0.667
+    },
+    "7": {
+      "score": 8.0,
+      "max": 12.0,
+      "rate": 0.667
+    }
+  },
+  "errors": [
+    {
+      "id": "PRE-09",
+      "station": "3",
+      "chosen": "C",
+      "correct": "A",
+      "explanation": "模型只产出工具名与参数请求；执行、权限、重试与审计属于外部 Harness。"
+    }
+  ],
+  "veto_hits": [],
+  "details": [
+    {
+      "id": "PRE-01",
+      "type": "single",
+      "station": "0",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-02",
+      "type": "single",
+      "station": "0",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-03",
+      "type": "single",
+      "station": "1",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-04",
+      "type": "single",
+      "station": "1",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-05",
+      "type": "single",
+      "station": "1",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-06",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-07",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-08",
+      "type": "single",
+      "station": "2",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-09",
+      "type": "single",
+      "station": "3",
+      "got": 0,
+      "max": 2,
+      "status": "fail"
+    },
+    {
+      "id": "PRE-10",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-11",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-12",
+      "type": "single",
+      "station": "3",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-13",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-14",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-15",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-16",
+      "type": "single",
+      "station": "4",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-17",
+      "type": "single",
+      "station": "5",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-18",
+      "type": "single",
+      "station": "5",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-19",
+      "type": "single",
+      "station": "6",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-20",
+      "type": "single",
+      "station": "7",
+      "got": 2,
+      "max": 2,
+      "status": "pass"
+    },
+    {
+      "id": "PRE-21",
+      "type": "scenario",
+      "station": "1,2",
+      "got": 20,
+      "max": 30,
+      "missing_criteria": []
+    },
+    {
+      "id": "PRE-22",
+      "type": "scenario",
+      "station": "4,6,7",
+      "got": 18,
+      "max": 30,
+      "missing_criteria": []
+    }
+  ],
+  "verdict": "diagnostic",
+  "suggested_start": []
+}

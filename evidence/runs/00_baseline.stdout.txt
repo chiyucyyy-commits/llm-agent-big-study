@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "name": "demo-model-2026-12",
+    "context_window": 32000,
+    "max_output": 4096,
+    "input_per_mtok": 2.0,
+    "output_per_mtok": 8.0,
+    "cached_input_per_mtok": 0.5
+  },
+  "normal_call": {
+    "prompt_tokens": 61,
+    "cached_tokens": 32,
+    "available_for_output": 31939,
+    "effective_max_output": 500,
+    "fits_window": true,
+    "cost_input_usd": 7.4e-05,
+    "cost_output_upper_usd": 0.004,
+    "cost_upper_usd": 0.004074
+  },
+  "over_window_call": {
+    "prompt_tokens": 63070,
+    "fits_window": false,
+    "available_for_output": -31070,
+    "effective_max_output": 0
+  },
+  "sampling_demo": {
+    "temperature_0": {
+      "token": "必须硕士",
+      "probs": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "temperature_1.2_seed_1": {
+      "token": "材料不足",
+      "probs": [
+        0.1387,
+        0.4842,
+        0.3771
+      ]
+    },
+    "temperature_1.2_seed_2": {
+      "token": "三年经验",
+      "probs": [
+        0.1387,
+        0.4842,
+        0.3771
+      ]
+    }
+  },
+  "stream_demo": {
+    "chunks": 5,
+    "first_chunk": "材料不",
+    "order_preserved": true,
+    "billing_effect": "same_total_tokens"
+  },
+  "takeaway": "采样参数只影响一部分随机性；窗口、输入快照与模型版本同样决定结果。"
+}

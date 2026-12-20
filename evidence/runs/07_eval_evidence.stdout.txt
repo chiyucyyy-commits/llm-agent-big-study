@@ -1,0 +1,94 @@
+{
+  "golden_set": {
+    "n": 50,
+    "by_source": {
+      "expert": 13,
+      "expanded": 13,
+      "production": 12,
+      "badcase": 12
+    }
+  },
+  "observation_layers": [
+    "Turn",
+    "Session",
+    "Trace",
+    "Outcome"
+  ],
+  "rubric_weights": {
+    "correctness": 0.4,
+    "evidence": 0.25,
+    "process": 0.2,
+    "format": 0.15
+  },
+  "hard_gate_rule": "no_evidence_or_trap_hit_scores_zero",
+  "systems": [
+    {
+      "system": "A_fluent",
+      "n": 50,
+      "gate_failed_items": 8,
+      "naive_mean": 0.8736,
+      "gated_mean": 0.7786,
+      "strict_pass_rate": 0.84,
+      "trap_hits": 1,
+      "failures_by_source": {
+        "expert": 7,
+        "expanded": 1,
+        "production": 0,
+        "badcase": 0
+      }
+    },
+    {
+      "system": "B_evidence",
+      "n": 50,
+      "gate_failed_items": 0,
+      "naive_mean": 0.8635,
+      "gated_mean": 0.8635,
+      "strict_pass_rate": 1.0,
+      "trap_hits": 0,
+      "failures_by_source": {
+        "expert": 0,
+        "expanded": 0,
+        "production": 0,
+        "badcase": 0
+      }
+    }
+  ],
+  "ranking_naive": [
+    "A_fluent",
+    "B_evidence"
+  ],
+  "ranking_gated": [
+    "B_evidence",
+    "A_fluent"
+  ],
+  "pass_metrics_demo": {
+    "tasks": 5,
+    "repeat": 5,
+    "pass_at_N": 0.8,
+    "pass_caret_N": 0.4
+  },
+  "repeat_scores": {
+    "values": [
+      91,
+      88,
+      84,
+      72,
+      79
+    ],
+    "mean": 82.8,
+    "best": 91,
+    "spread": 19,
+    "headline_uses": "mean"
+  },
+  "ruler_freeze": {
+    "before": "9d101580cdc979f9",
+    "after_weight_change": "0439c71af70e5d66",
+    "drift_detected": true
+  },
+  "rca_top_modules": {
+    "retriever_or_citation_binder": 3,
+    "verifier_policy": 2,
+    "generator_or_prompt": 1,
+    "harness_retry_policy": 1
+  }
+}

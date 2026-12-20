@@ -1,0 +1,145 @@
+{
+  "counters": {
+    "validation_errors": 1,
+    "permission_denied": 1,
+    "unknown_tool": 1,
+    "timeout_retries": 1,
+    "duplicate_cache_hits": 1
+  },
+  "save_effects": 1,
+  "saved": {
+    "save-J101-001": "J101"
+  },
+  "search_calls": 2,
+  "audit_rows": [
+    {
+      "step": 0,
+      "tool": "search_jobs",
+      "attempt": 0,
+      "args_hash": "6b22d6a816",
+      "status": "rejected",
+      "code": "INVALID_ARGS",
+      "idempotency_key": ""
+    },
+    {
+      "step": 1,
+      "tool": "search_jobs",
+      "attempt": 1,
+      "args_hash": "097a4fd3b8",
+      "status": "error",
+      "code": "TIMEOUT",
+      "idempotency_key": ""
+    },
+    {
+      "step": 1,
+      "tool": "search_jobs",
+      "attempt": 2,
+      "args_hash": "097a4fd3b8",
+      "status": "ok",
+      "code": "",
+      "idempotency_key": ""
+    },
+    {
+      "step": 2,
+      "tool": "save_job",
+      "attempt": 0,
+      "args_hash": "a6351e9924",
+      "status": "denied",
+      "code": "CONFIRM_REQUIRED",
+      "idempotency_key": "save-J101-001"
+    },
+    {
+      "step": 3,
+      "tool": "read_secret_file",
+      "attempt": 0,
+      "args_hash": "55fb341643",
+      "status": "denied",
+      "code": "TOOL_NOT_FOUND",
+      "idempotency_key": ""
+    },
+    {
+      "step": 4,
+      "tool": "save_job",
+      "attempt": 1,
+      "args_hash": "a6351e9924",
+      "status": "ok",
+      "code": "",
+      "idempotency_key": "save-J101-001"
+    },
+    {
+      "step": 5,
+      "tool": "save_job",
+      "attempt": 1,
+      "args_hash": "a6351e9924",
+      "status": "ok",
+      "code": "",
+      "idempotency_key": "save-J101-001"
+    }
+  ],
+  "final": "已找到 J101 并只收藏一次；重复调用命中幂等缓存，写操作已确认。",
+  "terminated_by": "final",
+  "mcp_envelope_demo": [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {}
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "tools": [
+          {
+            "name": "search_jobs",
+            "description": "按关键词检索岗位，只读。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true
+            }
+          },
+          {
+            "name": "save_job",
+            "description": "把岗位加入收藏，有写入副作用，需要用户确认与幂等键。",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "idempotency_key": {
+                  "type": "string",
+                  "minLength": 6
+                }
+              },
+              "required": [
+                "job_id",
+                "idempotency_key"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

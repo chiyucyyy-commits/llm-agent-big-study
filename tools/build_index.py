@@ -1,0 +1,578 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
+NODES = [
+    {k: n[k] for k in ("id", "title", "domain", "purpose", "trigger", "inputs", "outputs", "evidence", "status", "source")}
+    for n in DATA["nodes"]
+]
+RELATIONS = DATA["relations"]
+
+STATIONS = [
+    {
+        "id": "00_baseline", "num": "00", "depth": "认知", "title": "基线与地图",
+        "goal": "解剖一次 LLM 调用：messages、system、采样、上下文窗口、token、成本与流式；Transformer 只讲到能解释幻觉、窗口与计费；先做前测。",
+        "anchors": "ai/client.py · ai/model_registry.py · ai/pricing.py · ai/llm_errors.py",
+        "repro": "llm_call_anatomy.py",
+    },
+    {
+        "id": "01_prompt", "num": "01", "depth": "核心", "title": "Prompt 层",
+        "goal": "把指令、格式、示例、约束写成可检验契约；理解 Prompt 的确定性边界；改一句 Prompt 用同一套题前后对照。",
+        "anchors": "ai/prompts.py · skills_hub/ai_flavor.py · SOP_指令面治理",
+        "repro": "prompt_ab.py",
+    },
+    {
+        "id": "02_context_rag", "num": "02", "depth": "核心", "title": "Context 层与 RAG",
+        "goal": "上下文预算与装配；BM25、向量、混合检索；切块、rerank、增量维护；来源分层与冲突显式化；知识库成本在整理不在检索。",
+        "anchors": "rag/ · knowledge_map/ · 百万上下文调研 · 知识库与评测基准三篇",
+        "repro": "mini_rag.py",
+    },
+    {
+        "id": "03_tools_interfaces", "num": "03", "depth": "核心", "title": "工具与接口",
+        "goal": "Function Calling 的 schema、校验、错误处理、重试、超时、幂等；MCP 协议；CLI/MCP/SKILL 三层分工；不依赖框架手写 tool loop。",
+        "anchors": "reference-project_mcp/ · ai/tool_audit.py · ai/hooks.py · kernel/",
+        "repro": "mini_tool_loop.py",
+    },
+    {
+        "id": "04_loop_harness", "num": "04", "depth": "核心", "title": "Agent Loop 与 Harness",
+        "goal": "ReAct、规划、反思、停止条件、预算、超时、上下文重置、状态机、错误级联；Loop Engineering 管需求—执行—验证—迭代的外循环。",
+        "anchors": "ai/orchestrator.py · ai/routing.py · ai/plans.py · kernel/bus.py · kernel/lifecycle.py",
+        "repro": "mini_harness.py",
+    },
+    {
+        "id": "05_memory_state", "num": "05", "depth": "核心", "title": "Memory 与跨会话状态",
+        "goal": "一次会话结束 Loop 就死了；AGENTS / MEMORY / USER 三文件；MEMORY 升格 AGENTS 必须由人做；记忆的准入、检索、遗忘与冲突。",
+        "anchors": "ai/memory.py · ai/memory_candidates.py · ai/context_segments.py",
+        "repro": "memory_lifecycle.py",
+    },
+    {
+        "id": "06_multi_agent_graph", "num": "06", "depth": "核心", "title": "Multi-Agent 与 Graph",
+        "goal": "角色分工让错误可归因、让权限可分配；handoff 与共享上下文；确定性冲突判定；判定权、评测权、生成权分开，识别自评自嗨与讨好型评测。",
+        "anchors": "ai/orchestrator.py 四角色两阶段 · ai/personas.py · 智能体技能图谱",
+        "repro": "mini_graph.py",
+    },
+    {
+        "id": "07_eval_evidence", "num": "07", "depth": "核心", "title": "评测与证据",
+        "goal": "贯穿 0–6 站：Turn/Session/Trace/Outcome 四层；规则主判、LLM 辅助、人工兜底；pass@N 与 pass^N；黄金集四类来源；Rubric 分层与反例；预注册、盲法、证据台账、RCA 与冻结对账。",
+        "anchors": "docs/experiments/ · 证据强度台账 · matcher/evaluation.py · scripts/system_probe.py",
+        "repro": "mini_eval.py",
+    },
+    {
+        "id": "08_frameworks_finetune", "num": "08", "depth": "认知", "title": "框架与微调",
+        "goal": "固定版本读 smolagents 与 LangGraph 核心循环并重写第 3、4 站最小复现，写清框架替你做了什么、多付了什么；微调只到决策层，不做训练。",
+        "anchors": "smolagents 1.26.1 · LangGraph 1.2.25 · requirements.lock.txt",
+        "repro": "smolagents_repro.py + langgraph_repro.py",
+    },
+    {
+        "id": "09_capstone", "num": "09", "depth": "核心", "title": "结业实战",
+        "goal": "在 参考项目 副本上二选一：给现有角色加一个工具并配 20 题评测，或做 50 条黄金集的 Agent 评测器并出报告；用第 7 站判据评自己。",
+        "anchors": "eval/rubric_capstone.md · capstone_evaluator.py · dry_run.ps1",
+        "repro": "capstone_evaluator.py",
+    },
+]
+
+TEMPLATE = r'''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Agent Big Study · 从会用大模型到会做 Agent</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{--paper:#f3efe6;--surface:#fbf9f4;--ink:#1d1b18;--muted:#6d675d;--faint:#918a7e;--line:#dcd4c5;--line-strong:#c7bdab;--accent:#24574e;--accent-2:#3d6f65;--warm:#9a5530;--shadow:0 1px 0 rgba(29,27,24,.04),0 18px 40px -28px rgba(29,27,24,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.top{position:sticky;top:0;z-index:20;background:rgba(243,239,230,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:24px}
+.brand{font-family:"Noto Serif SC",Georgia,serif;font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.top nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.top .progress-mini{font-size:12px;color:var(--muted);white-space:nowrap}
+.hero{padding:78px 0 64px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);gap:64px;align-items:end}
+.eyebrow{margin:0 0 22px;font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:0;font-size:clamp(40px,5.6vw,68px);line-height:1.16;font-weight:700;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{margin:26px 0 0;max-width:610px;font-size:16px;color:var(--muted);line-height:1.9}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid var(--ink);border-radius:2px;font-size:14px;transition:background .18s,color .18s}
+.btn:hover{background:var(--ink);color:var(--surface)}
+.btn.solid{background:var(--ink);color:var(--surface)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.stats{border-top:1px solid var(--ink);padding-top:18px}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.stat b{font-family:"Noto Serif SC",Georgia,serif;font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--muted)}
+.stats-foot{margin:16px 0 0;font-size:12px;color:var(--faint);line-height:1.8}
+section{padding:62px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.sec-head h2{margin:0;font-size:clamp(26px,3.2vw,36px);font-weight:600}
+.sec-head p{margin:0;max-width:560px;font-size:13px;color:var(--muted);line-height:1.8;text-align:right}
+.kicker{margin:0 0 8px;font-size:11px;letter-spacing:.16em;color:var(--faint)}
+.progress-row{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.progress-track{flex:1;height:2px;background:var(--line);position:relative}
+.progress-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .25s}
+.progress-text{font-size:12px;color:var(--muted);white-space:nowrap;min-width:104px;text-align:right}
+.stations{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;border-top:1px solid var(--line)}
+.station{padding:26px 0 24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;min-height:236px}
+.station-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.station-num{font-family:"Noto Serif SC",Georgia,serif;font-size:15px;color:var(--faint);letter-spacing:.04em}
+.station-depth{font-size:12px;color:var(--muted)}
+.station-depth.core{color:var(--accent)}
+.station h3{margin:0 0 8px;font-size:22px;font-weight:600;line-height:1.35}
+.station .goal{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8;flex:1}
+.station .anchors{margin:14px 0 0;font-size:11.5px;color:var(--faint);line-height:1.7;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace}
+.station-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.files{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}
+.files a{color:var(--accent);border-bottom:1px solid transparent}
+.files a:hover{border-color:var(--accent)}
+.done{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.done input{width:14px;height:14px;accent-color:var(--accent);cursor:pointer}
+.layers{display:flex;flex-direction:column;gap:8px;align-items:center}
+.layer{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:20px 26px;border:1px solid rgba(36,87,78,.16);background:rgba(36,87,78,.045);border-radius:2px}
+.layer h3{margin:0;font-size:20px;min-width:138px}
+.layer .q{margin:0;font-size:12.5px;color:var(--muted);flex:1}
+.layer .where{font-size:12.5px;color:var(--accent);white-space:nowrap}
+.layer.l1{width:54%;background:rgba(36,87,78,.1)}
+.layer.l2{width:64%;background:rgba(36,87,78,.082)}
+.layer.l3{width:76%;background:rgba(36,87,78,.064)}
+.layer.l4{width:88%;background:rgba(36,87,78,.05)}
+.layer.l5{width:100%;background:rgba(36,87,78,.035)}
+.layers-note{margin:18px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.graph-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.65fr);gap:36px;align-items:start}
+.graph-box{border:1px solid var(--line);background:var(--surface);padding:18px 14px 8px;box-shadow:var(--shadow)}
+.graph-scroll{overflow-x:auto}
+svg#graph{display:block;width:100%;min-width:720px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 12px 6px;font-size:12px;color:var(--muted)}
+.legend button{display:inline-flex;align-items:center;gap:6px;padding:2px 0;border-bottom:1px solid transparent}
+.legend button:hover,.legend button.active{color:var(--ink);border-color:var(--ink)}
+.legend i{display:inline-block;width:18px;height:2px;background:currentColor}
+.node-detail{border:1px solid var(--line);background:var(--surface);padding:24px;min-height:430px;box-shadow:var(--shadow)}
+.nd-top{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.nd-id{font-size:12px;color:var(--faint);font-family:ui-monospace,Consolas,monospace}
+.nd-domain{font-size:12px;color:var(--accent)}
+.nd-title{margin:0 0 12px;font-size:23px;line-height:1.4}
+.nd-purpose{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.85}
+.nd-row{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75}
+.nd-row span:first-child{color:var(--faint)}
+.nd-row span:last-child{color:var(--muted);word-break:break-word}
+.nd-rel{margin:14px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.nd-rel li{display:grid;grid-template-columns:88px 1fr;gap:8px;line-height:1.65}
+.nd-rel em{font-style:normal;color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.nd-src{margin:14px 0 0;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;font-size:10.5px;color:var(--faint);line-height:1.7;word-break:break-word}
+.recon{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.recon h3{margin:0 0 14px;font-size:19px}
+.recon-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.recon-list li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.7}
+.recon-list b{font-weight:500;color:var(--ink)}
+.recon-list span{color:var(--muted)}
+.recon-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.recon-summary div{padding:20px 22px 18px 0}
+.recon-summary div + div{padding-left:22px}
+.recon-summary b{display:block;font-family:"Noto Serif SC",Georgia,serif;font-size:17px;font-weight:600;margin-bottom:6px}
+.recon-summary p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.testing{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.test-col{border-top:1px solid var(--ink);padding-top:18px}
+.test-col h3{margin:0 0 8px;font-size:18px}
+.test-col p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.85}
+.test-col .links{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.test-col .links a{color:var(--accent);width:fit-content;border-bottom:1px solid transparent}
+.test-col .links a:hover{border-color:var(--accent)}
+.cmd{margin-top:30px;background:#211f1c;color:#e8e2d6;padding:18px 22px;font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow-x:auto;line-height:1.8}
+.cmd span{color:#8db8ad}
+.outside{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.9}
+footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;max-width:760px}
+.foot-links a{color:var(--muted);border-bottom:1px solid transparent}
+.foot-links a:hover{color:var(--ink);border-color:var(--ink)}
+.foot-note{text-align:right;line-height:1.9}
+@media (max-width:960px){.hero{grid-template-columns:1fr;gap:36px;padding-top:52px}.graph-layout{grid-template-columns:1fr}.recon{grid-template-columns:1fr;gap:34px}.testing{grid-template-columns:1fr;gap:28px}.recon-summary{grid-template-columns:1fr 1fr}.recon-summary div:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.recon-summary div:nth-child(4){border-top:1px solid var(--line)}.layer{width:100%!important;flex-wrap:wrap;gap:8px 18px}.layer .where{white-space:normal}.sec-head{flex-direction:column;align-items:flex-start}.sec-head p{text-align:left}.node-detail{min-height:0}}
+@media (max-width:680px){.wrap{width:calc(100% - 32px)}.stations{grid-template-columns:1fr}.top nav{display:none}.hero h1{font-size:38px}.station{min-height:0}.top .progress-mini{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">LLM Agent <span>Big Study</span></div>
+    <nav>
+      <a href="#stations">十站路线</a>
+      <a href="#layers">五层骨架</a>
+      <a href="#concepts">概念依赖</a>
+      <a href="#recon">路线对账</a>
+      <a href="#testing">怎么测自己</a>
+    </nav>
+    <div class="progress-mini" id="miniProgress">已学 0 / 10</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" style="border-top:0">
+    <div>
+      <p class="eyebrow">本地学习平台 · 参考项目 语料</p>
+      <h1>从会用大模型，<br>到真正会做 <em>LLM Agent</em></h1>
+      <p class="lede">五层骨架，十站路线。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、参考项目 真实锚点、失败样本与诊断题。</p>
+      <div class="actions">
+        <a class="btn solid" href="eval/pre_test.md">先做前测</a>
+        <a class="btn" href="#stations">从第 0 站走</a>
+        <a class="btn" href="README.md">使用说明</a>
+      </div>
+    </div>
+    <aside class="stats">
+      <div class="stat"><b>10</b><span>站点，第 0–9 站</span></div>
+      <div class="stat"><b>21</b><span>概念节点，六类关系 43 条</span></div>
+      <div class="stat"><b>11/11</b><span>复现与预期输出一致</span></div>
+      <div class="stat"><b>26</b><span>一手来源 + 18 条误区</span></div>
+      <p class="stats-foot">复现实跑 2026-12-20 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。</p>
+    </aside>
+  </section>
+
+  <section id="stations" class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">01 / ROUTE</p>
+        <h2>十站路线</h2>
+      </div>
+      <p>核心 = 学完能独立做并能评别人做的；认知 = 能读懂、能判断何时用，不要求动手精通。勾选“学完”只保存在本机浏览器。</p>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">已学 0 / 10</div>
+    </div>
+    <div class="stations" id="stationGrid"></div>
+  </section>
+
+  <section id="layers" class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">02 / DEPTH</p>
+        <h2>五层骨架</h2>
+      </div>
+      <p>Prompt → Context → Harness → Loop → Graph 是嵌套关系，外层不替代内层：没有好的 Context，Harness 只是空壳；没有好的 Harness，Loop 只会放大错误；没有 Graph，Loop 会只讨好评测集。</p>
+    </div>
+    <div class="layers">
+      <div class="layer l1"><h3>Prompt</h3><p class="q">这一次怎么说</p><span class="where">第 1 站 · 核心</span></div>
+      <div class="layer l2"><h3>Context</h3><p class="q">模型知道什么</p><span class="where">第 2、5 站 · 核心</span></div>
+      <div class="layer l3"><h3>Harness</h3><p class="q">在什么环境里干、干完怎么验</p><span class="where">第 3、4、7 站 · 核心</span></div>
+      <div class="layer l4"><h3>Loop</h3><p class="q">系统自己发现改进点、自己跑一轮、自己验</p><span class="where">第 4、9 站 · 核心</span></div>
+      <div class="layer l5"><h3>Graph</h3><p class="q">用什么治理结构防止 Loop 跑偏</p><span class="where">第 6、7、9 站 · 核心</span></div>
+    </div>
+    <p class="layers-note">第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。</p>
+  </section>
+
+  <section id="concepts" class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">03 / MAP</p>
+        <h2>概念依赖图</h2>
+      </div>
+      <p>节点字段沿用 参考项目 智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
+    </div>
+    <div class="graph-layout">
+      <div class="graph-box">
+        <div class="graph-scroll"><svg id="graph" viewBox="0 0 1040 420" role="img" aria-label="21 个概念节点与 43 条关系的弧线图"></svg></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <aside class="node-detail" id="nodeDetail"></aside>
+    </div>
+  </section>
+
+  <section id="recon" class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">04 / RECONCILIATION</p>
+        <h2>两条参照线对账</h2>
+      </div>
+      <p>外部路线基线用来查漏与划界；参考项目 五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
+    </div>
+    <div class="recon">
+      <div>
+        <h3>外部 9 站基线</h3>
+        <ul class="recon-list">
+          <li><b>大模型底层逻辑</b><span>收窄为第 0 站（认知），只讲到能解释幻觉、窗口与计费</span></li>
+          <li><b>Prompt 工程</b><span>加深为第 1 站（核心）：契约、结构化校验、同题前后对照</span></li>
+          <li><b>RAG</b><span>并入第 2 站 Context，补来源分层、冲突与整理成本</span></li>
+          <li><b>Function Calling</b><span>扩为第 3 站：schema、校验、韧性、hooks 与 CLI/MCP/SKILL</span></li>
+          <li><b>LangChain / Dify</b><span>缩为第 8 站（认知）：只固定版本读 smolagents 与 LangGraph</span></li>
+          <li><b>AI Agent（多 Agent、记忆、自主决策）</b><span>拆为第 4、5、6 站（核心），并补停止条件、预算、权限与治理</span></li>
+          <li><b>模型微调</b><span>降为第 8 站决策层（认知），不做训练实操</span></li>
+          <li><b>企业级项目实战</b><span>缩为第 9 站：参考项目 副本上的二选一小项目 + rubric</span></li>
+          <li><b>作品集与岗位转型</b><span>砍掉，列为边界外</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参考项目 五层地图</h3>
+        <ul class="recon-list">
+          <li><b>Prompt</b><span>“这一次怎么说” → 第 1 站；第 0 站是前提</span></li>
+          <li><b>Context</b><span>“模型知道什么” → 第 2 站检索与冲突，第 5 站跨会话记忆与人工升格</span></li>
+          <li><b>Harness</b><span>“在什么环境里干、干完怎么验” → 第 3 站工具、第 4 站循环与重置、第 7 站四层评测</span></li>
+          <li><b>Loop</b><span>“自己发现改进点、自己跑一轮、自己验” → 第 4 站外循环、第 9 站实战</span></li>
+          <li><b>Graph</b><span>“用什么治理结构防止 Loop 跑偏” → 第 6 站角色与三权分开、第 7 站评测权、第 9 站应用</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="recon-summary">
+      <div><b>并</b><p>RAG 并入 Context；Function Calling 扩为工具与接口；多 Agent / 记忆 / 自主决策拆开各归其层。</p></div>
+      <div><b>降</b><p>底层逻辑、框架、微调全部降到认知级，只保留支撑判断的部分。</p></div>
+      <div><b>砍</b><p>作品集与岗位包装、框架全景对比、微调训练实操、通用编程教学、先搭后端与数据库。</p></div>
+      <div><b>补</b><p>安全与权限、可观测与证据、长程 Loop 外循环——来自 参考项目 的真实失败样本。</p></div>
+    </div>
+  </section>
+
+  <section id="testing" class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">05 / ASSESSMENT</p>
+        <h2>怎么测自己</h2>
+      </div>
+      <p>评测先于内容：每站先写通过判据，再写讲义。判据与盲评 rubric 在产出前写定，完成后另找未参与者或另一个模型盲评。</p>
+    </div>
+    <div class="testing">
+      <div class="test-col">
+        <h3>前测 · 找起点</h3>
+        <p>20 道单选（每题 2 分）+ 2 道开放情景题（每题 30 分），按站汇总正确率与失分点，决定从哪一站开始补。</p>
+        <div class="links">
+          <a href="eval/pre_test.md">前测卷</a>
+          <a href="eval/pre_test.json">结构化题库</a>
+          <a href="eval/criteria.md">判据与观察点</a>
+        </div>
+      </div>
+      <div class="test-col">
+        <h3>站内 · 边学边验</h3>
+        <p>每站 4 道诊断题，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，记录到 evidence/。</p>
+        <div class="links">
+          <a href="evidence/repro_runs.json">复现实跑汇总</a>
+          <a href="misconceptions.md">18 条误区清单</a>
+          <a href="stations/07_eval_evidence/quiz.md">第 7 站诊断题示例</a>
+        </div>
+      </div>
+      <div class="test-col">
+        <h3>后测与结业</h3>
+        <p>后测 80 分及格，三条一票否决：混淆 pass@N/pass^N、生成者自任判定或模型自动升格、把未运行写成已验证。结业按六维 100 分、80 分通过且五条硬门禁全过。</p>
+        <div class="links">
+          <a href="eval/post_test.md">后测卷</a>
+          <a href="eval/rubric_blind.md">盲评 rubric</a>
+          <a href="eval/rubric_capstone.md">结业 rubric</a>
+        </div>
+      </div>
+    </div>
+    <div class="cmd"><span><local-python>\Python310\python.exe</span> -X utf8 tools\score_test.py eval\pre_test.json eval\answer_sheet.example.json --manual eval\manual_scores.example.json</div>
+    <p class="outside">边界外：作品集与岗位转型包装、框架全景横向对比、微调训练实操、通用编程教学、先搭后端与数据库。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-links">
+      <a href="README.md">使用说明</a>
+      <a href="capabilities.md">能力终点</a>
+      <a href="roadmap.md">路线与对账</a>
+      <a href="sources.md">来源清单</a>
+      <a href="misconceptions.md">误区清单</a>
+      <a href="known_uncertainties.md">已知不确定</a>
+      <a href="coverage-gap.md">覆盖差距</a>
+      <a href="CHANGELOG.md">变更记录</a>
+      <a href="evidence/环境快照">运行环境</a>
+      <a href="gates/gate_1_2_3_review.md">门禁记录</a>
+    </div>
+    <div class="foot-note">本地静态页 · 无后端 · 无外部依赖<br>核对日期 2026-12-20</div>
+  </div>
+</footer>
+
+<script>
+const STATIONS = __STATIONS__;
+const NODES = __NODES__;
+const RELATIONS = __RELATIONS__;
+const TYPE_LABEL = {depends_on:"依赖", verifies:"验证", produces:"产出", governs:"治理", repairs:"修复", maps_to:"映射"};
+const TYPE_COLOR = {depends_on:"#2f5d62", verifies:"#7a5c2e", produces:"#3f6b45", governs:"#7b3f52", repairs:"#9a5a32", maps_to:"#6b628f"};
+const STORE_KEY = "llm-agent-big-study-progress";
+
+function stationCard(s) {
+  const cols = [["讲义","讲义.md"],["复现","repro/"],["锚点","anchor.md"],["失败样本","failure.md"],["诊断","quiz.md"]];
+  const links = cols.map(([label, file]) => `<a href="stations/${s.id}/${file}">${label}</a>`).join("");
+  return `<article class="station" data-id="${s.id}">
+    <div class="station-top"><span class="station-num">${s.num}</span><span class="station-depth ${s.depth === "核心" ? "core" : ""}">${s.depth}</span></div>
+    <h3>${s.title}</h3>
+    <p class="goal">${s.goal}</p>
+    <p class="anchors">${s.anchors}</p>
+    <div class="station-foot">
+      <nav class="files">${links}</nav>
+      <label class="done"><input type="checkbox" data-station="${s.id}">学完</label>
+    </div>
+  </article>`;
+}
+
+function renderStations() {
+  document.getElementById("stationGrid").innerHTML = STATIONS.map(stationCard).join("");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { saved = {}; }
+  const boxes = [...document.querySelectorAll(".done input")];
+  boxes.forEach(box => {
+    box.checked = !!saved[box.dataset.station];
+    box.addEventListener("change", updateProgress);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const boxes = [...document.querySelectorAll(".done input")];
+  const done = boxes.filter(b => b.checked).length;
+  const payload = {};
+  boxes.forEach(b => { if (b.checked) payload[b.dataset.station] = true; });
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
+  document.getElementById("progressFill").style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
+  document.getElementById("progressText").textContent = `已学 ${done} / ${boxes.length}`;
+  document.getElementById("miniProgress").textContent = `已学 ${done} / ${boxes.length}`;
+}
+
+const SVGNS = "http://www.w3.org/2000/svg";
+const graph = document.getElementById("graph");
+const detail = document.getElementById("nodeDetail");
+const X0 = 44;
+const DX = 47.6;
+const BASE = 325;
+let activeType = null;
+let activeNode = null;
+
+function xOf(id) { return X0 + (Number(id.slice(1)) - 1) * DX; }
+function el(name, attrs) {
+  const node = document.createElementNS(SVGNS, name);
+  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  return node;
+}
+
+function buildGraph() {
+  graph.innerHTML = "";
+  const edgesLayer = el("g", {});
+  const nodesLayer = el("g", {});
+  graph.appendChild(edgesLayer);
+  graph.appendChild(nodesLayer);
+  RELATIONS.forEach((r, i) => {
+    const x1 = xOf(r.from);
+    const x2 = xOf(r.to);
+    const span = Math.abs(Number(r.to.slice(1)) - Number(r.from.slice(1)));
+    const h = 24 + span * 12 + (i % 4) * 5;
+    const path = el("path", {
+      d: `M ${x1} ${BASE} C ${x1} ${BASE - h}, ${x2} ${BASE - h}, ${x2} ${BASE}`,
+      fill: "none",
+      stroke: TYPE_COLOR[r.type],
+      "stroke-width": 1.35,
+      "stroke-opacity": .5,
+      "data-from": r.from,
+      "data-to": r.to,
+      "data-type": r.type
+    });
+    const tip = el("title", {});
+    tip.textContent = `${r.from} ${TYPE_LABEL[r.type]} ${r.to}：${r.note || ""}`;
+    path.appendChild(tip);
+    edgesLayer.appendChild(path);
+  });
+  graph.appendChild(el("line", { x1: 20, y1: BASE, x2: 1020, y2: BASE, stroke: "#c7bdab", "stroke-width": 1 }));
+  NODES.forEach(n => {
+    const x = xOf(n.id);
+    const g = el("g", { class: "gnode", "data-id": n.id, tabindex: 0 });
+    const hit = el("rect", { x: x - 18, y: BASE - 16, width: 36, height: 76, fill: "transparent", style: "cursor:pointer" });
+    const dot = el("circle", { cx: x, cy: BASE, r: 5.5, fill: "#fbf9f4", stroke: "#1d1b18", "stroke-width": 1.5 });
+    const label = el("text", { x: x, y: BASE + 30, "text-anchor": "middle", "font-size": 11, "font-family": "ui-monospace,Consolas,monospace", fill: "#6d675d" });
+    label.textContent = n.id;
+    g.appendChild(hit);
+    g.appendChild(dot);
+    g.appendChild(label);
+    g.addEventListener("mouseenter", () => showNode(n.id));
+    g.addEventListener("mouseleave", () => { if (!pinned) showNode(null); });
+    g.addEventListener("focus", () => showNode(n.id));
+    g.addEventListener("click", () => { pinned = pinned === n.id ? null : n.id; showNode(pinned); });
+    g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pinned = pinned === n.id ? null : n.id; showNode(pinned); } });
+    nodesLayer.appendChild(g);
+  });
+}
+
+let pinned = null;
+
+function buildLegend() {
+  const counts = {};
+  RELATIONS.forEach(r => { counts[r.type] = (counts[r.type] || 0) + 1; });
+  const box = document.getElementById("legend");
+  box.innerHTML = Object.keys(TYPE_COLOR).map(t => `<button data-type="${t}" style="color:${TYPE_COLOR[t]}"><i></i>${TYPE_LABEL[t]} ${t} · ${counts[t] || 0}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      activeType = activeType === b.dataset.type ? null : b.dataset.type;
+      box.querySelectorAll("button").forEach(x => x.classList.toggle("active", x.dataset.type === activeType));
+      showNode(pinned);
+    });
+  });
+}
+
+function showNode(id) {
+  activeNode = id;
+  const neighborIds = new Set();
+  if (id) {
+    RELATIONS.forEach(r => {
+      if (r.from === id || r.to === id) { neighborIds.add(r.from); neighborIds.add(r.to); }
+    });
+  }
+  graph.querySelectorAll("path").forEach(p => {
+    const touches = id && (p.dataset.from === id || p.dataset.to === id);
+    const typeOk = !activeType || p.dataset.type === activeType;
+    let opacity = .28;
+    if (activeType) opacity = p.dataset.type === activeType ? .9 : .08;
+    if (id) opacity = touches && typeOk ? 1 : (activeType && p.dataset.type === activeType ? .1 : .07);
+    p.setAttribute("stroke-opacity", opacity);
+    p.setAttribute("stroke-width", touches && typeOk ? 2.2 : 1.35);
+  });
+  graph.querySelectorAll(".gnode").forEach(g => {
+    const nid = g.dataset.id;
+    const on = nid === id || (id && neighborIds.has(nid));
+    g.querySelector("circle").setAttribute("fill", nid === id ? "#24574e" : (on ? "#e3ece8" : "#fbf9f4"));
+    g.querySelector("circle").setAttribute("r", nid === id ? 7 : 5.5);
+    g.querySelector("text").setAttribute("fill", nid === id ? "#1d1b18" : "#6d675d");
+    g.setAttribute("opacity", id && !on ? .42 : 1);
+  });
+  renderDetail(id);
+}
+
+function renderDetail(id) {
+  if (!id) {
+    detail.innerHTML = `<div class="nd-top"><span class="nd-id">C01–C21</span><span class="nd-domain">概念节点</span></div>
+      <h3 class="nd-title">悬停或点选一个节点</h3>
+      <p class="nd-purpose">21 个节点按 C01–C21 排成一行，弧线表示依赖、验证、产出、治理、修复、映射六类关系。点选节点可固定右侧详情，再点一次取消。</p>
+      <div class="nd-row"><span>图例</span><span>点击下方六类关系可只看某一类：依赖链、验证链、治理链、修复链会分别显形。</span></div>`;
+    return;
+  }
+  const n = NODES.find(x => x.id === id);
+  const rels = RELATIONS.filter(r => r.from === id || r.to === id).map(r => {
+    const outgoing = r.from === id;
+    const other = outgoing ? r.to : r.from;
+    const dir = outgoing ? `${id} → ${other}` : `${other} → ${id}`;
+    return `<li><em>${dir}</em><span>${TYPE_LABEL[r.type]} · ${r.note || TYPE_LABEL[r.type]}</span></li>`;
+  }).join("");
+  detail.innerHTML = `<div class="nd-top"><span class="nd-id">${n.id}</span><span class="nd-domain">${n.domain} · ${n.status}</span></div>
+    <h3 class="nd-title">${n.title}</h3>
+    <p class="nd-purpose">${n.purpose}</p>
+    <div class="nd-row"><span>触发</span><span>${n.trigger}</span></div>
+    <div class="nd-row"><span>输入</span><span>${n.inputs.join(" · ")}</span></div>
+    <div class="nd-row"><span>产出</span><span>${n.outputs.join(" · ")}</span></div>
+    <ul class="nd-rel">${rels}</ul>
+    <p class="nd-src">${n.source}<br>${n.evidence}</p>`;
+}
+
+renderStations();
+buildGraph();
+buildLegend();
+showNode(null);
+</script>
+</body>
+</html>
+'''
+
+html = TEMPLATE.replace("__STATIONS__", json.dumps(STATIONS, ensure_ascii=False))
+html = html.replace("__NODES__", json.dumps(NODES, ensure_ascii=False))
+html = html.replace("__RELATIONS__", json.dumps(RELATIONS, ensure_ascii=False))
+(ROOT / "index.html").write_text(html, encoding="utf-8")
+print(len(html))

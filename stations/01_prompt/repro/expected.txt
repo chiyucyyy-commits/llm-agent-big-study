@@ -1,0 +1,145 @@
+{
+  "fixture": "synthetic_contract_model",
+  "note": "合成行为模型只验证同题对照、校验器与回退可见性，不代表真实模型服从率。",
+  "versions": [
+    {
+      "version": "v1_general",
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0,
+      "rows": [
+        {
+          "case": "C1",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C2",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C3",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C4",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C5",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v2_contract",
+      "passed": 5,
+      "total": 5,
+      "rate": 1.0,
+      "rows": [
+        {
+          "case": "C1",
+          "valid": true,
+          "reasons": []
+        },
+        {
+          "case": "C2",
+          "valid": true,
+          "reasons": []
+        },
+        {
+          "case": "C3",
+          "valid": true,
+          "reasons": []
+        },
+        {
+          "case": "C4",
+          "valid": true,
+          "reasons": []
+        },
+        {
+          "case": "C5",
+          "valid": true,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "version": "v3_longer_but_conflicting",
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0,
+      "rows": [
+        {
+          "case": "C1",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C2",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C3",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C4",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        },
+        {
+          "case": "C5",
+          "valid": false,
+          "reasons": [
+            "not_json"
+          ]
+        }
+      ]
+    }
+  ],
+  "diff_v1_v2": {
+    "fixed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "regressed": []
+  },
+  "diff_v2_v3": {
+    "fixed": [],
+    "regressed": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "cause": "新增自然段格式要求与 JSON 契约冲突"
+  }
+}

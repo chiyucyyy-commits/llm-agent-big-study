@@ -1,0 +1,67 @@
+# 覆盖差距检查
+
+核对日期：2026-12-20｜对照对象：外部路线基线（黑马 9 站）、Hugging Face Agents Course、Anthropic / OpenAI 官方 Agent 指南、LangGraph 官方文档
+
+结论先说：**没有漏掉外部 9 站中的任何一站**；有两类刻意不做，一类是外围（作品集、训练实操、框架全景），一类是当前平台形态不承载（部署、数据库、前端）。公开课程里比我们多的主要是多模态、游戏/浏览器等具体环境和托管平台集成，这些暂记为缺口，不伪装成已覆盖。
+
+## 一、对外部路线基线（9 站）
+
+| 外部站 | 平台是否覆盖 | 落点或缺口 | 处理与理由 |
+|---|---|---|---|
+| 大模型底层逻辑 | 覆盖（认知） | 第 0 站 | 只到解释幻觉、窗口、token 计费；不推导数学。超出本平台目标的部分记为“不追” |
+| Prompt 工程 | 覆盖（核心） | 第 1 站 | 加契约、结构化校验、同题对照；不教提示词模板库 |
+| RAG | 覆盖（核心） | 第 2 站 | 并入 Context；加来源冲突与成本边界 |
+| Function Calling | 覆盖（核心） | 第 3 站 | 扩到工具契约、韧性、hooks、MCP/CLI/SKILL |
+| LangChain/Dify | 覆盖（认知） | 第 8 站 | 只固定版本读 `smolagents` 与 `LangGraph`；Dify 与框架全景对比不做，避免变成产品导览 |
+| AI Agent（多 Agent、记忆、自主决策） | 覆盖（核心） | 第 4、5、6 站 | 拆开教学并补治理；“自主决策”明确受停止条件、预算与权限约束 |
+| 模型微调 | 覆盖（认知） | 第 8 站 | 只做决策层，不训练；理由：训练实操不是理解 Agent 的必要条件 |
+| 企业级项目实战 | 部分覆盖（核心） | 第 9 站 | 缩成 参考项目 副本上的二选一小项目；企业权限、部署、监控不搬 |
+| 作品集与岗位转型 | 不覆盖 | 边界外 | 与能力终点无关，且容易挤占工程时间；在 `README.md` 写明 |
+
+## 二、对 Hugging Face Agents Course
+
+| 课程模块 | 课程重点 | 平台对应 | 差距与处理 |
+|---|---|---|---|
+| Unit 0 Onboarding | 课程规则、环境与 Discord 社区 | 无 | 不设社区与答疑；平台使用说明由 `README.md` 承接 |
+| Unit 1 Introduction to Agents | Agent 定义、LLM、工具、Thought-Action-Observation | 第 3、4 站 | 平台要求手写 tool loop 与 Harness，不满足于调用现成 Agent 类 |
+| Unit 2 Frameworks | 用框架搭 Agent、工具与消息 | 第 8 站 | 平台只固定两个 commit 读源码并重写，不做多框架教程合集 |
+| Unit 3 Agentic RAG | 用检索增强 Agent、多步检索 | 第 2、4 站 | 平台把 BM25/向量/融合拆到可复现，并补来源冲突；Agentic RAG 只作为组合应用，不单列 |
+| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台结业必须落在 参考项目 副本并过硬门禁，范围更窄但更可复核 |
+| Bonus：function calling / agents in games / fine-tuning / observability & evaluation | 各专题入门 | 第 3、7、8 站 | 游戏环境不做；可观测只做 Trace 与证据，不接托管平台；微调只做决策 |
+
+## 三、对 Anthropic 与 OpenAI 官方 Agent 指南
+
+| 官方材料 | 关键内容 | 平台对应 | 差距与处理 |
+|---|---|---|---|
+| Anthropic, *Building effective agents* | 最简方案优先；workflow 与 agent 区分；prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer；工具与评测 | 第 3、4、6、7 站 | 平台把 evaluator-optimizer 映射为第 4 站外循环与第 6 站复核，但只做小规模对照实验，不做生产框架 |
+| Anthropic, *Effective context engineering for AI agents* | 上下文是有限资源；系统提示、工具结果、压缩、子 Agent 与按需检索 | 第 2、4 站 | 平台用字符/token 估算与确定性装配复现，未接生产级摘要模型；明确标为合成实验 |
+| OpenAI, *A practical guide to building agents* | 单 Agent 优先、工具与指令、护栏、运行/停止条件、多 Agent 编排（manager / decentralized） | 第 4、6 站 | 平台采纳“先单 Agent，再按可归因与权限需要拆角色”；不做托管 Agents SDK 全流程 |
+| OpenAI, *Function calling* 文档 | 工具 schema、参数、tool call 与 tool result 回传 | 第 3 站 | 只保留稳定机制；API 字段与示例标为易变层 |
+
+## 四、对 LangGraph 官方文档
+
+| 官方主题 | 文档内容 | 平台对应 | 差距与处理 |
+|---|---|---|---|
+| StateGraph / nodes / edges | 用状态图组织步骤与条件边 | 第 6、8 站 | 第 8 站用固定 `langgraph==1.2.25`（原计划 1.3.5 在 PyPI 不可得）重写带递归上限与 checkpointer 的最小循环；不铺开完整 API 教程 |
+| Persistence / checkpoint | 持久化状态、恢复与时间旅行 | 第 5、8 站 | 复现里只演示内存 checkpoint 与人工升格门；MongoDB/生产存储不做 |
+| Human-in-the-loop | 中断、审批与恢复 | 第 5 站 | 平台用“模型只能提候选，人工确认才升格”的确定性实现说明治理；不接前端审批台 |
+| Multi-agent / subgraphs | 多 Agent 编排与子图 | 第 6 站 | 平台以 参考项目 四角色两阶段为主，不展开 LangGraph 多 Agent 全家桶 |
+
+## 五、缺口登记（不偷偷补成已覆盖）
+
+| 缺口 | 类型 | 说明 | 处理 |
+|---|---|---|---|
+| G1 真实在线模型横向实验 | 条件不足 | 平台复现避免依赖 API Key；多数以确定性模型验证控制流，真实模型方差只在 参考项目 失败样本出现 | 留作后续；做真实模型实验时必须预注册、冻结环境 |
+| G2 多模态 / 浏览器 / 游戏 Agent | 刻意不做 | 超出“理解 LLM Agent 核心机制”的最小闭环，会稀释五层地图 | 不列入学时；作为选学线索 |
+| G3 生产部署、权限系统与密钥管理 | 刻意不做 | 用户要求不先搭前后端与数据库；平台先以内容与复现成立 | 只在第 3、6 站做设计层判断 |
+| G4 微调训练实操 | 边界外 | 与作品集包装同属外围；保留决策层 | 不做；需要时另开课程 |
+| G5 Dify 与其他框架全景 | 边界外 | 全览容易变成 API 导览，无法验证理解深度 | 只固定两框架读循环 |
+| G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在 参考项目 锚点说明 |
+| G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处 |
+
+## 六、相反方向的差距：平台比公开课程多做的部分
+
+1. **失败样本驱动**：每站都有 参考项目 真实失败或复盘，并要求提炼判断规则。
+2. **证据与冻结**：预注册、盲评、尺子指纹、回归对账、证据台账，不是“跑一遍 demo 就算过”。
+3. **治理层**：把多 Agent 从“角色扮演”拉回权限、判定权与防讨好型评测。
+4. **可复核输出**：每个复现都有 expected 与实跑证据，每条 参考项目 陈述给 file:line 与文件哈希快照。

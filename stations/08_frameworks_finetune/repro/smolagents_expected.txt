@@ -1,0 +1,49 @@
+{
+  "framework": "smolagents",
+  "version": "1.26.1",
+  "fixed_commit": "8c31c0f02d0872039df52edfb39f54badbc5a2d7",
+  "model_calls": 2,
+  "tools_exposed_to_model": [
+    "search_policy",
+    "final_answer"
+  ],
+  "steps": [
+    {
+      "type": "TaskStep",
+      "step_number": null,
+      "tool_calls": [],
+      "observations": null,
+      "has_error": false
+    },
+    {
+      "type": "ActionStep",
+      "step_number": 1,
+      "tool_calls": [
+        "search_policy"
+      ],
+      "observations": "南昌 2026 应届生落户政策：本科及以上可直接申请，需毕业两年内。",
+      "has_error": false
+    },
+    {
+      "type": "ActionStep",
+      "step_number": 2,
+      "tool_calls": [
+        "final_answer"
+      ],
+      "observations": "依据 search_policy 结果：南昌 2026 应届生落户要求本科及以上、毕业两年内可申请。",
+      "has_error": false
+    }
+  ],
+  "final_answer": "依据 search_policy 结果：南昌 2026 应届生落户要求本科及以上、毕业两年内可申请。",
+  "framework_did_for_you": [
+    "组装 system prompt 与工具 schema",
+    "解析 tool_calls 并路由到工具",
+    "写入 ActionStep 记忆与 token 统计",
+    "处理 final_answer 终止"
+  ],
+  "what_you_paid": [
+    "必须适配 ChatMessage/ToolCall 数据模型",
+    "默认日志与步骤对象带来额外依赖",
+    "调试路径经过多层流式生成器"
+  ]
+}
