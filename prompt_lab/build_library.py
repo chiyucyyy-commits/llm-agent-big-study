@@ -5,10 +5,11 @@ from pathlib import Path
 
 from entries_reference-project import ENTRIES as JC_ENTRIES
 from entries_external import ENTRIES as EXT_ENTRIES
+from entries_wechat import ENTRIES as WX_ENTRIES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
-ENTRIES = JC_ENTRIES + EXT_ENTRIES
+ENTRIES = JC_ENTRIES + EXT_ENTRIES + WX_ENTRIES
 
 CATEGORY_ORDER = ["系统人格", "风格约束", "学术写作", "研究调研", "仓库审计", "视觉设计", "技术方案", "元提示词"]
 CATEGORY_DEF = {
@@ -71,7 +72,7 @@ def main():
     lines = []
     lines.append("# 提示词库")
     lines.append("")
-    lines.append(f"版本：v1｜生成日期：2026-12-20｜条目：{len(ENTRIES)} 条（参考项目 {len(JC_ENTRIES)} 条、本地调研/豆包会话/平台 {len(EXT_ENTRIES)} 条）")
+    lines.append(f"版本：v1｜生成日期：2026-12-20｜条目：{len(ENTRIES)} 条（参考项目 {len(JC_ENTRIES)} 条、本地调研/豆包会话/平台 {len(EXT_ENTRIES)} 条、微信文件传输助手 {len(WX_ENTRIES)} 条）")
     lines.append("")
     lines.append("机器可读原文、逐条评分与来源在 `prompt_lab/prompts.json`；评测报告在 `evidence/prompt_library_eval_2026-12-20.json`。本页只放分类索引与建议使用的 `optimized_text`，原始文本不在这里重复。")
     lines.append("")

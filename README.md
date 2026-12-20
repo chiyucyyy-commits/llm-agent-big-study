@@ -2,7 +2,7 @@
 
 从会用大模型，到真正理解并会做 LLM Agent。本地学习平台，位于 `<local-work>\Project Library\LLM Agent Big Study`。
 
-不做大而全：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、参考项目 真实锚点、失败样本、诊断题。另有 `prompt_lab/`：21 条提示词的结构化库、清洗记录、评测基准调研与预注册 A/B 用例。没有后端、没有数据库、不依赖在线大模型；所有复现可在本机确定性跑通。
+不做大而全：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、参考项目 真实锚点、失败样本、诊断题。另有 `prompt_lab/`：29 条提示词的结构化库、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现可在本机确定性跑通。
 
 ## 先打开哪里
 
@@ -11,6 +11,7 @@
 - `roadmap.md`：9 站定位（第 0–9 站共 10 个站点）＋ 外部黑马 9 站与 参考项目 五层地图两次对账。
 - `sources.md`：一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，仓库给 `file:line`）。
 - `prompt_lab/`：提示词库（`library.md` / `prompts.json`）、清洗记录（`corpus_cleaning.md`）、基准调研（`benchmarks.md`）、评测 rubric（`rubric.md`）、12 条黑盒用例（`eval_cases.json`）与 `run_ab.py`。
+- `external_landscape.md`：大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目（2026-12-20 快照）与现成教学网站/课程的对照表。
 - `misconceptions.md`：19 条误区，每条挂对应诊断题。
 - `known_uncertainties.md`：从 参考项目 调研文档原样继承的「边界与未核实」。
 - `coverage-gap.md`：对照黑马 9 站、Hugging Face Agents Course、Anthropic / OpenAI 指南和 LangGraph 文档的差距检查。
@@ -38,7 +39,8 @@
 | `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用 参考项目 智能体技能图谱 schema |
 | `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
 | `eval/` | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本 |
-| `prompt_lab/` | 21 条提示词库、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
+| `prompt_lab/` | 29 条提示词库、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
+| `external_landscape.md` | 大厂公开内容、GitHub 高热项目、现成教学网站的外部生态调研（核对日 2026-12-20） |
 | `evidence/` | 复现实跑快照、环境、参考项目 锚点快照、框架运行记录、提示词库评测报告 |
 | `gates/` | 交付顺序前三项门禁预注册与盲评记录 |
 | `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、首页生成等脚本 |
@@ -108,10 +110,10 @@ cd "<local-work>\Project Library\LLM Agent Big Study"
 & "<local-python>\Python310\python.exe" -X utf8 prompt_lab\run_ab.py --selftest
 ```
 
-- 21 条：参考项目 9、本地调研 5、豆包会话 6、平台 1；8 类；17 条改写、3 条保留、1 条新增。
-- 静态契约分（10 维 × 0–2，满分 20）：原版均值 8.33，优化版均值 17.95；10/10 条不变量通过，报告在 `evidence/prompt_library_eval_2026-12-20.json`。
+- 29 条：参考项目 9、本地调研 5、豆包会话 6、平台 1、微信文件传输助手 8；8 类；25 条改写、3 条保留、1 条新增。
+- 静态契约分（10 维 × 0–2，满分 20）：原版均值 7.66，优化版均值 18.48；10/10 条不变量通过，报告在 `evidence/prompt_library_eval_2026-12-20.json`。
 - 黑盒 A/B 尚未运行：本地 `qwen3:4b` 15.8 秒内未完成最小 JSON 指令；无外部 API Key。`eval_cases.json` 12 条用例与 `run_ab.py` 已备好；不把静态分写成实测效果提升。
-- 其他聊天记录导出未提供路径，手机与微信文件传输未导出；详见 `prompt_lab/corpus_cleaning.md`。
+- 微信文件传输助手已用本机微信只读提取（2024-12-06 至 2026-12-20，1784 条消息），入库 8 条并补全 `CHAT-07` 原文；图片/语音未做 OCR 转写，其他微信会话未读取；“其他聊天记录导出”仍缺路径。详见 `prompt_lab/corpus_cleaning.md`。
 
 把 `eval/answer_sheet.example.json` 复制成自己的作答文件填答案；开放题由人工或另一个模型按 `eval/criteria.md` 与 `eval/rubric_blind.md` 评分后填进 `--manual` 文件，脚本不猜分。做题顺序：前测 → 逐站讲义/复现/诊断题 → 后测 → 结业实战。
 

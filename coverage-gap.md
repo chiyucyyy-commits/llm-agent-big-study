@@ -65,3 +65,11 @@
 2. **证据与冻结**：预注册、盲评、尺子指纹、回归对账、证据台账，不是“跑一遍 demo 就算过”。
 3. **治理层**：把多 Agent 从“角色扮演”拉回权限、判定权与防讨好型评测。
 4. **可复核输出**：每个复现都有 expected 与实跑证据，每条 参考项目 陈述给 file:line 与文件哈希快照。
+
+## 七、2026-12-20 外部生态调研补充
+
+本次额外做了大厂公开内容、GitHub 高热项目与现成教学网站的横向调研，完整结果在 `external_landscape.md`，仓库快照在 `evidence/github_repos_snapshot_2026-12-20.json`。对覆盖差距的影响只有三点：
+
+1. **新增对照对象**：OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners、Google/Kaggle 5-Day AI Agents，以及 Datawhale、李博杰开源书等中文教程。它们的共同长项是托管平台集成、多模态/浏览器环境、社区与证书；这些仍登记为 G2、G3 缺口，不补进 10 站。
+2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都把 Harness / 驾驭工程作为中心词，说明平台第 4 站与五层骨架的 Harness 层不是自造概念；但平台仍以手写最小复现和 参考项目 真实 trace 为准，不照搬任何一家。
+3. **框架与产品继续不展开**：GitHub 高热里的 n8n、dify、LangChain、CrewAI、AutoGen（已归档）等只作生态坐标，维持 G5“框架全景不做”；Coding Agent 仓库（codex、gemini-cli、opencode、OpenHands 等）只在第 3、4、9 站作选读线索，不增加依赖。

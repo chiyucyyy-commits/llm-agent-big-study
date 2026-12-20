@@ -50,6 +50,34 @@
 | S24 | smolagents `v1.26.1` 源码 | commit `8c31c0f02d0872039df52edfb39f54badbc5a2d7`；`src/smolagents/agents.py:540-611,772-820,1276-1359` | 2026-12-20 | 易变（固定 commit） | 多步循环、工具执行与错误分支；第 8 站 |
 | S25 | LangGraph `1.2.25` 源码 | PyPI wheel `langgraph==1.2.25`；安装后 `langgraph/pregel/_loop.py:670`（`PregelLoop.tick`）、`langgraph/pregel/main.py:3083,3554`（主循环调用 `loop.tick`） | 2026-12-20 | 易变（固定版本） | Pregel `tick` 与图执行循环；第 8 站 |
 | S37 | promptfoo 官方文档 | https://www.promptfoo.dev/docs/（living doc） | 2026-12-20 | 易变（在线文档） | 提示词/模型矩阵测试、断言与 CI 的工程参考；`prompt_lab/benchmarks.md` |
+| S38 | Anthropic, *Writing effective tools for agents* | https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11） | 2026-12-20 | 易变（工程文章） | 面向模型的工具描述、参数与返回设计；`external_landscape.md`、第 3 站外部对照 |
+| S39 | Anthropic, *Effective harnesses for long-running agents* | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26） | 2026-12-20 | 易变（工程文章） | Initializer / Coding 双会话、进度文件与干净状态；`external_landscape.md`、第 4、5 站外部对照 |
+| S40 | Anthropic, *Agent Skills* | https://www.anthropic.com/news/agent-skills | 2026-12-20 | 易变（产品公告） | 技能包与按需加载；第 3 站 CLI / MCP / SKILL 三层外部佐证 |
+| S41 | OpenAI Agents SDK 文档 | https://openai.github.io/openai-agents-python/ | 2026-12-20 | 易变（living doc） | agent、handoff、guardrail、session 等原语；第 8 站框架对照 |
+| S42 | OpenAI Academy | https://academy.openai.com | 2026-12-20 | 易变（在线学习站） | AI Foundations、Agents and Workflows 等课程入口；`external_landscape.md` |
+| S43 | Google & Kaggle, *5-Day AI Agents Intensive* | https://www.kaggle.com/learn-guide/5-day-agents | 2026-12-20 | 易变（在线课程） | 5 天白皮书 + 代码实验；`external_landscape.md`、`coverage-gap.md` |
+| S44 | Google, Agent Development Kit（ADK） | https://adk.dev ；codelab：https://codelabs.developers.google.com/build-ai-agent-google-adk | 2026-12-20 | 易变（living doc） | 代码优先的 Agent 工具包；第 8 站生态坐标 |
+| S45 | Microsoft, *AI Agents for Beginners* | https://microsoft.github.io/ai-agents-for-beginners/ | 2026-12-20 | 易变（在线课程） | 18 课入门（含中文）；`external_landscape.md`、`coverage-gap.md` |
+| S46 | Microsoft Learn, Foundry Agent Service overview | https://learn.microsoft.com/azure/foundry/agents/overview | 2026-12-20 | 易变（living doc） | 托管 Agent 服务与部署；属于平台不覆盖的生产层 |
+| S47 | Microsoft Agent Framework 仓库 | https://github.com/microsoft/agent-framework | 2026-12-20 | 易变（仓库） | 微软开源 Agent 框架；第 8 站线索 |
+| S48 | 阿里云百炼 Managed Agents 文档 | https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition | 2026-12-20 | 易变（云文档） | 托管式 Agent 定义；`external_landscape.md` |
+| S49 | 阿里云 AgentLoop 文档 | https://help.aliyun.com/zh/document_detail/3033860.html | 2026-12-20 | 易变（云文档） | 平台化 Agent 循环；第 4 站外部对照 |
+| S50 | 阿里云, *From Agent Framework to Agent Harness*（AgentScope 2.0） | https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759 | 2026-12-20 | 易变（官方博客） | AgentScope 重新定位为 Agent Harness；第 4、8 站外部对照 |
+| S51 | 腾讯轻量云 LoopForge 开源（InfoQ） | https://www.infoq.cn/article/QGaIWSgd9uwx2WGw0yFv ；腾讯新闻：http://news.qq.com/rain/a/20261117A0AQ0O00 | 2026-12-20 | 易变（报道） | 自托管 coding-agent 交付工作流、人工审批门与 RSI；第 4、6、9 站外部案例 |
+| S52 | 腾讯云 ADP, *Agent Harness 工程设计实践* | https://adp.tencent.com/zh/blog/agent-harness-engineering-adp-practice | 2026-12-20 | 易变（官方博客） | 生产场景的 Harness 约束与交付设计；第 4、7 站外部案例 |
+| S53 | 腾讯 CodeBuddy Code 文档：子代理 | https://www.codebuddy.ai/docs/cli/sub-agents | 2026-12-20 | 易变（living doc） | 子代理拆分与上下文隔离；第 6 站产品化例子 |
+| S54 | 字节 Coze 文档：Vibe Coding Agent | https://docs.coze.cn/guides/vibe_coding_agent | 2026-12-20 | 易变（living doc） | 可视化搭 Agent 与岗位化工作流；第 8、9 站生态坐标 |
+| S55 | 美团技术团队, *用 Agent 评测思路管理 AI Coding* | https://tech.meituan.com/2026/05/07/Agent-AI-Coding.html | 2026-12-20 | 易变（技术博客） | 评测集、过程证据与门禁；第 7、9 站工业佐证 |
+| S56 | 美团技术团队, *LongCat 2.5* | https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html | 2026-12-20 | 易变（技术博客） | 模型侧发布；第 8 站背景 |
+| S57 | DeepSeek Harness | https://deepseek.com/en/harness ；https://github.com/deepseek-ai/deepseek-harness | 2026-12-20 | 易变（产品页 + 仓库） | 插件化 Agent Harness；第 4 站趋势参照 |
+| S58 | Kimi, Agent Harness 资源页 | https://www.kimi.ai/resources/agent-harness | 2026-12-20 | 易变（官方资源页） | Harness 开源项目盘点与选型导航；第 4、8 站二手导航 |
+| S59 | 中国信通院, *驾驭工程：赋能智能原生软件工程研究报告（2026 年）* | http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf | 2026-12-20 | 易变（研究报告） | 驾驭工程定义、六大设计原则、L1–L5 成熟度；`external_landscape.md` |
+| S60 | DAIR.AI, *Prompt Engineering Guide* | https://www.promptingguide.ai/ | 2026-12-20 | 易变（在线指南） | 提示工程、上下文工程、RAG、Agent 选读；`external_landscape.md` |
+| S61 | HumanLayer, *12-factor-agents* | https://github.com/humanlayer/12-factor-agents | 2026-12-20 | 易变（仓库，2025-09 后未更新） | 生产 Agent 的 12 条原则；`external_landscape.md` |
+| S62 | Datawhale, *LLM Universe* | https://datawhalechina.github.io/llm-universe/ | 2026-12-20 | 易变（在线教程） | 中文 LLM 应用开发教程；`external_landscape.md` |
+| S63 | 阿里云博客, 约束基础设施（Harness = 约束定义 + 输出校验 + 反馈闭环） | https://www.alibabacloud.com/blog/603305 | 2026-12-20 | 易变（官方博客） | 与平台 Harness 层、第 7 站输出校验同口径；`external_landscape.md` |
+
+> 2026-12-20 外部生态调研的本地证据：`evidence/github_repos_snapshot_2026-12-20.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；`evidence/本地聊天记录提取文件（仅本地留存）`（微信文件传输助手只读提取，入库 8 条 + 补全 `CHAT-07`）。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，不替换任何站内一手来源。
 
 ## 三、参考项目 真实仓库锚点（只读）
 
@@ -113,6 +141,7 @@
 | 框架核心循环与重写 | S22、S23、S24、S25 | `stations/08_frameworks_finetune/repro/smolagents_repro.py`、`langgraph_repro.py` |
 | 微调决策边界 | S16、S17、S18、S09 | 第 8 站决策树与 `quiz.md` |
 | 可评小项目与证据包 | S11、S12 | `stations/09_capstone/repro/capstone_evaluator.py`；`JC:docs/reviews/授权闸fail_closed评审_20261214.md:17-62` |
+| 外部生态坐标（Harness 趋势、开源项目、课程） | S38–S63 | `external_landscape.md`；`evidence/github_repos_snapshot_2026-12-20.json` |
 
 ## 六、易变层（可单独筛出）
 
@@ -132,6 +161,10 @@
 
 <!-- volatile:start id=V04 checked=2026-12-20 anchor="arXiv API metadata" -->
 - arXiv 版本号按 2026-12-20 API 返回记录（v1–v7 不等）；论文结论以所引版本为准。
+<!-- volatile:end -->
+
+<!-- volatile:start id=V05 checked=2026-12-20 anchor="GitHub REST API snapshot 2026-12-20" -->
+- `external_landscape.md` 与 `evidence/github_repos_snapshot_2026-12-20.json` 里的 star、fork、push 时间、课程费用与发布日期均为 2026-12-20 快照，会随时间变化；引用前重新拉取或重新核对页面。
 <!-- volatile:end -->
 
 ## 七、核不到就不写

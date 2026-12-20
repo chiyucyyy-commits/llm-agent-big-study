@@ -4,6 +4,14 @@
 
 ## 2026-12-20
 
+### 微信语料入库 + 外部生态调研（Prompt Lab 扩到 29 条）
+
+- **微信文件传输助手只读提取**：从本机微信 4.x 数据库读取 `filehelper` 2024-12-06 至 2026-12-20 共 1784 条消息（文本 409、图片 1197、文件/链接/卡片 165、视频 8、语音 2、动画表情 3），关键词命中文本 59 条、筛出候选 14 条；证据写入 `evidence/本地聊天记录提取文件（仅本地留存）`（只存统计、候选元数据与隐私边界，不存无关聊天正文）。
+- 新增 `prompt_lab/早期聊天来源模块`：`WX-01` 上下文配置审计、`WX-02` 十问、`WX-03` 论文精读十二问、`WX-04` 论文项目联动复盘、`WX-05` 阶段复盘、`WX-06` Vibe Coding 12 症状、`WX-07` 深度调研与 Skill 逆向拆解、`WX-08` 毕设审查，共 8 条，`source_type=wechat_filehelper`；`CHAT-07` 原文由豆包节选转写升级为微信卡片全文（777 字）。
+- 重建 `prompt_lab/prompts.json` 与 `library.md`：**29 条**（参考项目 9、本地调研 5、豆包 6、平台 1、微信 8）；8 类（系统人格 8、风格约束 1、学术写作 2、研究调研 6、仓库审计 4、视觉设计 1、技术方案 1、元提示词 6）；处置 25 改写、3 保留、1 新增。`evaluate_prompts.py` 同步为 29 条并新增 4 条合并重复、3 条未处理说明；静态契约原版均值 **7.66**、优化版均值 **18.48**、均值差 **+10.83**，10/10 不变量通过；`run_ab.py --selftest` 通过（12 用例 × 29 条）。**模型黑盒 A/B 仍未运行**。此前同日“21 条 / 8.33 → 17.95”记录为当日早先状态，现以 29 条为准。
+- 新增 `external_landscape.md`：大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 高热项目（`evidence/github_repos_snapshot_2026-12-20.json`：60 仓库 + 6 个 topic 榜单，GitHub REST API 实抓）、现成教学网站与课程；`sources.md` 新增 S38–S63、V05 与对照行；`coverage-gap.md` 新增第七节说明调研对覆盖差距的影响（G2、G3、G5 不变）。
+- 同步文档数字：`README.md`、`prompt_lab/README.md`、`prompt_lab/rubric.md`、`prompt_lab/corpus_cleaning.md`、`stations/01_prompt/{讲义,anchor,failure,quiz}.md`；`tools/build_index.py` 模板更新统计（29 条、63 来源）、新增“外部生态调研”版块并重建 `index.html`；`tools/validate_platform.py` 校验通过。参考项目 原仓库未修改。
+
 ### 提示词优先优化（Prompt Lab）
 
 - 新增 `prompt_lab/`：`entries_reference-project.py` 9 条 + `entries_external.py` 12 条 → `prompts.json` / `library.md`，共 21 条、8 类（系统人格、风格约束、学术写作、研究调研、仓库审计、视觉设计、技术方案、元提示词）；处置 17 条改写、3 条保留、1 条新增。

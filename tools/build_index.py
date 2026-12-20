@@ -204,6 +204,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
     <nav>
       <a href="#stations">十站路线</a>
       <a href="#promptlab">提示词库</a>
+      <a href="#landscape">外部调研</a>
       <a href="#layers">五层骨架</a>
       <a href="#concepts">概念依赖</a>
       <a href="#recon">路线对账</a>
@@ -229,9 +230,9 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
       <div class="stat"><b>10</b><span>站点，第 0–9 站</span></div>
       <div class="stat"><b>21</b><span>概念节点，六类关系 43 条</span></div>
       <div class="stat"><b>11/11</b><span>复现与预期输出一致</span></div>
-      <div class="stat"><b>21</b><span>提示词条目，8 类；静态契约 8.33 → 17.95</span></div>
-      <div class="stat"><b>37</b><span>一手来源 + 19 条误区</span></div>
-      <p class="stats-foot">复现实跑 2026-12-20 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。</p>
+      <div class="stat"><b>29</b><span>提示词条目，8 类；静态契约 7.66 → 18.48</span></div>
+      <div class="stat"><b>63</b><span>来源条目 + 19 条误区</span></div>
+      <p class="stats-foot">复现实跑 2026-12-20 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。外部生态调研核对日 2026-12-20。</p>
     </aside>
   </section>
 
@@ -256,12 +257,12 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
         <p class="kicker">02 / PROMPT LAB</p>
         <h2>提示词库与评测</h2>
       </div>
-      <p>21 条来自 参考项目、豆包会话与本地调研的提示词，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑，边界写清。</p>
+      <p>29 条来自 参考项目、豆包会话、微信文件传输助手与本地调研的提示词，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑，边界写清。</p>
     </div>
     <div class="testing">
       <div class="test-col">
-        <h3>21 条 · 8 类</h3>
-        <p>参考项目 9、本地调研 5、豆包会话 6、平台 1。17 条改写、3 条保留、1 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
+        <h3>29 条 · 8 类</h3>
+        <p>参考项目 9、本地调研 5、豆包会话 6、平台 1、微信文件传输助手 8。25 条改写、3 条保留、1 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
         <div class="links">
           <a href="prompt_lab/library.md">提示词库（人读版）</a>
           <a href="prompt_lab/prompts.json">机器可读 JSON</a>
@@ -279,7 +280,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
       </div>
       <div class="test-col">
         <h3>对照与边界</h3>
-        <p>静态契约 8.33 → 17.95（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
+        <p>静态契约 7.66 → 18.48（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
         <div class="links">
           <a href="prompt_lab/eval_cases.json">12 条黑盒用例</a>
           <a href="prompt_lab/run_ab.py">A/B 断言脚本</a>
@@ -290,10 +291,46 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
     <div class="cmd"><span><local-python>\Python310\python.exe</span> -X utf8 prompt_lab\evaluate_prompts.py</div>
   </section>
 
+  <section id="landscape" class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">03 / LANDSCAPE</p>
+        <h2>外部生态调研</h2>
+      </div>
+      <p>大厂公开实践、GitHub 高热项目、现成教学网站三类材料，只做生态坐标与对照锚点，不替代站内讲义和复现。数字为 2026-12-20 快照。</p>
+    </div>
+    <div class="testing">
+      <div class="test-col">
+        <h3>大厂公开内容</h3>
+        <p>Anthropic 的上下文工程、长程任务 harness 与工具设计；OpenAI、Google、Microsoft 的官方指南与课程；阿里 AgentScope、腾讯 LoopForge、DeepSeek Harness、Kimi 资源页与信通院《驾驭工程》报告。中心词从 Prompt 转向 Harness。</p>
+        <div class="links">
+          <a href="external_landscape.md">外部生态调研全文</a>
+          <a href="sources.md">来源清单（新增 S38–S63）</a>
+        </div>
+      </div>
+      <div class="test-col">
+        <h3>GitHub 高热项目</h3>
+        <p>2026-12-20 实抓 60 个仓库与 6 个 topic 榜单：工作台与低代码、Coding Agent / Harness、Agent 框架、记忆/检索/MCP、教程与清单五簇。star 是快照值，不等于质量；archived 不选。</p>
+        <div class="links">
+          <a href="evidence/github_repos_snapshot_2026-12-20.json">GitHub 快照 JSON</a>
+          <a href="coverage-gap.md">覆盖差距（新增第七节）</a>
+        </div>
+      </div>
+      <div class="test-col">
+        <h3>现成教学网站</h3>
+        <p>HF Agents Course、DeepLearning.AI、LangChain Academy、OpenAI / Anthropic Academy、Microsoft AI Agents for Beginners、Kaggle 5-Day、MCP 文档，以及 Datawhale、李博杰开源书等中文教程。选学建议按站给出，不占本站学时。</p>
+        <div class="links">
+          <a href="external_landscape.md">教学网站对照表</a>
+          <a href="README.md">使用说明</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="layers" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">03 / DEPTH</p>
+        <p class="kicker">04 / DEPTH</p>
         <h2>五层骨架</h2>
       </div>
       <p>Prompt → Context → Harness → Loop → Graph 是嵌套关系，外层不替代内层：没有好的 Context，Harness 只是空壳；没有好的 Harness，Loop 只会放大错误；没有 Graph，Loop 会只讨好评测集。</p>
@@ -311,7 +348,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
   <section id="concepts" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">04 / MAP</p>
+        <p class="kicker">05 / MAP</p>
         <h2>概念依赖图</h2>
       </div>
       <p>节点字段沿用 参考项目 智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
@@ -328,7 +365,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
   <section id="recon" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">05 / RECONCILIATION</p>
+        <p class="kicker">06 / RECONCILIATION</p>
         <h2>两条参照线对账</h2>
       </div>
       <p>外部路线基线用来查漏与划界；参考项目 五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
@@ -370,7 +407,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
   <section id="testing" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">06 / ASSESSMENT</p>
+        <p class="kicker">07 / ASSESSMENT</p>
         <h2>怎么测自己</h2>
       </div>
       <p>评测先于内容：每站先写通过判据，再写讲义。判据与盲评 rubric 在产出前写定，完成后另找未参与者或另一个模型盲评。</p>
@@ -418,6 +455,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
       <a href="sources.md">来源清单</a>
       <a href="prompt_lab/library.md">提示词库</a>
       <a href="prompt_lab/benchmarks.md">提示词基准</a>
+      <a href="external_landscape.md">外部生态调研</a>
       <a href="misconceptions.md">误区清单</a>
       <a href="known_uncertainties.md">已知不确定</a>
       <a href="coverage-gap.md">覆盖差距</a>

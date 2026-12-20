@@ -1,6 +1,6 @@
 {
   "schema": "prompt_library_eval/v1",
-  "generated_at": "2026-12-20T22:54:33+08:00",
+  "generated_at": "2026-12-20T23:29:21+08:00",
   "checked": "2026-12-20",
   "method": "deterministic_contract_lint_0_2_x_10",
   "dimensions": {
@@ -16,10 +16,10 @@
     "version": "版本可追溯"
   },
   "summary": {
-    "entries": 21,
-    "original_mean": 8.33,
-    "optimized_mean": 17.95,
-    "mean_delta": 9.62,
+    "entries": 29,
+    "original_mean": 7.66,
+    "optimized_mean": 18.48,
+    "mean_delta": 10.83,
     "original_range": [
       2,
       16
@@ -46,36 +46,36 @@
         "delta_mean": 9.62
       },
       "学术写作": {
-        "n": 1,
-        "orig": 6,
-        "opt": 18,
-        "orig_mean": 6.0,
-        "opt_mean": 18.0,
-        "delta_mean": 12.0
+        "n": 2,
+        "orig": 16,
+        "opt": 38,
+        "orig_mean": 8.0,
+        "opt_mean": 19.0,
+        "delta_mean": 11.0
       },
       "研究调研": {
-        "n": 4,
-        "orig": 36,
-        "opt": 72,
-        "orig_mean": 9.0,
-        "opt_mean": 18.0,
-        "delta_mean": 9.0
+        "n": 6,
+        "orig": 47,
+        "opt": 112,
+        "orig_mean": 7.83,
+        "opt_mean": 18.67,
+        "delta_mean": 10.83
       },
       "元提示词": {
-        "n": 3,
-        "orig": 24,
-        "opt": 54,
-        "orig_mean": 8.0,
-        "opt_mean": 18.0,
-        "delta_mean": 10.0
+        "n": 6,
+        "orig": 36,
+        "opt": 113,
+        "orig_mean": 6.0,
+        "opt_mean": 18.83,
+        "delta_mean": 12.83
       },
       "仓库审计": {
-        "n": 2,
-        "orig": 11,
-        "opt": 36,
-        "orig_mean": 5.5,
-        "opt_mean": 18.0,
-        "delta_mean": 12.5
+        "n": 4,
+        "orig": 25,
+        "opt": 76,
+        "orig_mean": 6.25,
+        "opt_mean": 19.0,
+        "delta_mean": 12.75
       },
       "视觉设计": {
         "n": 1,
@@ -101,7 +101,7 @@
     {
       "name": "entries_count",
       "ok": true,
-      "detail": 21
+      "detail": 29
     },
     {
       "name": "category_coverage",
@@ -120,7 +120,7 @@
     {
       "name": "unique_ids",
       "ok": true,
-      "detail": 21
+      "detail": 29
     },
     {
       "name": "revise_entries_improve",
@@ -164,8 +164,8 @@
       "name": "mean_score_improves",
       "ok": true,
       "detail": {
-        "orig_mean": 8.33,
-        "opt_mean": 17.95
+        "orig_mean": 7.66,
+        "opt_mean": 18.48
       }
     }
   ],
@@ -931,26 +931,25 @@
         "scores": {
           "goal": 1,
           "input": 0,
-          "output": 2,
+          "output": 1,
           "evidence": 0,
           "uncertainty": 0,
           "injection": 0,
           "conflict_free": 2,
           "acceptance": 0,
           "structure": 0,
-          "version": 0
+          "version": 1
         },
         "total": 5,
         "max": 20,
-        "rule_count": 0,
+        "rule_count": 15,
         "gaps": [
           "input",
           "evidence",
           "uncertainty",
           "injection",
           "acceptance",
-          "structure",
-          "version"
+          "structure"
         ]
       },
       "optimized": {
@@ -1220,6 +1219,414 @@
         "gaps": []
       },
       "delta": 11
+    },
+    {
+      "id": "WX-01",
+      "title": "上下文配置（指令/技能/记忆）系统审计",
+      "category": "仓库审计",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 6,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "output",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 14
+    },
+    {
+      "id": "WX-02",
+      "title": "深度思考与工程复盘十问",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 0,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 9,
+        "gaps": [
+          "input",
+          "output",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 15,
+        "gaps": []
+      },
+      "delta": 16
+    },
+    {
+      "id": "WX-03",
+      "title": "论文精读十二问（主动重建 + 反例攻击）",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 1,
+          "version": 0
+        },
+        "total": 7,
+        "max": 20,
+        "rule_count": 17,
+        "gaps": [
+          "goal",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 15,
+        "gaps": []
+      },
+      "delta": 13
+    },
+    {
+      "id": "WX-04",
+      "title": "论文与项目联动复盘（自审版）",
+      "category": "学术写作",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 1,
+          "version": 0
+        },
+        "total": 10,
+        "max": 20,
+        "rule_count": 14,
+        "gaps": [
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 23,
+        "gaps": []
+      },
+      "delta": 10
+    },
+    {
+      "id": "WX-05",
+      "title": "阶段复盘与根因沉淀",
+      "category": "仓库审计",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 8,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 12
+    },
+    {
+      "id": "WX-06",
+      "title": "Vibe Coding 失控项目 12 症状提示词",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 15,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "WX-07",
+      "title": "深度调研与 Skill 逆向拆解",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 14,
+        "gaps": []
+      },
+      "delta": 16
+    },
+    {
+      "id": "WX-08",
+      "title": "毕业设计项目全面审查（严厉版）",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "wechat_filehelper",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 6,
+        "max": 20,
+        "rule_count": 5,
+        "gaps": [
+          "goal",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": []
+      },
+      "delta": 14
     }
   ],
   "limits": [
@@ -1252,11 +1659,38 @@
           "38457297565326338"
         ],
         "reason": "同一套四问重写模板在多轮会话重复出现，合并为一条"
+      },
+      {
+        "entry": "CHAT-05",
+        "wechat": "微信文件传输助手 2026-11-20 06:19 口语版（195 字）",
+        "reason": "同一四问重写模板再次出现，不新增，仅登记"
+      },
+      {
+        "entry": "WX-04",
+        "wechat": [
+          "2026-12-02 22:46 口语版",
+          "2026-12-02 22:49 正式版"
+        ],
+        "reason": "同一论文与项目联动复盘任务的两版，合并为一条"
+      },
+      {
+        "entry": "WX-05",
+        "wechat": [
+          "2026-12-09 18:24 388 字",
+          "2026-12-09 18:24 420 字"
+        ],
+        "reason": "同一阶段复盘任务的两版，合并为一条"
+      },
+      {
+        "entry": "CHAT-09",
+        "wechat": "2026-08-27 AI UI设计修复提示词整理.docx",
+        "reason": "与 CHAT-09 同源（5 条 UI 提示词），不新增"
       }
     ],
     "not_processed": [
       "其他聊天记录导出：用户未提供本地路径，未读取",
-      "手机端与微信文件传输记录：未导出，未读取"
+      "微信文件传输助手：已用本机微信 4.x 数据库只读提取（2024-12-06 至 2026-12-20，1784 条），筛出提示词候选 14 条，入库 8 条（WX-01..WX-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
+      "微信其他会话：未读取，不在本次授权范围"
     ],
     "local_model_probe": {
       "model": "qwen3:4b",
