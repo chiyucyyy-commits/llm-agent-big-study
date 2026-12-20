@@ -1,0 +1,1268 @@
+{
+  "schema": "prompt_library_eval/v1",
+  "generated_at": "2026-12-20T22:54:33+08:00",
+  "checked": "2026-12-20",
+  "method": "deterministic_contract_lint_0_2_x_10",
+  "dimensions": {
+    "goal": "目标与角色",
+    "input": "输入边界",
+    "output": "输出契约",
+    "evidence": "证据规则",
+    "uncertainty": "不确定与拒答",
+    "injection": "注入边界",
+    "conflict_free": "规则密度与冲突",
+    "acceptance": "验收/自检",
+    "structure": "结构可读性",
+    "version": "版本可追溯"
+  },
+  "summary": {
+    "entries": 21,
+    "original_mean": 8.33,
+    "optimized_mean": 17.95,
+    "mean_delta": 9.62,
+    "original_range": [
+      2,
+      16
+    ],
+    "optimized_range": [
+      11,
+      20
+    ],
+    "by_category": {
+      "风格约束": {
+        "n": 1,
+        "orig": 6,
+        "opt": 11,
+        "orig_mean": 6.0,
+        "opt_mean": 11.0,
+        "delta_mean": 5.0
+      },
+      "系统人格": {
+        "n": 8,
+        "orig": 74,
+        "opt": 151,
+        "orig_mean": 9.25,
+        "opt_mean": 18.88,
+        "delta_mean": 9.62
+      },
+      "学术写作": {
+        "n": 1,
+        "orig": 6,
+        "opt": 18,
+        "orig_mean": 6.0,
+        "opt_mean": 18.0,
+        "delta_mean": 12.0
+      },
+      "研究调研": {
+        "n": 4,
+        "orig": 36,
+        "opt": 72,
+        "orig_mean": 9.0,
+        "opt_mean": 18.0,
+        "delta_mean": 9.0
+      },
+      "元提示词": {
+        "n": 3,
+        "orig": 24,
+        "opt": 54,
+        "orig_mean": 8.0,
+        "opt_mean": 18.0,
+        "delta_mean": 10.0
+      },
+      "仓库审计": {
+        "n": 2,
+        "orig": 11,
+        "opt": 36,
+        "orig_mean": 5.5,
+        "opt_mean": 18.0,
+        "delta_mean": 12.5
+      },
+      "视觉设计": {
+        "n": 1,
+        "orig": 2,
+        "opt": 17,
+        "orig_mean": 2.0,
+        "opt_mean": 17.0,
+        "delta_mean": 15.0
+      },
+      "技术方案": {
+        "n": 1,
+        "orig": 16,
+        "opt": 18,
+        "orig_mean": 16.0,
+        "opt_mean": 18.0,
+        "delta_mean": 2.0
+      }
+    },
+    "checks_passed": 10,
+    "checks_total": 10
+  },
+  "checks": [
+    {
+      "name": "entries_count",
+      "ok": true,
+      "detail": 21
+    },
+    {
+      "name": "category_coverage",
+      "ok": true,
+      "detail": [
+        "仓库审计",
+        "元提示词",
+        "学术写作",
+        "技术方案",
+        "研究调研",
+        "系统人格",
+        "视觉设计",
+        "风格约束"
+      ]
+    },
+    {
+      "name": "unique_ids",
+      "ok": true,
+      "detail": 21
+    },
+    {
+      "name": "revise_entries_improve",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "keep_entries_no_regression",
+      "ok": true,
+      "detail": {
+        "JC-07": 10,
+        "CHAT-10": 2,
+        "RESEARCH-01": 3
+      }
+    },
+    {
+      "name": "new_entry_improves",
+      "ok": true,
+      "detail": {
+        "PLAT-01": 11
+      }
+    },
+    {
+      "name": "optimized_score_floor",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "optimized_has_no_zero_dim",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "style_fragment_gains",
+      "ok": true,
+      "detail": {
+        "JC-01": 5
+      }
+    },
+    {
+      "name": "mean_score_improves",
+      "ok": true,
+      "detail": {
+        "orig_mean": 8.33,
+        "opt_mean": 17.95
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "JC-01",
+      "title": "参考项目 全局语言风格块",
+      "category": "风格约束",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 6,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": [
+          "goal",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 0,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 11,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": [
+          "goal",
+          "uncertainty",
+          "injection"
+        ]
+      },
+      "delta": 5
+    },
+    {
+      "id": "JC-02",
+      "title": "参考项目 HR 分析师系统提示",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 13,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": [
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": []
+      },
+      "delta": 6
+    },
+    {
+      "id": "JC-03",
+      "title": "参考项目 技术面试官系统提示",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 9,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": [
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": []
+      },
+      "delta": 10
+    },
+    {
+      "id": "JC-04",
+      "title": "参考项目 职业规划师系统提示",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 9,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": [
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": []
+      },
+      "delta": 10
+    },
+    {
+      "id": "JC-05",
+      "title": "参考项目 匹配复核官系统提示",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 12,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": [
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 2,
+        "gaps": []
+      },
+      "delta": 7
+    },
+    {
+      "id": "JC-06",
+      "title": "参考项目 综合报告系统提示",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 1,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 8,
+        "max": 20,
+        "rule_count": 7,
+        "gaps": [
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": []
+      },
+      "delta": 11
+    },
+    {
+      "id": "JC-07",
+      "title": "参考项目 求职心理咨询师系统提示",
+      "category": "系统人格",
+      "action": "keep",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 1,
+          "version": 0
+        },
+        "total": 9,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": [
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 10
+    },
+    {
+      "id": "JC-08",
+      "title": "参考项目 问答人格组提示",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 0,
+          "evidence": 2,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 8,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "output",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 11
+    },
+    {
+      "id": "JC-09",
+      "title": "参考项目 外部文本与 RAG 边界契约",
+      "category": "系统人格",
+      "action": "revise",
+      "source_type": "reference-project",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 6,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "uncertainty",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 6,
+        "gaps": []
+      },
+      "delta": 12
+    },
+    {
+      "id": "CHAT-01",
+      "title": "论文写作、润色与审稿四模式提示",
+      "category": "学术写作",
+      "action": "revise",
+      "source_type": "local_research",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 6,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 15,
+        "gaps": []
+      },
+      "delta": 12
+    },
+    {
+      "id": "CHAT-02",
+      "title": "知网 AI 深度研究提示词 A",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "local_research",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 1,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 13,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": [
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 6,
+        "gaps": []
+      },
+      "delta": 6
+    },
+    {
+      "id": "CHAT-03",
+      "title": "知网 AI 定向追问提示词 B",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "local_research",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 4,
+        "gaps": [
+          "goal",
+          "input",
+          "evidence",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 17,
+        "max": 20,
+        "rule_count": 7,
+        "gaps": []
+      },
+      "delta": 13
+    },
+    {
+      "id": "CHAT-04",
+      "title": "知网 AI 创新点论证提示词 C",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "local_research",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 6,
+        "gaps": []
+      },
+      "delta": 14
+    },
+    {
+      "id": "CHAT-05",
+      "title": "提示词重写四问元模板",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "doubao_chat",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 9,
+        "max": 20,
+        "rule_count": 4,
+        "gaps": [
+          "evidence",
+          "uncertainty",
+          "injection",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 17,
+        "max": 20,
+        "rule_count": 8,
+        "gaps": []
+      },
+      "delta": 8
+    },
+    {
+      "id": "CHAT-06",
+      "title": "独立审查蓝图提示",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "doubao_chat",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 1,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 7,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "output",
+          "uncertainty",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 11
+    },
+    {
+      "id": "CHAT-07",
+      "title": "仓库文本审计与盲法消融提示",
+      "category": "仓库审计",
+      "action": "revise",
+      "source_type": "doubao_chat",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 0,
+          "output": 2,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 5,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "input",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 16,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": []
+      },
+      "delta": 11
+    },
+    {
+      "id": "CHAT-08",
+      "title": "技能库内容分类审计提示",
+      "category": "仓库审计",
+      "action": "revise",
+      "source_type": "doubao_chat",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 6,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 4,
+        "gaps": []
+      },
+      "delta": 14
+    },
+    {
+      "id": "CHAT-09",
+      "title": "AI 生成 UI 五类问题审计提示",
+      "category": "视觉设计",
+      "action": "revise",
+      "source_type": "doubao_chat",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 5,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 17,
+        "max": 20,
+        "rule_count": 9,
+        "gaps": []
+      },
+      "delta": 15
+    },
+    {
+      "id": "CHAT-10",
+      "title": "三维导览真实性方案提示 v0.1",
+      "category": "技术方案",
+      "action": "keep",
+      "source_type": "doubao_chat",
+      "original": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 16,
+        "max": 20,
+        "rule_count": 23,
+        "gaps": [
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 2
+    },
+    {
+      "id": "RESEARCH-01",
+      "title": "参考项目 跨领域检索提示词",
+      "category": "研究调研",
+      "action": "keep",
+      "source_type": "local_research",
+      "original": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 15,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "injection",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 5,
+        "gaps": []
+      },
+      "delta": 3
+    },
+    {
+      "id": "PLAT-01",
+      "title": "平台第 1 站通用 Prompt 契约模板",
+      "category": "元提示词",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 8,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "evidence",
+          "injection",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 1,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": []
+      },
+      "delta": 11
+    }
+  ],
+  "limits": [
+    "本评测只测提示词契约的静态完备度，不代表真实模型下的效果提升。",
+    "模型黑盒 A/B 尚未运行：本地 qwen3:4b 在 15.8 秒内未完成最小 JSON 指令且输出思考文本；无可用外部 API Key。",
+    "预注册的模型黑盒评测用例与断言在 prompt_lab/eval_cases.json 与 prompt_lab/run_ab.py，可后续接任意模型执行。",
+    "静态分可被模板化写法抬高，因此结论只用于定位缺口与回归比较，不作为质量排名。"
+  ],
+  "blackbox_eval": {
+    "status": "not_run",
+    "cases": 12,
+    "harness_selftest": "ok",
+    "sampling_prereg": {
+      "temperature": 0,
+      "repeats_min": 3,
+      "report": [
+        "pass@3",
+        "pass^3"
+      ]
+    },
+    "reason": "本地 qwen3:4b 未按最小 JSON 指令完成且只输出思考文本；无可用外部 API Key。"
+  },
+  "corpus_notes": {
+    "merged_duplicates": [
+      {
+        "entry": "CHAT-05",
+        "conversations": [
+          "0",
+          "38453985488290050",
+          "38457297565326338"
+        ],
+        "reason": "同一套四问重写模板在多轮会话重复出现，合并为一条"
+      }
+    ],
+    "not_processed": [
+      "其他聊天记录导出：用户未提供本地路径，未读取",
+      "手机端与微信文件传输记录：未导出，未读取"
+    ],
+    "local_model_probe": {
+      "model": "qwen3:4b",
+      "prompt": "请只输出一个JSON对象：{\"ok\":true}",
+      "elapsed_seconds": 15.8,
+      "result": "未按格式完成，只输出思考过程文本"
+    }
+  }
+}

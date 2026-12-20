@@ -11,6 +11,20 @@
 | 指令面治理 | `JC:docs/context_audit/SOP_指令面治理_20261215.md:37-67` | 六阶段：盘点、机制化、预注册、隔离盲跑、裁决归档、独立复核；记录写入 `sop_runs.jsonl` | 指令文本改动会影响模型行为，必须可回滚、可复核、防旧记录复用 | 流程较重；只有影响模型行为的规则改动才强制盲法消融，轻量修订走 maintenance |
 | 记录校验器 | `JC:scripts/instruction_sop.py:534-613` | `validate_record` 校验 run_id、targets 哈希、decision、review 绑定与证据字段 | 让“改过什么、凭什么改”可机检 | 不证明复核人身份真实独立，这是流程信任边界（SOP 自述） |
 | 改写风格审计 | `JC:docs/reviews/改写返工与上下文熵增共同根因审计_2026-11-24.md:3,14` | 记录规则文本累加、目标漂移到“过检”，并由一手证据推翻 C5 旧判断 | 留下失败与勘误，防止后人拿被推翻的结论改代码 | 文档本身也可能错，旧结论只能作为当时快照，不能当事实 |
+| 全局语言风格块 | `JC:ai/prompts.py:53-71` | 12 条反 AI 味正文约束，追加到有正文输出的系统提示末尾 | 把用户逐条语言要求与外部文章对账结果固化为可复用块 | 没有优先级与自检；已在本平台 `JC-01` 补适用范围、优先级与自检，未回写原仓库 |
+| 多角色系统提示 | `JC:ai/prompts.py:77-300` | HR 分析师、技术面试官、职业规划师、匹配复核官、综合报告五套 Markdown 结构 | 角色分工 + 固定段落降低输出漂移 | 段落齐全但缺字段级空值/证据规则；`JC-02`–`JC-06` 做了契约化优化 |
+| 问答人格组 | `JC:ai/personas.py:40-110` | 六种问答人格共享全部工具，只换视角；另注册四个分析角色 | 人格只影响表达角度，不限制工具 | 共用数据纪律分散在各人格；`JC-08` 抽成共用规则 |
+| 外部文本与 RAG 边界 | `JC:ai/prompts.py:29-40,306-390` | `sanitize_external` / `wrap_untrusted` / `_rag_block` / 集中净化入口 | 让模型在结构上区分数据区与指令区，RAG 冲突以 JD 与画像为准 | 规则只在代码层；`JC-09` 提升为模型可见契约并规定可疑指令处置 |
+
+## Prompt Lab 锚点（非 参考项目）
+
+| 资产 | 位置 | 作用 |
+|---|---|---|
+| 提示词库 | `prompt_lab/prompts.json`、`prompt_lab/library.md` | 21 条结构化条目，8 类、3 种处置；原版/问题/优化版/变更/变量/风险齐全 |
+| 清洗记录 | `prompt_lab/corpus_cleaning.md` | 来源盘点、原文/转写标注、去重、未纳入项与隐私边界 |
+| 静态契约评测 | `prompt_lab/evaluate_prompts.py`、`evidence/prompt_library_eval_2026-12-20.json` | 10 维静态 lint；21 条不变量 10/10 通过 |
+| 黑盒评测用例 | `prompt_lab/eval_cases.json`、`prompt_lab/run_ab.py` | 12 条预注册用例与断言；`--selftest` 通过，真实模型 A/B 未跑 |
+| 基准调研 | `prompt_lab/benchmarks.md`、`prompt_lab/rubric.md` | S27–S37 一手来源与静态/黑盒 rubric |
 
 ## 为什么把 Prompt 和治理放在一站
 

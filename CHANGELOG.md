@@ -4,6 +4,17 @@
 
 ## 2026-12-20
 
+### 提示词优先优化（Prompt Lab）
+
+- 新增 `prompt_lab/`：`entries_reference-project.py` 9 条 + `entries_external.py` 12 条 → `prompts.json` / `library.md`，共 21 条、8 类（系统人格、风格约束、学术写作、研究调研、仓库审计、视觉设计、技术方案、元提示词）；处置 17 条改写、3 条保留、1 条新增。
+- 新增 `prompt_lab/corpus_cleaning.md`：盘点 参考项目 `ai/prompts.py`、`ai/personas.py`、`bohrium/参考项目_LLM检索提示词_2026-11-30.md`、论文写作裁决归档、知网调研提示词、豆包会话 6 条；记录去重（3 个会话的四问模板合并为 `CHAT-05`）、原文/摘要转写标注、未处理项（其他聊天导出缺路径、手机与微信文件传输未导出）。
+- 新增 `prompt_lab/benchmarks.md` 与 `sources.md` S27–S37：PromptRobust、FormatSpread、MT-Bench / LLM-as-a-Judge、G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent、promptfoo；arXiv 版本与标题于 2026-12-20 复核。
+- 新增 `prompt_lab/evaluate_prompts.py`：10 维 × 0–2 分静态契约评测；21 条原版均值 8.33、优化版均值 17.95，10/10 条不变量通过，报告写入 `evidence/prompt_library_eval_2026-12-20.json`。
+- 新增 `prompt_lab/eval_cases.json`（12 条预注册用例：正常/缺输入/对抗/冲突/高风险）与 `prompt_lab/run_ab.py`；`--selftest` 通过。**模型黑盒 A/B 未运行**：本地 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令且只输出思考文本，无外部 API Key；报告标 `model_ab: not_run`，不把静态分写成实测效果。
+- 重写第 1 站 `讲义.md`：新增提示词库分类、评测基准表、参考项目 原提示词缺口、把随机性压低的工作流；`anchor.md` 补 STYLE_BLOCK、多角色、人格组、外部/RAG 边界与 Prompt Lab 锚点；`failure.md` 补静态分误读与未处理语料边界；`quiz.md` 增 `S1-Q5`；`misconceptions.md` 增 `M19`（静态分不等于真实效果）。
+- 更新 `README.md`、`sources.md`（S27–S37、Prompt 对照行）、`tools/build_index.py` 模板并重建 `index.html`：新增提示词库版块，统计改为 21 条/8 类、37 来源 + 19 误区，提示静态分与未跑黑盒边界。
+- 回退点：平台分支 `prompt-lab`，基线 tag `prompt-lab-baseline-20261220`（commit `5914bfb`）。参考项目 原仓库未修改。
+
 ### 交付顺序第 1–3 项（讲义正文开写前）
 
 - 新增 `capabilities.md`：5 条可观察能力终点 C1–C5；前测/后测结构与 3 条一票否决；核对依据 S11–S19、参考项目 评测基线文档。

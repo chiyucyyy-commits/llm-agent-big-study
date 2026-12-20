@@ -2,7 +2,7 @@
 
 核对日期：2026-12-20｜证据标签沿用 参考项目：`【文】`原文、`【推】`推断、`【验】`实测、`【缺】`未核实
 
-规则：每条机制至少一个一手来源 + 一个可运行复现或真实 trace；调研文档只作导航与补充，引用前回到原始出处或 `JC:` 仓库行号复核；核不到的编号不写。所有 arXiv 版本号与 BM25 DOI 于 2026-12-20 通过 arXiv API / Crossref API 复核，工程文档与规范 URL 于同日抓取核对。
+规则：每条机制至少一个一手来源 + 一个可运行复现或真实 trace；调研文档只作导航与补充，引用前回到原始出处或 `JC:` 仓库行号复核；核不到的编号不写。所有 arXiv 版本号与 BM25 DOI 于 2026-12-20 通过 arXiv 页面/API 或 Crossref API 复核，工程文档与规范 URL 于同日抓取核对。
 
 ## 一、一手论文
 
@@ -24,6 +24,16 @@
 | S14 | Liu et al., *AgentBench: Evaluating LLMs as Agents* | arXiv:2308.03688v3 | 2026-12-20 | 稳定 | 多环境 Agent 评测；第 7 站 |
 | S15 | Zhou et al., *WebArena: A Realistic Web Environment for Building Autonomous Agents* | arXiv:2307.13854v4 | 2026-12-20 | 稳定 | 可执行真实 Web 环境评测；第 7 站 |
 | S26 | Vaswani et al., *Attention Is All You Need* | arXiv:1706.03762v7 | 2026-12-20 | 稳定 | 只用于解释注意力与上下文窗口边界；第 0 站 |
+| S27 | Zhu et al., *PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts*（早期以 PromptBench 名称出现） | arXiv:2306.04528v5 | 2026-12-20 | 稳定 | 对抗提示下的鲁棒性评测；`prompt_lab/benchmarks.md`、第 1 站 |
+| S28 | Sclar et al., *Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to start Worrying about Prompt Formatting* | arXiv:2310.11324v1 | 2026-12-20 | 稳定 | 提示格式敏感性；冻结模板与格式单因子对照；`prompt_lab/`、第 1 站 |
+| S29 | Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* | arXiv:2306.05685v4 | 2026-12-20 | 稳定 | LLM 裁判、位置/长度/自我偏好偏差；`prompt_lab/rubric.md` |
+| S30 | Liu et al., *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment* | arXiv:2303.16634v3 | 2026-12-20 | 稳定 | CoT + 表单式 rubric 的评测评测方法；`prompt_lab/rubric.md` |
+| S31 | Liang et al., *Holistic Evaluation of Language Models* | arXiv:2211.09110v2 | 2026-12-20 | 稳定 | 多场景多指标评测框架；`prompt_lab/benchmarks.md` |
+| S32 | Zhou et al., *Large Language Models Are Human-Level Prompt Engineers*（APE） | arXiv:2211.01910v2 | 2026-12-20 | 稳定 | 自动生成与选择提示词；`prompt_lab/benchmarks.md` |
+| S33 | Yang et al., *Large Language Models as Optimizers*（OPRO） | arXiv:2309.03409v3 | 2026-12-20 | 稳定 | LLM 作为优化器迭代候选；`prompt_lab/benchmarks.md` |
+| S34 | Pryzant et al., *Automatic Prompt Optimization with "Gradient Descent" and Beam Search*（ProTeGi） | arXiv:2305.03495v2 | 2026-12-20 | 稳定 | 自然语言反馈 + 束搜索改提示；`prompt_lab/benchmarks.md` |
+| S35 | Khattab et al., *DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines* | arXiv:2310.03714v1 | 2026-12-20 | 稳定 | 用指标编译管线；提示词与程序契约分工；`prompt_lab/benchmarks.md` |
+| S36 | Wang et al., *PromptAgent: Strategic Planning with Language Models Enables Expert-level Prompt Optimization* | arXiv:2310.16427v2 | 2026-12-20 | 稳定 | 策略规划与树搜索做提示优化；`prompt_lab/benchmarks.md` |
 
 ## 二、工程文档、官方规范与框架固定版本
 
@@ -39,6 +49,7 @@
 | S23 | smolagents 官方文档 | https://huggingface.co/docs/smolagents/index | 2026-12-20 | 易变（living doc） | CodeAgent / ToolCallingAgent 与工具；第 8 站 |
 | S24 | smolagents `v1.26.1` 源码 | commit `8c31c0f02d0872039df52edfb39f54badbc5a2d7`；`src/smolagents/agents.py:540-611,772-820,1276-1359` | 2026-12-20 | 易变（固定 commit） | 多步循环、工具执行与错误分支；第 8 站 |
 | S25 | LangGraph `1.2.25` 源码 | PyPI wheel `langgraph==1.2.25`；安装后 `langgraph/pregel/_loop.py:670`（`PregelLoop.tick`）、`langgraph/pregel/main.py:3083,3554`（主循环调用 `loop.tick`） | 2026-12-20 | 易变（固定版本） | Pregel `tick` 与图执行循环；第 8 站 |
+| S37 | promptfoo 官方文档 | https://www.promptfoo.dev/docs/（living doc） | 2026-12-20 | 易变（在线文档） | 提示词/模型矩阵测试、断言与 CI 的工程参考；`prompt_lab/benchmarks.md` |
 
 ## 三、参考项目 真实仓库锚点（只读）
 
@@ -82,7 +93,8 @@
 |---|---|---|
 | 一次 LLM 调用的结构与成本 | S16、S18 | `stations/00_baseline/repro/llm_call_anatomy.py` |
 | 注意力、上下文窗口与幻觉边界 | S26、S09、S17 | 第 0 站复现输出 + `quiz.md` |
-| Prompt 契约与确定性边界 | S16、S19 | `stations/01_prompt/repro/prompt_ab.py`；`JC:ai/prompts.py:330-389` |
+| Prompt 契约与确定性边界 | S16、S19、S28 | `stations/01_prompt/repro/prompt_ab.py`；`prompt_lab/evaluate_prompts.py`；`JC:ai/prompts.py:330-389` |
+| 提示词评测与优化方法 | S27–S37 | `prompt_lab/benchmarks.md`、`prompt_lab/eval_cases.json`、`prompt_lab/run_ab.py` |
 | 结构化输出校验 | S19 | 第 1 站复现的格式/语义负例；`JC:ai/orchestrator.py:147-163` |
 | 上下文预算与装配 | S17、S05 | `JC:ai/context.py:16-78`、第 2 站复现 |
 | BM25、向量与混合检索 | S09、S10 | `stations/02_context_rag/repro/mini_rag.py`；`JC:rag/bm25.py:15-68` |
