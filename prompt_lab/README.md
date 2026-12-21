@@ -12,6 +12,7 @@
 | `library.md` | 人读版：按 8 类分组，列出每条的问题、改动与可直接复制的优化版 |
 | `build_library.py` | 从 `entries_reference.py`、`entries_external.py`、`entries_notes.py`、`entries_notes_extra.py` 重新生成 `prompts.json` 与 `library.md` |
 | `notes_ideas.md` | 随手记里不入 prompt 库的高质思路：85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索 |
+| `synthesis.md` | 19 条随手记条目的归纳：六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断 |
 | `evaluate_prompts.py` | 10 维 × 0–2 分静态契约评测，写 `evidence/prompt_library_eval.json` |
 | `benchmarks.md` | 一手来源调研：PromptRobust、FormatSpread、MT-Bench、G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent、promptfoo |
 | `rubric.md` | 静态契约 rubric 与黑盒 A/B 验收规则 |
@@ -25,6 +26,7 @@
 - 分类：8 类（系统人格 8、风格约束 2、学术写作 4、研究调研 9、仓库审计 4、视觉设计 3、技术方案 4、元提示词 6）。
 - 静态契约分（满分 20）：原版均值 6.80，优化版均值 18.68，均值差 +11.88；40 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 38 条均 ≥16。
 - 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 通过（12 用例 × 40 条目引用合法）。
+- 注：`synthesis.md` 属归纳文档，19 条随手记条目的结构、原则与反模式已整理在内。
 - **未运行**：真实模型黑盒 A/B。本地小模型 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令且只输出思考文本；没有可用外部 API Key。已有 `eval_cases.json` 与 `run_ab.py`，不把静态分写成实测质量提升。
 
 ## 怎么用

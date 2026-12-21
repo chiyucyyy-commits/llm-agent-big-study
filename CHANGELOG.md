@@ -1,13 +1,21 @@
 # 更新记录
 
+## README 与首页精修
+
+- README 整页重排：SVG 封面与五层骨架、十站路线、五件套三张章节图，配真实首页与阅读器截图；先看效果，再看骨架、路线、用法、目录与命令。
+- 新增 `assets/readme/`：`hero.svg`、`layers.svg`、`stations.svg`、`workflow.svg`、`site-home.png`、`site-reader.png`。
+- 首页精修：英文大写 kicker 改中文（01 / 路线 … 07 / 评测），正文小字提到 13px，正文行宽收到 44em，窄屏下标题不再拆开 `LLM Agent`，阅读器补上图片样式。
+
 ## 公开版
 
 - 提示词库扩到 40 条：第二轮全量复筛随手记文本 409 条（100 字以上 144 条），新增 NOTE-09 至 NOTE-19（网页复刻、SaaS 工作台、100 倍性能方案、多模块工作台规格、评分权重审查、论文润色与去 AI 味、中文逐句改稿风格块、论文复现最小信息表、组会 PPT、招聘检索核验、毕设选题），静态契约原版均值 6.80 → 优化版 18.68；非提示词思路另收 `prompt_lab/notes_ideas.md`。
+- 新增 `prompt_lab/synthesis.md`：把 19 条随手记条目归纳成六类触发场景、五段式母版、原话到原则对照、七个反模式、长度账与归档判断。
 - 清理本地路径、写作时间戳、项目专名与个人语料标识；参考项目引用统一为 `REF:path:line`，只读快照见 `evidence/anchor_snapshot.json`。
 - 加入作者署名与站点页脚标识。
 - 提示词库来源改记为：参考项目、独立调研、对话记录、平台原创、随手记；原版、问题、优化版与改动理由逐条保留。
 - 移除内部盲评草稿与本地提取物；相关边界与结论保留在讲义、`known_uncertainties.md` 与 `coverage-gap.md`。
 - 首页采用暖纸底、松绿强调、衬线大标题与细线卡片；文档阅读器内嵌全部文档，支持分组目录、全文搜索、深链与响应式；支持键盘操作与 `prefers-reduced-motion`。
+- 新增 `research/agent_surface_and_rea/` 调研包（指令面治理调研报告、REA skill 逆向拆解、85 个界面交互术语对照、证据台账）与 `tools/audit_agent_surface.py`：清点 Markdown 与 Agent 规则预算、对账文档里的数字承诺、检查路径引用与未登记文档，并接入 `validate_platform.py` 默认校验。
 
 ## 平台内容
 

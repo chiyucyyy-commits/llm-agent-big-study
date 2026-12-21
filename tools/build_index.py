@@ -110,6 +110,7 @@ DOC_GROUPS += [
         ("prompt_lab/README.md", "说明"),
         ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
         ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
+        ("prompt_lab/synthesis.md", "随手记提示词归纳"),
         ("prompt_lab/benchmarks.md", "评测基准调研"),
         ("prompt_lab/rubric.md", "评测 rubric"),
     ]},
@@ -187,7 +188,7 @@ p{margin:0}
 .progress-mini{flex-shrink:0;font-size:12.5px;color:var(--muted);white-space:nowrap;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-variant-numeric:tabular-nums}
 section{padding:92px 0;border-top:1px solid var(--line)}
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.72fr);gap:clamp(32px,5vw,72px);align-items:end;padding:84px 0 78px;border-top:0}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;font-size:12px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;font-size:12px;letter-spacing:.14em;color:var(--accent)}
 .hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.14;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--accent);white-space:nowrap}
@@ -570,6 +571,7 @@ html{scroll-behavior:auto}
           <a href="prompt_lab/prompts.json">机器可读 JSON</a>
           <a href="prompt_lab/corpus_cleaning.md">语料清洗记录</a>
           <a href="prompt_lab/notes_ideas.md">随手记思路汇总</a>
+          <a href="prompt_lab/synthesis.md">提示词归纳</a>
         </div>
       </article>
       <div class="stack">

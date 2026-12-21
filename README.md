@@ -1,55 +1,40 @@
+![LLM Agent Big Study 封面：从会用大模型，到真正会做 LLM Agent。五层骨架 Prompt → Context → Harness → Loop → Graph 对应第 1 至第 9 站；每站五件套：讲义、可运行复现、真实锚点、失败样本、诊断题。](assets/readme/hero.svg)
+
 # LLM Agent Big Study
 
-**让AI更会用AI。**
+**让AI更会用AI。** 从会用大模型，到真正理解并会做 LLM Agent。
+
+本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：40 条提示词的结构化库、随手记思路汇总、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
 
 作者：池鱼cy
 
-从会用大模型，到真正理解并会做 LLM Agent。这是一份静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：40 条提示词的结构化库、随手记思路汇总、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
-
 > 锚点引用来自一个真实的招聘匹配 Agent 工程（下称「参考项目」，原仓库不随本作品分发）。`REF:path:line` 表示参考项目的文件与行号；行号以只读快照 `evidence/anchor_snapshot.json` 记录的哈希与范围为准。
 
-## 先打开哪里
+## 它长什么样
 
-- `index.html`：一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口。双击打开即可；学习进度存在浏览器 `localStorage`，不上传。内置 Markdown 文档阅读器：站内 `.md` 链接点击即在页内打开，全部文档随页面内嵌（无外链依赖、`file://` 可用），左侧分组目录与全文搜索，右侧小节导航，顶部返回与「原文件 ↗」；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。页面为暖纸色编辑排版（系统字体栈，打开时零外链请求），支持窄屏、键盘操作、跳过导航链接与 `prefers-reduced-motion`。
-- `capabilities.md`：学完能做什么（5 条可观察行为）与前测/后测设计。
-- `roadmap.md`：10 个站点定位 ＋ 外部基线 9 站与参考项目五层地图两次对账。
-- `sources.md`：一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，参考项目给 `REF:` 行号）。
-- `prompt_lab/`：提示词库（`library.md` / `prompts.json`）、清洗记录（`corpus_cleaning.md`）、基准调研（`benchmarks.md`）、评测 rubric（`rubric.md`）、12 条黑盒用例（`eval_cases.json`）与 `run_ab.py`。
-- `external_landscape.md`：大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目与现成教学网站/课程的对照表。
-- `misconceptions.md`：19 条误区，每条挂对应诊断题。
-- `known_uncertainties.md`：参考项目调研文档中继承下来的「边界与未核实」。
-- `coverage-gap.md`：对照外部 9 站基线、Hugging Face Agents Course、Anthropic / OpenAI 指南和 LangGraph 文档的差距检查。
-- `evidence/`：每次实跑的输出快照、环境、锚点快照、框架运行记录与提示词库评测报告；`CHANGELOG.md`：公开版整理说明。
+![暖纸色首页：十站路线卡片、五层骨架、概念依赖图、外部调研与评测入口](assets/readme/site-home.png)
 
-## 怎么走：一条完整使用顺序
+![内置文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
 
-1. **先做前测**：`eval/pre_test.md`（20 道单选每题 2 分 + 2 道开放情景题每题 30 分，共 100 分）。前测不计入结业，只输出按站诊断：哪几站正确率低，就从哪几站补；完全没概念就从第 0 站按顺序走。
-2. **每站按五件套学**：
-   - 读 `stations/<站>/讲义.md`（先看顶部“学完能做什么”与“前置”）。
-   - 跑 `stations/<站>/repro/`，先看 `expected.txt` 预测结果，再执行、对照；预测题就是该站 quiz 第 4 题。
-   - 读 `anchor.md`，对照参考项目的真实实现与取舍（`REF:` 指向参考项目文件与行号）。
-   - 读 `failure.md`，记住该站对应的失败模式与判断规则。
-   - 做 `quiz.md` 4 道诊断题，至少答对 3 题且预测题要能解释与实跑的对照。答错回读对应讲义段落并核对 `misconceptions.md`。
-3. **第 9 站结业实战**：在参考项目副本上二选一（加工具 + 20 题评测；或 50 条黄金集评测器 + 报告），用 `eval/rubric_capstone.md` 评，80 分且 5 条硬门禁全过才算结业。
-4. **后测**：`eval/post_test.md`。80 分及格，同时三条一票否决：混淆 `pass@N`/`pass^N`；认为模型可自动升格 MEMORY→AGENTS 或生成者自任判定；把没有证据/未运行写成已验证。后测通过但结业未过，记“知识通过，工程未通过”。
+`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部 64 篇文档随页面内嵌（无外链依赖、`file://` 可用）。内置 Markdown 文档阅读器——站内 `.md` 链接点击即在页内打开，左侧分组目录与全文搜索，右侧小节导航，顶部返回与「原文件 ↗」；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。页面为暖纸色编辑排版（系统字体栈，打开时零外链请求），支持窄屏、键盘操作、跳过导航链接与 `prefers-reduced-motion`。
 
-## 目录
+## 五层骨架：嵌套，不是并列
 
-| 路径 | 内容 |
-|---|---|
-| `index.html` | 纯静态索引页，内置 md 文档阅读器（全部文档内嵌），无外链 JS、无后端 |
-| `README.md` | 本说明 |
-| `capabilities.md` / `roadmap.md` / `sources.md` / `misconceptions.md` / `known_uncertainties.md` / `coverage-gap.md` | 能力终点、路线对账、来源与诚实边界 |
-| `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用智能体技能图谱 schema |
-| `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
-| `eval/` | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本 |
-| `prompt_lab/` | 40 条提示词库、随手记思路汇总、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
-| `external_landscape.md` | 大厂公开内容、GitHub 高热项目、现成教学网站的外部生态调研 |
-| `evidence/` | 复现实跑快照、环境、锚点快照、框架运行记录、提示词库评测报告 |
-| `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、首页生成等脚本 |
-| `CHANGELOG.md` | 公开版整理说明 |
+![五层骨架：Prompt、Context、Harness、Loop、Graph 是嵌套关系，不是并列模块；每层回答一个问题，并对应到各站](assets/readme/layers.svg)
 
-## 站点与深度
+| 层 | 回答的问题 | 站 |
+|---|---|---|
+| Prompt | 这一次怎么说 | 第 1 站 |
+| Context | 模型知道什么 | 第 2、5 站 |
+| Harness | 在什么环境里干、干完怎么验 | 第 3、4、7 站 |
+| Loop | 系统自己发现改进点、自己跑一轮、自己验 | 第 4、9 站 |
+| Graph | 用什么治理结构防止 Loop 跑偏 | 第 6、7、9 站 |
+
+外层不替代内层：没有好的 Context，Harness 只是空壳；没有好的 Harness，Loop 只会放大错误；没有 Graph，Loop 会只讨好评测集。第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。
+
+## 十站路线
+
+![十站路线：00 基线、01 Prompt、02 Context、03 工具、04 Loop、05 记忆、06 多智能体、07 评测、08 框架、09 结业](assets/readme/stations.svg)
 
 | 站 | 目录 | 深度 | 一句话 |
 |---|---|---|---|
@@ -65,6 +50,45 @@
 | 9 | `stations/09_capstone` | 核心 | 参考项目副本上的可评小项目 |
 
 深度定义：**核心** = 学完能独立做并能评别人做的；**认知** = 能读懂、能判断何时用，不要求动手精通；**边界外** = 不做并写清理由。
+
+## 一站怎么学：五件套
+
+![一站五件套：讲义、复现、锚点、失败样本、诊断题；证据标签分【文】【推】【验】【缺】](assets/readme/workflow.svg)
+
+1. **读讲义**：读 [`stations/<站>/讲义.md`](stations/01_prompt/讲义.md)，先看顶部“学完能做什么”与“前置”。
+2. **跑复现**：跑 `stations/<站>/repro/`，先看 `expected.txt` 预测结果，再执行、对照；预测题就是该站 quiz 第 4 题。
+3. **读锚点**：读 `stations/<站>/anchor.md`，对照参考项目的真实实现与取舍（`REF:` 指向参考项目文件与行号）。
+4. **读失败样本**：读 `stations/<站>/failure.md`，记住该站对应的失败模式与判断规则。
+5. **做诊断题**：做 `stations/<站>/quiz.md` 4 道诊断题，至少答对 3 题且预测题要能解释与实跑的对照。答错回读对应讲义段落并核对 [`misconceptions.md`](misconceptions.md)。
+
+## 怎么用：从零到结业
+
+1. **先做前测**：[`eval/pre_test.md`](eval/pre_test.md)（20 道单选每题 2 分 + 2 道开放情景题每题 30 分，共 100 分）。前测不计入结业，只输出按站诊断：哪几站正确率低，就从哪几站补；完全没概念就从第 0 站按顺序走。
+2. **逐站按五件套学**：讲义 → 复现 → 锚点 → 失败样本 → 诊断题（见上一节）。
+3. **第 9 站结业实战**：在参考项目副本上二选一（加工具 + 20 题评测；或 50 条黄金集评测器 + 报告），用 [`eval/rubric_capstone.md`](eval/rubric_capstone.md) 评，80 分且 5 条硬门禁全过才算结业。
+4. **后测**：[`eval/post_test.md`](eval/post_test.md)。80 分及格，同时三条一票否决：混淆 `pass@N`/`pass^N`；认为模型可自动升格 MEMORY→AGENTS 或生成者自任判定；把没有证据/未运行写成已验证。后测通过但结业未过，记“知识通过，工程未通过”。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `index.html` | 纯静态索引页，内置 Markdown 文档阅读器（64 篇文档内嵌），无外链 JS、无后端 |
+| [`capabilities.md`](capabilities.md) | 学完能做什么（5 条可观察行为）与前测/后测设计 |
+| [`roadmap.md`](roadmap.md) | 10 个站点定位 ＋ 外部基线 9 站与参考项目五层地图两次对账 |
+| [`sources.md`](sources.md) | 一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，参考项目给 `REF:` 行号） |
+| `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
+| [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本 |
+| [`prompt_lab/`](prompt_lab/README.md) | 40 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
+| [`external_landscape.md`](external_landscape.md) | 大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目与现成教学网站/课程的对照表 |
+| [`misconceptions.md`](misconceptions.md) | 19 条误区，每条挂对应诊断题 |
+| [`known_uncertainties.md`](known_uncertainties.md) | 参考项目调研文档中继承下来的「边界与未核实」 |
+| [`coverage-gap.md`](coverage-gap.md) | 对照外部 9 站基线、Hugging Face Agents Course、Anthropic / OpenAI 指南和 LangGraph 文档的差距检查 |
+| [`research/agent_surface_and_rea/`](research/agent_surface_and_rea/README.md) | 指令面治理调研：报告、证据、REA skill 逆向拆解与 85 个界面交互术语 |
+| `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用智能体技能图谱 schema |
+| `evidence/` | 每次实跑的输出快照、环境、锚点快照、框架运行记录、提示词库评测报告与指令面审计报告 |
+| `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、指令面审计、首页生成等脚本 |
+| `assets/readme/` | 本页用到的 SVG 图与站点截图 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 公开版整理说明 |
 
 ## 跑复现
 
@@ -114,6 +138,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 - 40 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19；8 类；35 条改写、3 条保留、2 条新增。
 - 静态契约分（10 维 × 0–2，满分 20）：原版均值 6.80，优化版均值 18.68，均值差 +11.88；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
 - 非提示词形态的高质思路（85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索）收在 `prompt_lab/notes_ideas.md`。
+- 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`。
 - 黑盒 A/B 尚未运行：本地小模型 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令，且没有外部 API Key。`eval_cases.json` 12 条用例与 `run_ab.py` 已备好；不把静态分写成实测效果提升。
 - 来源构成与筛选口径见 `prompt_lab/corpus_cleaning.md`：原始文本、转写版本与去重合并都逐条登记，不补写未取得的材料。
 
@@ -125,7 +150,11 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 python -X utf8 tools/validate_platform.py
 ```
 
-校验脚本默认不依赖参考项目；如需核对快照哈希是否漂移，可设置环境变量 `REFERENCE_REPO` 指向参考项目根目录。
+校验脚本默认不依赖参考项目；如需核对快照哈希是否漂移，可设置环境变量 `REFERENCE_REPO` 指向参考项目根目录。校验同时会调用指令面审计（Markdown 清点、Agent 规则预算、数字承诺对账、路径引用与未登记文档检查），也可单独运行：
+
+```powershell
+python -X utf8 tools/audit_agent_surface.py --check
+```
 
 重建 `index.html`（新增、改名或删除 md 后必须重跑；`tools/build_index.py` 会重新内嵌全部文档，并在有 md 未登记到 `STATION_DOCS` / `DOC_GROUPS` 时报错）：
 
