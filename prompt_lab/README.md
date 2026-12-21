@@ -11,7 +11,7 @@
 | `prompts.json` | 机器可读提示词库：40 条，含来源、分类、原版、问题、优化版、变更、变量、风险 |
 | `library.md` | 人读版：按 8 类分组，列出每条的问题、改动与可直接复制的优化版 |
 | `build_library.py` | 从 `entries_reference.py`、`entries_external.py`、`entries_notes.py`、`entries_notes_extra.py` 重新生成 `prompts.json` 与 `library.md` |
-| `notes_ideas.md` | 随手记里不入 prompt 库的高质思路：85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索 |
+| `notes_ideas.md` | 随手记里不入 prompt 库的高质思路：85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、许愿式编程（Wish Coding）与最小模板、求职提示词索引与文章线索 |
 | `synthesis.md` | 19 条随手记条目的归纳：六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断 |
 | `evaluate_prompts.py` | 10 维 × 0–2 分静态契约评测，写 `evidence/prompt_library_eval.json` |
 | `benchmarks.md` | 一手来源调研：PromptRobust、FormatSpread、MT-Bench、G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent、promptfoo |
