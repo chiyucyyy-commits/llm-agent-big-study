@@ -4,6 +4,16 @@
 
 ## 2026-12-21
 
+### 首页视觉改版：暖纸编辑排版 + 可访问性修复
+
+- 方向：参照 `<local-work>\Skill Library\B_设计与前端` 的存量项目改版流程（审计 → 基线 → 源头改 → 回归），把首页从多色卡片堆叠收敛为「暖纸底 + 单一松绿强调 + 衬线大标题 + 发丝边卡片」的安静编辑排版；只动 `tools/build_index.py` 模板并重建 `index.html`，Skill 库与其它文档未改。
+- 视觉与布局：纸底 `#f4f1ea`、卡片面 `#fbfaf6`、强调 `#1f4f46`（认知类用暖铜 `#8a4b28` 作次语义）；标题 `Noto Serif SC`、正文 16px、等宽小标签；删除外链字体 `<link>`（改用本机字体栈，首页零外部请求），补 `meta description`、`theme-color`、内联 SVG favicon；三列等宽卡片拆为 bento（提示词 29 条 feature 面板 + 两张说明卡）、编辑部索引行（外部生态调研）、开放三栏步骤（怎么测自己），五层骨架保留漏斗比例；命令条加深色复制按钮；页脚改为链接化；「18 条误区清单」修正为「19 条误区清单」。
+- 对比度（WCAG AA）：弱化文字 `#918a7e` → `#6f685c`（3.03 → 4.89），次要文字 `#5d574d`（6.34），强调色 `#1f4f46`（8.22），暖铜 `#8a4b28`（5.97）。
+- 响应式与可访问性：修复 390px 横向溢出（旧 `scrollWidth` 766 → 390，图容器 `minmax(0,1fr)` / `min-width:0`）；顶栏导航在 ≤980px 换行为可横滑一行（此前 ≤680px 直接 `display:none` 无入口）；新增 skip link、`:focus-visible` 焦点环、`prefers-reduced-motion` 门控、`scroll-padding-top` 与 `--header-h` 实测同步；阅读器打开时背景 `inert` 且关闭后焦点回到触发链接；移动端抽屉支持遮罩点击、`aria-expanded`、细滚动条与 `overscroll-behavior: contain`，搜索框移动端 16px；搜索命中数进 `role="status"` live region；目录、分页、TOC、顶栏滚动高亮补 `aria-current`；表格、代码块、命令条横向滚动区可键盘聚焦；触控目标 ≥40px（抽屉条目约 44px）。
+- 动效：仅 `transform` / `opacity`，`cubic-bezier(.2,0,0,1)`；区块入场按兄弟序号 55ms 错峰（封顶 220ms），`reduced-motion` 与打印下直接可见。
+- 验收（Playwright chromium，`file://`）：13 个视口（320 / 390 / 680 / 859 / 860 / 979 / 980 / 1099 / 1100 / 1440 / 1920 等）无横向溢出、无外链请求、0 控制台与页面错误；进度勾选与刷新保留、图例筛选、节点点选、搜索回车开首条、TOC 滚动高亮、命令条复制「已复制」、`Esc` 关闭与焦点恢复、`#/doc/README.md` 深链、移动端抽屉与遮罩、`prefers-reduced-motion` 共 38 项断言全部通过。`validate_platform.py`：`ok=true`、`errors=[]`、`warnings=[]`、`embedded_docs=61`。改版前后截图存 `evidence/frontend_redesign_2026-12-21/`（`before_home_390.png` 宽 766 可复现旧溢出）。未派独立评审，按技能清单自检。
+- 回退点：分支 `frontend-redesign`，基线 tag `frontend-baseline-20261221`（commit `ae883c9`）。参考项目 原仓库未修改。
+
 ### 首页内置 Markdown 文档阅读器
 
 - `tools/build_index.py`：构建时内嵌 61 篇 md 与 14 组目录（开始 9、评测 5、第 00–09 站各 4、提示词库 5、门禁 2），新增 `collect_docs()`（有 md 未登记即构建失败）与 `js_json()`（转义 `<`、`>`、`&`）；`index.html` 重建后内嵌 61 篇文档（`validate_platform.py` 的 `embedded_docs`）。
