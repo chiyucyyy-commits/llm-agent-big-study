@@ -2,6 +2,8 @@ import hashlib
 import json
 import os
 import re
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -208,6 +210,18 @@ def main():
     info["public_lint_hits"] = lint_hits
     if lint_hits:
         errors.extend(f"public release lint: {hit}" for hit in lint_hits)
+
+    audit = subprocess.run(
+        [sys.executable, "-X", "utf8", str(ROOT / "tools" / "audit_agent_surface.py"), "--check"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    info["agent_surface_audit_exit"] = audit.returncode
+    if audit.returncode != 0:
+        tail = (audit.stdout or audit.stderr or "").strip().splitlines()[-12:]
+        errors.append("agent surface audit failed: " + " | ".join(tail))
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))

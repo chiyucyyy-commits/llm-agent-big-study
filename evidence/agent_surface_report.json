@@ -2,24 +2,24 @@
   "schema": "agent_surface_report/v1",
   "run_on": "2026-12-21",
   "summary": {
-    "markdown_files": 64,
-    "markdown_bytes": 541130,
+    "markdown_files": 65,
+    "markdown_bytes": 561701,
     "by_category": {
+      "提示词库": {
+        "files": 7,
+        "bytes": 172720
+      },
       "十站讲义与题库": {
         "files": 40,
         "bytes": 157898
       },
-      "提示词库": {
-        "files": 6,
-        "bytes": 157614
-      },
       "根导航文档": {
         "files": 8,
-        "bytes": 144164
+        "bytes": 148210
       },
       "调研": {
         "files": 4,
-        "bytes": 51675
+        "bytes": 51996
       },
       "评测": {
         "files": 5,
@@ -27,13 +27,13 @@
       },
       "更新记录": {
         "files": 1,
-        "bytes": 1945
+        "bytes": 3043
       }
     },
     "agent_rules": {},
     "unbudgeted_agent_dirs": {},
-    "registered_docs": 64,
-    "path_refs_checked": 28,
+    "registered_docs": 65,
+    "path_refs_checked": 29,
     "evidence_items": 24,
     "claim_checks": [
       {
@@ -186,7 +186,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 12116,
+        "bytes": 14458,
         "limit": 16384,
         "ok": true
       },
@@ -198,7 +198,7 @@
       },
       {
         "label": "external_landscape.md",
-        "bytes": 27957,
+        "bytes": 29661,
         "limit": 40960,
         "ok": true
       },
@@ -210,31 +210,31 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 541130,
+        "bytes": 561701,
         "limit": 1200000,
         "ok": true
       },
       {
         "label": "research research/agent_surface_and_rea/85个界面交互术语.md",
-        "bytes": 14455,
+        "bytes": 14587,
         "limit": 65536,
         "ok": true
       },
       {
         "label": "research research/agent_surface_and_rea/REA_skill_逆向拆解.md",
-        "bytes": 13915,
+        "bytes": 14024,
         "limit": 65536,
         "ok": true
       },
       {
         "label": "research research/agent_surface_and_rea/README.md",
-        "bytes": 930,
+        "bytes": 929,
         "limit": 65536,
         "ok": true
       },
       {
         "label": "research research/agent_surface_and_rea/调研报告_指令面治理.md",
-        "bytes": 22375,
+        "bytes": 22456,
         "limit": 65536,
         "ok": true
       }
@@ -248,7 +248,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1945,
+      "bytes": 3043,
       "category": "更新记录"
     },
     {
@@ -283,7 +283,7 @@
     },
     {
       "path": "external_landscape.md",
-      "bytes": 27957,
+      "bytes": 29661,
       "category": "根导航文档"
     },
     {
@@ -303,7 +303,7 @@
     },
     {
       "path": "prompt_lab/corpus_cleaning.md",
-      "bytes": 9268,
+      "bytes": 9361,
       "category": "提示词库"
     },
     {
@@ -318,7 +318,7 @@
     },
     {
       "path": "prompt_lab/README.md",
-      "bytes": 4375,
+      "bytes": 4640,
       "category": "提示词库"
     },
     {
@@ -327,28 +327,33 @@
       "category": "提示词库"
     },
     {
+      "path": "prompt_lab/synthesis.md",
+      "bytes": 14748,
+      "category": "提示词库"
+    },
+    {
       "path": "README.md",
-      "bytes": 12116,
+      "bytes": 14458,
       "category": "根导航文档"
     },
     {
       "path": "research/agent_surface_and_rea/85个界面交互术语.md",
-      "bytes": 14455,
+      "bytes": 14587,
       "category": "调研"
     },
     {
       "path": "research/agent_surface_and_rea/REA_skill_逆向拆解.md",
-      "bytes": 13915,
+      "bytes": 14024,
       "category": "调研"
     },
     {
       "path": "research/agent_surface_and_rea/README.md",
-      "bytes": 930,
+      "bytes": 929,
       "category": "调研"
     },
     {
       "path": "research/agent_surface_and_rea/调研报告_指令面治理.md",
-      "bytes": 22375,
+      "bytes": 22456,
       "category": "调研"
     },
     {

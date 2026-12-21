@@ -199,6 +199,14 @@
 - 课程费用与证书规则会变，本文件只写“以页面为准”，不写死价格。
 - 提示词库随手记来源的筛选口径与隐私边界见 `prompt_lab/corpus_cleaning.md`，不在本文件重复。
 
+## 六、增补：Agent 指令面治理与 REA skill
+
+- **演讲与做法**：Lauren Tan（SpaceXSI / Grok Bot）在 AI Engineer Code Summit 讲《All Code Is Slop (Except Mine)》，团队自报单月约 11,000 PR、撤回率约 0.5%，核心做法是把每次纠偏写进设计、lint 或测试（S65、S66、S71）。
+- **一手对照**：arXiv 2602.11988v3 在两类任务上发现上下文文件普遍不提分、推理成本平均 +20%，指令被遵循但仓库概览无帮助（S64）。
+- **提示词与反证**：12-03 的四步审计提示词要求先盘点、再机械化、再预注册精简规则、最后盲法消融；五小时后补发的 `/no-prose` 技能加了四条护栏（先让新检查在真实违规上失败、保留运营安全规则、无幸存文本即停、判断性内容放按需技能），并记录了误删配置与设计记录的案例（S67、S68、S73）。
+- **REA skill**：`morluto/rea`（`rea-agents@6.4.0`，MIT）把结论写成 Evidence 合同：`confidence` 三态（observed / derived / inferred）、`authority` 五档、`locations` 五种与 `evidence_links`；用 `architecture-guards`、`scan-todos`、`readmeConsistency` 等检查把文档事实变成可执行约束；Skill 本体做路由，详表按需读（S70）。
+- **落点**：新增 `research/agent_surface_and_rea/` 调研包与 `tools/audit_agent_surface.py`，并把数字承诺对账、未登记文档检查、路径引用检查接入 `validate_platform.py`；不新建常驻 AGENTS.md。详见 `research/agent_surface_and_rea/调研报告_指令面治理.md`、`research/agent_surface_and_rea/REA_skill_逆向拆解.md`、`research/agent_surface_and_rea/85个界面交互术语.md`。
+
 ---
 
 作者：池鱼cy · 让AI更会用AI

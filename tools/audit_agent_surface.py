@@ -234,11 +234,19 @@ def check_unregistered_md(errors):
         return 0
     import contextlib
     import io
+    from pathlib import Path
 
-    index_html = ROOT / "index.html"
-    before = index_html.read_bytes() if index_html.exists() else None
+    index_html = (ROOT / "index.html").resolve()
+    orig_write_text = Path.write_text
+
+    def _skip_index_write(self, data, *args, **kwargs):
+        if self.resolve() == index_html:
+            return len(data)
+        return orig_write_text(self, data, *args, **kwargs)
+
     spec = importlib.util.spec_from_file_location("_build_index_for_audit", bi)
     mod = importlib.util.module_from_spec(spec)
+    Path.write_text = _skip_index_write
     try:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             spec.loader.exec_module(mod)
@@ -246,8 +254,7 @@ def check_unregistered_md(errors):
         errors.append(f"build_index.py 导入即退出: {exc}")
         return 0
     finally:
-        if before is not None and index_html.exists() and index_html.read_bytes() != before:
-            index_html.write_bytes(before)
+        Path.write_text = orig_write_text
     listed = {r for g in mod.DOC_GROUPS for r, _ in g["items"]}
     on_disk = {rel(p) for p in markdown_files()}
     extra = sorted(on_disk - listed)

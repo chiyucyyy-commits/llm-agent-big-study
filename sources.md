@@ -86,8 +86,12 @@
 | S71 | 腾讯新闻, *全网疯传！Grok 一姐教你如何月提交 3000 个 PR* | https://news.qq.com/rain/a/20261121A0CEZ400 | 易变（中文报道） | 演讲内容的中文整理与信任倒金字塔同口径；`research/agent_surface_and_rea/` |
 | S72 | Bilibili, *【中英双语】poteto：别再加规则了，把 Agent 的错误堵进代码里* | https://www.bilibili.com/video/BV1qtWC6jE2e/ | 易变（转载视频） | 演讲录像与章节时间戳；`research/agent_surface_and_rea/` |
 | S73 | cursor/plugins PR #1422（pstack `/no-prose`） | https://github.com/cursor/plugins/pull/1422 | 易变（Pull Request） | `/no-prose` 技能的提交记录；`research/agent_surface_and_rea/` |
+| S74 | 36氪, *许愿式编程发布，谁说梁文锋不宠“小白”？* | https://36kr.com/p/4030781004502915 | 易变（科技媒体，2026-10-18） | 许愿式编程定义、与 Agent 的差别；`prompt_lab/notes_ideas.md`、`prompt_lab/synthesis.md` |
+| S75 | 腾讯新闻, *从 Vibe Coding 到 Wish Coding，AI 编程迎来 C 端拐点* | http://news.qq.com/rain/a/20260420A05FZT00 | 易变（科技媒体，2026-04-20） | 蚂蚁灵光 Wish Coding（意图编程）；`prompt_lab/notes_ideas.md` |
+| S76 | 网易新闻, *DeepSeek 许愿式编程实测，普通人也能轻松造软件* | https://c.m.163.com/news/a/LAQCRF8L00019HUL.html | 易变（测评，2026-11-02） | 词源、盲盒式许愿与 94 项自动验收对照；`prompt_lab/notes_ideas.md` |
+| S77 | InfoQ 写作社区, *13 万 Star 的 Spec Kit……目标要可验收，不是许愿* | https://xie.infoq.cn/article/576781f5b30b30bc1920c6e60 | 易变（技术文章，2026-10-30） | Spec Coding / 目标模式与可验收愿望；`prompt_lab/synthesis.md` |
 
-> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，不替换任何站内一手来源。
+> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，S74–S77 只用于 `prompt_lab/notes_ideas.md` 与 `prompt_lab/synthesis.md` 的许愿式编程小节，不替换任何站内一手来源。
 
 ## 三、参考项目真实仓库锚点（只读）
 

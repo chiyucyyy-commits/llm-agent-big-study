@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="layers-title layers-desc">
+  <title id="layers-title">五层骨架：Prompt、Context、Harness、Loop、Graph 是嵌套关系，不是并列模块</title>
+  <desc id="layers-desc">Prompt 回答「这一次怎么说」，对应第 1 站；Context 回答「模型知道什么」，对应第 2、5 站；Harness 回答「在什么环境里干、干完怎么验」，对应第 3、4、7 站；Loop 回答「系统自己发现改进点、自己跑一轮、自己验」，对应第 4、9 站；Graph 回答「用什么治理结构防止 Loop 跑偏」，对应第 6、7、9 站。第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。</desc>
+
+  <rect x="1" y="1" width="1198" height="588" rx="23" fill="#f4f1ea" stroke="#e3ddd1" stroke-width="1.5"/>
+
+  <g id="layers-head">
+    <text x="64" y="70" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="34" font-weight="600" fill="#191713">五层骨架：嵌套，不是并列</text>
+    <text x="1136" y="69" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="18" fill="#5d574d">口径：roadmap.md · 五层地图</text>
+  </g>
+
+  <g id="layer-row-1">
+    <rect x="64" y="106" width="644" height="72" rx="14" fill="#1f4f46" fill-opacity="0.115" stroke="#1f4f46" stroke-opacity="0.15"/>
+    <text x="88" y="152" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Prompt</text>
+    <text x="320" y="151" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">这一次怎么说</text>
+    <text x="684" y="150" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 1 站 · 核心</text>
+  </g>
+  <g id="layer-row-2">
+    <rect x="64" y="188" width="730" height="72" rx="14" fill="#1f4f46" fill-opacity="0.096" stroke="#1f4f46" stroke-opacity="0.15"/>
+    <text x="88" y="234" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Context</text>
+    <text x="320" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">模型知道什么</text>
+    <text x="770" y="232" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 2、5 站 · 核心</text>
+  </g>
+  <g id="layer-row-3">
+    <rect x="64" y="270" width="842" height="72" rx="14" fill="#1f4f46" fill-opacity="0.078" stroke="#1f4f46" stroke-opacity="0.15"/>
+    <text x="88" y="316" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Harness</text>
+    <text x="320" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">在什么环境里干、干完怎么验</text>
+    <text x="882" y="314" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 3、4、7 站 · 核心</text>
+  </g>
+  <g id="layer-row-4">
+    <rect x="64" y="352" width="963" height="72" rx="14" fill="#1f4f46" fill-opacity="0.06" stroke="#1f4f46" stroke-opacity="0.15"/>
+    <text x="88" y="398" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Loop</text>
+    <text x="320" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">系统自己发现改进点、自己跑一轮、自己验</text>
+    <text x="1003" y="396" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 4、9 站 · 核心</text>
+  </g>
+  <g id="layer-row-5">
+    <rect x="64" y="434" width="1072" height="72" rx="14" fill="#1f4f46" fill-opacity="0.042" stroke="#1f4f46" stroke-opacity="0.15"/>
+    <text x="88" y="480" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Graph</text>
+    <text x="320" y="479" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">用什么治理结构防止 Loop 跑偏</text>
+    <text x="1112" y="478" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 6、7、9 站 · 核心</text>
+  </g>
+
+  <text x="64" y="548" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="20" fill="#5d574d">第 0 站是前提 · 第 7 站横切验证每一层 · 第 8 站回看框架 · 第 9 站集成。外层不替代内层。</text>
+</svg>
