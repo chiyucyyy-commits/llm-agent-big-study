@@ -1,56 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-labelledby="workflow-title workflow-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="workflow-title workflow-desc">
   <title id="workflow-title">一站怎么学：五件套与证据标签</title>
   <desc id="workflow-desc">每站按五件套学：讲义.md 先看学完能做什么与前置；repro/ 先看 expected.txt 预测，再执行对照；anchor.md 对照参考项目 真实实现与取舍；failure.md 记住失败模式与判断规则；quiz.md 4 题至少对 3 题，含 1 道先预测再运行。证据标签沿用参考项目：【文】原文、【推】推断、【验】本机实测、【缺】未核实或未运行。</desc>
 
-  <rect x="1" y="1" width="1198" height="350" rx="23" fill="#f4f1ea" stroke="#e3ddd1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="328" rx="4" fill="#fcfcfa" stroke="#e4e3dd" stroke-width="1.5"/>
 
-  <text x="64" y="62" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="32" font-weight="600" fill="#191713">一站怎么学：五件套</text>
-  <text x="1136" y="61" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="18" fill="#5d574d">先预测，再实跑，对照 expected.txt</text>
-
-  <line x1="64" y1="84" x2="1136" y2="84" stroke="#e3ddd1" stroke-width="1.5"/>
-
+  <text x="64" y="56" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="800" fill="#161616">一站怎么学：五件套</text>
+  <text x="1136" y="55" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6f6f68">先预测，再实跑，对照 expected.txt</text>
+  <line x1="64" y1="84" x2="1136" y2="84" stroke="#e4e3dd" stroke-width="1"/>
   <g id="step-01">
-    <text x="64" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">01</text>
-    <line x1="98" y1="118" x2="266" y2="118" stroke="#e3ddd1" stroke-width="1.5"/>
-    <text x="64" y="164" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="26" font-weight="600" fill="#191713">讲义</text>
-    <text x="64" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">讲义.md</text>
-    <text x="64" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">先看「学完能做什么」</text>
-    <text x="64" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">与前置</text>
+    <text x="64" y="116" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1f3d99">01</text>
+    <line x1="94" y1="111" x2="254" y2="111" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="64" y="152" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#161616">讲义</text>
+    <text x="64" y="178" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" fill="#1f3d99">讲义.md</text>
+    <text x="64" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">先看「学完能做什么」</text>
+    <text x="64" y="232" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">与前置</text>
   </g>
   <g id="step-02">
-    <text x="282" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">02</text>
-    <line x1="316" y1="118" x2="484" y2="118" stroke="#e3ddd1" stroke-width="1.5"/>
-    <text x="282" y="164" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="26" font-weight="600" fill="#191713">复现</text>
-    <text x="282" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">repro/</text>
-    <text x="282" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">先看 expected.txt</text>
-    <text x="282" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">预测，再执行对照</text>
+    <text x="278" y="116" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1f3d99">02</text>
+    <line x1="308" y1="111" x2="468" y2="111" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="278" y="152" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#161616">复现</text>
+    <text x="278" y="178" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" fill="#1f3d99">repro/</text>
+    <text x="278" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">先看 expected.txt</text>
+    <text x="278" y="232" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">预测，再执行对照</text>
   </g>
   <g id="step-03">
-    <text x="499" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">03</text>
-    <line x1="533" y1="118" x2="701" y2="118" stroke="#e3ddd1" stroke-width="1.5"/>
-    <text x="499" y="164" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="26" font-weight="600" fill="#191713">锚点</text>
-    <text x="499" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">anchor.md</text>
-    <text x="499" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">对照参考项目</text>
-    <text x="499" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">真实实现与取舍</text>
+    <text x="492" y="116" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1f3d99">03</text>
+    <line x1="522" y1="111" x2="682" y2="111" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="492" y="152" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#161616">锚点</text>
+    <text x="492" y="178" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" fill="#1f3d99">anchor.md</text>
+    <text x="492" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">对照参考项目</text>
+    <text x="492" y="232" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">真实实现与取舍</text>
   </g>
   <g id="step-04">
-    <text x="717" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">04</text>
-    <line x1="751" y1="118" x2="919" y2="118" stroke="#e3ddd1" stroke-width="1.5"/>
-    <text x="717" y="164" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="26" font-weight="600" fill="#191713">失败样本</text>
-    <text x="717" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">failure.md</text>
-    <text x="717" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">记住失败模式</text>
-    <text x="717" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">与判断规则</text>
+    <text x="706" y="116" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1f3d99">04</text>
+    <line x1="736" y1="111" x2="896" y2="111" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="706" y="152" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#161616">失败样本</text>
+    <text x="706" y="178" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" fill="#1f3d99">failure.md</text>
+    <text x="706" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">记住失败模式</text>
+    <text x="706" y="232" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">与判断规则</text>
   </g>
   <g id="step-05">
-    <text x="934" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">05</text>
-    <line x1="968" y1="118" x2="1136" y2="118" stroke="#e3ddd1" stroke-width="1.5"/>
-    <text x="934" y="164" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="26" font-weight="600" fill="#191713">诊断题</text>
-    <text x="934" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="18" fill="#1f4f46">quiz.md</text>
-    <text x="934" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">4 题至少对 3 题</text>
-    <text x="934" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">含 1 道预测题</text>
+    <text x="920" y="116" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#1f3d99">05</text>
+    <line x1="950" y1="111" x2="1110" y2="111" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="920" y="152" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#161616">诊断题</text>
+    <text x="920" y="178" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" fill="#1f3d99">quiz.md</text>
+    <text x="920" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">4 题至少对 3 题</text>
+    <text x="920" y="232" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">含 1 道预测题</text>
   </g>
-
-  <line x1="64" y1="282" x2="1136" y2="282" stroke="#e3ddd1" stroke-width="1.5"/>
-
-  <text x="64" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#5d574d">证据标签沿用参考项目：<tspan fill="#1f4f46">【文】</tspan><tspan>原文 · </tspan><tspan fill="#8a4b28">【推】</tspan><tspan>推断 · </tspan><tspan fill="#1f4f46">【验】</tspan><tspan>本机实测 · </tspan><tspan fill="#6f685c">【缺】</tspan><tspan>未核实 / 未运行</tspan></text>
+  <line x1="64" y1="258" x2="1136" y2="258" stroke="#e4e3dd" stroke-width="1"/>
+  <text x="64" y="294" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#57574f">证据标签沿用参考项目：<tspan fill="#1f3d99">【文】</tspan><tspan>原文 · </tspan><tspan fill="#9c3a1b">【推】</tspan><tspan>推断 · </tspan><tspan fill="#1f3d99">【验】</tspan><tspan>本机实测 · </tspan><tspan fill="#6f6f68">【缺】</tspan><tspan>未核实 / 未运行</tspan></text>
 </svg>

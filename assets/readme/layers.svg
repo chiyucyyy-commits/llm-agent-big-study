@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="layers-title layers-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="layers-title layers-desc">
   <title id="layers-title">五层骨架：Prompt、Context、Harness、Loop、Graph 是嵌套关系，不是并列模块</title>
-  <desc id="layers-desc">Prompt 回答「这一次怎么说」，对应第 1 站；Context 回答「模型知道什么」，对应第 2、5 站；Harness 回答「在什么环境里干、干完怎么验」，对应第 3、4、7 站；Loop 回答「系统自己发现改进点、自己跑一轮、自己验」，对应第 4、9 站；Graph 回答「用什么治理结构防止 Loop 跑偏」，对应第 6、7、9 站。第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。</desc>
+  <desc id="layers-desc">由外到内：Graph 回答「用什么治理结构防止 Loop 跑偏」，对应第 6、7、9 站；Loop 回答「系统自己发现改进点、自己跑一轮、自己验」，对应第 4、9 站；Harness 回答「在什么环境里干、干完怎么验」，对应第 3、4、7 站；Context 回答「模型知道什么」，对应第 2、5 站；Prompt 回答「这一次怎么说」，对应第 1 站。第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。</desc>
 
-  <rect x="1" y="1" width="1198" height="588" rx="23" fill="#f4f1ea" stroke="#e3ddd1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="538" rx="4" fill="#fcfcfa" stroke="#e4e3dd" stroke-width="1.5"/>
 
   <g id="layers-head">
-    <text x="64" y="70" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="34" font-weight="600" fill="#191713">五层骨架：嵌套，不是并列</text>
-    <text x="1136" y="69" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="18" fill="#5d574d">口径：roadmap.md · 五层地图</text>
+    <text x="64" y="60" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#161616">五层骨架：嵌套，不是并列</text>
+    <text x="1136" y="59" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6f6f68">由外到内 · 外层不替代内层</text>
   </g>
-
+  <line x1="64" y1="88" x2="1136" y2="88" stroke="#161616" stroke-width="1.2"/>
   <g id="layer-row-1">
-    <rect x="64" y="106" width="644" height="72" rx="14" fill="#1f4f46" fill-opacity="0.115" stroke="#1f4f46" stroke-opacity="0.15"/>
-    <text x="88" y="152" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Prompt</text>
-    <text x="320" y="151" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">这一次怎么说</text>
-    <text x="684" y="150" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 1 站 · 核心</text>
+    <line x1="64" y1="88" x2="1136" y2="88" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="64" y="134" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="700" fill="#161616">Graph</text>
+    <text x="330" y="134" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#57574f">用什么治理结构防止 Loop 跑偏</text>
+    <text x="1136" y="134" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1f3d99">第 6、7、9 站</text>
   </g>
   <g id="layer-row-2">
-    <rect x="64" y="188" width="730" height="72" rx="14" fill="#1f4f46" fill-opacity="0.096" stroke="#1f4f46" stroke-opacity="0.15"/>
-    <text x="88" y="234" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Context</text>
-    <text x="320" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">模型知道什么</text>
-    <text x="770" y="232" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 2、5 站 · 核心</text>
+    <line x1="64" y1="162" x2="1136" y2="162" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="104" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="700" fill="#161616">Loop</text>
+    <text x="370" y="208" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#57574f">系统自己发现改进点、自己跑一轮、自己验</text>
+    <text x="1136" y="208" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1f3d99">第 4、9 站</text>
   </g>
   <g id="layer-row-3">
-    <rect x="64" y="270" width="842" height="72" rx="14" fill="#1f4f46" fill-opacity="0.078" stroke="#1f4f46" stroke-opacity="0.15"/>
-    <text x="88" y="316" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Harness</text>
-    <text x="320" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">在什么环境里干、干完怎么验</text>
-    <text x="882" y="314" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 3、4、7 站 · 核心</text>
+    <line x1="64" y1="236" x2="1136" y2="236" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="144" y="282" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="700" fill="#161616">Harness</text>
+    <text x="410" y="282" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#57574f">在什么环境里干、干完怎么验</text>
+    <text x="1136" y="282" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1f3d99">第 3、4、7 站</text>
   </g>
   <g id="layer-row-4">
-    <rect x="64" y="352" width="963" height="72" rx="14" fill="#1f4f46" fill-opacity="0.06" stroke="#1f4f46" stroke-opacity="0.15"/>
-    <text x="88" y="398" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Loop</text>
-    <text x="320" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">系统自己发现改进点、自己跑一轮、自己验</text>
-    <text x="1003" y="396" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 4、9 站 · 核心</text>
+    <line x1="64" y1="310" x2="1136" y2="310" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="184" y="356" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="700" fill="#161616">Context</text>
+    <text x="450" y="356" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#57574f">模型知道什么</text>
+    <text x="1136" y="356" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1f3d99">第 2、5 站</text>
   </g>
   <g id="layer-row-5">
-    <rect x="64" y="434" width="1072" height="72" rx="14" fill="#1f4f46" fill-opacity="0.042" stroke="#1f4f46" stroke-opacity="0.15"/>
-    <text x="88" y="480" font-family="Georgia, 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif" font-size="28" font-weight="600" fill="#191713">Graph</text>
-    <text x="320" y="479" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="22" fill="#3b372f">用什么治理结构防止 Loop 跑偏</text>
-    <text x="1112" y="478" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="19" fill="#1f4f46">第 6、7、9 站 · 核心</text>
+    <line x1="64" y1="384" x2="1136" y2="384" stroke="#e4e3dd" stroke-width="1"/>
+    <text x="224" y="430" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="700" fill="#161616">Prompt</text>
+    <text x="490" y="430" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#57574f">这一次怎么说</text>
+    <text x="1136" y="430" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1f3d99">第 1 站</text>
   </g>
-
-  <text x="64" y="548" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="20" fill="#5d574d">第 0 站是前提 · 第 7 站横切验证每一层 · 第 8 站回看框架 · 第 9 站集成。外层不替代内层。</text>
+  <line x1="64" y1="458" x2="1136" y2="458" stroke="#e4e3dd" stroke-width="1"/>
+  <text x="64" y="500" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16.5" fill="#6f6f68">第 0 站是前提 · 第 7 站横切验证每一层 · 第 8 站回看框架 · 第 9 站集成</text>
 </svg>

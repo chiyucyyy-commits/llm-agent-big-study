@@ -165,12 +165,10 @@ def check_claims(errors):
         scan("prompt_lab/README.md", r"(\d+) 条中优化版最低", "prompt_lab 最低分条数")
         scan("prompt_lab/README.md", r"12 用例 × (\d+) 条目", "prompt_lab 黑盒引用条目数")
         scan("prompt_lab/library.md", r"版本：v1｜条目：(\d+) 条", "library.md 条目数")
-        scan("tools/build_index.py", r"<b>(\d+)</b><span>提示词条目", "首页模板统计条数")
-        scan("tools/build_index.py", r"<p>(\d+) 条提示词来自", "首页模板提示词段条数")
-        scan("tools/build_index.py", r"<b>(\d+)</b><span>条 · 8 类</span>", "首页模板条目卡片数")
-        scan("index.html", r"<b>(\d+)</b><span>提示词条目", "首页内嵌统计条数")
-        scan("index.html", r"<p>(\d+) 条提示词来自", "首页内嵌提示词段条数")
-        scan("index.html", r"<b>(\d+)</b><span>条 · 8 类</span>", "首页内嵌条目卡片数")
+        scan("tools/build_index.py", r"<p[^>]*>(\d+) 条提示词来自", "首页模板提示词段条数")
+        scan("tools/build_index.py", r"合计 <b>(\d+)</b> 条", "首页模板来源分布合计")
+        scan("index.html", r"<p[^>]*>(\d+) 条提示词来自", "首页内嵌提示词段条数")
+        scan("index.html", r"合计 <b>(\d+)</b> 条", "首页内嵌来源分布合计")
 
         lib_path = ROOT / "prompt_lab" / "library.md"
         if lib_path.exists():

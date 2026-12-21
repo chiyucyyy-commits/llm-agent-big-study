@@ -3,7 +3,7 @@
   "run_on": "2026-12-21",
   "summary": {
     "markdown_files": 66,
-    "markdown_bytes": 609079,
+    "markdown_bytes": 610439,
     "by_category": {
       "提示词库": {
         "files": 8,
@@ -15,7 +15,7 @@
       },
       "根导航文档": {
         "files": 8,
-        "bytes": 149845
+        "bytes": 149969
       },
       "调研": {
         "files": 4,
@@ -27,7 +27,7 @@
       },
       "更新记录": {
         "files": 1,
-        "bytes": 4392
+        "bytes": 5628
       }
     },
     "agent_rules": {},
@@ -94,13 +94,6 @@
       },
       {
         "where": "tools/build_index.py",
-        "claim": "首页模板统计条数",
-        "expected": 46,
-        "actual": "46",
-        "ok": true
-      },
-      {
-        "where": "tools/build_index.py",
         "claim": "首页模板提示词段条数",
         "expected": 46,
         "actual": "46",
@@ -108,14 +101,7 @@
       },
       {
         "where": "tools/build_index.py",
-        "claim": "首页模板条目卡片数",
-        "expected": 46,
-        "actual": "46",
-        "ok": true
-      },
-      {
-        "where": "index.html",
-        "claim": "首页内嵌统计条数",
+        "claim": "首页模板来源分布合计",
         "expected": 46,
         "actual": "46",
         "ok": true
@@ -129,7 +115,7 @@
       },
       {
         "where": "index.html",
-        "claim": "首页内嵌条目卡片数",
+        "claim": "首页内嵌来源分布合计",
         "expected": 46,
         "actual": "46",
         "ok": true
@@ -186,7 +172,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 14950,
+        "bytes": 15074,
         "limit": 16384,
         "ok": true
       },
@@ -210,7 +196,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 609079,
+        "bytes": 610439,
         "limit": 1200000,
         "ok": true
       },
@@ -248,7 +234,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4392,
+      "bytes": 5628,
       "category": "更新记录"
     },
     {
@@ -338,7 +324,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 14950,
+      "bytes": 15074,
       "category": "根导航文档"
     },
     {
