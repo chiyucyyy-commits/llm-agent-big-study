@@ -255,53 +255,54 @@ def check_track_c(doc, status, errors):
         errors.append("track C: ready 时 passed 必须为 true")
 
 
-def check_track_a2(errors):
-    path = RUNS / "track_a2_second_model.json"
+def check_extra_model_track(errors, track, filename, artifacts_subdir):
+    path = RUNS / filename
     if not path.exists():
         return None
+    label = f"track {track}"
     doc = load_json(path)
     if doc.get("schema") != "personal_path_run/v1":
-        errors.append("track A2: schema 必须为 personal_path_run/v1")
-    if doc.get("track") != "A2":
-        errors.append("track A2: track 字段必须为 A2")
+        errors.append(f"{label}: schema 必须为 personal_path_run/v1")
+    if doc.get("track") != track:
+        errors.append(f"{label}: track 字段必须为 {track}")
     if doc.get("owner") not in ALLOWED_OWNER or doc.get("operator") not in ALLOWED_OPERATOR:
-        errors.append("track A2: owner/operator 越界")
+        errors.append(f"{label}: owner/operator 越界")
     if doc.get("operator") == "assistant" and doc.get("owner") != "助手（本机代跑）":
-        errors.append("track A2: operator=assistant 时 owner 必须是 助手（本机代跑）")
+        errors.append(f"{label}: operator=assistant 时 owner 必须是 助手（本机代跑）")
     if doc.get("review_status") not in ALLOWED_REVIEW:
-        errors.append("track A2: review_status 越界")
+        errors.append(f"{label}: review_status 越界")
     if doc.get("status") != "ready" or doc.get("passed") is not True:
-        errors.append("track A2: ready 且 passed=true 才可计入")
+        errors.append(f"{label}: ready 且 passed=true 才可计入")
     if doc.get("prereg_frozen") is not True:
-        errors.append("track A2: prereg_frozen 必须为 true")
+        errors.append(f"{label}: prereg_frozen 必须为 true")
     if not str(doc.get("model", {}).get("name", "")).strip():
-        errors.append("track A2: 缺少 model.name")
+        errors.append(f"{label}: 缺少 model.name")
     integrity = doc.get("integrity") or {}
     if integrity.get("schema") != "personal_ab_integrity/v1":
-        errors.append("track A2: 缺少 personal_ab_integrity/v1 哈希锚点")
+        errors.append(f"{label}: 缺少 personal_ab_integrity/v1 哈希锚点")
     else:
         import personal_ab_tally as tally_mod
-        errors.extend(f"track A2 完整性: {e}" for e in tally_mod.verify_integrity(doc))
+        errors.extend(f"{label} 完整性: {e}" for e in tally_mod.verify_integrity(doc))
         manifest_path = ROOT / integrity.get("manifest_file", "")
         if not integrity.get("manifest_file") or not manifest_path.exists():
-            errors.append("track A2: 缺少 output_hashes.json 哈希清单")
+            errors.append(f"{label}: 缺少 output_hashes.json 哈希清单")
         else:
             if tally_mod.sha_file(manifest_path) != integrity.get("manifest_sha256"):
-                errors.append("track A2: output_hashes.json 文件哈希与 track.integrity 不一致")
+                errors.append(f"{label}: output_hashes.json 文件哈希与 track.integrity 不一致")
             manifest = load_json(manifest_path)
-            artifacts_dir = (ARTIFACTS / "track_a2").resolve()
-            errors.extend(f"track A2 哈希链: {e}" for e in tally_mod.verify_manifest(artifacts_dir, manifest, integrity.get("prereg_sha256", "")))
+            artifacts_dir = (ARTIFACTS / artifacts_subdir).resolve()
+            errors.extend(f"{label} 哈希链: {e}" for e in tally_mod.verify_manifest(artifacts_dir, manifest, integrity.get("prereg_sha256", "")))
             if manifest.get("root_sha256") != integrity.get("root_sha256"):
-                errors.append("track A2: root_sha256 与 track.integrity 不一致")
+                errors.append(f"{label}: root_sha256 与 track.integrity 不一致")
         module_name = integrity.get("grader_module") or "run_ab"
         sys.path.insert(0, str(LAB))
         import importlib
         grader = importlib.import_module(module_name)
-        results, run_paths, missing = tally_mod.collect((ARTIFACTS / "track_a2").resolve(), grader)
+        results, run_paths, missing = tally_mod.collect((ARTIFACTS / artifacts_subdir).resolve(), grader)
         if missing:
-            errors.append(f"track A2: 缺少 {len(missing)} 份输出")
+            errors.append(f"{label}: 缺少 {len(missing)} 份输出")
         elif doc.get("results") != results or doc.get("summary") != tally_mod.aggregate(results):
-            errors.append("track A2: results/summary 与 72 份输出重算不一致")
+            errors.append(f"{label}: results/summary 与 72 份输出重算不一致")
     return {"status": doc.get("status"), "passed": doc.get("passed")}
 
 
@@ -367,9 +368,15 @@ def check_all():
         else:
             check_track_c(doc, status, errors)
         summary[track] = {"status": status, "passed": doc.get("passed")}
-    a2 = check_track_a2(errors)
-    if a2:
-        summary["A2"] = a2
+    extra_tracks = (
+        ("A2", "track_a2_second_model.json", "track_a2"),
+        ("A3", "track_a3_third_model.json", "track_a3"),
+        ("A4", "track_a4_fourth_model.json", "track_a4"),
+    )
+    for track, filename, artifacts_subdir in extra_tracks:
+        extra = check_extra_model_track(errors, track, filename, artifacts_subdir)
+        if extra:
+            summary[track] = extra
     v2 = check_v2_assertion(errors)
     if v2:
         summary["v2_assertion"] = v2

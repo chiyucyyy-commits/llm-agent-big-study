@@ -105,11 +105,13 @@
 - `evaluate_prompts.py` 的条目数与分数门槛改为读取 `prompt_lab/prompts.json` 的 `quality_gates`（条目 52、类别至少 8、revise delta ≥ 2、keep delta ≥ 0、new delta ≥ 2、优化版非 style 下限 16、style delta ≥ 4）；10 项不变量全过。
 - 批处理分片脚本 `tools/shard_batch.py`：已把 `data/intake_ledger.json` 的 48 项切成 4 个 12 项分片，写入 `prompt_lab/shards/`（`intake_manifest.json` + `intake_shard_01..04.json`），并发上限与波次写在 manifest 中。
 - 外部链接可达性复查脚本 `tools/check_links.py`：已对 `sources.md` 与 `data/intake_ledger.json` 去重后的 101 个 URL 发起当时探测，78 个返回 2xx/3xx，23 个超时或返回错误；结果写入 `evidence/link_reachability.json`，只记录探测时点状态，不覆盖台账既有 verify 结论。
-- 模型黑盒 A/B 已由助手在本机 Ollama 上代跑并接入哈希完整性校验；第二模型与 v2 断言复核单独记录，见 `eval/personal_paths.md`。
+- 模型黑盒 A/B 已由助手在本机 Ollama 上代跑并接入哈希完整性校验；第二、第三模型与 v2 断言复核单独记录，见 `eval/personal_paths.md`（A3 `qwen3:4b` 原版 0.5000/0.5000、优化版 0.5000/0.4167，69/72 次因推理泄漏截断）。
+- 截图 OCR 辅助脚本 `tools/ocr_screenshot_intake.py` 已接入本地 `minicpm-v:8b`，输出 JSON 草稿与参考文本对比（含 `--selftest`），不直接改台账。NOTE-31 回归因原始上传截图未留在本机工作区，改用人工转写重建的 1680×1948 长图验证链路：字符相似度 0.9797、词相似度 0.9740、精确行命中 8/19；出现 `<prompts>` 漂移与 `never do` 误读为 `always do` 的语义反转，因此 OCR 只能作草稿辅助，入库前必须人工核对否定词与安全条款。记录见 `evidence/personal_runs/artifacts/ocr/README.md`。
+- 首轮 23 个不可达链接已完成复测分类并写入 `evidence/link_recheck.json`：4 个 URL 注释误入路径（去括号注释后可达）、1 个临时超时复测恢复、1 个 403 反爬、1 个真失联/路径变更（Anthropic `/news/agent-skills` 404，现存 `/news/skills`）、5 个网络超时/区域不可达、11 个 X/Twitter 域名握手超时。首轮 `evidence/link_reachability.json` 不改写。
 
 仍待以后：
 
-- 图片 OCR、语音转写未接入，图片与语音形式的提示词可能漏掉。
+- 图片 OCR 只到草稿辅助，未接入自动改台账；原始截图缺失时无法量真实扫描准确率。语音转写仍未接入，语音形式的提示词可能漏掉。
 - 增量重建未实现，条目变动后产物全量重生成。
 - 分片脚本只负责切片与生成 manifest，实际并行调度、失败重试与回写仍由主 Agent 按批次执行。
-- 外链复查尚未定时化；本次只做了单次全量探测，23 个失败项需要人工区分临时超时、反爬与真失联。
+- 外链复查尚未定时化；本轮只对首轮失败项做了一次复测分类，5 个网络超时项与 11 个 X/Twitter 项需换网络环境再判，404 项需决定是否在来源里补替代链接。

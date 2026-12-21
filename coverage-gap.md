@@ -51,23 +51,25 @@
 
 | 缺口 | 类型 | 说明 | 处理 |
 |---|---|---|---|
-| G1 真实在线模型横向实验 | 部分完成（助手本机代跑，待用户审阅） | 平台复现避免依赖 API Key；真实模型方差改用两个本地 Ollama 小模型测试，非在线大模型 | 路径 A（`qwen2.5-coder-local:7b`，72 份输出，温度 0，max_tokens 768）：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833，差值 +0.0833 / +0.1666。扩展 A2（`minicpm-v:8b`，另 72 份）：0.5000 / 0.5000 → 0.5833 / 0.4167，差值 +0.0833 / -0.0833。E03 同义词 v2 对两模型 144 份重打分，汇总与逐格不变。两模型均为本地小样本、12 条规则断言，不外推；证据见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`） |
+| G1 真实在线模型横向实验 | 部分完成（助手本机代跑，待用户审阅） | 平台复现避免依赖 API Key；真实模型方差改用三个本地 Ollama 小模型测试，非在线大模型 | 路径 A（`qwen2.5-coder-local:7b`，72 份输出，温度 0，max_tokens 768）：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833，差值 +0.0833 / +0.1666。扩展 A2（`minicpm-v:8b`，另 72 份）：0.5000 / 0.5000 → 0.5833 / 0.4167，差值 +0.0833 / -0.0833。扩展 A3（`qwen3:4b` 原生 `/api/chat` `think=false`，另 72 份）：0.5000 / 0.5000 → 0.5000 / 0.4167，差值 +0.0000 / -0.0833；69/72 次因 reasoning 文本写入正文而截断。E03 同义词 v2 复核 A/A2 汇总不变，A3 另记 `track_a3_v2_crosscheck.json` 汇总也不变。三个模型均为本地小样本、12 条规则断言，不外推；证据见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`） |
 | G2 多模态 / 浏览器 / 游戏 Agent | 刻意不做 | 超出“理解 LLM Agent 核心机制”的最小闭环，会稀释五层地图 | 不列入学时；作为选学线索 |
 | G3 生产部署、权限系统与密钥管理 | 刻意不做 | 用户要求不先搭前后端与数据库；平台先以内容与复现成立 | 只在第 3、6 站做设计层判断 |
 | G4 微调训练实操 | 边界外 | 与作品集包装同属外围；保留决策层 | 不做；需要时另开课程 |
 | G5 Dify 与其他框架全景 | 边界外 | 全览容易变成 API 导览，无法验证理解深度 | 只固定两框架读循环 |
 | G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在参考项目锚点说明 |
 | G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处 |
-| G8 实证路径（原定本人，助手本机代跑） | 已完成，待用户审阅 | 黑盒 A/B（含 A2 第二模型与哈希链）、按 NOTE-31 搭 agent team、hello-agents 第 4/7 章与扩展第 8/9 章、Extra05/08 清点由助手在本机执行，非用户亲手 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过。第 8 章仅工作记忆跑通，第 9 章 GSSC/NoteTool 跑通，失败与阻塞逐项留证 |
-| G9 第三方基准实跑（BFCL / GAIA） | 部分完成（仅 BFCL 12 条离线子集；GAIA 未跑） | 需要下载数据集与官方评分脚本；本轮确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 取官方内置 `simple_python` 前 12/400 条，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 11/12 = 91.67%，唯一失败为 `simple_python_5` 漏 `root_type`；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；GAIA 与全量 BFCL 仍未跑，详见下文 |
+| G8 实证路径（原定本人，助手本机代跑） | 已完成，待用户审阅 | 黑盒 A/B（含 A2 第二模型、A3 第三模型与哈希链）、按 NOTE-31 搭 agent team、hello-agents 第 4/7/8/9/10/11/12 章本地示例与 Extra05/08 清点由助手在本机执行，非用户亲手 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过。第 8 章补装 `qdrant-client` 后重跑仍受 Neo4j 与 TF-IDF 未 `fit()` 阻断，第 10 章 01/11/12/13/14_test 跑通，失败与阻塞逐项留证 |
+| G9 第三方基准实跑（BFCL / GAIA） | 部分完成（BFCL `simple_python` 全量 400 条离线实跑；GAIA 未跑） | 需要下载数据集与官方评分脚本；已确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 官方内置 `simple_python` 全量 400 条，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 **366/400 = 91.50%**；34 条失败分布：missing_required 8、value_error:string 7、type_error:simple 6、decoder_failed 4、type_error:nested 3、missing_optional 2、value_error:others 2、value_error:list/tuple 2；首轮 12 条子集 11/12 证据保留在根目录；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；GAIA 与其余类别仍未跑，详见下文 |
 
 ### G9 记录：BFCL 离线最小实跑（2026-12-21，助手本机，operator=assistant）
 
 - 路径可行性：官方 `bfcl generate` 不能直连 Ollama（模型标签不是 HF 仓库名、未在 `MODEL_CONFIG_MAPPING` 注册、推理走 `/v1/completions` 而非 chat completions）。可行路径是官方 `load_dataset_entry` 与 `system_prompt_pre_processing_chat_model` 构造 prompt → 本地 Ollama `/v1/chat/completions` 生成 → 官方 `eval_runner --partial-eval` 的 AST checker 判分；评分阶段不加载 tokenizer、不发起推理。
-- 上游：`ShishirPatil/gorilla`，子目录 `berkeley-function-call-leaderboard`，commit `6ea57973c7a6097fd7c5915698c54c17c5b1b6c8`；GitHub 与 PyPI 直连失败，经镜像浅克隆与装包，独立 venv 在项目外，上游与项目代码均未被改动。样本随包内置：`BFCL_v4_simple_python.json` 共 400 条，取前 12 条 `simple_python_0..11`；模型 `qwen2.5-coder-local:7b`，`temperature=0.001`，`max_tokens=512`。
-- 真实结果：官方评分器 header 为 `correct_count=11`、`total_count=12`、`accuracy=0.9166666666666666`，即 **11/12 = 91.67%**。唯一失败 `simple_python_5`，错误 `simple_function_checker:missing_optional`，模型给出 `[solve_quadratic(a=3, b=-11, c=-4)]`，漏了 ground truth 中的 `root_type`。
-- 读法与阻塞：这只是 12/400 条 `simple_python` 子集，未跑其他单轮类别、多轮、live、agentic、memory、web_search 与 GAIA，分数不可与全量榜单比较；官方 `data_overall.csv` 的 0.76% 与 `data_non_live.csv` 的 7.64% 是未评分类别按 0 填充后的伪汇总，不引用。为过注册表校验，结果目录复用已注册别名 `google/gemma-3-4b-it`，别名只影响解码器类型与展示名，判分是官方 AST checker。`faiss-cpu`、`sentence-transformers`、`rank_bm25` 未装，只阻断 memory/web_search 懒加载类别。
-- 证据：`evidence/personal_runs/artifacts/g9_bfcl/`（`README.md`、`result/`、`score/`、`transcript.json`、`generation_meta.json`、两份官方 CSV）；详细尝试报告留在项目外 `.tmp/round2/bfcl_report.md`，不入库。
+- 上游与设置：`ShishirPatil/gorilla`，子目录 `berkeley-function-call-leaderboard`，commit `6ea57973c7a6097fd7c5915698c54c17c5b1b6c8`；GitHub 与 PyPI 直连失败，经镜像浅克隆与装包，独立 venv 在项目外，上游与项目代码均未被改动。样本随包内置：`BFCL_v4_simple_python.json` 共 400 条；模型 `qwen2.5-coder-local:7b`，`temperature=0.001`，`max_tokens=512`，单线程串行。
+- 全量 400 结果：官方评分器 header 为 `correct_count=366`、`total_count=400`、`accuracy=0.915`，即 **366/400 = 91.50%**，推理错误 0 条。34 条失败按 `error_type` 分布：`simple_function_checker:missing_required` 8、`value_error:string` 7、`type_error:simple` 6、`ast_decoder:decoder_failed` 4、`type_error:nested` 3、`simple_function_checker:missing_optional` 2、`value_error:others` 2、`value_error:list/tuple` 2。典型原因：必填参数被包进多余 `type={...}` 字典、布尔值落成字符串、嵌套数组元素类型不符、枚举/日期格式不符、少数输出 AST 解码失败；逐条示例见 `full400/score_summary_simple_python.json`。
+- 耗时：墙钟约 1608.77 秒（约 26.8 分钟），逐条延迟求和 1618.57 秒，平均 4.046 秒/条，中位数 1.518 秒，p95 23.115 秒，最长 145.84 秒。本次与 A3、OCR 等并行任务竞争 CPU/内存，延迟与 p95/最大值受负载影响，不作为模型推理速度基准。
+- 首轮 12 条子集：独立一轮运行，官方评分 **11/12 = 91.67%**，唯一失败 `simple_python_5`（`simple_function_checker:missing_optional`，漏 `root_type`）；该轮证据原样保留在 `g9_bfcl/` 根目录，不并入全量 400 统计。
+- 读法与阻塞：两轮均为 `--partial-eval` 子集，未跑其他单轮类别、多轮、live、agentic、memory、web_search 与 GAIA，分数不可与全量榜单比较；simple_java / simple_javascript 曾启动推理，中途停止、未评分、未归档。官方 `data_overall.csv`、`data_non_live.csv` 中未评分类别按 0 填充，其汇总百分比为伪汇总，不引用。为过注册表校验，结果目录复用已注册别名 `google/gemma-3-4b-it`，别名只影响解码器类型与展示名，判分是官方 AST checker。`faiss-cpu`、`sentence-transformers`、`rank_bm25` 未装，只阻断 memory/web_search 懒加载类别。
+- 证据：`evidence/personal_runs/artifacts/g9_bfcl/`（根目录为 12 条首轮，`full400/` 为 400 条全量，含 `result/`、`score/`、`score_summary`、`transcript`、`generation_meta`、两份官方 CSV 与 `README.md`）；详细尝试报告留在项目外 `.tmp/round2/bfcl_report.md`，不入库。
 
 ## 八、对 hello-agents 对照（第四批闭环补充）
 
@@ -77,10 +79,10 @@
 |---|---|---|
 | 第 4 章 ReAct、Reflection 与成本清单 | 第 4 站 §5 | 吸收；新增 `reflection_anchor.py` 复现反射锚点 |
 | 第 9 章 GSSC 四步、NoteTool | 第 2 站 §7 | 吸收；新增 `gssc_budget.py` 复现预算选择与压缩；NoteTool 已在路径 C 由助手实跑通过（03/04）并留终端输出 |
-| 第 8 章 四类记忆、consolidation、MQE/HyDE | 第 5 站 §6 | 对照吸收；强调平台候选→确认门更严；路径 C 仅 `03_WorkingMemory` 跑通，RAG/向量库脚本缺 `qdrant-client`/Qdrant 未跑，如实记 blocked |
+| 第 8 章 四类记忆、consolidation、MQE/HyDE | 第 5 站 §6 | 对照吸收；强调平台候选→确认门更严；补装 `qdrant-client` 重跑后 Qdrant 内存模式可建集合，但 Neo4j 仍阻断 01/02/06/08/09，TF-IDF 未 `fit()` 使 04/05 向量化为空，07/10 超时，11 gradio 接口不兼容 |
 | Extra05 / Extra08 Skills 渐进披露 | 第 3 站 §6 | 吸收一句，保留“不能替代权限与审计”的边界 |
-| 第 10 章 MCP/A2A/ANP、第 2 章心智社会 | 第 6 站 §6 | 吸收为协议与治理的区分，未接网络协议 |
-| 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL `simple_python` 12 条离线最小子集已由助手实跑（G9），不宣称全量榜单；GAIA 未跑 |
+| 第 10 章 MCP/A2A/ANP、第 2 章心智社会 | 第 6 站 §6 | 吸收为协议与治理的区分；本地实跑 MCP 内存/stdio、ANP 注册与择优、任务分发、负载均衡 01/11/12/13/14_test 通过，14_weather_agent 工具注册但最终未有效调用，其余依赖社区 MCP 或常驻 A2A 服务未跑 |
+| 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL `simple_python` 全量 400 条离线实跑 366/400，不宣称全量榜单；GAIA 未跑；第 12 章仅 01 本地示例跑通，RL 脚本依赖 TRL/torch 未跑 |
 | Extra10 自进化四类闭环 | 第 4 站 §6 | 外部参照，强调可评估、可回滚 |
 | 第 7 章自研框架、第 11 章 Agentic RL、第 13–16 章综合项目 | 第 8 站 §5、第 9 站 §6 | 选读线索；不替换固定框架读码，不并入结业 |
 | 第 5 章低代码、第 6 章多框架、TerminalTool | 无 | 明确不做，理由见拆解报告第五节 |

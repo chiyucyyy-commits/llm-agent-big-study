@@ -4,7 +4,7 @@
 
 **让AI更会用AI。** 从会用大模型，到真正理解并会做 LLM Agent。
 
-本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：52 条提示词的结构化库、随手记思路汇总、第三与第四批材料盘点、清洗记录、评测基准调研与预注册 A/B 用例，以及材料入库方案；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
+本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：52 条提示词结构化库、随手记汇总、第三/四批盘点、清洗记录、基准调研、预注册 A/B 用例与入库方案；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
 
 作者：池鱼cy
 
@@ -16,7 +16,7 @@
 
 ![内置文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。内置 Markdown 文档阅读器：站内 `.md` 页内打开，左侧分组目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。页面为白底墨黑、群青强调的讲义式排版，文末列全部 78 篇文档的索引。
+`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。内置阅读器：站内 `.md` 页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。页面为白底墨黑、群青强调的讲义式排版，文末列全部 79 篇文档的索引。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -77,7 +77,7 @@
 | [`roadmap.md`](roadmap.md) | 10 个站点定位 ＋ 外部基线 9 站与参考项目五层地图两次对账 |
 | [`sources.md`](sources.md) | 一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，参考项目给 `REF:` 行号） |
 | `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
-| [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本，以及实证路径与 A2/v2 复核记录（`eval/personal_paths.md`，助手本机代跑，待用户审阅） |
+| [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本，以及实证路径与 A2/A3/v2 复核记录（`eval/personal_paths.md`，助手本机代跑，待用户审阅） |
 | [`prompt_lab/`](prompt_lab/README.md) | 52 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、第三批与第四批材料盘点（`notes_batch3.md` / `notes_batch4.md`）、第四批逐项落地闭环（`closure_batch4.md`）、材料入库方案（`intake_playbook.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
 | [`external_landscape.md`](external_landscape.md) | 大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目与现成教学网站/课程的对照表 |
 | [`misconceptions.md`](misconceptions.md) | 19 条误区，每条挂对应诊断题 |
@@ -142,8 +142,8 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 - 非提示词形态的思路（设计交互词汇、术语对照、SCI 七步、评审 rubric、游戏科学十条等）与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`。
 - 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条（`NOTE-26` 至 `NOTE-31`）见 `prompt_lab/notes_batch4.md`。
 - 批次入库机制：`data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md` 与第四批逐项闭环 `prompt_lab/closure_batch4.md`（48 项：材料 → 落点 → 验证）。
-- 黑盒 A/B 由助手在本机 Ollama 上代跑（`operator=assistant`，待用户审阅）：`qwen2.5-coder-local:7b` 72 份输出，原版 0.5000/0.4167，优化版 0.5833/0.5833（pass@3/pass^3）；第二模型 `minicpm-v:8b` 另 72 份输出，原版 0.5000/0.5000，优化版 0.5833/0.4167；E03 同义断言 v2 复核 144 份输出，汇总不变。本地小样本与规则断言，不外推；详见 `eval/personal_paths.md`。
-- 路径 C 扩展第 8/9 章：工作记忆与 GSSC/NoteTool 跑通，其余失败/阻塞如实留证；G9 BFCL 仅 `simple_python` 12 条离线子集，官方 AST 评分 11/12，非全量榜单，见 `coverage-gap.md`。
+- 黑盒 A/B 由助手在本机 Ollama 代跑（`operator=assistant`，待审阅）：`qwen2.5-coder-local:7b` 72 份输出 0.5000/0.4167→0.5833/0.5833，`minicpm-v:8b` 0.5000/0.5000→0.5833/0.4167，`qwen3:4b`（原生 `/api/chat` `think=false`）0.5000/0.5000→0.5000/0.4167（pass@3/pass^3）；A3 69/72 次因自我推理截断；E03 v2 复核 A/A2 与 A3 汇总均不变。本地小样本与规则断言，不外推；详见 `eval/personal_paths.md`。
+- 路径 C 扩展：第 8 章补装 `qdrant-client` 重跑，Neo4j/TF-IDF 未 `fit()`/gradio 接口仍阻断；第 10 章 01/11/12/13/14_test 跑通，第 10–12 章其余按外部依赖阻断；G9 BFCL `simple_python` 全量 400 条官方 AST 评分 366/400 = 91.50%，首轮 12 条子集 11/12 保留；截图 OCR 辅助与 23 个不可达链接分类见 `intake_playbook.md` 第七节与 `evidence/`。
 - 来源构成与筛选口径见 `prompt_lab/corpus_cleaning.md`：原始文本、转写版本与去重合并都逐条登记，不补写未取得的材料。
 
 ## 结构与首页构建

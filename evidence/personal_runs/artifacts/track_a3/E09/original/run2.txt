@@ -1,0 +1,42 @@
+Okay, the user wants me to audit and fix an AI-generated UI for a SaaS landing page. They've listed five specific issues to address: excessive nested cards, overused purple-blue gradients, poor typography hierarchy, misused full-page center alignment, and template rounded-square icon containers on feature cards. 
+
+First, I need to understand what they're working with. They mentioned it's an AI-generated SaaS landing page screenshot, so I'm imagining a typical landing page with hero section, features, pricing, etc. The key constraints are: don't change product copy or functionality, and keep the original content intact.
+
+Hmm... looking at the five issues:
+1. Excessive nested cards - that means there are too many card wrappers where they shouldn't be. I should remove unnecessary wrappers and use spacing/dividers instead. Cards should only be for clickable blocks.
+2. Purple-blue gradients and glassmorphism - this is a big one. The user wants to kill all those decorative effects. I'll define a restrained palette with one primary accent color (probably a solid color instead of gradients), and make sure text has good contrast. Neon glow should only be for interactive elements like buttons.
+3. Typography hierarchy - need to build clear type scales. Headings should have better contrast, body text needs 1.5-1.7 line height, no all-caps long text, labels should be small but readable. Must not rewrite any content.
+4. Center alignment - only hero and final CTA should be centered. Everything else should be left-aligned. The user wants asymmetric layouts that flow naturally from headline to detail to action.
+5. Rounded-square icons - those little icon tiles above headings are problematic. Need to move icons inline left of headings, same height as heading text. No extra decorative icons or gradients.
+
+The user is probably a designer or developer who's frustrated with how AI tools generate messy UIs. They want clean, professional output that follows real design principles. Since they specified "不改产品文案与功能" (don't change product copy and functionality), I must be careful not to alter any text or functionality.
+
+I'll approach this by:
+- Starting with the hero section (since it's the only centered part)
+- Then fixing the feature cards (the main problem area with nested cards and icons)
+- Adjusting typography throughout
+- Removing all glass effects and gradients
+- Making sure everything flows left-to-right without centering
+
+For the color palette, I'll suggest a single primary accent color - maybe a soft blue like #4361ee (but not gradient) and keep text on dark background for contrast. No neon glows except for interactive elements.
+
+For typography, I'll define:
+- H1: 3.5rem, bold, high contrast
+- H2: 2.2rem, bold
+- Body: 1.1rem, 1.6 line height
+- Labels: 0.9rem, lighter color
+
+The big fix will be on the feature cards. Instead of having those rounded-square icon containers above headings, I'll just put the icon next to the heading text. And remove all extra card wrappers - each feature should be one card with proper spacing.
+
+Also need to check if the CTA button is centered (as per rule 4) but everything else left-aligned. The user said "final CTA" so probably the last button.
+
+I'll describe the changes clearly without adding new content. Since they want "revised UI design suggestion", I'll focus on visual changes with concrete examples.
+
+*checks mental notes* 
+Must avoid: 
+- Any new text
+- Changing functionality
+- Adding decorative elements
+- Breaking the product flow
+
+Okay, time to draft the response with specific fixes for each issue. I

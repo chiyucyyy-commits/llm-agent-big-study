@@ -1,0 +1,996 @@
+{
+  "category": "simple_python",
+  "correct_count": 366,
+  "total_count": 400,
+  "accuracy": 0.915,
+  "valid_entries": 366,
+  "invalid_entries": 34,
+  "failure_type_distribution": {
+    "simple_function_checker:missing_required": 8,
+    "value_error:string": 7,
+    "type_error:simple": 6,
+    "ast_decoder:decoder_failed": 4,
+    "type_error:nested": 3,
+    "simple_function_checker:missing_optional": 2,
+    "value_error:others": 2,
+    "value_error:list/tuple": 2
+  },
+  "latency_seconds": {
+    "count": 400,
+    "total_seconds": 1618.57,
+    "mean_seconds": 4.046,
+    "median_seconds": 1.518,
+    "p95_seconds": 23.115,
+    "min_seconds": 0.6,
+    "max_seconds": 145.84
+  },
+  "failure_examples": {
+    "simple_function_checker:missing_optional": [
+      {
+        "id": "simple_python_5",
+        "error": [
+          "Optional parameter 'root_type' not provided and not marked as optional."
+        ],
+        "possible_answer": [
+          {
+            "solve_quadratic": {
+              "a": [
+                3
+              ],
+              "b": [
+                -11
+              ],
+              "c": [
+                -4
+              ],
+              "root_type": [
+                "all"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[solve_quadratic(a=3, b=-11, c=-4)]",
+        "model_result_decoded": [
+          {
+            "solve_quadratic": {
+              "a": 3,
+              "b": -11,
+              "c": -4
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_214",
+        "error": [
+          "Optional parameter 'days_ahead' not provided and not marked as optional."
+        ],
+        "possible_answer": [
+          {
+            "event_finder.find_upcoming": {
+              "location": [
+                "New York",
+                "New York, NY",
+                "NYC"
+              ],
+              "genre": [
+                "Rock",
+                "rock"
+              ],
+              "days_ahead": [
+                30
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "event_finder.find_upcoming(location=\"New York, NY\", genre=\"rock\")",
+        "model_result_decoded": [
+          {
+            "event_finder.find_upcoming": {
+              "location": "New York, NY",
+              "genre": "rock"
+            }
+          }
+        ]
+      }
+    ],
+    "type_error:nested": [
+      {
+        "id": "simple_python_13",
+        "error": [
+          "Nested type checking failed for parameter 'interval'. Expected outer type array with inner type <class 'float'>. Parameter value: [1, 3]."
+        ],
+        "possible_answer": [
+          {
+            "calculate_area_under_curve": {
+              "function": [
+                "x**2",
+                "lambda x: x**2",
+                "y=x**2"
+              ],
+              "interval": [
+                [
+                  1.0,
+                  3.0
+                ]
+              ],
+              "method": [
+                "",
+                "trapezoidal"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculate_area_under_curve(function=\"x**2\", interval=[1, 3], method=\"trapezoidal\")]",
+        "model_result_decoded": [
+          {
+            "calculate_area_under_curve": {
+              "function": "x**2",
+              "interval": [
+                1,
+                3
+              ],
+              "method": "trapezoidal"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_87",
+        "error": [
+          "Nested type checking failed for parameter 'list'. Expected outer type array with inner type <class 'float'>. Parameter value: [5, 3, 4, 1, 2]."
+        ],
+        "possible_answer": [
+          {
+            "array_sort": {
+              "list": [
+                [
+                  5.0,
+                  3.0,
+                  4.0,
+                  1.0,
+                  2.0
+                ]
+              ],
+              "order": [
+                "ascending"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "array_sort(list=[5, 3, 4, 1, 2], order=\"ascending\")",
+        "model_result_decoded": [
+          {
+            "array_sort": {
+              "list": [
+                5,
+                3,
+                4,
+                1,
+                2
+              ],
+              "order": "ascending"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_103",
+        "error": [
+          "Nested type checking failed for parameter 'polynomial'. Expected outer type array with inner type <class 'float'>. Parameter value: [-4, 2, 3]."
+        ],
+        "possible_answer": [
+          {
+            "mathematics.calculate_area_under_curve": {
+              "polynomial": [
+                [
+                  3.0,
+                  2.0,
+                  -4.0
+                ]
+              ],
+              "limits": [
+                [
+                  -1.0,
+                  2.0
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "mathematics.calculate_area_under_curve(polynomial=[-4, 2, 3], limits=[-1, 2])",
+        "model_result_decoded": [
+          {
+            "mathematics.calculate_area_under_curve": {
+              "polynomial": [
+                -4,
+                2,
+                3
+              ],
+              "limits": [
+                -1,
+                2
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "ast_decoder:decoder_failed": [
+      {
+        "id": "simple_python_48",
+        "error": [
+          "Invalid syntax. Failed to decode AST. "
+        ],
+        "possible_answer": [
+          {
+            "calculate_density": {
+              "mass": [
+                45
+              ],
+              "volume": [
+                15
+              ],
+              "unit": [
+                "",
+                "kg/m³"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculate_density(type={\"mass\": 45, \"volume\": 15}), calculate_density]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_python_94",
+        "error": [
+          "Invalid syntax. Failed to decode AST. "
+        ],
+        "possible_answer": [
+          {
+            "update_user_info": {
+              "user_id": [
+                43523
+              ],
+              "update_info": [
+                {
+                  "name": [
+                    "John Doe"
+                  ],
+                  "email": [
+                    "johndoe@email.com"
+                  ]
+                }
+              ],
+              "database": [
+                "CustomerInfo",
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[update_user_info(user_id=43523, update_info={'name': 'John Doe', 'email': 'johndoe@email.com'}), update_user_info]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_python_96",
+        "error": [
+          "Invalid syntax. Failed to decode AST. ':' expected after dictionary key (<unknown>, line 1)"
+        ],
+        "possible_answer": [
+          {
+            "database.query": {
+              "table": [
+                "user"
+              ],
+              "conditions": [
+                [
+                  {
+                    "field": [
+                      "age"
+                    ],
+                    "operation": [
+                      ">"
+                    ],
+                    "value": [
+                      "25"
+                    ]
+                  },
+                  {
+                    "field": [
+                      "job"
+                    ],
+                    "operation": [
+                      "="
+                    ],
+                    "value": [
+                      "engineer"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[database.query(table=\"user\", conditions=[{\"field\":\"age\",\"operation\">\",\"value\":\"25\"},{\"field\":\"job\",\"operation\":\"=\",\"value\":\"engineer\"}])]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_python_217",
+        "error": [
+          "Invalid syntax. Failed to decode AST. invalid syntax (<unknown>, line 1)"
+        ],
+        "possible_answer": [
+          {
+            "fMRI.analyze": {
+              "data_source": [
+                "~/data/myfMRI.nii"
+              ],
+              "sequence_type": [
+                "multi-band"
+              ],
+              "smooth": [
+                6
+              ],
+              "voxel_size": [
+                2
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[fMRI.analyze(data_source=~/data/myfMRI.nii, sequence_type=\"multi-band\", smooth=6, voxel_size=2)]",
+        "model_result_decoded": null
+      }
+    ],
+    "type_error:simple": [
+      {
+        "id": "simple_python_55",
+        "error": [
+          "Incorrect type for parameter 'detailed'. Expected type boolean, got str. Parameter value: 'true'."
+        ],
+        "possible_answer": [
+          {
+            "biology.get_cell_info": {
+              "cell_type": [
+                "human"
+              ],
+              "detailed": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[biology.get_cell_info(cell_type=\"human\", detailed=true)]",
+        "model_result_decoded": [
+          {
+            "biology.get_cell_info": {
+              "cell_type": "human",
+              "detailed": "true"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_56",
+        "error": [
+          "Incorrect type for parameter 'include_description'. Expected type boolean, got str. Parameter value: 'false'."
+        ],
+        "possible_answer": [
+          {
+            "cellbio.get_proteins": {
+              "cell_compartment": [
+                "plasma membrane"
+              ],
+              "include_description": [
+                "",
+                true,
+                false
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[cellbio.get_proteins(cell_compartment=\"plasma membrane\", include_description=false)]",
+        "model_result_decoded": [
+          {
+            "cellbio.get_proteins": {
+              "cell_compartment": "plasma membrane",
+              "include_description": "false"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_203",
+        "error": [
+          "Incorrect type for parameter 'detail'. Expected type boolean, got str. Parameter value: 'true'."
+        ],
+        "possible_answer": [
+          {
+            "get_air_quality": {
+              "location": [
+                "Chicago"
+              ],
+              "detail": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[get_air_quality(location=\"Chicago\", detail=true)]",
+        "model_result_decoded": [
+          {
+            "get_air_quality": {
+              "location": "Chicago",
+              "detail": "true"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_248",
+        "error": [
+          "Incorrect type for parameter 'want_year'. Expected type boolean, got str. Parameter value: 'true'."
+        ],
+        "possible_answer": [
+          {
+            "science_history.get_invention": {
+              "invention_name": [
+                "theory of relativity",
+                "Theory of Relativity"
+              ],
+              "want_year": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[science_history.get_invention(invention_name=\"theory of relativity\", want_year=true)]",
+        "model_result_decoded": [
+          {
+            "science_history.get_invention": {
+              "invention_name": "theory of relativity",
+              "want_year": "true"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_255",
+        "error": [
+          "Incorrect type for parameter 'include_contributions'. Expected type boolean, got str. Parameter value: 'true'."
+        ],
+        "possible_answer": [
+          {
+            "religious_history.get_papal_biography": {
+              "papal_name": [
+                "Innocent III",
+                "Pope Innocent III"
+              ],
+              "include_contributions": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[religious_history.get_papal_biography(papal_name=\"Innocent III\", include_contributions=true)]",
+        "model_result_decoded": [
+          {
+            "religious_history.get_papal_biography": {
+              "papal_name": "Innocent III",
+              "include_contributions": "true"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:string": [
+      {
+        "id": "simple_python_91",
+        "error": [
+          "Invalid value for parameter 'condition': 'operating days include Sunday'. Expected one of ['open on Sundays', 'opens on Sundays']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "get_restaurant": {
+              "cuisine": [
+                "sushi"
+              ],
+              "location": [
+                "Boston"
+              ],
+              "condition": [
+                "open on Sundays",
+                "opens on Sundays"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[get_restaurant(cuisine=\"sushi\", location=\"Boston\", condition=\"operating days include Sunday\")]",
+        "model_result_decoded": [
+          {
+            "get_restaurant": {
+              "cuisine": "sushi",
+              "location": "Boston",
+              "condition": "operating days include Sunday"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_196",
+        "error": [
+          "Invalid value for parameter 'date': '2022-08-16'. Expected one of ['08-16-2022']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "air_quality": {
+              "location": [
+                "London"
+              ],
+              "date": [
+                "08-16-2022"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[air_quality(location=\"London\", date=\"2022-08-16\")]",
+        "model_result_decoded": [
+          {
+            "air_quality": {
+              "location": "London",
+              "date": "2022-08-16"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_235",
+        "error": [
+          "Invalid value for parameter 'location': 'global'. Expected one of ['', 'Lisbon', 'Lisbon, Portugal']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "get_event_date": {
+              "event": [
+                "Treaty of Lisbon",
+                "Signing of the Treaty of Lisbon",
+                "The signing of the Treaty of Lisbon"
+              ],
+              "location": [
+                "",
+                "Lisbon",
+                "Lisbon, Portugal"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "get_event_date(event=\"Treaty of Lisbon\", location=\"global\")",
+        "model_result_decoded": [
+          {
+            "get_event_date": {
+              "event": "Treaty of Lisbon",
+              "location": "global"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_267",
+        "error": [
+          "Invalid value for parameter 'month': 'upcoming'. Expected one of ['']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "find_exhibition": {
+              "location": [
+                "New York City, NY"
+              ],
+              "art_form": [
+                "sculpture",
+                "modern sculpture"
+              ],
+              "month": [
+                ""
+              ],
+              "user_ratings": [
+                "high"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "find_exhibition(location=\"New York City, NY\", art_form=\"sculpture\", month=\"upcoming\", user_ratings=\"high\")",
+        "model_result_decoded": [
+          {
+            "find_exhibition": {
+              "location": "New York City, NY",
+              "art_form": "sculpture",
+              "month": "upcoming",
+              "user_ratings": "high"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_273",
+        "error": [
+          "Invalid value for parameter 'name': 'Louvre'. Expected one of ['Louvre Museum']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "museum.get_hours": {
+              "name": [
+                "Louvre Museum"
+              ],
+              "location": [
+                "Paris",
+                "Paris, France"
+              ],
+              "day": [
+                "",
+                "Monday"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "museum.get_hours(name=\"Louvre\", location=\"Paris\")",
+        "model_result_decoded": [
+          {
+            "museum.get_hours": {
+              "name": "Louvre",
+              "location": "Paris"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:others": [
+      {
+        "id": "simple_python_98",
+        "error": [
+          "Invalid value for parameter 'hours': 18. Expected one of [6]."
+        ],
+        "possible_answer": [
+          {
+            "calculate_clock_angle": {
+              "hours": [
+                6
+              ],
+              "minutes": [
+                30
+              ],
+              "round_to": [
+                "",
+                2
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculate_clock_angle(hours=18, minutes=30)]",
+        "model_result_decoded": [
+          {
+            "calculate_clock_angle": {
+              "hours": 18,
+              "minutes": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_249",
+        "error": [
+          "Invalid value for parameter 'include_people': True. Expected one of [False, '']."
+        ],
+        "possible_answer": [
+          {
+            "religion.history_info": {
+              "religion": [
+                "Christianity"
+              ],
+              "till_century": [
+                14
+              ],
+              "include_people": [
+                false,
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[religion.history_info(religion=\"Christianity\", till_century=14, include_people=True)]",
+        "model_result_decoded": [
+          {
+            "religion.history_info": {
+              "religion": "Christianity",
+              "till_century": 14,
+              "include_people": true
+            }
+          }
+        ]
+      }
+    ],
+    "simple_function_checker:missing_required": [
+      {
+        "id": "simple_python_114",
+        "error": [
+          "Missing required parameter: 'trials'."
+        ],
+        "possible_answer": [
+          {
+            "prob_dist.binomial": {
+              "trials": [
+                10
+              ],
+              "successes": [
+                5
+              ],
+              "p": [
+                0.5,
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[prob_dist.binomial(type={\"trials\": 10, \"successes\": 5, \"p\": 0.5})]",
+        "model_result_decoded": [
+          {
+            "prob_dist.binomial": {
+              "type": {
+                "trials": 10,
+                "successes": 5,
+                "p": 0.5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_259",
+        "error": [
+          "Missing required parameter: 'coverage_rate'."
+        ],
+        "possible_answer": [
+          {
+            "calculate_paint_needed": {
+              "coverage_rate": [
+                400
+              ],
+              "length": [
+                30
+              ],
+              "height": [
+                12
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculate_paint_needed(type={\"coverage_rate\": 400, \"length\": 30, \"height\": 12})]",
+        "model_result_decoded": [
+          {
+            "calculate_paint_needed": {
+              "type": {
+                "coverage_rate": 400,
+                "length": 30,
+                "height": 12
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_261",
+        "error": [
+          "Missing required parameter: 'width'."
+        ],
+        "possible_answer": [
+          {
+            "draw_rectangle": {
+              "width": [
+                20
+              ],
+              "height": [
+                10
+              ],
+              "color": [
+                "red"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "draw_rectangle(type={\"width\": 20, \"height\": 10, \"color\": \"red\"})",
+        "model_result_decoded": [
+          {
+            "draw_rectangle": {
+              "type": {
+                "width": 20,
+                "height": 10,
+                "color": "red"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_262",
+        "error": [
+          "Missing required parameter: 'size'."
+        ],
+        "possible_answer": [
+          {
+            "modify_painting": {
+              "size": [
+                "12x18"
+              ],
+              "medium": [
+                "oil"
+              ],
+              "dominant_color": [
+                "red"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[modify_painting(type={\"size\": \"12x18\", \"medium\": \"oil\", \"dominant_color\": \"red\"})]",
+        "model_result_decoded": [
+          {
+            "modify_painting": {
+              "type": {
+                "size": "12x18",
+                "medium": "oil",
+                "dominant_color": "red"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_282",
+        "error": [
+          "Missing required parameter: 'brand'."
+        ],
+        "possible_answer": [
+          {
+            "find_flute": {
+              "brand": [
+                "Yamaha"
+              ],
+              "specs": [
+                [
+                  "open hole",
+                  "C foot",
+                  "silver headjoint"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "find_flute(type={\"brand\": \"Yamaha\", \"specs\": [\"open hole\", \"C foot\", \"silver headjoint\"]})",
+        "model_result_decoded": [
+          {
+            "find_flute": {
+              "type": {
+                "brand": "Yamaha",
+                "specs": [
+                  "open hole",
+                  "C foot",
+                  "silver headjoint"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:list/tuple": [
+      {
+        "id": "simple_python_340",
+        "error": [
+          "Invalid value for parameter 'hand1': ['8♠', '10♠', 'J♠', 'Q♠', 'K♠']. Expected one of [['8♥', '10♥', 'J♥', 'Q♥', 'K♥']]."
+        ],
+        "possible_answer": [
+          {
+            "card_games.poker_determine_winner": {
+              "player1": [
+                "John"
+              ],
+              "hand1": [
+                [
+                  "8♥",
+                  "10♥",
+                  "J♥",
+                  "Q♥",
+                  "K♥"
+                ]
+              ],
+              "player2": [
+                "Mike"
+              ],
+              "hand2": [
+                [
+                  "9♠",
+                  "J♠",
+                  "10♠",
+                  "Q♠",
+                  "K♠"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[card_games.poker_determine_winner(player1=\"John\", hand1=[\"8\\u2660\", \"10\\u2660\", \"J\\u2660\", \"Q\\u2660\", \"K\\u2660\"], player2=\"Mike\", hand2=[\"9\\u2665\", \"J\\u2665\", \"10\\u2665\", \"Q\\u2665\", \"K\\u2665\"])]",
+        "model_result_decoded": [
+          {
+            "card_games.poker_determine_winner": {
+              "player1": "John",
+              "hand1": [
+                "8♠",
+                "10♠",
+                "J♠",
+                "Q♠",
+                "K♠"
+              ],
+              "player2": "Mike",
+              "hand2": [
+                "9♥",
+                "J♥",
+                "10♥",
+                "Q♥",
+                "K♥"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_python_373",
+        "error": [
+          "Invalid value for parameter 'pack_size': [1]. Expected one of [[1, 1, 12]]."
+        ],
+        "possible_answer": [
+          {
+            "walmart.purchase": {
+              "loc": [
+                "San Jose",
+                "San Jose, CA"
+              ],
+              "product_list": [
+                [
+                  "apples",
+                  "rice",
+                  "bottled water"
+                ],
+                [
+                  "apples",
+                  "rice",
+                  "water"
+                ]
+              ],
+              "pack_size": [
+                [
+                  1,
+                  1,
+                  12
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "walmart.purchase(loc=\"San Jose\", product_list=[\"apples\", \"rice\", \"bottled water\"], pack_size=[1])",
+        "model_result_decoded": [
+          {
+            "walmart.purchase": {
+              "loc": "San Jose",
+              "product_list": [
+                "apples",
+                "rice",
+                "bottled water"
+              ],
+              "pack_size": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

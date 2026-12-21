@@ -107,6 +107,7 @@ DOC_GROUPS = [
         ("evidence/personal_runs/artifacts/track_b/handoff_01_env.md", "路径 B 环境核查交接"),
         ("evidence/personal_runs/artifacts/track_b/handoff_02_audit.md", "路径 B 证据审查交接"),
         ("evidence/personal_runs/artifacts/g9_bfcl/README.md", "G9 BFCL 离线最小实跑证据"),
+        ("evidence/personal_runs/artifacts/ocr/README.md", "截图 OCR 入库辅助回归"),
     ]},
 ]
 for _s in STATIONS:
@@ -147,7 +148,7 @@ def collect_docs():
     extra = sorted(
         p.relative_to(ROOT).as_posix()
         for p in ROOT.rglob("*.md")
-        if ".venv" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
+        if ".venv" not in p.parts and ".ctx" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
     )
     if extra:
         raise SystemExit(f"build_index: 以下 Markdown 未加入 DOC_GROUPS: {extra}")

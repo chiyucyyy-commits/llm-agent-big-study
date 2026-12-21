@@ -23,8 +23,9 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 |---|---|---|---|---|
 | A 黑盒 A/B 实测 | G1 真实模型横向实验 | 本地 Ollama `qwen2.5-coder-local:7b`，12 用例 × 原版/优化版 × 3 次 = 72 份输出，规则断言自动判定 | ready / passed | pending |
 | A2 第二模型 A/B | G1 扩展：换一个本地模型看结论是否稳定 | 本地 Ollama `minicpm-v:8b`，同一组 12 用例 × 2 变体 × 3 次 = 72 份输出，独立预注册与独立哈希链，不覆盖路径 A | ready / passed | pending |
+| A3 第三模型 A/B | G1 扩展：reasoning 系本地模型 | 本地 Ollama `qwen3:4b` 原生 `/api/chat` `think=false`，72 份输出，独立预注册与哈希链，不覆盖 A/A2 | ready / passed | pending |
 | B 按 NOTE-31 搭 agent team | 第四批诉求“组建 agent team”的实证部分 | 1 名 lead + 2 名子代理成员，完成一次环境与诚实性审计，4 份产物加 2 份交接 | ready / passed | pending |
-| C hello-agents 动手章节 | 第三部分拆解从“读码”升级为“实际跑过” | 固定 commit `8e7cfaac1449512e12d85d8bf10271bfa39a8b9e`，独立 venv，第 4/7 章接本地 Ollama 跑通；第二轮扩展第 8 章工作记忆、第 9 章 GSSC/NoteTool 与 Extra05/08 清点，失败与阻塞逐项留证 | ready / passed | pending |
+| C hello-agents 动手章节 | 第三部分拆解从“读码”升级为“实际跑过” | 固定 commit `8e7cfaac1449512e12d85d8bf10271bfa39a8b9e`，独立 venv，第 4/7 章接本地 Ollama 跑通；扩展第 8/9 章、Extra05/08，第三轮补装依赖重跑第 8 章并实跑第 10/11/12 章本地示例，失败与阻塞逐项留证 | ready / passed | pending |
 
 ## 路径 A：真实模型黑盒 A/B 实测
 
@@ -76,7 +77,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 
 ### 执行事实
 
-- 候选与实测可用性：`qwen3:4b` 与 `deepseek-r1:8b` 经 Ollama 的 OpenAI 兼容端点探测只返回 reasoning 文本、`content` 为空，不适合规则断言；选 `minicpm-v:8b`（digest `c92bfad0120556eda311984f1ac2f0d0a589b8d68c4053c13486b526276aa205`，7.6B Q4_0，上下文 32768）。端点 `http://127.0.0.1:11434/v1`，`temperature=0`、`max_tokens=768`、每格 3 次。
+- 候选与实测可用性：`qwen3:4b` 与 `deepseek-r1:8b` 经 Ollama 的 OpenAI 兼容端点探测只返回 reasoning 文本、`content` 为空，当时未选入 A2；第三轮改用原生 `/api/chat` 探测，`qwen3:4b` 在 `think=false` 时返回 `content`（夹带自我推理文字）已单列为 A3，`deepseek-r1:8b` 在 768 token 预算下仍只返回 `thinking`，未作为本轮 A4。A2 选 `minicpm-v:8b`（digest `c92bfad0120556eda311984f1ac2f0d0a589b8d68c4053c13486b526276aa205`，7.6B Q4_0，上下文 32768）。端点 `http://127.0.0.1:11434/v1`，`temperature=0`、`max_tokens=768`、每格 3 次。
 - 预注册快照：`evidence/personal_runs/prereg/track_a2_second_model.prereg.json`，自哈希 `290a49c4...`；track `evidence/personal_runs/track_a2_second_model.json` 的 `integrity` 引用快照、v1 断言/评分器与 v2 扩展文件哈希；72 份输出与 24 份请求的哈希链在 `evidence/personal_runs/artifacts/track_a2/output_hashes.json`，`root_sha256=3c68d5af...`。
 - 预注册后的唯一修订：`prompt_lab/run_ab_v2.py` 的 selftest 示例句原含断言禁用词“必考/一定会”，导致自测失败；只改了这一行示例文字，断言数据、`build_request` 与 `check_response` 评分逻辑未动。修订前后哈希、范围与时间写在快照 `amendments` 中，不隐藏。
 - 执行方式与路径 A 相同：`tools/run_personal_ab.py` 逐格保存原始输出与请求，`tools/personal_ab_tally.py` 按 v1 断言独立重算；全程 2,868 秒（含与 G9 并行的资源竞争），完成 27,233 个输出 token，均值约 39.8 秒/次。
@@ -104,6 +105,29 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 | `minicpm-v:8b` | 0.5000 / 0.5000 | 0.5833 / 0.4167 | 0.5000 / 0.5000 | 0.5833 / 0.4167 | 否 |
 
 结论稳定性：两个模型的汇总在 v1 与 v2 下逐项相同，24 个 cell 的通过向量也全部一致。E03 上，`qwen2.5-coder-local:7b` 原版与优化版 6 份输出仍全部失败，且 12 个扩充词一个都没命中——说明这组失败不只是“同义词表太窄”，而是输出根本没有声明缺项目经历；`minicpm-v:8b` 原版 3 次仍失败，优化版 3 次因含“未提供”在 v1 与 v2 下都通过。v2 只改 E03 一条断言，结论不能代表其他需要语义判定的用例。
+
+## 路径 A3：第三本地模型黑盒 A/B（独立预注册）
+
+要回答的问题：换一个 reasoning 系本地模型，在相同 12 用例、2 变体、每格 3 次下，黑盒 A/B 数字会怎样。独立预注册、独立目录、独立哈希链，不覆盖 A/A2。
+
+### 执行事实
+
+- 模型：`qwen3:4b`，Ollama 原生 `/api/chat`，`think=false`、`temperature=0`、`num_predict=768`、`num_ctx` 用默认；0.32.5 本机实测该设置返回 `content`，但会把“嗯，用户要求……”式自我推理写进正文。未改提示词去剥离这些文字，按原始输出评分。
+- 预注册快照：`evidence/personal_runs/prereg/track_a3_third_model.prereg.json`，`prereg_sha256=1579eb32...`；track `evidence/personal_runs/track_a3_third_model.json` 引用快照、v1 断言/评分器与 v2 扩展文件哈希；72 份输出与 24 份请求的哈希链在 `evidence/personal_runs/artifacts/track_a3/output_hashes.json`，`root_sha256=ed9605c3...`，`manifest_sha256=b828ac5d...`。
+- 执行：新脚本 `tools/run_personal_ab_ollama.py` 复用 `prompt_lab/run_ab.py` 的 `build_request`，逐格保存 `request.json` 与 3 份原文；72 次逐条耗时求和约 2090 秒（与 BFCL 并行阶段有模型切换与资源竞争，最长单次 287 秒）。`operator=assistant`，用户审阅仍为 `pending`。
+
+### 新数字（仅第三模型，单独成表）
+
+| 变体 | pass@3 均值 | pass^3 均值 | 3 次全过用例数 |
+|---|---|---|---|
+| 原版 original | 0.5000 | 0.5000 | 6 |
+| 优化版 optimized | 0.5000 | 0.4167 | 5 |
+| 差值 delta | +0.0000 | -0.0833 | — |
+
+读法：与路径 A/A2 不同，A3 的优化版 pass@3 没有提高、pass^3 反而下降 1/12。逐用例看，原版全过的 E01、E03 在优化版 3 次全败，E04、E09 则是原版 0/3、优化版 3/3；E11 优化版从原版 3/3 退到 1/3。根因是 72 次里 69 次 `done_reason=length` 截断，模型把推理过程写进 `content`，优化版更严格的格式要求反而难以在预算内满足；规则断言在推理文本里命中关键词不等于回答可用。这里只如实记录该交互，不将结果解读为“优化版普遍更差”。
+
+- v2 复核：用冻结的 `prompt_lab/run_ab_v2.py` 对 72 份既有输出重打分，汇总与 24 个 cell 通过向量全部不变，E03 仍是原版 3/3、优化版 0/3；记录见 `evidence/personal_runs/track_a3_v2_crosscheck.json`。
+- 未做 A4：`deepseek-r1:8b` 在 `think=false`、`num_predict=64` 下 `content` 为空；增大到 `num_predict=768` 时简短问候能返回短 content，但耗时约 27.7 秒且长回答仍可能被 reasoning 截断。在本轮时间内没有建立与 A3 公平的预算与独立预注册，因此如实留空，不伪造第四个模型结果。
 
 ## 路径 B：按 NOTE-31 搭一个 agent team
 
@@ -147,6 +171,14 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 - 第 9 章 7 个入口：`01_context_builder_basic.py`、`03_note_tool_operations.py`、`04_note_tool_integration.py` 与 `project/main.py` 跑通（01 约 95 秒，04 约 135 秒）；02 因 `invoke` 返回 str 而脚本取 `.content` 报错；05 的 Unix 命令在 Windows 不可用，`rm` 与 `..` 目录逃逸被安全过滤拦截；06 中 Agent 只打印工具调用 JSON、实际执行数为 0，`MemoryTool` 无 `.execute`，结尾触发 `KeyError: tool_calls`。
 - Extra05/08：仓库内只有 Markdown 概念/规范文档（839 行与 745 行），代码片段引用的 MCP 服务器与技能目录未随仓库提供，`code/` 下没有可执行入口；只做材料清点并记为 `blocked_no_executable`，不抽片段冒充已运行。BFCL/GAIA 不在本章，仍按 G9 另行处理。
 - 输出：`evidence/personal_runs/artifacts/track_c/chapter8_run.txt`、`chapter9_run.txt`、`extra_skills_run.txt`；`track_c_hello_agents.json` 的 `chapters` 新增 `chapter8`、`chapter9`、`extra_skills` 三项（逐项附命令、输出文件与反思），`research/hello_agents/拆解报告.md` 对应行与遗留缺口同步为实测状态。
+
+### 第三轮：第 8 章重跑与第 10/11/12 章本地示例（2026-12-21）
+
+- 环境：项目外 venv 在 `hello-agents==0.2.9` 上补装 `qdrant-client 1.9.1`、`neo4j 6.4.1`、`pandas 2.3.3`、`markitdown 0.1.10`、`gradio 6.34.0`、`fastmcp 4.1.8`；`griffelib 2.3.1` 需 Python 3.11+ 导致导入失败，回退锁定 `griffe 1.5.6`。安装前 `pip freeze` 回退点在项目外；上游工作树保持 clean，commit 不变，适配层与运行产物都在项目外。
+- 第 8 章重跑（10 个脚本）：Qdrant 客户端改为内存模式后，01/02/06/08/09 仍被 Neo4j 7687 连接拒绝阻断；04 初始化成功但批量向量化全部因框架从未对 TF-IDF 嵌入调用 `fit()` 而失败，零向量兜底；05 同因并在末尾 `ZeroDivisionError`；07/10 在 420 秒超时内未完成；11 因 gradio 6.34 不接受 `bubble_full_width` 退出 1。未改框架代码绕过，也未伪造检索结果。
+- 第 10 章本地示例跑通：01 内置 MCP 内存传输（add=30.0、服务发现、A2A 工具创建）、11 ANP 注册择优、12 任务分发（本地 Ollama 完成 3 个节点选择）、13 负载均衡轮转、14_test stdio 天气 MCP 全部通过；14_weather_agent 退出 0 且三个天气子工具注册成功，但最终答案未有效调用工具、未取到 mock 数据。
+- 阻断与未跑：第 10 章 02–06 依赖 npx 社区 MCP 服务器或 GitHub Token，07–10 依赖 `a2a-sdk` 与常驻 A2A 服务；第 11 章 RL 脚本依赖 `trl/torch/transformers` 与 HF 模型下载，`00_quick_test` 返回 `KeyError: 'dataset_size'`；第 12 章 01 本地 Ollama 跑通（无搜索密钥时降级），BFCL/GAIA 脚本依赖 HF 数据集与官方评估仓库，未运行、未记录任何得分。
+- 输出：`chapter8_rerun.txt` 与 `chapter10_extra_run.txt`；`track_c_hello_agents.json` 在 `chapters` 下新增 `chapter8_rerun` 与 `chapter10_extra`，原 `chapter8_run.txt` 不动。
 
 ### 产出证据与通过标准
 

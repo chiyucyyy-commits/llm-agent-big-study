@@ -1,5 +1,13 @@
 # 更新记录
 
+## 第三轮补齐：BFCL 全量、第三模型、第 10/11/12 章与 OCR 辅助（2026-12-21）
+
+- G9 BFCL 扩到全量：同一官方 commit `6ea57973` 与本地 `qwen2.5-coder-local:7b`，`simple_python` 400/400 条官方 AST checker `--partial-eval` 得 **366/400 = 91.50%**，推理错误 0；34 个失败分布为 missing_required 8、value_error:string 7、type_error:simple 6、decoder_failed 4、type_error:nested 3、missing_optional 2、value_error:others 2、value_error:list/tuple 2；首轮 12 条 11/12 原样保留；证据在 `evidence/personal_runs/artifacts/g9_bfcl/full400/`，零填充 CSV 不引用，simple_java/javascript 启动后中止、未评分。
+- 第三模型 A3：新增 `tools/run_personal_ab_ollama.py`、独立预注册 `track_a3_third_model.prereg.json`（`prereg_sha256=1579eb32...`）、`track_a3_third_model.json` 与 72 份输出；`qwen3:4b` 原生 `/api/chat` `think=false` 原版 pass@3/pass^3 0.5000/0.5000，优化版 0.5000/0.4167，delta +0.0000/-0.0833；69/72 次因自我推理写入正文而截断；`track_a3_v2_crosscheck.json` 重打分汇总不变。`personal_paths_check.py` 泛化支持 A3/A4；`deepseek-r1:8b` 因 768 预算下 content 为空且未建公平预注册，未做 A4，不伪造结果。A/A2 旧结果未覆盖。
+- 路径 C 扩展：项目外 venv 补装 `qdrant-client 1.9.1` 等依赖重跑第 8 章，Qdrant 内存模式可建集合但 Neo4j 7687 仍阻断 01/02/06/08/09，框架未对 TF-IDF 调 `fit()` 使 04/05 向量化为空，07/10 超时，11 gradio 6.34 接口不兼容；第 10 章 01/11/12/13/14_test 本地跑通，14_weather_agent 工具注册但未有效调用，其余依赖社区 MCP/A2A 服务；第 11 章缺 TRL/torch 与 HF 下载，第 12 章仅 01 本地跑通、BFCL/GAIA 脚本未跑。新增 `chapter8_rerun.txt`、`chapter10_extra_run.txt`，更新 `track_c_hello_agents.json`，上游工作树 clean。
+- 长期建设：新增 `tools/ocr_screenshot_intake.py`（本地 `minicpm-v:8b`，`--selftest` 通过，只出 JSON 草稿不改台账）；NOTE-31 因原截图未留盘改用人工转写重建长图回归，字符相似度 0.9797、词相似度 0.9740、精确行 8/19，发现 `never do` 被读成 `always do` 的语义反转；产物在 `evidence/personal_runs/artifacts/ocr/`。23 个不可达链接复测分类写入 `evidence/link_recheck.json`（4 注释误入 URL、1 临时超时、1 个 403、1 个 404 路径变更、5 个网络超时、11 个 X/Twitter 握手超时）；`prompt_lab/intake_playbook.md` 第七节同步。
+- 文档与收尾：`tools/build_index.py` 与 `audit_agent_surface.py` 排除 `.ctx/` 账本；同步 `eval/personal_paths.md`、`coverage-gap.md`、`research/hello_agents/拆解报告.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`（内嵌文档 79 篇）；用户审阅保持 `pending`，全部代跑 `operator=assistant`。
+
 ## 证据加固、第二模型与 hello-agents 扩展（2026-12-21 第二轮）
 
 - 证据完整性：新增路径 A 预注册快照 `evidence/personal_runs/prereg/track_a_blackbox_ab.prereg.json`（自哈希 `ef033854...`）与 72 份输出哈希链 `evidence/personal_runs/artifacts/track_a/output_hashes.json`（含 24 份请求哈希，`root_sha256=1b59bce3...`）；`tools/personal_ab_tally.py` 新增快照、清单、哈希链与篡改检测，`tools/personal_paths_check.py` 接入；改任一输出、请求、断言、评分器或 track 参数都会被校验发现。

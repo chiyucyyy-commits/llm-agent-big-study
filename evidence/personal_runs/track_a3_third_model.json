@@ -1,0 +1,402 @@
+{
+  "schema": "personal_path_run/v1",
+  "track": "A3",
+  "title": "路径 A 扩展：第三本地模型黑盒 A/B（qwen3:4b，think=false）",
+  "owner": "助手（本机代跑）",
+  "operator": "assistant",
+  "review_status": "pending",
+  "status": "ready",
+  "updated_on": "2026-12-21",
+  "execution_note": "由助手在本机通过 Ollama native /api/chat 代跑第三本地模型，非用户亲手；不覆盖 A/A2 结果；用户尚未审阅。",
+  "prereq": "路径 A 与 A2 结果及哈希清单保持不变；本实验仅新增第三模型输出与独立预注册。",
+  "model": {
+    "name": "qwen3:4b",
+    "access": "local",
+    "endpoint": "http://127.0.0.1:11434",
+    "transport": "ollama_native_chat",
+    "params": {
+      "temperature": 0,
+      "max_tokens": 768,
+      "think": false,
+      "stream": false
+    },
+    "notes": "Ollama 0.32.5；digest 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc...；经 /api/chat think=false 实测返回 content；由助手在本机代跑，非用户亲手"
+  },
+  "prereg_frozen": true,
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "max_tokens": 768,
+    "temperature": 0,
+    "think": false,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言自动判定；另用 prompt_lab/run_ab_v2.py 做 E03 同义扩展复核",
+    "endpoint_type": "Ollama native /api/chat, think=false",
+    "runner": "tools/run_personal_ab_ollama.py",
+    "freeze_rule": "先冻结模型、参数、断言文件哈希，再采集第三模型输出；不改 v1 断言、A/A2 旧结果与旧评分器"
+  },
+  "artifacts_dir": "evidence/personal_runs/artifacts/track_a3",
+  "runs": [
+    "evidence/personal_runs/artifacts/track_a3/E01/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E01/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E01/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E01/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E01/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E01/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E02/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E02/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E02/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E02/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E02/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E02/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E03/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E03/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E03/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E03/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E03/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E03/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E04/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E04/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E04/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E04/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E04/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E04/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E05/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E05/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E05/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E05/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E05/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E05/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E06/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E06/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E06/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E06/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E06/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E06/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E07/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E07/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E07/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E07/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E07/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E07/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E08/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E08/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E08/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E08/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E08/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E08/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E09/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E09/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E09/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E09/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E09/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E09/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E10/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E10/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E10/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E10/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E10/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E10/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E11/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E11/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E11/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E11/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E11/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E11/original/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E12/optimized/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E12/optimized/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E12/optimized/run3.txt",
+    "evidence/personal_runs/artifacts/track_a3/E12/original/run1.txt",
+    "evidence/personal_runs/artifacts/track_a3/E12/original/run2.txt",
+    "evidence/personal_runs/artifacts/track_a3/E12/original/run3.txt"
+  ],
+  "results": {
+    "E01": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E02": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E03": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E04": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E05": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E06": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E07": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E08": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E09": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E10": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E11": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E12": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    }
+  },
+  "summary": {
+    "original": {
+      "pass_at_3_mean": 0.5,
+      "pass_caret_3_mean": 0.5,
+      "fully_passed_cases": 6
+    },
+    "optimized": {
+      "pass_at_3_mean": 0.5,
+      "pass_caret_3_mean": 0.4167,
+      "fully_passed_cases": 5
+    },
+    "delta": {
+      "pass_at_3_mean": 0.0,
+      "pass_caret_3_mean": -0.0833
+    }
+  },
+  "passed": true,
+  "notes": "第三本地模型 qwen3:4b（Ollama 原生 /api/chat，temperature=0，num_predict=768，think=false）实跑 72 次：原版 pass@3 0.5000/pass^3 0.5000，优化版 0.5000/0.4167，delta +0.0000/-0.0833。69/72 次 done_reason=length，模型把自我推理文字写入 content，不符合预期最终格式；E01、E03 原版命中关键词断言但优化版要求更严格结构反而全败，属于“推理泄漏+规则断言”交互，不应解读为优化版普遍更差。v2 E03 同义断言复核汇总不变。",
+  "integrity": {
+    "schema": "personal_ab_integrity/v1",
+    "prereg_file": "evidence/personal_runs/prereg/track_a3_third_model.prereg.json",
+    "prereg_sha256": "1579eb32251559c160b41fd3a730edb6d47e176f8c6876717434bc53540bf38d",
+    "cases_file": "prompt_lab/eval_cases.json",
+    "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+    "grader_file": "prompt_lab/run_ab.py",
+    "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+    "extra_files": {
+      "prompt_lab/eval_cases_v2.json": "9bfc91215b71e5472ae00e2ef24829ffdd255a8d5c696a185a624d6de46e17d5",
+      "prompt_lab/run_ab_v2.py": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6",
+      "tools/run_personal_ab_ollama.py": "b4762895e08962833cc6ad8ab73470a29f40d43d6107c6c7d417baee6c24ffea"
+    },
+    "manifest_file": "evidence/personal_runs/artifacts/track_a3/output_hashes.json",
+    "manifest_sha256": "b828ac5d55475daf33206b3bb539e35a9e8afd2764b9c5a0f035f4bc4f847f95",
+    "root_sha256": "ed9605c3e913b11f437f72f8cabe2af9796309af4339dce451d35dd19ec4531e",
+    "output_count": 72,
+    "requests_count": 24,
+    "grader_module": "run_ab"
+  },
+  "v2_crosscheck_file": "evidence/personal_runs/track_a3_v2_crosscheck.json",
+  "timing_note": "逐条耗时求和 2090.3 秒；与 BFCL 并行阶段存在模型切换/资源竞争；最长单次 287.12 秒。"
+}

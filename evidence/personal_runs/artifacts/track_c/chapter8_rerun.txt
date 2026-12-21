@@ -1,0 +1,2327 @@
+Track C 外部实跑记录 - 第8章重跑（补依赖 + Qdrant 内存模式适配）
+
+说明：本文件为第二轮重跑证据，原 chapter8_run.txt 保留未改动。venv 补装 qdrant-client 1.9.1、neo4j 6.4.1、pandas 2.3.3、markitdown 0.1.10、gradio 6.34.0；适配层在项目外运行目录将 Qdrant 连接指向客户端内存模式（:memory:），未改动上游脚本；Neo4j 无内存模式，语义记忆仍被阻断。
+
+===== 环境冒烟自检（重跑轮） =====
+time: 2026-12-21 22:36:25
+cwd: smoke_rerun
+command: python <local>\adapters\launch_rerun.py <local>\run_ws\smoke_rerun\probe_smoke.py <local>\run_ws\smoke_rerun
+exit_code: 0
+elapsed: 8.91s
+[OK] SQLite 数据库表和索引创建完成
+[OK] SQLite 文档存储初始化完成: ./memory_data\memory.db
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: hello_agents_vectors
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+INFO:hello_agents.memory.manager:MemoryManager初始化完成，启用记忆类型: ['working', 'episodic']
+memory ok
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+✅ RAG工具初始化成功: namespace=smoke, collection=rag_knowledge_base
+rag ok
+finished: 22:36:34
+
+===== 01_MemoryTool_Basic_Operations.py =====
+time: 2026-12-21 22:36:34
+cwd: 01_MemoryTool_Basic_Operations
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\01_MemoryTool_Basic_Operations.py <local>\run_ws\chapter8_rerun\01_MemoryTool_Basic_Operations
+exit_code: 0
+elapsed: 12.89s
+🚀 MemoryTool基础操作完整演示
+展示记忆系统的核心功能和操作方法
+============================================================
+🧠 MemoryTool基础操作演示
+==================================================
+[OK] SQLite 数据库表和索引创建完成
+[OK] SQLite 文档存储初始化完成: ./memory_data\memory.db
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: hello_agents_vectors
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+INFO:hello_agents.memory.types.semantic:✅ 嵌入模型就绪
+INFO:hello_agents.memory.types.semantic:✅ Qdrant向量数据库初始化完成
+ERROR:hello_agents.memory.storage.neo4j_store:❌ Neo4j服务不可用: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.storage.neo4j_store:💡 本地连接失败，可以考虑使用Neo4j Aura云服务
+INFO:hello_agents.memory.storage.neo4j_store:💡 或启动本地服务: docker run -p 7474:7474 -p 7687:7687 neo4j:5.14
+ERROR:hello_agents.memory.types.semantic:❌ 数据库初始化失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.types.semantic:💡 请检查数据库配置和网络连接
+INFO:hello_agents.memory.types.semantic:💡 参考 DATABASE_SETUP_GUIDE.md 进行配置
+
+❌ 演示过程中发生错误: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 580, in _connect_secure
+    s.connect(resolved_address)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 329, in connect
+    s = cls._connect_secure(
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 590, in _connect_secure
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\repo\code\chapter8\01_MemoryTool_Basic_Operations.py", line 163, in main
+    memory_tool = memory_tool_execute_demo()
+  File "<local>\repo\code\chapter8\01_MemoryTool_Basic_Operations.py", line 20, in memory_tool_execute_demo
+    memory_tool = MemoryTool(
+  File "<local>\venv\lib\site-packages\hello_agents\tools\builtin\memory_tool.py", line 40, in __init__
+    self.memory_manager = MemoryManager(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\manager.py", line 51, in __init__
+    self.memory_types['semantic'] = SemanticMemory(self.config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 108, in __init__
+    self._init_databases()
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 156, in _init_databases
+    self.graph_store = Neo4jGraphStore(**neo4j_config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 57, in __init__
+    self._initialize_driver(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 76, in _initialize_driver
+    self.driver.verify_connectivity()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1102, in verify_connectivity
+    self._get_server_info(session_config)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1331, in _get_server_info
+    return session._get_server_info()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 172, in _get_server_info
+    self._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 125, in _connect
+    super()._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\workspace.py", line 181, in _connect
+    self._connection = self._pool.acquire(**acquire_kwargs_)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 771, in acquire
+    return self._acquire(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 552, in _acquire
+    return connection_creator()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 361, in connection_creator
+    connection = self.opener(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 735, in opener
+    return Bolt.open(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_base.py", line 340, in open
+    s, protocol_version = BoltSocket.connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 380, in connect
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+finished: 22:36:47
+
+===== 02_MemoryTool_Architecture.py =====
+time: 2026-12-21 22:36:47
+cwd: 02_MemoryTool_Architecture
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\02_MemoryTool_Architecture.py <local>\run_ws\chapter8_rerun\02_MemoryTool_Architecture
+exit_code: 0
+elapsed: 12.61s
+🏗️ MemoryTool架构设计完整演示
+展示记忆系统的分层架构和设计模式
+============================================================
+🏗️ MemoryTool架构设计演示
+==================================================
+📋 MemoryTool初始化过程:
+1. 创建MemoryConfig配置对象
+2. 指定启用的记忆类型
+3. 初始化MemoryManager管理器
+4. 根据配置启用不同记忆模块
+[OK] SQLite 数据库表和索引创建完成
+[OK] SQLite 文档存储初始化完成: ./memory_data\memory.db
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: hello_agents_vectors
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+INFO:hello_agents.memory.types.semantic:✅ 嵌入模型就绪
+INFO:hello_agents.memory.types.semantic:✅ Qdrant向量数据库初始化完成
+ERROR:hello_agents.memory.storage.neo4j_store:❌ Neo4j服务不可用: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.storage.neo4j_store:💡 本地连接失败，可以考虑使用Neo4j Aura云服务
+INFO:hello_agents.memory.storage.neo4j_store:💡 或启动本地服务: docker run -p 7474:7474 -p 7687:7687 neo4j:5.14
+ERROR:hello_agents.memory.types.semantic:❌ 数据库初始化失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.types.semantic:💡 请检查数据库配置和网络连接
+INFO:hello_agents.memory.types.semantic:💡 参考 DATABASE_SETUP_GUIDE.md 进行配置
+
+❌ 演示过程中发生错误: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 580, in _connect_secure
+    s.connect(resolved_address)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 329, in connect
+    s = cls._connect_secure(
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 590, in _connect_secure
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\repo\code\chapter8\02_MemoryTool_Architecture.py", line 211, in main
+    memory_tool = demo.demonstrate_memory_tool_init()
+  File "<local>\repo\code\chapter8\02_MemoryTool_Architecture.py", line 34, in demonstrate_memory_tool_init
+    memory_tool = MemoryTool(
+  File "<local>\venv\lib\site-packages\hello_agents\tools\builtin\memory_tool.py", line 40, in __init__
+    self.memory_manager = MemoryManager(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\manager.py", line 51, in __init__
+    self.memory_types['semantic'] = SemanticMemory(self.config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 108, in __init__
+    self._init_databases()
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 156, in _init_databases
+    self.graph_store = Neo4jGraphStore(**neo4j_config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 57, in __init__
+    self._initialize_driver(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 76, in _initialize_driver
+    self.driver.verify_connectivity()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1102, in verify_connectivity
+    self._get_server_info(session_config)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1331, in _get_server_info
+    return session._get_server_info()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 172, in _get_server_info
+    self._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 125, in _connect
+    super()._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\workspace.py", line 181, in _connect
+    self._connection = self._pool.acquire(**acquire_kwargs_)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 771, in acquire
+    return self._acquire(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 552, in _acquire
+    return connection_creator()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 361, in connection_creator
+    connection = self.opener(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 735, in opener
+    return Bolt.open(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_base.py", line 340, in open
+    s, protocol_version = BoltSocket.connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 380, in connect
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+finished: 22:36:59
+
+===== 04_RAGTool_MarkItDown_Pipeline.py =====
+time: 2026-12-21 22:36:59
+cwd: 04_RAGTool_MarkItDown_Pipeline
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\04_RAGTool_MarkItDown_Pipeline.py <local>\run_ws\chapter8_rerun\04_RAGTool_MarkItDown_Pipeline
+exit_code: 0
+elapsed: 94.77s
+🔄 RAGTool的MarkItDown处理管道演示
+展示Any格式→Markdown→分块→向量化的完整流程
+======================================================================
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+✅ RAG工具初始化成功: namespace=markitdown_demo, collection=rag_knowledge_base
+📄 创建多格式示例文档
+==================================================
+✅ 创建文档: python_guide.md
+✅ 创建文档: web_basics.html
+✅ 创建文档: project_info.json
+✅ 创建文档: memory_types.csv
+
+🔄 MarkItDown转换过程演示
+--------------------------------------------------
+MarkItDown处理流程:
+1. 📄 检测文档格式
+2. 🔄 转换为Markdown
+3. 📝 保持结构信息
+4. ✨ 统一格式输出
+
+处理文档: python_guide.md
+原始格式: .md
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: <local>\AppData\Local\Temp\tmp1z_0l7jg\python_guide.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+处理结果: ✅ 文档已添加到知识库: python_guide.md
+📊 分块数量: 1
+⏱️ 处理时间: 2809ms
+📝 命名空间: default
+处理时间: 2.817秒
+✅ python_guide.md → Markdown → 分块 → 向量化
+
+处理文档: web_basics.html
+原始格式: .html
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: <local>\AppData\Local\Temp\tmp1z_0l7jg\web_basics.html
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+处理结果: ✅ 文档已添加到知识库: web_basics.html
+📊 分块数量: 1
+⏱️ 处理时间: 2388ms
+📝 命名空间: default
+处理时间: 2.389秒
+✅ web_basics.html → Markdown → 分块 → 向量化
+
+处理文档: project_info.json
+原始格式: .json
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: <local>\AppData\Local\Temp\tmp1z_0l7jg\project_info.json
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+处理结果: ✅ 文档已添加到知识库: project_info.json
+📊 分块数量: 1
+⏱️ 处理时间: 2089ms
+📝 命名空间: default
+处理时间: 2.089秒
+✅ project_info.json → Markdown → 分块 → 向量化
+
+处理文档: memory_types.csv
+原始格式: .csv
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: <local>\AppData\Local\Temp\tmp1z_0l7jg\memory_types.csv
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+处理结果: ✅ 文档已添加到知识库: memory_types.csv
+📊 分块数量: 1
+⏱️ 处理时间: 2264ms
+📝 命名空间: default
+处理时间: 2.265秒
+✅ memory_types.csv → Markdown → 分块 → 向量化
+
+📊 基于Markdown的智能分块演示
+--------------------------------------------------
+Markdown分块策略:
+• 🏷️ 标题层次感知 - 利用#、##、###结构
+• 📝 段落语义保持 - 保持内容完整性
+• 🔢 Token精确控制 - 适配嵌入模型
+• 🔗 智能重叠策略 - 避免信息丢失
+
+📝 添加复杂Markdown文档进行分块测试...
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./demo_rag_kb\ai_tech_stack.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+分块结果: ✅ 文本已添加到知识库: ai_tech_stack
+📊 分块数量: 1
+⏱️ 处理时间: 2142ms
+📝 命名空间: default
+
+🔍 测试基于Markdown结构的检索:
+
+查询: '监督学习算法' (测试二级标题内容检索)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+检索结果: 🔍 未找到与 '监督学习算法' 相关的内容...
+
+查询: '神经网络基础' (测试跨层级内容检索)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+检索结果: 🔍 未找到与 '神经网络基础' 相关的内容...
+
+查询: 'BERT GPT' (测试具体技术检索)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+检索结果: 🔍 未找到与 'BERT GPT' 相关的内容...
+
+查询: '聚类降维' (测试相关概念检索)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+检索结果: 🔍 未找到与 '聚类降维' 相关的内容...
+
+🎯 面向嵌入的Markdown预处理演示
+--------------------------------------------------
+Markdown预处理优化:
+• 🏷️ 移除格式标记，保留语义内容
+• 🔗 处理链接格式，保留链接文本
+• 💻 清理代码块，保留代码内容
+• 🧹 清理多余空白，优化向量表示
+
+📝 原始Markdown内容:
+## 代码示例
+
+这是一个**重要的**Python函数：
+
+```python
+def process_data(data):
+    """处理数据的函数"""
+    return [item.strip() for item in data if item]
+```
+
+更多信息请参考[官方文档](https://docs.python.org)。
+
+*注意*：这个函数会`自动过滤`空值。
+
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./demo_rag_kb\preprocessing_demo.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+
+✅ 预处理并添加完成: ✅ 文本已添加到知识库: preprocessing_demo
+📊 分块数量: 1
+⏱️ 处理时间: 2508ms
+📝 命名空间: default
+
+🔍 测试预处理后的检索效果:
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+检索结果: 🔍 未找到与 'Python函数处理数据' 相关的内容
+
+⚡ 处理管道性能演示
+--------------------------------------------------
+性能测试指标:
+• 📄 文档转换速度
+• 📊 分块处理效率
+• 🎯 向量化时间
+• 💾 存储操作耗时
+
+⏱️ 批量处理性能测试 (10个文档):
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_1.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_2.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_3.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_4.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_5.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_6.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_7.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_8.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_9.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=markitdown_demo
+[RAG] Processing: ./demo_rag_kb\perf_test_10.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+批量处理结果: ✅ 批量添加完成
+📊 成功文件: 10/10
+📊 总分块数: 10
+⏱️ 处理时间: 22517ms
+总耗时: 22.518秒
+平均每文档: 2.252秒
+
+📊 最终统计: 📊 **RAG 知识库统计**
+📝 命名空间: default
+📋 集合名称: rag_knowledge_base
+📂 存储根路径: ./demo_rag_kb
+📦 存储类型: qdrant
+📊 文档分块数: 6
+🔢 向量维度: 1000
+📎 距离度量: Cosine
+
+🟢 **系统状态**
+✅ RAG 管道: 正常
+✅ LLM 连接: 正常
+
+======================================================================
+🎉 MarkItDown处理管道演示完成！
+======================================================================
+
+✨ 处理管道核心特性:
+1. 🔄 格式统一 - Any格式→Markdown标准化
+2. 🏗️ 结构保持 - 保留文档逻辑结构
+3. 📊 智能分块 - 基于Markdown结构的语义分割
+4. 🎯 嵌入优化 - 针对向量化的预处理
+5. ⚡ 高效处理 - 批量处理和性能优化
+
+🎯 技术优势:
+• 统一处理 - 一套流程处理所有格式
+• 结构感知 - 充分利用Markdown结构信息
+• 语义保持 - 在格式转换中保持语义完整性
+• 检索优化 - 为向量检索优化的文本表示
+
+🧹 清理临时文件: <local>\AppData\Local\Temp\tmp1z_0l7jg
+finished: 22:38:34
+
+===== 05_RAGTool_Advanced_Search.py =====
+time: 2026-12-21 22:38:34
+cwd: 05_RAGTool_Advanced_Search
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\05_RAGTool_Advanced_Search.py <local>\run_ws\chapter8_rerun\05_RAGTool_Advanced_Search
+exit_code: 0
+elapsed: 48.31s
+🚀 RAGTool高级检索策略演示
+展示MQE、HyDE等先进检索技术的实现和应用
+======================================================================
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+✅ RAG工具初始化成功: namespace=advanced_search_demo, collection=rag_knowledge_base
+📚 设置知识库内容
+==================================================
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./advanced_search_kb\transformer_architecture.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加文档: transformer_architecture
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./advanced_search_kb\deep_learning_optimization.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加文档: deep_learning_optimization
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./advanced_search_kb\nlp_applications.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加文档: nlp_applications
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./advanced_search_kb\computer_vision.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加文档: computer_vision
+📊 知识库设置完成，共添加 4 个文档
+
+🔍 基础搜索功能演示
+--------------------------------------------------
+基础搜索特点:
+• 向量相似度匹配
+• 基于嵌入的语义理解
+• 相关性排序
+• 快速响应
+
+🔍 基础搜索测试:
+
+查询: '注意力机制' (测试精确概念匹配)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+耗时: 0.001秒
+结果: 🔍 未找到与 '注意力机制' 相关的内容...
+
+查询: '深度学习优化' (测试主题匹配)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+耗时: 0.000秒
+结果: 🔍 未找到与 '深度学习优化' 相关的内容...
+
+查询: '图像分类CNN' (测试多词匹配)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+耗时: 0.000秒
+结果: 🔍 未找到与 '图像分类CNN' 相关的内容...
+
+查询: '机器翻译模型' (测试跨文档匹配)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+耗时: 0.000秒
+结果: 🔍 未找到与 '机器翻译模型' 相关的内容...
+
+🔄 多查询扩展（MQE）搜索演示
+--------------------------------------------------
+MQE搜索原理:
+• 🤖 使用LLM生成语义等价查询
+• 🔍 并行执行多个查询
+• 📊 合并和去重结果
+• 🎯 提高召回率和覆盖面
+
+🔄 MQE搜索测试:
+
+查询: '深度学习' (测试概念扩展)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+基础搜索耗时: 0.002秒
+MQE搜索耗时: 10.664秒
+基础结果: 🔍 未找到与 '深度学习' 相关的内容...
+MQE结果: 🔍 未找到与 '深度学习' 相关的内容...
+性能对比: MQE搜索耗时是基础搜索的 7086.2 倍
+
+查询: '优化算法' (测试技术扩展)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+基础搜索耗时: 0.001秒
+MQE搜索耗时: 9.569秒
+基础结果: 🔍 未找到与 '优化算法' 相关的内容...
+MQE结果: 🔍 未找到与 '优化算法' 相关的内容...
+性能对比: MQE搜索耗时是基础搜索的 15009.6 倍
+
+查询: '神经网络' (测试架构扩展)
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+基础搜索耗时: 0.000秒
+MQE搜索耗时: 7.757秒
+基础结果: 🔍 未找到与 '神经网络' 相关的内容...
+MQE结果: 🔍 未找到与 '神经网络' 相关的内容...
+
+❌ 演示过程中发生错误: float division by zero
+Traceback (most recent call last):
+  File "<local>\repo\code\chapter8\05_RAGTool_Advanced_Search.py", line 406, in main
+    demo.demonstrate_mqe_search()
+  File "<local>\repo\code\chapter8\05_RAGTool_Advanced_Search.py", line 248, in demonstrate_mqe_search
+    print(f"性能对比: MQE搜索耗时是基础搜索的 {mqe_time/basic_time:.1f} 倍")
+ZeroDivisionError: float division by zero
+finished: 22:39:22
+
+===== 06_Memory_Consolidation_Demo.py =====
+time: 2026-12-21 22:39:22
+cwd: 06_Memory_Consolidation_Demo
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\06_Memory_Consolidation_Demo.py <local>\run_ws\chapter8_rerun\06_Memory_Consolidation_Demo
+exit_code: 0
+elapsed: 12.84s
+🔄 记忆整合机制演示
+展示从短期记忆到长期记忆的智能转化过程
+============================================================
+[OK] SQLite 数据库表和索引创建完成
+[OK] SQLite 文档存储初始化完成: ./memory_data\memory.db
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: hello_agents_vectors
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+INFO:hello_agents.memory.types.semantic:✅ 嵌入模型就绪
+INFO:hello_agents.memory.types.semantic:✅ Qdrant向量数据库初始化完成
+ERROR:hello_agents.memory.storage.neo4j_store:❌ Neo4j服务不可用: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.storage.neo4j_store:💡 本地连接失败，可以考虑使用Neo4j Aura云服务
+INFO:hello_agents.memory.storage.neo4j_store:💡 或启动本地服务: docker run -p 7474:7474 -p 7687:7687 neo4j:5.14
+ERROR:hello_agents.memory.types.semantic:❌ 数据库初始化失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.types.semantic:💡 请检查数据库配置和网络连接
+INFO:hello_agents.memory.types.semantic:💡 参考 DATABASE_SETUP_GUIDE.md 进行配置
+
+❌ 演示过程中发生错误: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 580, in _connect_secure
+    s.connect(resolved_address)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 329, in connect
+    s = cls._connect_secure(
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 590, in _connect_secure
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\repo\code\chapter8\06_Memory_Consolidation_Demo.py", line 336, in main
+    demo = MemoryConsolidationDemo()
+  File "<local>\repo\code\chapter8\06_Memory_Consolidation_Demo.py", line 19, in __init__
+    self.memory_tool = MemoryTool(
+  File "<local>\venv\lib\site-packages\hello_agents\tools\builtin\memory_tool.py", line 40, in __init__
+    self.memory_manager = MemoryManager(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\manager.py", line 51, in __init__
+    self.memory_types['semantic'] = SemanticMemory(self.config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 108, in __init__
+    self._init_databases()
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 156, in _init_databases
+    self.graph_store = Neo4jGraphStore(**neo4j_config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 57, in __init__
+    self._initialize_driver(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 76, in _initialize_driver
+    self.driver.verify_connectivity()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1102, in verify_connectivity
+    self._get_server_info(session_config)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1331, in _get_server_info
+    return session._get_server_info()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 172, in _get_server_info
+    self._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 125, in _connect
+    super()._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\workspace.py", line 181, in _connect
+    self._connection = self._pool.acquire(**acquire_kwargs_)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 771, in acquire
+    return self._acquire(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 552, in _acquire
+    return connection_creator()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 361, in connection_creator
+    connection = self.opener(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 735, in opener
+    return Bolt.open(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_base.py", line 340, in open
+    s, protocol_version = BoltSocket.connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 380, in connect
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+finished: 22:39:35
+
+===== 07_RAGTool_Intelligent_QA.py =====
+time: 2026-12-21 22:39:35
+cwd: 07_RAGTool_Intelligent_QA
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\07_RAGTool_Intelligent_QA.py <local>\run_ws\chapter8_rerun\07_RAGTool_Intelligent_QA
+timeout: 420s
+elapsed: 420.03s
+🤖 RAGTool智能问答系统演示
+展示完整的检索→上下文构建→答案生成流程
+======================================================================
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+✅ RAG工具初始化成功: namespace=intelligent_qa_demo, collection=rag_knowledge_base
+📚 设置智能问答知识库
+==================================================
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./qa_demo_kb\ai_fundamentals.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加知识文档: ai_fundamentals
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./qa_demo_kb\programming_best_practices.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加知识文档: programming_best_practices
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./qa_demo_kb\system_design.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+✅ 添加知识文档: system_design
+📊 知识库设置完成
+
+🧠 问题理解和分类演示
+--------------------------------------------------
+问题类型分析:
+• 📖 概念定义类 - '什么是...？'
+• 🔍 方法询问类 - '如何...？'
+• ⚖️ 对比分析类 - '...和...的区别？'
+• 💡 应用场景类 - '...用于什么？'
+• 🔧 实现细节类 - '...是怎么实现的？'
+
+📋 概念定义问题测试:
+
+❓ 问题: 什么是人工智能？
+🔍 智能问答: 什么是人工智能？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 13.536秒
+🤖 回答: 🤖 **智能问答结果**
+
+人工智能（Artificial Intelligence, AI）是计算机科学的一个分支，旨在创造能够执行通常需要人类智能的任务的机器。AI的概念最早由Alan Turing在1950年提出。机器学习是AI的核心分支，使计算机能够从数据中学习而无需明确编程。
+
+关键点：
+1. **目标**：创造能够执行人类智能任务的机器。
+2. **历史**：起源于1950年，由Alan Turing提出。
+3. **核心分支**：机器学习，通过数据学习无需编程。
+
+
+📚 **参考来源**
+🔵 [1] system_design.md (相似度: 0.000)
+🔵 [2] prog...
+----------------------------------------
+
+❓ 问题: 什么是深度学习？
+🔍 智能问答: 什么是深度学习？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 19.057秒
+🤖 回答: 🤖 **智能问答结果**
+
+深度学习（Deep Learning）是人工智能的一个分支，它模仿人脑的工作方式来处理和分析数据。深度学习的核心是神经网络，这些网络由多层抽象组成，每一层都能够从数据中提取特征。通过反向传播算法，深度学习模型能够自动调整参数，从而提高预测的准确性和性能。
+
+关键点：
+1. **神经网络**：由多个层次（包括输入层、隐藏层和输出层）组成。
+2. **反向传播**：用于优化模型参数，使预测结果更准确。
+3. **特征提取**：每一层自动从数据中学习特征。
+4. **应用领域**：图像识别、自然语言处理、语音识别等领域取得显著突破。
+
+
+📚 **参考来源**
+🔵 [1] ...
+----------------------------------------
+
+📋 方法询问问题测试:
+
+❓ 问题: 如何提高代码质量？
+🔍 智能问答: 如何提高代码质量？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 34.604秒
+🤖 回答: 🤖 **智能问答结果**
+
+提高代码质量的方法：
+
+1. **使用设计模式和原则**：
+   - 单例模式：确保类只有一个实例。
+   - 工厂模式：创建对象的接口。
+   - 建造者模式：构建复杂对象。
+   - 适配器模式：接口适配和转换。
+   - 装饰器模式：动态添加功能。
+   - 组合模式：树形结构的统一处理。
+   - 观察者模式：对象间的一对多依赖。
+   - 策略模式：算法的封装和切换。
+   - 命令模式：请求的封装和参数化。
+   - 单一职责原则（SRP）：每个类只做一件事。
+   - 开闭原则（OCP）：软件实体应该对扩展开放，对修改关闭。
+   - 里氏替换原则（L...
+----------------------------------------
+
+❓ 问题: 如何进行系统设计？
+🔍 智能问答: 如何进行系统设计？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 27.457秒
+🤖 回答: 🤖 **智能问答结果**
+
+系统设计是一个复杂的过程，涉及多个步骤和原则。以下是一些关键要点：
+
+1. **需求分析**：
+   - 确定系统的目标和功能。
+   - 分解需求为具体的功能模块。
+
+2. **架构设计**：
+   - 选择合适的架构风格，如分层架构、微服务架构等。
+   - 设计系统的整体结构，包括模块划分、接口定义等。
+
+3. **组件设计**：
+   - 对每个组件进行详细设计，确保它们能够独立开发和测试。
+   - 使用设计模式（如单例、工厂、装饰器等）解决常见问题。
+
+4. **数据设计**：
+   - 设计数据库结构，包括表关系、索引、字段类型等。
+   - 确保数据...
+----------------------------------------
+
+📋 对比分析问题测试:
+
+❓ 问题: 监督学习和无监督学习的区别是什么？
+🔍 智能问答: 监督学习和无监督学习的区别是什么？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 22.110秒
+🤖 回答: 🤖 **智能问答结果**
+
+监督学习和无监督学习的主要区别在于它们使用的数据类型和学习目标：
+
+1. **监督学习**：
+   - 使用带有标签的数据集，即输入数据（特征）与期望的输出结果（标签）对应。
+   - 目标是通过训练模型来预测或分类新的、未见过的数据。
+   - 常见算法包括线性回归、决策树、随机森林等。
+
+2. **无监督学习**：
+   - 使用未标记的数据集，即输入数据没有对应的输出结果。
+   - 目标是在数据中发现模式、结构或特征，例如聚类和降维。
+   - 常见算法包括K-means、PCA（主成分分析）、t-SNE等。
+
+总结：监督学习通过已知的输入和输出来学习，而无...
+----------------------------------------
+
+❓ 问题: CNN和RNN有什么不同？
+🔍 智能问答: CNN和RNN有什么不同？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 13.132秒
+🤖 回答: 🤖 **智能问答结果**
+
+对不起，我无法回答关于CNN和RNN的问题。提供的上下文信息不包含这些术语的相关解释或对比。为了回答这个问题，你需要提供更具体的信息或上下文，例如定义CNN和RNN是什么，以及它们在计算机科学中的区别。
+
+
+📚 **参考来源**
+🔵 [1] system_design.md (相似度: 0.000)
+🔵 [2] programming_best_practices.md (相似度: 0.000)
+🔵 [3] ai_fundamentals.md (相似度: 0.000)
+
+⚡ 检索: 9019ms | 生成: 4112ms | 平均相似度: 0.000...
+----------------------------------------
+
+📋 应用场景问题测试:
+
+❓ 问题: 强化学习主要用于什么场景？
+🔍 智能问答: 强化学习主要用于什么场景？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 8.715秒
+🤖 回答: 🤖 **智能问答结果**
+
+强化学习主要用于通过与环境交互来学习最优策略的应用场景，如游戏AI、机器人控制等。
+
+
+📚 **参考来源**
+🔵 [1] system_design.md (相似度: 0.000)
+🔵 [2] programming_best_practices.md (相似度: 0.000)
+🔵 [3] ai_fundamentals.md (相似度: 0.000)
+
+⚡ 检索: 5617ms | 生成: 3096ms | 平均相似度: 0.000...
+----------------------------------------
+
+❓ 问题: 设计模式在什么情况下使用？
+🔍 智能问答: 设计模式在什么情况下使用？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 29.816秒
+🤖 回答: 🤖 **智能问答结果**
+
+设计模式在以下情况下使用：
+
+1. **解决常见问题**：当遇到软件设计中的常见问题时，可以使用设计模式来提供典型解决方案。
+2. **提高代码质量**：符合单一职责原则（SRP）、开闭原则（OCP）等原则，使代码更易读、可维护和可扩展。
+3. **模块化设计**：通过将相关功能组织在一起，实现模块内部元素紧密相关，模块间依赖关系最小化。
+4. **优化算法复杂度**：选择合适的数据结构和优化算法复杂度，提高程序性能。
+
+具体设计模式的选择可以参考以下情况：
+
+- **单例模式**：需要确保类只有一个实例的场景。
+- **工厂模式**：创建对象的接口，隐藏对象的实际...
+----------------------------------------
+
+🏗️ 上下文构建过程演示
+--------------------------------------------------
+上下文构建步骤:
+1. 🔍 检索相关文档片段
+2. 📊 按相关性排序
+3. 🧹 清理和格式化内容
+4. ✂️ 智能截断保持完整性
+5. 🔗 添加引用信息
+
+❓ 复杂问题: 如何设计一个高质量的机器学习系统？
+这个问题需要整合多个文档的信息...
+
+🔍 第一步：检索相关片段
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+检索片段: 🔍 未找到与 '如何设计一个高质量的机器学习系统？' 相关的内容
+
+🤖 第二步：构建上下文并生成答案
+🔍 智能问答: 如何设计一个高质量的机器学习系统？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+问答耗时: 31.753秒
+完整回答: 🤖 **智能问答结果**
+
+设计高质量的机器学习系统的关键步骤如下：
+
+1. **明确需求**：理解项目目标和预期结果。
+2. **选择合适的数据集**：确保数据集的质量和代表性，避免偏见和过拟合。
+3. **选择合适的算法**：
+   - 分类任务：线性回归、决策树、随机森林、SVM
+   - 回归任务：线性回归
+   - 聚类任务：K-means、PCA、t-SNE
+4. **实现和优化模型**：
+   - 选择合适的数据结构（如哈希表、集合等）。
+   - 优化算法复杂度，使用高效的算法和数据结构。
+5. **代码质量**：
+   - 遵循一致的命名约定，使用有意义的变量名和函数名。
+   - 函数长度适中，通常不超过20-30行。
+6. **测试和验证**：
+   - 编写单元测试，验证单个函数或方法。
+   - 使用断言验证预期结果。
+   - 覆盖边界条件和异常情况。
+   - 测试模块间的交互。
+   - 验证系统的整体功能。
+7. **性能优化**：
+   - 识别性能瓶颈，优化关键路径。
+   - 模拟真实使用场景，测量执行时间和内存使用。
+8. **代码管理**：频繁提交，小步快跑。
+
+以上步骤结合设计模式和原则（如单一职责原则、开闭原则等）可以进一步提高系统的可维护性和扩展性。
+
+
+📚 **参考来源**
+🔵 [1] system_design.md (相似度: 0.000)
+🔵 [2] programming_best_practices.md (相似度: 0.000)
+🔵 [3] ai_fundamentals.md (相似度: 0.000)
+
+⚡ 检索: 15446ms | 生成: 16305ms | 平均相似度: 0.000
+
+📊 答案质量分析演示
+--------------------------------------------------
+质量评估指标:
+• 🎯 相关性得分 - 检索内容与问题的匹配度
+• 📚 引用完整性 - 答案来源的可追溯性
+• 💡 答案完整性 - 回答的全面性和准确性
+• ⚡ 响应速度 - 系统的响应时间
+
+📊 答案质量测试:
+
+❓ 问题: 什么是机器学习？
+🎯 难度: 简单
+📋 期望涵盖: 定义, 分类, 应用
+🔍 智能问答: 什么是机器学习？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 19.205秒
+📏 答案长度: 662字符
+📚 包含引用: 是
+⭐ 质量评分: 7.67/10
+🤖 答案预览: 🤖 **智能问答结果**
+
+**机器学习（Machine Learning, ML）** 是人工智能的一个分支，它使计算机能够从数据中自动学习和改进性能，而无需明确编程。机器学习的核心目标是开发算法和模型，这些算法和模型能够在未见过的数据上表现良好。
+
+### 关键概念：
+- **分类**：预测离散标签
+- **回归**：预测连续数值
+- **聚类**：发现数据中的群组
+- **降维**：减少数据...
+--------------------------------------------------
+
+❓ 问题: 如何选择合适的机器学习算法？
+🎯 难度: 中等
+📋 期望涵盖: 数据特点, 问题类型, 性能要求
+🔍 智能问答: 如何选择合适的机器学习算法？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 23.002秒
+📏 答案长度: 543字符
+📚 包含引用: 是
+⭐ 质量评分: 6.33/10
+🤖 答案预览: 🤖 **智能问答结果**
+
+要选择合适的机器学习算法，可以遵循以下步骤：
+
+1. **明确问题类型**：首先确定你的任务是分类、回归还是聚类等。
+2. **了解数据特征**：考虑数据的规模、维度和特性（如线性关系、非线性关系等）。
+3. **评估算法适用性**：
+   - 对于分类任务，常用算法包括决策树、随机森林、SVM（支持向量机）等。
+   - 对于回归任务，常用算法有线性回归、决策树回归、...
+--------------------------------------------------
+
+❓ 问题: 在设计大规模系统时如何平衡性能和可维护性？
+🎯 难度: 复杂
+📋 期望涵盖: 架构设计, 性能优化, 代码质量
+🔍 智能问答: 在设计大规模系统时如何平衡性能和可维护性？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 38.523秒
+📏 答案长度: 1042字符
+📚 包含引用: 是
+⭐ 质量评分: 5.00/10
+🤖 答案预览: 🤖 **智能问答结果**
+
+在设计大规模系统时，平衡性能和可维护性的关键在于合理地运用设计模式和编码实践。以下是一些具体的方法：
+
+1. **使用合适的设计模式**：
+   - **单例模式**：确保类只有一个实例，例如数据库连接池。
+   - **工厂模式**：创建对象的接口，避免直接实例化对象，提高可扩展性。
+   - **建造者模式**：用于构建复杂对象，如复杂的图形界面或大型软件系统。
+
+...
+--------------------------------------------------
+
+📈 质量分析总结:
+平均质量评分: 6.33/10
+平均响应时间: 26.910秒
+引用完整率: 100.0%
+
+📊 按难度分析:
+  简单: 7.67/10
+  中等: 6.33/10
+  复杂: 5.00/10
+
+🎨 提示词工程演示
+--------------------------------------------------
+提示词设计要素:
+• 🎯 系统角色定义
+• 📋 任务明确描述
+• 🔍 上下文信息注入
+• 📝 输出格式要求
+• 🚫 限制和约束条件
+
+🧪 提示词策略对比测试:
+测试问题: 什么是深度学习，它有哪些主要应用？
+
+📝 基础提示 (简单直接的角色定义):
+🔍 智能问答: 什么是深度学习，它有哪些主要应用？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 22.996秒
+🤖 回答长度: 626字符
+📄 回答预览: 🤖 **智能问答结果**
+
+### 深度学习
+
+深度学习是一种机器学习的方法，它模仿人脑神经网络的结构和功能来处理数据和做出决策。它的核心思想是通过多层次的抽象和特征提取，使计算机能够识别图像、语音、文本等复杂的数据。
+
+### 主要应用
+
+1. **图像识别**：例如，人脸识别、物体检测、图像分类。
+2. **自然语言处理**：包括文本分类、机器翻译、情感分析等。
+3. **语音识别与合成**：如语音助手（Siri、Alexa）。
+4. **推荐系统**：个性化内容推荐、电商商品推荐等。
+5....
+
+📝 专业提示 (详细的能力描述和要求):
+🔍 智能问答: 什么是深度学习，它有哪些主要应用？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 14.166秒
+🤖 回答长度: 519字符
+📄 回答预览: 🤖 **智能问答结果**
+
+深度学习是一种人工智能技术，它模仿人脑工作的原理来处理和分析数据。主要应用包括：
+
+1. **图像识别**：通过训练模型对图像进行分类和识别。
+2. **语音识别**：将 spoken words 转换为 text。
+3. **自然语言处理**：理解和生成人类语言，用于翻译、情感分析等。
+4. **推荐系统**：根据用户行为预测其喜好，提供个性化内容。
+5. **自动驾驶**：通过传感器数据和机器学习算法控制车辆行驶。
+6. **医疗诊断**：辅助医生进行疾病诊断和治...
+
+📝 结构化提示 (结构化的处理流程):
+🔍 智能问答: 什么是深度学习，它有哪些主要应用？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+⏱️ 响应时间: 21.653秒
+🤖 回答长度: 600字符
+📄 回答预览: 🤖 **智能问答结果**
+
+**问题**：什么是深度学习，它有哪些主要应用？
+
+**回答**：
+深度学习是人工智能的一个分支，专注于模仿人脑处理信息的方式来学习和做出决策。它基于神经网络模型，通过多层抽象来分析数据，从而实现对复杂模式的识别。
+
+**主要应用**：
+1. **图像识别**：使用卷积神经网络（CNN）进行图像分类、目标检测和图像分割。
+2. **自然语言处理**：包括文本分类、情感分析、机器翻译等任务。
+3. **语音识别**：将语音转换为文字，如智能助手和自动语音识别系统。
+4....
+
+📚 引用系统演示
+--------------------------------------------------
+引用系统特点:
+• 🔗 自动标注信息来源
+• 📊 显示相似度得分
+• 📄 提供文档定位
+• ✅ 确保答案可追溯性
+
+📚 引用系统测试:
+
+❓ 问题: 机器学习有哪些主要类型？
+🔍 智能问答: 机器学习有哪些主要类型？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+🔍 智能问答: 机器学习有哪些主要类型？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+🔗 带引用回答: 🤖 **智能问答结果**
+
+机器学习的主要类型包括：
+
+1. **分类**：预测离散标签，例如垃圾邮件检测。
+2. **回归**：预测连续数值，例如房价预测。
+3. **聚类**：发现数据中的群组，例如客户细分。
+4. **降维**：减少数据维度，例如PCA（主成分分析）。
+
+这些类型通过与环境交互学习最优策略，并应用于游戏AI、机器人控制等领域。
+
+
+📚 **参考来源**
+🔵 [1] system_design.md (相似度: 0.000)
+🔵 [2] programming_best_practices.md (相似度: 0.000)
+🔵 [3] ai_fundamentals.md (相似度: 0.000)
+
+⚡ 检索: 8255ms | 生成: 5574ms | 平均相似度: 0.000...
+📝 无引用回答: 🤖 **智能问答结果**
+
+机器学习的主要类型包括：
+
+1. **分类**：预测离散标签。
+2. **回归**：预测连续数值。
+3. **聚类**：发现数据中的群组。
+4. **降维**：减少数据维度。
+
+这些类型通过与环境交互学习最优策略，应用于游戏AI、机器人控制等。基于人工神经网络的机器学习方法，在图像识别、自然语言处理等领域取得突破。
+
+⚡ 检索: 7107ms | 生成: 5208ms ...
+📊 引用分析: 包含 1 个引用来源
+
+❓ 问题: 如何进行代码质量管理？
+🔍 智能问答: 如何进行代码质量管理？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+finished: 22:46:35
+
+===== 08_Agent_Tool_Integration.py =====
+time: 2026-12-21 22:46:35
+cwd: 08_Agent_Tool_Integration
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\08_Agent_Tool_Integration.py <local>\run_ws\chapter8_rerun\08_Agent_Tool_Integration
+exit_code: 0
+elapsed: 12.89s
+🤖 Agent工具集成演示
+展示如何在HelloAgents框架中集成MemoryTool和RAGTool
+======================================================================
+🤖 Agent工具集成设置
+==================================================
+1. 初始化工具...
+[OK] SQLite 数据库表和索引创建完成
+[OK] SQLite 文档存储初始化完成: ./memory_data\memory.db
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: hello_agents_vectors
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+INFO:hello_agents.memory.types.semantic:✅ 嵌入模型就绪
+INFO:hello_agents.memory.types.semantic:✅ Qdrant向量数据库初始化完成
+ERROR:hello_agents.memory.storage.neo4j_store:❌ Neo4j服务不可用: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.storage.neo4j_store:💡 本地连接失败，可以考虑使用Neo4j Aura云服务
+INFO:hello_agents.memory.storage.neo4j_store:💡 或启动本地服务: docker run -p 7474:7474 -p 7687:7687 neo4j:5.14
+ERROR:hello_agents.memory.types.semantic:❌ 数据库初始化失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.types.semantic:💡 请检查数据库配置和网络连接
+INFO:hello_agents.memory.types.semantic:💡 参考 DATABASE_SETUP_GUIDE.md 进行配置
+
+❌ 演示过程中发生错误: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 580, in _connect_secure
+    s.connect(resolved_address)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 329, in connect
+    s = cls._connect_secure(
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 590, in _connect_secure
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\repo\code\chapter8\08_Agent_Tool_Integration.py", line 420, in main
+    demo = AgentIntegrationDemo()
+  File "<local>\repo\code\chapter8\08_Agent_Tool_Integration.py", line 18, in __init__
+    self.setup_agent()
+  File "<local>\repo\code\chapter8\08_Agent_Tool_Integration.py", line 27, in setup_agent
+    self.memory_tool = MemoryTool(
+  File "<local>\venv\lib\site-packages\hello_agents\tools\builtin\memory_tool.py", line 40, in __init__
+    self.memory_manager = MemoryManager(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\manager.py", line 51, in __init__
+    self.memory_types['semantic'] = SemanticMemory(self.config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 108, in __init__
+    self._init_databases()
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 156, in _init_databases
+    self.graph_store = Neo4jGraphStore(**neo4j_config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 57, in __init__
+    self._initialize_driver(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 76, in _initialize_driver
+    self.driver.verify_connectivity()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1102, in verify_connectivity
+    self._get_server_info(session_config)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1331, in _get_server_info
+    return session._get_server_info()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 172, in _get_server_info
+    self._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 125, in _connect
+    super()._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\workspace.py", line 181, in _connect
+    self._connection = self._pool.acquire(**acquire_kwargs_)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 771, in acquire
+    return self._acquire(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 552, in _acquire
+    return connection_creator()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 361, in connection_creator
+    connection = self.opener(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 735, in opener
+    return Bolt.open(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_base.py", line 340, in open
+    s, protocol_version = BoltSocket.connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 380, in connect
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+finished: 22:46:48
+
+===== 09_Memory_Types_Deep_Dive.py =====
+time: 2026-12-21 22:46:48
+cwd: 09_Memory_Types_Deep_Dive
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\09_Memory_Types_Deep_Dive.py <local>\run_ws\chapter8_rerun\09_Memory_Types_Deep_Dive
+exit_code: 0
+elapsed: 13.41s
+🧠 四种记忆类型深度解析演示
+详细展示WorkingMemory、EpisodicMemory、SemanticMemory、PerceptualMemory
+================================================================================
+🧠 四种记忆类型深度解析
+============================================================
+INFO:hello_agents.memory.manager:MemoryManager初始化完成，启用记忆类型: ['working']
+[OK] SQLite 数据库表和索引创建完成
+[OK] SQLite 文档存储初始化完成: ./memory_data\memory.db
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: hello_agents_vectors
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+INFO:hello_agents.memory.manager:MemoryManager初始化完成，启用记忆类型: ['episodic']
+INFO:hello_agents.memory.types.semantic:✅ 嵌入模型就绪
+INFO:hello_agents.memory.types.semantic:✅ Qdrant向量数据库初始化完成
+ERROR:hello_agents.memory.storage.neo4j_store:❌ Neo4j服务不可用: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.storage.neo4j_store:💡 本地连接失败，可以考虑使用Neo4j Aura云服务
+INFO:hello_agents.memory.storage.neo4j_store:💡 或启动本地服务: docker run -p 7474:7474 -p 7687:7687 neo4j:5.14
+ERROR:hello_agents.memory.types.semantic:❌ 数据库初始化失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+INFO:hello_agents.memory.types.semantic:💡 请检查数据库配置和网络连接
+INFO:hello_agents.memory.types.semantic:💡 参考 DATABASE_SETUP_GUIDE.md 进行配置
+
+❌ 演示过程中发生错误: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 580, in _connect_secure
+    s.connect(resolved_address)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 329, in connect
+    s = cls._connect_secure(
+  File "<local>\venv\lib\site-packages\neo4j\_async_compat\network\_bolt_socket.py", line 590, in _connect_secure
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<local>\repo\code\chapter8\09_Memory_Types_Deep_Dive.py", line 700, in main
+    demo = MemoryTypesDeepDive()
+  File "<local>\repo\code\chapter8\09_Memory_Types_Deep_Dive.py", line 21, in __init__
+    self.setup_memory_systems()
+  File "<local>\repo\code\chapter8\09_Memory_Types_Deep_Dive.py", line 39, in setup_memory_systems
+    self.semantic_memory_tool = MemoryTool(
+  File "<local>\venv\lib\site-packages\hello_agents\tools\builtin\memory_tool.py", line 40, in __init__
+    self.memory_manager = MemoryManager(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\manager.py", line 51, in __init__
+    self.memory_types['semantic'] = SemanticMemory(self.config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 108, in __init__
+    self._init_databases()
+  File "<local>\venv\lib\site-packages\hello_agents\memory\types\semantic.py", line 156, in _init_databases
+    self.graph_store = Neo4jGraphStore(**neo4j_config)
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 57, in __init__
+    self._initialize_driver(
+  File "<local>\venv\lib\site-packages\hello_agents\memory\storage\neo4j_store.py", line 76, in _initialize_driver
+    self.driver.verify_connectivity()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1102, in verify_connectivity
+    self._get_server_info(session_config)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\driver.py", line 1331, in _get_server_info
+    return session._get_server_info()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 172, in _get_server_info
+    self._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\session.py", line 125, in _connect
+    super()._connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\work\workspace.py", line 181, in _connect
+    self._connection = self._pool.acquire(**acquire_kwargs_)
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 771, in acquire
+    return self._acquire(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 552, in _acquire
+    return connection_creator()
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 361, in connection_creator
+    connection = self.opener(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_pool.py", line 735, in opener
+    return Bolt.open(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_base.py", line 340, in open
+    s, protocol_version = BoltSocket.connect(
+  File "<local>\venv\lib\site-packages\neo4j\_sync\io\_bolt\_bolt_socket.py", line 380, in connect
+    raise ServiceUnavailable(
+neo4j.exceptions.ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+finished: 22:47:01
+
+===== 10_RAG_Pipeline_Complete.py =====
+time: 2026-12-21 22:47:01
+cwd: 10_RAG_Pipeline_Complete
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\10_RAG_Pipeline_Complete.py <local>\run_ws\chapter8_rerun\10_RAG_Pipeline_Complete
+timeout: 420s
+elapsed: 420.05s
+📚 RAG完整处理管道演示
+展示从文档处理到智能问答的完整RAG流程
+================================================================================
+📚 RAG完整处理管道演示
+============================================================
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+✅ RAG工具初始化成功: namespace=complete_pipeline, collection=rag_knowledge_base
+✅ RAG系统初始化完成
+
+📊 系统配置:
+  知识库路径: ./rag_pipeline_kb
+  命名空间: complete_pipeline
+  支持格式: PDF, DOCX, TXT, MD, HTML, JSON
+
+📥 文档摄取过程演示
+------------------------------------------------------------
+🔍 文档摄取特点:
+• 📄 多格式文档支持
+• 🔄 MarkItDown格式转换
+• ✂️ 智能文档分块
+• 🎯 元数据提取
+
+1. 多格式文档处理:
+
+处理文档: ml_tutorial_chapter1 (markdown)
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功连接到Qdrant服务: :memory:
+INFO:hello_agents.memory.storage.qdrant_store:✅ 创建Qdrant集合: rag_knowledge_base
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+WARNING:root:Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\ml_tutorial_chapter1.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+  摄取结果: ✅ 文本已添加到知识库: ml_tutorial_chapter1
+📊 分块数量: 1
+⏱️ 处理时间: 2587ms
+📝 命名空间: default
+  文档统计: {'字符数': 360, '行数': 29, '格式': 'markdown', '元数据字段': 5}
+
+处理文档: deep_learning_report (text)
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\deep_learning_report.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+  摄取结果: ✅ 文本已添加到知识库: deep_learning_report
+📊 分块数量: 1
+⏱️ 处理时间: 2261ms
+📝 命名空间: default
+  文档统计: {'字符数': 395, '行数': 21, '格式': 'text', '元数据字段': 5}
+
+处理文档: ml_api_docs (json)
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\ml_api_docs.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+  摄取结果: ✅ 文本已添加到知识库: ml_api_docs
+📊 分块数量: 1
+⏱️ 处理时间: 2163ms
+📝 命名空间: default
+  文档统计: {'字符数': 1619, '行数': 52, '格式': 'json', '元数据字段': 4}
+
+2. 批量文档处理:
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\batch_doc_1.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+  批量处理 batch_doc_1: ✅ 文本已添加到知识库: batch_doc_1
+📊 分块数量: 1
+⏱️ 处理时间: 2165ms
+📝 命名空间: default
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\batch_doc_2.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+  批量处理 batch_doc_2: ✅ 文本已添加到知识库: batch_doc_2
+📊 分块数量: 1
+⏱️ 处理时间: 2089ms
+📝 命名空间: default
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\batch_doc_3.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+  批量处理 batch_doc_3: ✅ 文本已添加到知识库: batch_doc_3
+📊 分块数量: 1
+⏱️ 处理时间: 2136ms
+📝 命名空间: default
+  批量处理耗时: 6.396秒
+
+📊 文档摄取统计: 📊 **RAG 知识库统计**
+📝 命名空间: default
+📋 集合名称: rag_knowledge_base
+📂 存储根路径: ./rag_pipeline_kb
+📦 存储类型: qdrant
+📊 文档分块数: 6
+🔢 向量维度: 1000
+📎 距离度量: Cosine
+
+🟢 **系统状态**
+✅ RAG 管道: 正常
+✅ LLM 连接: 正常
+
+✂️ 文档分块策略演示
+------------------------------------------------------------
+🔍 分块策略特点:
+• 📏 基于语义的智能分块
+• 🔗 保持上下文连贯性
+• ⚖️ 平衡块大小和信息完整性
+• 🎯 优化检索效果
+
+1. 分块策略对比:
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\ai_history_long.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+长文档分块结果: ✅ 文本已添加到知识库: ai_history_long
+📊 分块数量: 1
+⏱️ 处理时间: 2186ms
+📝 命名空间: default
+
+2. 分块大小影响分析:
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询: '图灵测试是什么？' (6.6283秒)
+    结果: 🔍 未找到与 '图灵测试是什么？' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询: '深度学习的关键技术突破' (7.7186秒)
+    结果: 🔍 未找到与 '深度学习的关键技术突破' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询: 'AlphaGo的意义' (9.8331秒)
+    结果: 🔍 未找到与 'AlphaGo的意义' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询: '通用人工智能的未来' (6.5467秒)
+    结果: 🔍 未找到与 '通用人工智能的未来' 相关的内容...
+
+3. 结构化文档分块:
+[RAG] Universal loader start: files=1 chunk_size=800 overlap=100 ns=default
+[RAG] Processing: ./rag_pipeline_kb\ml_algorithms_handbook.md
+[RAG] Universal loader done: total_chunks=1
+[RAG] Embedding start: total_texts=1 batch_size=64
+[WARNING] Batch 0 encoding failed: TF-IDF模型未训练，请先调用fit()方法
+[RAG] Retrying batch 0 with smaller chunks...
+[WARNING] 小批次 0 仍然失败: TF-IDF模型未训练，请先调用fit()方法
+[ERROR] 批次 0 完全失败，使用零向量
+[RAG] Embedding progress: 1/1
+[RAG] Qdrant upsert start: n=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] add_vectors start: n_vectors=1 n_meta=1 collection=rag_knowledge_base
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert begin: points=1
+INFO:hello_agents.memory.storage.qdrant_store:[Qdrant] upsert done
+INFO:hello_agents.memory.storage.qdrant_store:✅ 成功添加 1 个向量到Qdrant
+[RAG] Qdrant upsert done: 1 vectors indexed
+结构化文档分块: ✅ 文本已添加到知识库: ml_algorithms_handbook
+📊 分块数量: 1
+⏱️ 处理时间: 2223ms
+📝 命名空间: default
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  结构化查询 '线性回归的优缺点': 🔍 未找到与 '线性回归的优缺点' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  结构化查询 'K-means聚类算法': 🔍 未找到与 'K-means聚类算法' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  结构化查询 'PCA降维原理': 🔍 未找到与 'PCA降维原理' 相关的内容...
+
+🔍 高级检索策略演示
+------------------------------------------------------------
+🔍 高级检索特点:
+• 🎯 多查询扩展（MQE）
+• 💭 假设文档嵌入（HyDE）
+• 🔄 混合检索策略
+• 📊 相关性重排序
+
+1. 多查询扩展（MQE）演示:
+原始查询: 如何提高机器学习模型的性能？
+扩展查询:
+  1. 机器学习模型性能优化方法
+  2. 提升ML模型准确率的技巧
+  3. 模型调优和超参数优化
+  4. 机器学习模型评估指标
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询结果 '如何提高机器学习模型的性能？...': 🔍 未找到与 '如何提高机器学习模型的性能？' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询结果 '机器学习模型性能优化方法...': 🔍 未找到与 '机器学习模型性能优化方法' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询结果 '提升ML模型准确率的技巧...': 🔍 未找到与 '提升ML模型准确率的技巧' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询结果 '模型调优和超参数优化...': 🔍 未找到与 '模型调优和超参数优化' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  查询结果 '机器学习模型评估指标...': 🔍 未找到与 '机器学习模型评估指标' 相关的内容...
+
+2. 假设文档嵌入（HyDE）演示:
+用户问题: 什么是深度学习？
+假设答案: 深度学习是机器学习的一个子领域，它使用多层神经网络来学习数据的复杂模式。深度学习模型通过多个隐藏层来提取数据的层次化特征表示。常见的深度学习架构包括卷积神经网络（CNN）、循环神经网络（RNN）和Tr...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+HyDE检索结果: 🔍 未找到与 '深度学习是机器学习的一个子领域，它使用多层神经网络来学习数据的复杂模式。深度学习模型通过多个隐藏层来提取数据的层次化特征表示。常见的深度学习架构包括卷积神经网络（CNN）、循环神经网络（RNN）和Transformer。深度...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+直接查询结果: 🔍 未找到与 '什么是深度学习？' 相关的内容...
+
+3. 混合检索策略演示:
+复杂查询: 比较监督学习和无监督学习的区别，并给出具体应用例子
+查询分解:
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  子查询: 监督学习的定义和特点
+    结果: 🔍 未找到与 '监督学习的定义和特点' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  子查询: 无监督学习的定义和特点
+    结果: 🔍 未找到与 '无监督学习的定义和特点' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  子查询: 监督学习的应用例子
+    结果: 🔍 未找到与 '监督学习的应用例子' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  子查询: 无监督学习的应用例子
+    结果: 🔍 未找到与 '无监督学习的应用例子' 相关的内容...
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  子查询: 监督学习和无监督学习的区别
+    结果: 🔍 未找到与 '监督学习和无监督学习的区别' 相关的内容...
+
+4. 相关性重排序演示:
+排序查询: 神经网络训练过程
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+初始检索结果: 🔍 未找到与 '神经网络训练过程' 相关的内容...
+重排序因素:
+  • 语义相似度权重: 0.6
+  • 文档新鲜度权重: 0.2
+  • 文档权威性权重: 0.2
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+重排序后结果: 🔍 未找到与 '神经网络训练过程' 相关的内容...
+
+🤖 智能问答生成演示
+------------------------------------------------------------
+🔍 智能问答特点:
+• 🎯 问题理解和分类
+• 📚 上下文构建
+• 💡 答案生成和优化
+• 🔗 引用和溯源
+
+1. 不同类型问题处理:
+
+问题类型: 定义类问题
+问题: 什么是机器学习？
+处理策略: 提供清晰定义和基本概念
+🔍 智能问答: 什么是机器学习？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+回答 (24.044秒): 🤖 **智能问答结果**
+
+机器学习是一种人工智能的分支，它通过算法从数据中学习规律，并利用这些规律进行预测或决策。以下是机器学习的一些关键点：
+
+1. **定义**: 机器学习是一个让计算机自动改进性能的技术。它使系统能够从经验中学习，而不需要明确编程。
+
+2. **主要类型**:
+   - **监督学习**: 使用标记的数据集训练模型。
+   - **无监督学习**: 使用未标记的数据集发现数...
+
+问题类型: 方法类问题
+问题: 如何选择合适的机器学习算法？
+处理策略: 提供步骤和决策框架
+🔍 智能问答: 如何选择合适的机器学习算法？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+回答 (29.127秒): 🤖 **智能问答结果**
+
+选择合适的机器学习算法时，可以考虑以下几个步骤：
+
+1. **确定问题类型**：
+   - **回归问题**：如房价预测、销售预测。
+   - **分类问题**：如邮件分类、医疗诊断。
+   - **聚类问题**：如客户分群。
+   - **关联规则学习**：如购物篮分析。
+
+2. **考虑算法特性**：
+   - **线性关系**：使用线性回归。
+   - **非线性...
+
+问题类型: 比较类问题
+问题: 深度学习和传统机器学习有什么区别？
+处理策略: 对比分析优缺点
+🔍 智能问答: 深度学习和传统机器学习有什么区别？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+回答 (24.202秒): 🤖 **智能问答结果**
+
+深度学习和传统机器学习的主要区别在于：
+
+1. **定义和结构**：
+   - **传统机器学习**：包括决策树（ID3, C4.5, CART）、朴素贝叶斯、支持向量机等算法，这些算法通常基于特征进行分层决策，形成规则。
+   - **深度学习**：是一种基于人工神经网络的机器学习方法，通过多层非线性变换来处理数据。
+
+2. **模型复杂度**：
+   - **传统机...
+
+问题类型: 原理类问题
+问题: 为什么神经网络需要激活函数？
+处理策略: 解释技术原理和必要性
+🔍 智能问答: 为什么神经网络需要激活函数？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+回答 (19.335秒): 🤖 **智能问答结果**
+
+神经网络需要激活函数的原因在于它们可以引入非线性特性，从而处理更复杂的模式和关系。激活函数通过将输入转换为输出，使得网络能够学习和表示非线性决策边界，这是线性模型无法做到的。
+
+以下是关键要点：
+1. **引入非线性**：激活函数如ReLU、Sigmoid等将线性的神经元转换为非线性单元。
+2. **增强表达能力**：通过引入非线性特性，神经网络能够表示更复杂的函数和模...
+
+问题类型: 应用类问题
+问题: 在图像分类项目中应该使用哪种算法？
+处理策略: 结合场景给出具体建议
+🔍 智能问答: 在图像分类项目中应该使用哪种算法？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+回答 (23.583秒): 🤖 **智能问答结果**
+
+在图像分类项目中，应该使用**卷积神经网络（Convolutional Neural Network, CNN）**等深度学习算法。
+
+**理由：**
+- 深度学习方法，如CNN，专门设计用于处理图像数据。
+- 这些算法能够自动提取图像中的特征，无需人工特征工程。
+- 在图像分类任务上表现出色，具有很高的准确性和泛化能力。
+
+**相关上下文信息：**
+- 片段 3 提到...
+
+2. 上下文构建过程演示:
+问题: 如何防止神经网络过拟合？
+上下文构建步骤:
+  1. 问题分析 - 识别关键概念：过拟合、神经网络、防止方法
+  2. 相关文档检索 - 搜索相关技术文档
+  3. 上下文筛选 - 选择最相关的信息片段
+  4. 上下文排序 - 按相关性和重要性排序
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+  检索到的上下文: 🔍 未找到与 '神经网络过拟合防止方法' 相关的内容...
+🔍 智能问答: 如何防止神经网络过拟合？
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+[WARNING] Query embedding failed: TF-IDF模型未训练，请先调用fit()方法
+finished: 22:54:01
+
+===== 11_Q&A_Assistant.py =====
+time: 2026-12-21 22:54:01
+cwd: 11_Q&A_Assistant
+command: python <local>\adapters\launch_rerun.py <local>\repo\code\chapter8\11_Q&A_Assistant.py <local>\run_ws\chapter8_rerun\11_Q&A_Assistant
+exit_code: 1
+elapsed: 34.79s
+
+============================================================
+智能文档问答助手
+============================================================
+正在启动Web界面...
+
+<local>\repo\code\chapter8\11_Q&A_Assistant.py:338: UserWarning: The parameters have been moved from the Blocks constructor to the launch() method in Gradio 6.0: theme. Please pass these parameters to launch() instead.
+  with gr.Blocks(title="智能文档问答助手", theme=gr.themes.Soft()) as demo:
+Traceback (most recent call last):
+  File "<local>\adapters\launch_rerun.py", line 29, in <module>
+    exec(compile(code, str(script_path), "exec"), module_dict)
+  File "<local>\repo\code\chapter8\11_Q&A_Assistant.py", line 447, in <module>
+    main()
+  File "<local>\repo\code\chapter8\11_Q&A_Assistant.py", line 437, in main
+    demo = create_gradio_ui()
+  File "<local>\repo\code\chapter8\11_Q&A_Assistant.py", line 374, in create_gradio_ui
+    chatbot = gr.Chatbot(
+  File "<local>\venv\lib\site-packages\gradio\component_meta.py", line 196, in wrapper
+    return fn(self, **kwargs)
+TypeError: Chatbot.__init__() got an unexpected keyword argument 'bubble_full_width'
+finished: 22:54:36

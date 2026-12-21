@@ -1,0 +1,210 @@
+{
+  "schema": "link_append_classification/v1",
+  "checked_on": "2026-12-21",
+  "operator": "assistant",
+  "note": "对上一轮 link_reachability.json 的 23 个不可达 URL 做 12 秒并发复测并分类；只记录本次结果，不改写首轮 evidence/link_reachability.json 或台账既有 verify 字段",
+  "source": "evidence/link_reachability.json",
+  "total_failed_first_round": 23,
+  "counts": {
+    "反爬/访问限制": 1,
+    "网络超时/区域不可达": 5,
+    "URL 注释误入路径": 4,
+    "真失联/路径变更": 1,
+    "临时超时": 1,
+    "X/Twitter 域名握手超时": 11
+  },
+  "results": [
+    {
+      "url": "https://platform.openai.com/docs/guides/function-calling",
+      "probe_url": "https://platform.openai.com/docs/guides/function-calling",
+      "status": 403,
+      "sec": 0.6,
+      "category": "反爬/访问限制",
+      "task_note": "复测两次均返回 403，未登录浏览器抓取被拒"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "probe_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "error": "URLError: <urlopen error timed out>",
+      "sec": 12.0,
+      "category": "网络超时/区域不可达",
+      "task_note": "首轮与复测均连接超时，无法从本机判断页面是否真实存在"
+    },
+    {
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "probe_url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "error": "URLError: <urlopen error timed out>",
+      "sec": 12.0,
+      "category": "网络超时/区域不可达",
+      "task_note": "首轮与复测均连接超时，无法从本机判断页面是否真实存在"
+    },
+    {
+      "url": "https://huggingface.co/docs/smolagents/index",
+      "probe_url": "https://huggingface.co/docs/smolagents/index",
+      "error": "URLError: <urlopen error timed out>",
+      "sec": 12.0,
+      "category": "网络超时/区域不可达",
+      "task_note": "首轮与复测均连接超时，无法从本机判断页面是否真实存在"
+    },
+    {
+      "url": "https://www.promptfoo.dev/docs/（living",
+      "probe_url": "https://www.promptfoo.dev/docs/",
+      "status": 200,
+      "final_url": "https://www.promptfoo.dev/docs/",
+      "sec": 0.7,
+      "category": "URL 注释误入路径",
+      "task_note": "去掉中文括号注释后可达；原链接在来源里把年份说明并入了 URL"
+    },
+    {
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11）",
+      "probe_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "status": 200,
+      "final_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "sec": 0.8,
+      "category": "URL 注释误入路径",
+      "task_note": "去掉中文括号注释后可达；原链接在来源里把年份说明并入了 URL"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26）",
+      "probe_url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "status": 200,
+      "sec": 1.5,
+      "category": "URL 注释误入路径",
+      "task_note": "去掉中文括号注释后可达；原链接在来源里把年份说明并入了 URL",
+      "final_url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "redirect_chain": [
+        "301/308: /research/effective-harnesses-for-long-running-agents"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/agent-skills",
+      "probe_url": "https://www.anthropic.com/news/agent-skills",
+      "status": 404,
+      "sec": 2.0,
+      "category": "真失联/路径变更",
+      "task_note": "原路径两轮均 404；检索发现现存页面为 https://www.anthropic.com/news/skills 与 /engineering/equipping-agents-for-the-real-world-with-agent-skills"
+    },
+    {
+      "url": "https://openai.github.io/openai-agents-python/",
+      "probe_url": "https://openai.github.io/openai-agents-python/",
+      "status": 200,
+      "final_url": "https://openai.github.io/openai-agents-python/",
+      "sec": 0.3,
+      "category": "临时超时",
+      "task_note": "首轮 8 秒超时，复测 12 秒返回 200"
+    },
+    {
+      "url": "https://codelabs.developers.google.com/build-ai-agent-google-adk",
+      "probe_url": "https://codelabs.developers.google.com/build-ai-agent-google-adk",
+      "error": "URLError: <urlopen error timed out>",
+      "sec": 72.0,
+      "category": "网络超时/区域不可达",
+      "task_note": "首轮与复测均连接超时，无法从本机判断页面是否真实存在"
+    },
+    {
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory（2026-12-02）",
+      "probe_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "status": 200,
+      "final_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "sec": 2.3,
+      "category": "URL 注释误入路径",
+      "task_note": "去掉中文括号注释后可达；原链接在来源里把年份说明并入了 URL"
+    },
+    {
+      "url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "probe_url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "error": "URLError: <urlopen error timed out>",
+      "sec": 12.0,
+      "category": "网络超时/区域不可达",
+      "task_note": "首轮与复测均连接超时，无法从本机判断页面是否真实存在"
+    },
+    {
+      "url": "https://x.com/0xCodez/status/2132190934905622563",
+      "probe_url": "https://x.com/0xCodez/status/2132190934905622563",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "probe_url": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://x.com/chengyongru/status/2133118826011357482",
+      "probe_url": "https://x.com/chengyongru/status/2133118826011357482",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "probe_url": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://x.com/iykshani/status/2132494929977065958",
+      "probe_url": "https://x.com/iykshani/status/2132494929977065958",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://t.co/DfRzqG5DB3",
+      "probe_url": "https://t.co/DfRzqG5DB3",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 13.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://t.co/KTkEfzK5uL",
+      "probe_url": "https://t.co/KTkEfzK5uL",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://t.co/4HYGfNbrB0",
+      "probe_url": "https://t.co/4HYGfNbrB0",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://x.com/mentalium_/status/2134727931536494821",
+      "probe_url": "https://x.com/mentalium_/status/2134727931536494821",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 13.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://t.co/93cFXGcCBr",
+      "probe_url": "https://t.co/93cFXGcCBr",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 13.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    },
+    {
+      "url": "https://t.co/e6wd5z8QK0",
+      "probe_url": "https://t.co/e6wd5z8QK0",
+      "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>",
+      "sec": 12.2,
+      "category": "X/Twitter 域名握手超时",
+      "task_note": "首轮 ReadTimeout，复测 TLS 握手超时；属本机网络链路问题，无法判定推文是否仍存在"
+    }
+  ]
+}

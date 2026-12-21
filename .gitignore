@@ -3,5 +3,6 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+.ctx/
 .DS_Store
 stations/09_capstone/work/

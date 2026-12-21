@@ -20,7 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORE_PARTS = {".git", ".venv", "__pycache__", "node_modules"}
+IGNORE_PARTS = {".git", ".venv", ".ctx", "__pycache__", "node_modules"}
 
 ROOT_NAV = [
     "README.md", "capabilities.md", "roadmap.md", "external_landscape.md",

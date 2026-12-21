@@ -1,0 +1,48 @@
+{
+  "schema": "personal_ab_prereg/v1",
+  "track": "A3",
+  "frozen_on": "2026-12-21",
+  "frozen_by": "助手（本机代跑，operator=assistant）",
+  "cases_file": "prompt_lab/eval_cases.json",
+  "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+  "grader_file": "prompt_lab/run_ab.py",
+  "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+  "extra_files": {
+    "prompt_lab/eval_cases_v2.json": "9bfc91215b71e5472ae00e2ef24829ffdd255a8d5c696a185a624d6de46e17d5",
+    "prompt_lab/run_ab_v2.py": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6",
+    "tools/run_personal_ab_ollama.py": "b4762895e08962833cc6ad8ab73470a29f40d43d6107c6c7d417baee6c24ffea"
+  },
+  "model": {
+    "name": "qwen3:4b",
+    "access": "local",
+    "endpoint": "http://127.0.0.1:11434",
+    "transport": "ollama_native_chat",
+    "params": {
+      "temperature": 0,
+      "max_tokens": 768,
+      "think": false,
+      "stream": false
+    },
+    "notes": "Ollama 0.32.5；digest 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc...；经 /api/chat think=false 实测返回 content；由助手在本机代跑，非用户亲手"
+  },
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "max_tokens": 768,
+    "temperature": 0,
+    "think": false,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言自动判定；另用 prompt_lab/run_ab_v2.py 做 E03 同义扩展复核",
+    "endpoint_type": "Ollama native /api/chat, think=false",
+    "runner": "tools/run_personal_ab_ollama.py",
+    "freeze_rule": "先冻结模型、参数、断言文件哈希，再采集第三模型输出；不改 v1 断言、A/A2 旧结果与旧评分器"
+  },
+  "prereg_sha256": "1579eb32251559c160b41fd3a730edb6d47e176f8c6876717434bc53540bf38d"
+}

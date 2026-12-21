@@ -66,6 +66,28 @@
       ],
       "outputs_file": "evidence/personal_runs/artifacts/track_c/extra_skills_run.txt",
       "reflection": "Extra05（839 行）与 Extra08（745 行）都是 Markdown 概念/写作规范文档，代码片段为示意，引用的 database_mcp_server.py 与技能目录未随仓库提供，code/ 下没有可执行入口；本轮只做材料清点，不抽片段冒充已运行。BFCL/GAIA 仍未跑，未记录任何得分。"
+    },
+    "chapter8_rerun": {
+      "title": "第 8 章重跑：补装第 8 章缺失依赖后复测被阻断脚本（Qdrant 内存模式，Neo4j 仍阻断）",
+      "done": true,
+      "status": "partial_pass",
+      "commands": [
+        "项目外 venv 补装 qdrant-client 1.9.1、neo4j 6.4.1、pandas 2.3.3、markitdown 0.1.10、gradio 6.34.0、fastmcp 4.1.8；项目外适配层将 Qdrant 指向客户端内存模式 (:memory:)，上游脚本未改",
+        "重跑 01/02/04/05/06/07/08/09/10/11（cwd=项目外运行目录；LLM_BASE_URL=http://127.0.0.1:11434/v1，EMBED_MODEL_TYPE=tfidf，EMBED_MODEL_NAME 置空）"
+      ],
+      "outputs_file": "evidence/personal_runs/artifacts/track_c/chapter8_rerun.txt",
+      "reflection": "Qdrant 客户端内存模式可连通并建集合，首轮被 qdrant-client 缺失阻断的 04/05/07/10 进入 RAG 链路：04 初始化成功但批量向量化全部因 TF-IDF 模型未调用 fit() 失败，批次以零向量兜底；05 同此并在末尾触发 ZeroDivisionError；07 与 10 在 420s 超时内未完成。01/02/06/08/09 仍被 Neo4j 阻断：7687 端口连接拒绝，驱动无内存模式，脚本 try/except 捕获后以退出码 0 结束。11 被 gradio 6.34 接口不兼容阻断（Chatbot.__init__() 不接受 bubble_full_width，退出码 1）。残留的真实框架限制：框架从未对 TF-IDF 嵌入调用 fit()，向量召回为空，本轮未改框架代码绕过；未伪造检索结果或评分。"
+    },
+    "chapter10_extra": {
+      "title": "第 10/11/12 章本地可跑示例：协议（MCP/ANP/A2A）本地实测，RL 与评估基准按外部依赖阻断记录",
+      "done": true,
+      "status": "partial_pass",
+      "commands": [
+        "项目外运行目录执行 chapter10 本地示例：01_TestConnect、11_ANPInit、12_ANPTaskDistribution、13_ANPLoadBalancing、14_test_weather_server、14_weather_agent（demo）",
+        "chapter11/00_quick_test、chapter12/01_basic_agent_example 本地 Ollama 复测；BFCL/GAIA/RL 训练脚本不运行"
+      ],
+      "outputs_file": "evidence/personal_runs/artifacts/track_c/chapter10_extra_run.txt",
+      "reflection": "首轮 fastmcp 拉入 griffelib 2.3.1（其代码依赖 Python 3.11+ 的 StrEnum），在 3.10 导入失败；回退 griffe 1.5.6 后复测通过。本地跑通：ch10 01 内置 MCP 内存传输连通、add 计算 30.0、服务发现与 A2A 工具创建成功；11 ANP 服务注册与择优；12 任务分发（本地 Ollama 完成 3 个计算节点选择）；13 负载均衡按负载轮转；14_test stdio 天气 MCP 全部测试通过；14_weather_agent 退出码 0，三个天气子工具注册成功，但最终天气回答未有效调用工具、未取到 mock 数据。阻断项如实记录：ch10 02–06 依赖 npx 拉取社区 MCP 服务器或 GitHub Token；07/08/09/10 依赖 a2a-sdk 与常驻 A2A 服务；ch11 全部 RL 脚本依赖 trl/torch/transformers 与 HF 模型下载，00_quick_test 因 TRL 未安装返回 error JSON、缺 dataset_size 键触发 KeyError；ch12 BFCL/GAIA 依赖 HF 数据集、访问令牌与官方评估仓库，未运行、未记录任何得分；01_basic_agent_example 本地 Ollama 跑通，搜索因无 Tavily/SerpApi 密钥降级为通用回答。"
     }
   },
   "checklist": {
@@ -76,9 +98,9 @@
   },
   "artifacts_dir": "evidence/personal_runs/artifacts/track_c",
   "passed": true,
-  "notes": "第 4/7 章与扩展的第 8/9 章、Extra05/08 均由助手在本机项目外运行目录执行，非用户亲手；第 8/9 章部分脚本被外部服务或接口错位阻断，按实际输出记录；用户尚未审阅（operator=assistant，review_status=pending）。",
+  "notes": "第 4/7 章与扩展的第 8/9 章、Extra05/08 均由助手在本机项目外运行目录执行，非用户亲手；第 8/9 章部分脚本被外部服务或接口错位阻断，按实际输出记录。第二轮（chapter8_rerun、chapter10_extra）在项目外同一 venv 补装第 8 章/协议章节缺失依赖并重跑，上游工作树保持 clean；BFCL/GAIA 未运行，无得分记录。用户尚未审阅（operator=assistant，review_status=pending）。",
   "operator": "assistant",
   "review_status": "pending",
   "execution_note": "由助手在本机独立 venv 中执行，上游脚本未改，模型经环境变量接本地 Ollama 的 OpenAI 兼容端点；非用户亲手，用户尚未审阅。",
-  "environment": "本机 Windows；Python 3.10 独立 venv；第 4/7 章用 hello-agents==0.1.1，第 8/9 章按脚本需要升级到 0.2.9 并补 numpy/networkx/tiktoken/scikit-learn/huggingface_hub（升级前 freeze 已留在项目外）；Ollama 0.32.5；qwen2.5-coder-local:7b；嵌入回退 TF-IDF"
+  "environment": "本机 Windows；Python 3.10 独立 venv；第 4/7 章用 hello-agents==0.1.1，第 8/9 章起升级到 0.2.9 并补 numpy/networkx/tiktoken/scikit-learn/huggingface_hub。第二轮项目外 venv 新增 qdrant-client 1.9.1、neo4j 6.4.1、pandas 2.3.3、markitdown 0.1.10、gradio 6.34.0、fastmcp 4.1.8（连带 fastmcp-slim 4.1.8、mcp 2.3.0、mcp-types 2.3.0），griffe 锁定 1.5.6 替代 griffelib 2.3.1（后者需 Python 3.11+），huggingface_hub 被升到 2.8.0；Ollama 0.32.5；qwen2.5-coder-local:7b；嵌入回退 TF-IDF。需要的外部常驻服务/密钥：Neo4j 7687（语义记忆/图谱，无内存模式）、Qdrant 常驻服务（本轮仅客户端内存模式，payload 索引不可用）、常驻 A2A 服务与 a2a-sdk、社区 MCP 服务器（npx）、Tavily/SerpApi/SERPAPI 密钥、HF Token 与 BFCL/GAIA 数据集访问权限、TRL/torch/transformers 与 HF 模型下载；本轮均未启动或配置。"
 }
