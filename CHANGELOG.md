@@ -1,5 +1,12 @@
 # 更新记录
 
+## 第四轮补齐：BFCL 单轮扩类、deepseek-r1 探测与链接二轮复测（2026-12-21）
+
+- G9 BFCL 单轮扩类：同一官方 commit `6ea57973` 与本地 `qwen2.5-coder-local:7b`；续完 `simple_java` 100/100 条（首段 80 条后中断，续跑最后 20 条），官方 AST checker `--partial-eval` 得 **50/100 = 50.00%**（失败：decoder_failed 26、type_error:simple 15、value_error:string 7、value_error:others 2）；新跑 `simple_javascript` 50/50 条得 **38/50 = 76.00%**（失败：type_error:simple 5、value_error:dict_value 2、value_error:string 1、value_error:list/tuple 1、decoder_wrong_output_format 1、type_error:nested 1、decoder_failed 1）；两类推理错误 0，证据在 `evidence/personal_runs/artifacts/g9_bfcl/simple_java100/` 与 `simple_javascript50/`；`simple_python` 400 条 366/400 既有结果未变，零填充聚合 CSV 仍不引用；未跑 multiple/parallel 等多轮、live、agentic 与 GAIA。
+- deepseek-r1:8b 探测：Ollama 原生 `/api/chat` 对 E01 原版消息做 4 组配置实测（`think=false/true` × `num_predict=768/2048`、`temperature=0`）：768 预算两组均 `done_reason=length` 截断，2048 预算两组均 `done_reason=stop`（`eval_count=1096`、约 63 秒/次）返回完整 content；记录 `evidence/personal_runs/deepseek_r1_probe.json`。2048 预算与 A3 冻结的 768 不可比，未建独立预注册，本轮不做 A4，不伪造结果。
+- 链接二轮复测：对首轮 5 个网络超时 + 11 个 X/Twitter 握手超时共 16 个 URL 复测，1 个恢复可达（`modelcontextprotocol.io/specification/2026-07-28`，200），15 个仍超时（4 个网络超时 + 11 个 X/Twitter）；写入 `evidence/link_recheck_round2.json`，不改写首轮 `evidence/link_recheck.json`。
+- 文档与收尾：同步 `evidence/personal_runs/artifacts/g9_bfcl/README.md`、`coverage-gap.md`、`eval/personal_paths.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`；全套校验通过，用户审阅保持 `pending`，全部代跑 `operator=assistant`。
+
 ## 第三轮补齐：BFCL 全量、第三模型、第 10/11/12 章与 OCR 辅助（2026-12-21）
 
 - G9 BFCL 扩到全量：同一官方 commit `6ea57973` 与本地 `qwen2.5-coder-local:7b`，`simple_python` 400/400 条官方 AST checker `--partial-eval` 得 **366/400 = 91.50%**，推理错误 0；34 个失败分布为 missing_required 8、value_error:string 7、type_error:simple 6、decoder_failed 4、type_error:nested 3、missing_optional 2、value_error:others 2、value_error:list/tuple 2；首轮 12 条 11/12 原样保留；证据在 `evidence/personal_runs/artifacts/g9_bfcl/full400/`，零填充 CSV 不引用，simple_java/javascript 启动后中止、未评分。

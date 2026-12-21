@@ -1,0 +1,142 @@
+{
+  "schema": "link_recheck_round2/v1",
+  "checked_on": "2026-12-21",
+  "operator": "assistant",
+  "note": "对 evidence/link_recheck.json 中 5 个网络超时与 11 个 X/Twitter 握手套接的二次复测；只记录本次结果，不改写既有两个 JSON",
+  "source": "evidence/link_recheck.json",
+  "target_count": 16,
+  "counts": {
+    "恢复可达": 1,
+    "仍超时/握手失败": 15
+  },
+  "results": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "prev_category": "网络超时/区域不可达",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "elapsed_seconds": 1.74
+    },
+    {
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "prev_category": "网络超时/区域不可达",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /learn/agents-course/unit0/introduction (Caused by ConnectTimeoutError(<HTT",
+      "elapsed_seconds": 12.02
+    },
+    {
+      "url": "https://huggingface.co/docs/smolagents/index",
+      "prev_category": "网络超时/区域不可达",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /docs/smolagents/index (Caused by ConnectTimeoutError(<HTTPSConnection(host",
+      "elapsed_seconds": 12.02
+    },
+    {
+      "url": "https://codelabs.developers.google.com/build-ai-agent-google-adk",
+      "prev_category": "网络超时/区域不可达",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='codelabs.developers.google.com', port=443): Max retries exceeded with url: /build-ai-agent-google-adk (Caused by ConnectTimeoutError(<",
+      "elapsed_seconds": 72.25
+    },
+    {
+      "url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "prev_category": "网络超时/区域不可达",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='thecuriousmak.substack.com', port=443): Max retries exceeded with url: /p/my-ai-handbooks (Caused by ConnectTimeoutError(<HTTPSConnect",
+      "elapsed_seconds": 12.04
+    },
+    {
+      "url": "https://x.com/0xCodez/status/2132190934905622563",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.3
+    },
+    {
+      "url": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.3
+    },
+    {
+      "url": "https://x.com/chengyongru/status/2133118826011357482",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.3
+    },
+    {
+      "url": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.2
+    },
+    {
+      "url": "https://x.com/iykshani/status/2132494929977065958",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.28
+    },
+    {
+      "url": "https://t.co/DfRzqG5DB3",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.21
+    },
+    {
+      "url": "https://t.co/KTkEfzK5uL",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.19
+    },
+    {
+      "url": "https://t.co/4HYGfNbrB0",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.21
+    },
+    {
+      "url": "https://x.com/mentalium_/status/2134727931536494821",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.18
+    },
+    {
+      "url": "https://t.co/93cFXGcCBr",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.21
+    },
+    {
+      "url": "https://t.co/e6wd5z8QK0",
+      "prev_category": "X/Twitter 域名握手超时",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.21
+    }
+  ]
+}

@@ -143,7 +143,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 - 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条（`NOTE-26` 至 `NOTE-31`）见 `prompt_lab/notes_batch4.md`。
 - 批次入库机制：`data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md` 与第四批逐项闭环 `prompt_lab/closure_batch4.md`（48 项：材料 → 落点 → 验证）。
 - 黑盒 A/B 由助手在本机 Ollama 代跑（`operator=assistant`，待审阅）：`qwen2.5-coder-local:7b` 72 份输出 0.5000/0.4167→0.5833/0.5833，`minicpm-v:8b` 0.5000/0.5000→0.5833/0.4167，`qwen3:4b`（原生 `/api/chat` `think=false`）0.5000/0.5000→0.5000/0.4167（pass@3/pass^3）；A3 69/72 次因自我推理截断；E03 v2 复核 A/A2 与 A3 汇总均不变。本地小样本与规则断言，不外推；详见 `eval/personal_paths.md`。
-- 路径 C 扩展：第 8 章补装 `qdrant-client` 重跑，Neo4j/TF-IDF 未 `fit()`/gradio 接口仍阻断；第 10 章 01/11/12/13/14_test 跑通，第 10–12 章其余按外部依赖阻断；G9 BFCL `simple_python` 全量 400 条官方 AST 评分 366/400 = 91.50%，首轮 12 条子集 11/12 保留；截图 OCR 辅助与 23 个不可达链接分类见 `intake_playbook.md` 第七节与 `evidence/`。
+- 路径 C 扩展：第 8 章补装 `qdrant-client` 重跑，Neo4j/TF-IDF 未 `fit()`/gradio 接口仍阻断；第 10 章 01/11/12/13/14_test 跑通，第 10–12 章其余按外部依赖阻断；G9 BFCL 单轮三类 550 条官方 AST 评分：`simple_python` 366/400=91.50%、`simple_java` 50/100=50.00%、`simple_javascript` 38/50=76.00%；`deepseek-r1:8b` 探测见 `eval/personal_paths.md`。
 - 来源构成与筛选口径见 `prompt_lab/corpus_cleaning.md`：原始文本、转写版本与去重合并都逐条登记，不补写未取得的材料。
 
 ## 结构与首页构建

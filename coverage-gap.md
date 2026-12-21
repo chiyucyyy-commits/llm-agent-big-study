@@ -59,7 +59,7 @@
 | G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在参考项目锚点说明 |
 | G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处 |
 | G8 实证路径（原定本人，助手本机代跑） | 已完成，待用户审阅 | 黑盒 A/B（含 A2 第二模型、A3 第三模型与哈希链）、按 NOTE-31 搭 agent team、hello-agents 第 4/7/8/9/10/11/12 章本地示例与 Extra05/08 清点由助手在本机执行，非用户亲手 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过。第 8 章补装 `qdrant-client` 后重跑仍受 Neo4j 与 TF-IDF 未 `fit()` 阻断，第 10 章 01/11/12/13/14_test 跑通，失败与阻塞逐项留证 |
-| G9 第三方基准实跑（BFCL / GAIA） | 部分完成（BFCL `simple_python` 全量 400 条离线实跑；GAIA 未跑） | 需要下载数据集与官方评分脚本；已确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 官方内置 `simple_python` 全量 400 条，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 **366/400 = 91.50%**；34 条失败分布：missing_required 8、value_error:string 7、type_error:simple 6、decoder_failed 4、type_error:nested 3、missing_optional 2、value_error:others 2、value_error:list/tuple 2；首轮 12 条子集 11/12 证据保留在根目录；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；GAIA 与其余类别仍未跑，详见下文 |
+| G9 第三方基准实跑（BFCL / GAIA） | 部分完成（BFCL 单轮三类 simple_python 400 + simple_java 100 + simple_javascript 50 共 550 条离线实跑；GAIA 未跑） | 需要下载数据集与官方评分脚本；已确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 官方内置三类，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 **simple_python 366/400 = 91.50%**、**simple_java 50/100 = 50.00%**、**simple_javascript 38/50 = 76.00%**；失败分布与耗时见下文与 `evidence/personal_runs/artifacts/g9_bfcl/`；首轮 12 条子集 11/12 证据保留在根目录；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；multiple/parallel 等多轮、live、agentic 与 GAIA 仍未跑，详见下文 |
 
 ### G9 记录：BFCL 离线最小实跑（2026-12-21，助手本机，operator=assistant）
 
@@ -67,9 +67,11 @@
 - 上游与设置：`ShishirPatil/gorilla`，子目录 `berkeley-function-call-leaderboard`，commit `6ea57973c7a6097fd7c5915698c54c17c5b1b6c8`；GitHub 与 PyPI 直连失败，经镜像浅克隆与装包，独立 venv 在项目外，上游与项目代码均未被改动。样本随包内置：`BFCL_v4_simple_python.json` 共 400 条；模型 `qwen2.5-coder-local:7b`，`temperature=0.001`，`max_tokens=512`，单线程串行。
 - 全量 400 结果：官方评分器 header 为 `correct_count=366`、`total_count=400`、`accuracy=0.915`，即 **366/400 = 91.50%**，推理错误 0 条。34 条失败按 `error_type` 分布：`simple_function_checker:missing_required` 8、`value_error:string` 7、`type_error:simple` 6、`ast_decoder:decoder_failed` 4、`type_error:nested` 3、`simple_function_checker:missing_optional` 2、`value_error:others` 2、`value_error:list/tuple` 2。典型原因：必填参数被包进多余 `type={...}` 字典、布尔值落成字符串、嵌套数组元素类型不符、枚举/日期格式不符、少数输出 AST 解码失败；逐条示例见 `full400/score_summary_simple_python.json`。
 - 耗时：墙钟约 1608.77 秒（约 26.8 分钟），逐条延迟求和 1618.57 秒，平均 4.046 秒/条，中位数 1.518 秒，p95 23.115 秒，最长 145.84 秒。本次与 A3、OCR 等并行任务竞争 CPU/内存，延迟与 p95/最大值受负载影响，不作为模型推理速度基准。
+- 单轮扩类 simple_java 全量 100 条：官方评分器 header 为 `correct_count=50`、`total_count=100`、`accuracy=0.5`，即 **50/100 = 50.00%**，推理错误 0 条；50 条失败分布：`ast_decoder:decoder_failed` 26、`type_error:simple` 15、`value_error:string` 7、`value_error:others` 2。生成分两段（首段 80 条后进程中断，第四轮续跑最后 20 条），墙钟合计约 1257.52 秒，逐条延迟求和 1257.299 秒，平均 12.573 秒/条，中位 6.501 秒，p95 31.545 秒，最长 44.354 秒；证据在 `simple_java100/`。
+- 单轮扩类 simple_javascript 全量 50 条：官方评分器 header 为 `correct_count=38`、`total_count=50`、`accuracy=0.76`，即 **38/50 = 76.00%**，推理错误 0 条；12 条失败分布：`type_error:simple` 5、`value_error:dict_value` 2、`value_error:string` 1、`value_error:list/tuple` 1、`ast_decoder:decoder_wrong_output_format` 1、`type_error:nested` 1、`ast_decoder:decoder_failed` 1；墙钟 45.35 秒，逐条延迟求和 45.316 秒，平均 0.906 秒/条；证据在 `simple_javascript50/`。
 - 首轮 12 条子集：独立一轮运行，官方评分 **11/12 = 91.67%**，唯一失败 `simple_python_5`（`simple_function_checker:missing_optional`，漏 `root_type`）；该轮证据原样保留在 `g9_bfcl/` 根目录，不并入全量 400 统计。
-- 读法与阻塞：两轮均为 `--partial-eval` 子集，未跑其他单轮类别、多轮、live、agentic、memory、web_search 与 GAIA，分数不可与全量榜单比较；simple_java / simple_javascript 曾启动推理，中途停止、未评分、未归档。官方 `data_overall.csv`、`data_non_live.csv` 中未评分类别按 0 填充，其汇总百分比为伪汇总，不引用。为过注册表校验，结果目录复用已注册别名 `google/gemma-3-4b-it`，别名只影响解码器类型与展示名，判分是官方 AST checker。`faiss-cpu`、`sentence-transformers`、`rank_bm25` 未装，只阻断 memory/web_search 懒加载类别。
-- 证据：`evidence/personal_runs/artifacts/g9_bfcl/`（根目录为 12 条首轮，`full400/` 为 400 条全量，含 `result/`、`score/`、`score_summary`、`transcript`、`generation_meta`、两份官方 CSV 与 `README.md`）；详细尝试报告留在项目外 `.tmp/round2/bfcl_report.md`，不入库。
+- 读法与阻塞：三类均为 `--partial-eval` 子集评分，已覆盖 `simple_python`、`simple_java`、`simple_javascript` 三个单轮类别（共 550 条）；未跑 `multiple`、`parallel`、`parallel_multiple`、`irrelevance`、多轮、live、agentic、memory、web_search 与 GAIA，分数不可与全量榜单比较。官方 `data_overall.csv`、`data_non_live.csv` 中未评分类别按 0 填充，其汇总百分比为伪汇总，不引用。为过注册表校验，结果目录复用已注册别名 `google/gemma-3-4b-it`，别名只影响解码器类型与展示名，判分是官方 AST checker。`faiss-cpu`、`sentence-transformers`、`rank_bm25` 未装，只阻断 memory/web_search 懒加载类别。
+- 证据：`evidence/personal_runs/artifacts/g9_bfcl/`（根目录为 12 条首轮，`full400/` 为 simple_python 400 条全量，`simple_java100/` 为 simple_java 100 条全量，`simple_javascript50/` 为 simple_javascript 50 条全量，各含 `result/`、`score/`、`score_summary`、`transcript` 与 `generation_meta`，`full400/` 另含两份官方 CSV；读法见 `README.md`）；详细尝试报告留在项目外 `.tmp/round2/bfcl_report.md`，不入库。
 
 ## 八、对 hello-agents 对照（第四批闭环补充）
 
@@ -82,7 +84,7 @@
 | 第 8 章 四类记忆、consolidation、MQE/HyDE | 第 5 站 §6 | 对照吸收；强调平台候选→确认门更严；补装 `qdrant-client` 重跑后 Qdrant 内存模式可建集合，但 Neo4j 仍阻断 01/02/06/08/09，TF-IDF 未 `fit()` 使 04/05 向量化为空，07/10 超时，11 gradio 接口不兼容 |
 | Extra05 / Extra08 Skills 渐进披露 | 第 3 站 §6 | 吸收一句，保留“不能替代权限与审计”的边界 |
 | 第 10 章 MCP/A2A/ANP、第 2 章心智社会 | 第 6 站 §6 | 吸收为协议与治理的区分；本地实跑 MCP 内存/stdio、ANP 注册与择优、任务分发、负载均衡 01/11/12/13/14_test 通过，14_weather_agent 工具注册但最终未有效调用，其余依赖社区 MCP 或常驻 A2A 服务未跑 |
-| 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL `simple_python` 全量 400 条离线实跑 366/400，不宣称全量榜单；GAIA 未跑；第 12 章仅 01 本地示例跑通，RL 脚本依赖 TRL/torch 未跑 |
+| 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL 单轮三类共 550 条离线实跑（simple_python 366/400、simple_java 50/100、simple_javascript 38/50），不宣称全量榜单；GAIA 未跑；第 12 章仅 01 本地示例跑通，RL 脚本依赖 TRL/torch 未跑 |
 | Extra10 自进化四类闭环 | 第 4 站 §6 | 外部参照，强调可评估、可回滚 |
 | 第 7 章自研框架、第 11 章 Agentic RL、第 13–16 章综合项目 | 第 8 站 §5、第 9 站 §6 | 选读线索；不替换固定框架读码，不并入结业 |
 | 第 5 章低代码、第 6 章多框架、TerminalTool | 无 | 明确不做，理由见拆解报告第五节 |

@@ -1,0 +1,15 @@
+{
+  "served_model": "qwen2.5-coder-local:7b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "registered_alias_for_eval": "google/gemma-3-4b-it",
+  "category": "simple_java",
+  "count": 100,
+  "inference_errors": 0,
+  "temperature": 0.001,
+  "max_tokens": 512,
+  "wall_time_seconds": 1257.52,
+  "source": "official BFCL bundled data BFCL_v4_simple_java.json",
+  "evaluator": "official bfcl_eval eval_runner (AST checker)",
+  "note": "partial-eval subset; score not comparable to full leaderboard",
+  "wall_time_note": "分两段：首段 80 条 elapsed 1232.05 秒（中断），续跑最后 20 条 25.47 秒；合计约 1257.52 秒，与逐条 latency 求和 1257.299 秒一致"
+}

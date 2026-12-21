@@ -3,11 +3,11 @@
   "run_on": "2026-12-21",
   "summary": {
     "markdown_files": 79,
-    "markdown_bytes": 785550,
+    "markdown_bytes": 793060,
     "by_category": {
       "提示词库": {
         "files": 11,
-        "bytes": 279577
+        "bytes": 279994
       },
       "十站讲义与题库": {
         "files": 40,
@@ -15,7 +15,7 @@
       },
       "根导航文档": {
         "files": 8,
-        "bytes": 168674
+        "bytes": 170055
       },
       "调研": {
         "files": 5,
@@ -23,21 +23,21 @@
       },
       "评测": {
         "files": 6,
-        "bytes": 53704
+        "bytes": 53974
       },
       "其他": {
         "files": 8,
-        "bytes": 30881
+        "bytes": 34268
       },
       "更新记录": {
         "files": 1,
-        "bytes": 16558
+        "bytes": 18613
       }
     },
     "agent_rules": {},
     "unbudgeted_agent_dirs": {},
     "registered_docs": 79,
-    "path_refs_checked": 55,
+    "path_refs_checked": 56,
     "evidence_items": 44,
     "claim_checks": [
       {
@@ -176,7 +176,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 16379,
+        "bytes": 16369,
         "limit": 16384,
         "ok": true
       },
@@ -200,7 +200,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 785550,
+        "bytes": 793060,
         "limit": 1200000,
         "ok": true
       },
@@ -244,12 +244,12 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 16558,
+      "bytes": 18613,
       "category": "更新记录"
     },
     {
       "path": "coverage-gap.md",
-      "bytes": 15941,
+      "bytes": 17332,
       "category": "根导航文档"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
       "path": "eval/personal_paths.md",
-      "bytes": 25416,
+      "bytes": 25686,
       "category": "评测"
     },
     {
@@ -284,7 +284,7 @@
     },
     {
       "path": "evidence/personal_runs/artifacts/g9_bfcl/README.md",
-      "bytes": 5257,
+      "bytes": 8644,
       "category": "其他"
     },
     {
@@ -354,7 +354,7 @@
     },
     {
       "path": "prompt_lab/intake_playbook.md",
-      "bytes": 10574,
+      "bytes": 10991,
       "category": "提示词库"
     },
     {
@@ -394,7 +394,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 16379,
+      "bytes": 16369,
       "category": "根导航文档"
     },
     {

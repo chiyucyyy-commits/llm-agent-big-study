@@ -127,7 +127,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 读法：与路径 A/A2 不同，A3 的优化版 pass@3 没有提高、pass^3 反而下降 1/12。逐用例看，原版全过的 E01、E03 在优化版 3 次全败，E04、E09 则是原版 0/3、优化版 3/3；E11 优化版从原版 3/3 退到 1/3。根因是 72 次里 69 次 `done_reason=length` 截断，模型把推理过程写进 `content`，优化版更严格的格式要求反而难以在预算内满足；规则断言在推理文本里命中关键词不等于回答可用。这里只如实记录该交互，不将结果解读为“优化版普遍更差”。
 
 - v2 复核：用冻结的 `prompt_lab/run_ab_v2.py` 对 72 份既有输出重打分，汇总与 24 个 cell 通过向量全部不变，E03 仍是原版 3/3、优化版 0/3；记录见 `evidence/personal_runs/track_a3_v2_crosscheck.json`。
-- 未做 A4：`deepseek-r1:8b` 在 `think=false`、`num_predict=64` 下 `content` 为空；增大到 `num_predict=768` 时简短问候能返回短 content，但耗时约 27.7 秒且长回答仍可能被 reasoning 截断。在本轮时间内没有建立与 A3 公平的预算与独立预注册，因此如实留空，不伪造第四个模型结果。
+- 未做 A4：`deepseek-r1:8b` 在 `think=false`、`num_predict=64` 下 `content` 为空；第四轮用 E01 原版消息做 4 组探测（`think=false/true` × `num_predict=768/2048`，`temperature=0`）：768 预算两组均 `done_reason=length` 截断（content 623 / 399 字符），2048 预算两组均 `done_reason=stop`（`eval_count=1096`，约 63 秒/次，content 964 字符）。2048 预算下可完成回答，但与 A3 冻结的 768 预算不可比，且未建立独立预注册，因此本轮仍不做 A4，探测记录在 `evidence/personal_runs/deepseek_r1_probe.json`，不伪造第四个模型结果。
 
 ## 路径 B：按 NOTE-31 搭一个 agent team
 

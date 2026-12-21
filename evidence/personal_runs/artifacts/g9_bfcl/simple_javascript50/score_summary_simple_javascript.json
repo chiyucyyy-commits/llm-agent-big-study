@@ -1,0 +1,456 @@
+{
+  "category": "simple_javascript",
+  "correct_count": 38,
+  "total_count": 50,
+  "accuracy": 0.76,
+  "valid_entries": 38,
+  "invalid_entries": 12,
+  "failure_type_distribution": {
+    "type_error:simple": 5,
+    "value_error:dict_value": 2,
+    "value_error:string": 1,
+    "value_error:list/tuple": 1,
+    "ast_decoder:decoder_wrong_output_format": 1,
+    "type_error:nested": 1,
+    "ast_decoder:decoder_failed": 1
+  },
+  "latency_seconds": {
+    "count": 50,
+    "total_seconds": 45.316,
+    "mean_seconds": 0.906,
+    "median_seconds": 0.867,
+    "p95_seconds": 1.295,
+    "min_seconds": 0.533,
+    "max_seconds": 2.096
+  },
+  "failure_examples": {
+    "type_error:simple": [
+      {
+        "id": "simple_javascript_0",
+        "error": [
+          "Incorrect type for parameter 'isComplete'. Expected type Boolean, got str. Parameter value: 'True'."
+        ],
+        "possible_answer": [
+          {
+            "validateUserInput": {
+              "inputField": [
+                "userInputField"
+              ],
+              "isComplete": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[validateUserInput(inputField='userInputField', isComplete=True)]",
+        "model_result_decoded": [
+          {
+            "validateUserInput": {
+              "inputField": "userInputField",
+              "isComplete": "True"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_javascript_5",
+        "error": [
+          "Incorrect type for parameter 'store'. Expected type dict, got str. Parameter value: \"dict(initialState=initialStateObject, reducers=reducersMap, middlewares=['loggerMiddleware'], enhancers=['applyMiddleware(\\\\'myMiddleWare\\\\')'])\"."
+        ],
+        "possible_answer": [
+          {
+            "manageReactState": {
+              "store": [
+                {
+                  "initialState": [
+                    "initialStateObject"
+                  ],
+                  "reducers": [
+                    "reducersMap"
+                  ],
+                  "middlewares": [
+                    [
+                      "loggerMiddleware"
+                    ]
+                  ],
+                  "enhancers": [
+                    [
+                      "applyMiddleware('myMiddleWare')"
+                    ]
+                  ]
+                }
+              ],
+              "context": [
+                "React.createContext()"
+              ],
+              "hooks": [
+                {
+                  "useStateSelector": [
+                    "useStateSelectorHook"
+                  ],
+                  "useDispatchAction": [
+                    "useDispatchActionHook"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[manageReactState(store=dict(initialState=initialStateObject, reducers=reducersMap, middlewares=['loggerMiddleware'], enhancers=['applyMiddleware(\\'myMiddleWare\\')']), context=None, hooks=dict(useStateSelectorHook=useStateSelectorHook, useDispatchActionHook=useDispatchActionHook))]",
+        "model_result_decoded": [
+          {
+            "manageReactState": {
+              "store": "dict(initialState=initialStateObject, reducers=reducersMap, middlewares=['loggerMiddleware'], enhancers=['applyMiddleware(\\'myMiddleWare\\')'])",
+              "context": "None",
+              "hooks": "dict(useStateSelectorHook=useStateSelectorHook, useDispatchActionHook=useDispatchActionHook)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_javascript_11",
+        "error": [
+          "Incorrect type for parameter 'ascending'. Expected type Boolean, got str. Parameter value: 'True'."
+        ],
+        "possible_answer": [
+          {
+            "prioritizeAndSort": {
+              "items": [
+                "myItemList"
+              ],
+              "priorityStatus": [
+                "urgent"
+              ],
+              "ascending": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[prioritizeAndSort(items=myItemList, priorityStatus='urgent', ascending=True)]",
+        "model_result_decoded": [
+          {
+            "prioritizeAndSort": {
+              "items": "myItemList",
+              "priorityStatus": "urgent",
+              "ascending": "True"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_javascript_13",
+        "error": [
+          "Incorrect type for parameter 'userData'. Expected type array, got str. Parameter value: 'userDataArray'."
+        ],
+        "possible_answer": [
+          {
+            "DynamicChartGenerator": {
+              "userData": [
+                [
+                  "userDataArray"
+                ]
+              ],
+              "scalingFactor": [
+                3.0
+              ],
+              "dashboard": [
+                "dashboardElement"
+              ],
+              "options": [
+                "",
+                {}
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[DynamicChartGenerator(userData=userDataArray, scalingFactor=3, dashboard=dashboardElement)]",
+        "model_result_decoded": [
+          {
+            "DynamicChartGenerator": {
+              "userData": "userDataArray",
+              "scalingFactor": "3",
+              "dashboard": "dashboardElement"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_javascript_18",
+        "error": [
+          "Incorrect type for parameter 'gravity'. Expected type float, got str. Parameter value: 'g'."
+        ],
+        "possible_answer": [
+          {
+            "calculateFinalVelocity": {
+              "time": [
+                5.0
+              ],
+              "gravity": [
+                9.81
+              ],
+              "initialVelocity": [
+                0.0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculateFinalVelocity(time=5, gravity=g, initialVelocity=0)]",
+        "model_result_decoded": [
+          {
+            "calculateFinalVelocity": {
+              "time": "5",
+              "gravity": "g",
+              "initialVelocity": "0"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:string": [
+      {
+        "id": "simple_javascript_2",
+        "error": [
+          "Invalid value for parameter 'processFunction': 'your_processing_function'. Expected one of ['processFunction']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "extractLastTransactionId": {
+              "filepath": [
+                "/var/log/db.log"
+              ],
+              "status": [
+                [
+                  "completed",
+                  "failed"
+                ]
+              ],
+              "encoding": [
+                "utf-8"
+              ],
+              "processFunction": [
+                "processFunction"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "extractLastTransactionId(filepath='/var/log/db.log', status=['completed', 'failed'], encoding='utf-8', processFunction=your_processing_function)",
+        "model_result_decoded": [
+          {
+            "extractLastTransactionId": {
+              "filepath": "/var/log/db.log",
+              "status": "['completed', 'failed']",
+              "encoding": "utf-8",
+              "processFunction": "your_processing_function"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:list/tuple": [
+      {
+        "id": "simple_javascript_3",
+        "error": [
+          "Invalid value for parameter 'coordinates': [30.0, 60.0]. Expected one of [[60, 30]]."
+        ],
+        "possible_answer": [
+          {
+            "submitAtCoordinate": {
+              "action": [
+                "submit"
+              ],
+              "formId": [
+                "loginForm"
+              ],
+              "coordinates": [
+                [
+                  60,
+                  30
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[submitAtCoordinate(action='submit', formId='loginForm', coordinates=[30, 60])]",
+        "model_result_decoded": [
+          {
+            "submitAtCoordinate": {
+              "action": "submit",
+              "formId": "loginForm",
+              "coordinates": "[30, 60]"
+            }
+          }
+        ]
+      }
+    ],
+    "ast_decoder:decoder_wrong_output_format": [
+      {
+        "id": "simple_javascript_12",
+        "error": [
+          "Did not output in the specified format. Note: the model_result is wrapped in a string to ensure json serializability."
+        ],
+        "possible_answer": [
+          {
+            "performDataFetch": {
+              "apiEndpoint": [
+                "https://api.example.com/data"
+              ],
+              "requestConfig": [
+                {
+                  "method": [
+                    "GET"
+                  ]
+                }
+              ],
+              "expectedResponse": [
+                {
+                  "key": [
+                    "value"
+                  ]
+                }
+              ],
+              "handleErrors": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[performDataFetch(apiEndpoint='https://api.example.com/data', requestConfig={'method': 'GET'}, expectedResponse={'key': 'value'}), handleErrors=True]",
+        "model_result_decoded": "None"
+      }
+    ],
+    "type_error:nested": [
+      {
+        "id": "simple_javascript_16",
+        "error": [
+          "Nested type checking failed for parameter 'vertices'. Expected outer type array with inner type <class 'float'>. Parameter value: [[10, 15], [20, 25]]."
+        ],
+        "possible_answer": [
+          {
+            "rotateVertices": {
+              "vertices": [
+                [
+                  10.0,
+                  15.0
+                ],
+                [
+                  20.0,
+                  25.0
+                ]
+              ],
+              "pivot": [
+                [
+                  12.0,
+                  17.0
+                ]
+              ],
+              "angle": [
+                30.0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "rotateVertices(vertices=[[10, 15], [20, 25]], pivot=[12, 17], angle=30)",
+        "model_result_decoded": [
+          {
+            "rotateVertices": {
+              "vertices": "[[10, 15], [20, 25]]",
+              "pivot": "[12, 17]",
+              "angle": "30"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:dict_value": [
+      {
+        "id": "simple_javascript_20",
+        "error": [
+          "Invalid value for parameter 'stopPropagation': 'True'. Expected one of [True]."
+        ],
+        "possible_answer": [
+          {
+            "buttonAddClickHandler": {
+              "element": [
+                "myButton"
+              ],
+              "callback": [
+                "handleButtonClick"
+              ],
+              "options": [
+                {
+                  "stopPropagation": [
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[buttonAddClickHandler(element=myButton, callback=handleButtonClick, options={\"stopPropagation\": True})]",
+        "model_result_decoded": [
+          {
+            "buttonAddClickHandler": {
+              "element": "myButton",
+              "callback": "handleButtonClick",
+              "options": "{\"stopPropagation\": True}"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_javascript_29",
+        "error": [
+          "Invalid value for parameter 'setupStage': ['setupStageFunction']. Expected one of ['setupstagefunction']."
+        ],
+        "possible_answer": [
+          {
+            "EventScheduler": {
+              "events": [
+                {
+                  "setupStage": [
+                    "setupStageFunction"
+                  ],
+                  "cleanupStage": [
+                    "cleanStageFunction"
+                  ]
+                }
+              ],
+              "concurrencyLimit": [
+                3.0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[EventScheduler(events={'setupStage': ['setupStageFunction'], 'cleanupStage': ['cleanStageFunction', 'setupStage']}, concurrencyLimit=3)]",
+        "model_result_decoded": [
+          {
+            "EventScheduler": {
+              "events": "{'setupStage': ['setupStageFunction'], 'cleanupStage': ['cleanStageFunction', 'setupStage']}",
+              "concurrencyLimit": "3"
+            }
+          }
+        ]
+      }
+    ],
+    "ast_decoder:decoder_failed": [
+      {
+        "id": "simple_javascript_42",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Error js parsing the source code."
+        ],
+        "possible_answer": [
+          {
+            "B": {
+              "t": [
+                5.0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[B(e=lambda: print('Task executed'), t=5), B(n=1.0)]",
+        "model_result_decoded": null
+      }
+    ]
+  }
+}

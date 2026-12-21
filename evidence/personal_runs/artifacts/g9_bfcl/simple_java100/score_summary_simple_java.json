@@ -1,0 +1,519 @@
+{
+  "category": "simple_java",
+  "correct_count": 50,
+  "total_count": 100,
+  "accuracy": 0.5,
+  "valid_entries": 50,
+  "invalid_entries": 50,
+  "failure_type_distribution": {
+    "ast_decoder:decoder_failed": 26,
+    "type_error:simple": 15,
+    "value_error:string": 7,
+    "value_error:others": 2
+  },
+  "latency_seconds": {
+    "count": 100,
+    "total_seconds": 1257.299,
+    "mean_seconds": 12.573,
+    "median_seconds": 6.501,
+    "p95_seconds": 31.545,
+    "min_seconds": 0.593,
+    "max_seconds": 44.354
+  },
+  "failure_examples": {
+    "ast_decoder:decoder_failed": [
+      {
+        "id": "simple_java_1",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Error parsing java the source code."
+        ],
+        "possible_answer": [
+          {
+            "SQLCompletionAnalyzer.makeProposalsFromObject": {
+              "object": [
+                "Customers"
+              ],
+              "useShortName": [
+                true
+              ],
+              "params": [
+                {
+                  "limit": [
+                    50
+                  ],
+                  "schemaFilter": [
+                    "public"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[SQLCompletionAnalyzer.makeProposalsFromObject(object='Customers', useShortName=True, params={'limit': 50, 'schemaFilter': 'public'})]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_java_9",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Error parsing java the source code."
+        ],
+        "possible_answer": [
+          {
+            "writeMultiPoint": {
+              "multiPoint": [
+                "new MultiPoint(new Point[]{new Point(1, 2), new Point(3, 4), new Point(5, 6), new Point(7, 8), new Point(9, 10)})"
+              ],
+              "xyzmMode": [
+                "XyzmMode.XYZ"
+              ],
+              "buffer": [
+                "ByteBuffer.allocate(1024)"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[writeMultiPoint(multiPoint=[Point(1, 2), Point(3, 4), Point(5, 6), Point(7, 8), Point(9, 10)], xyzmMode=XyzmMode.XYZ)]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_java_22",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Error parsing java the source code."
+        ],
+        "possible_answer": [
+          {
+            "PmsProductServiceImpl.updateNewStatus": {
+              "ids": [
+                [
+                  101,
+                  202,
+                  303
+                ]
+              ],
+              "newStatus": [
+                2
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[PmsProductServiceImpl.updateNewStatus(ids=[101, 202, 303], newStatus=2)]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_java_24",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Error parsing java the source code."
+        ],
+        "possible_answer": [
+          {
+            "PmsProductCategoryController.updateShowStatus": {
+              "ids": [
+                [
+                  101,
+                  102,
+                  103
+                ]
+              ],
+              "showStatus": [
+                0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "PmsProductCategoryController.updateShowStatus(ids=[101, 102, 103], showStatus=0)",
+        "model_result_decoded": null
+      },
+      {
+        "id": "simple_java_27",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Error parsing java the source code."
+        ],
+        "possible_answer": [
+          {
+            "TwoSum.twoSum": {
+              "nums": [
+                [
+                  2,
+                  7,
+                  11,
+                  15
+                ]
+              ],
+              "target": [
+                9
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "TwoSum.twoSum(nums=[2, 7, 11, 15], target=9)",
+        "model_result_decoded": null
+      }
+    ],
+    "value_error:string": [
+      {
+        "id": "simple_java_4",
+        "error": [
+          "Invalid value for parameter 'db2ViewBase': 'HR.EmployeeView'. Expected one of ['EmployeeView']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "DB2ViewBaseDepCache.prepareObjectsStatement": {
+              "session": [
+                "jdbcSession"
+              ],
+              "db2ViewBase": [
+                "EmployeeView"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "DB2ViewBaseDepCache.prepareObjectsStatement(session=jdbcSession, db2ViewBase='HR.EmployeeView')",
+        "model_result_decoded": [
+          {
+            "DB2ViewBaseDepCache.prepareObjectsStatement": {
+              "session": "jdbcSession",
+              "db2ViewBase": "HR.EmployeeView"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_7",
+        "error": [
+          "Invalid value for parameter 'destination': \"Path('/backup/data.txt')\". Expected one of [\"new Path('/backup/data.txt')\"]. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "EFSNIOResource.copy": {
+              "destination": [
+                "new Path('/backup/data.txt')"
+              ],
+              "force": [
+                true
+              ],
+              "monitor": [
+                "progressTracker"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[EFSNIOResource.copy(destination=Path('/backup/data.txt'), force=True, monitor=progressTracker)]",
+        "model_result_decoded": [
+          {
+            "EFSNIOResource.copy": {
+              "destination": "Path('/backup/data.txt')",
+              "force": "True",
+              "monitor": "progressTracker"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_11",
+        "error": [
+          "Invalid value for parameter 'root': 'HKEY_LOCAL_MACHINE'. Expected one of ['WinReg.HKEY_LOCAL_MACHINE']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "BasePolicyDataProvider.getRegistryPolicyValue": {
+              "root": [
+                "WinReg.HKEY_LOCAL_MACHINE"
+              ],
+              "property": [
+                "EnableExtensions"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "BasePolicyDataProvider.getRegistryPolicyValue(root='HKEY_LOCAL_MACHINE', property='EnableExtensions')",
+        "model_result_decoded": [
+          {
+            "BasePolicyDataProvider.getRegistryPolicyValue": {
+              "root": "HKEY_LOCAL_MACHINE",
+              "property": "EnableExtensions"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_48",
+        "error": [
+          "Invalid value for parameter 'sa': 'InetSocketAddress(ip_address=\"192.168.1.10\", socket_address=8080)'. Expected one of ['new InetSocketAddress(\"192.168.1.10\", 8080)']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "CookieHeaderTest.create": {
+              "sa": [
+                "new InetSocketAddress(\"192.168.1.10\", 8080)"
+              ],
+              "sslContext": [
+                "testSSLContext"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[CookieHeaderTest.create(sa=InetSocketAddress(ip_address=\"192.168.1.10\", socket_address=8080), sslContext=testSSLContext)]",
+        "model_result_decoded": [
+          {
+            "CookieHeaderTest.create": {
+              "sa": "InetSocketAddress(ip_address=\"192.168.1.10\", socket_address=8080)",
+              "sslContext": "testSSLContext"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_51",
+        "error": [
+          "Invalid value for parameter 'task': 'None'. Expected one of ['usageTask']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "CCRUsageTransportAction.masterOperation": {
+              "task": [
+                "usageTask"
+              ],
+              "request": [
+                "usageRequest"
+              ],
+              "state": [
+                "clusterState"
+              ],
+              "listener": [
+                "actionListener"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[CCRUsageTransportAction.masterOperation(task=None, request=usageRequest, state=clusterState, listener=actionListener)]",
+        "model_result_decoded": [
+          {
+            "CCRUsageTransportAction.masterOperation": {
+              "task": "None",
+              "request": "usageRequest",
+              "state": "clusterState",
+              "listener": "actionListener"
+            }
+          }
+        ]
+      }
+    ],
+    "type_error:simple": [
+      {
+        "id": "simple_java_6",
+        "error": [
+          "Incorrect type for parameter 'refreshMetadata'. Expected type boolean, got str. Parameter value: 'True'."
+        ],
+        "possible_answer": [
+          {
+            "SpreadsheetPresentation.refreshData": {
+              "refreshMetadata": [
+                true
+              ],
+              "append": [
+                true
+              ],
+              "keepState": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[SpreadsheetPresentation.refreshData(refreshMetadata=True, append=True, keepState=True)]",
+        "model_result_decoded": [
+          {
+            "SpreadsheetPresentation.refreshData": {
+              "refreshMetadata": "True",
+              "append": "True",
+              "keepState": "True"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_8",
+        "error": [
+          "Incorrect type for parameter 'force'. Expected type boolean, got str. Parameter value: 'True'."
+        ],
+        "possible_answer": [
+          {
+            "EFSNIOFile.setContents": {
+              "source": [
+                "fileStream"
+              ],
+              "force": [
+                true
+              ],
+              "keepHistory": [
+                false
+              ],
+              "monitor": [
+                "progressMonitor"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[EFSNIOFile.setContents(source=fileStream, force=True, keepHistory=False, monitor=progressMonitor)]",
+        "model_result_decoded": [
+          {
+            "EFSNIOFile.setContents": {
+              "source": "fileStream",
+              "force": "True",
+              "keepHistory": "False",
+              "monitor": "progressMonitor"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_14",
+        "error": [
+          "Incorrect type for parameter 'success'. Expected type boolean, got str. Parameter value: 'True'."
+        ],
+        "possible_answer": [
+          {
+            "FunGameBase.onFinish": {
+              "layout": [
+                "gameLayout"
+              ],
+              "success": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[FunGameBase.onFinish(layout=gameLayout, success=True)]",
+        "model_result_decoded": [
+          {
+            "FunGameBase.onFinish": {
+              "layout": "gameLayout",
+              "success": "True"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_16",
+        "error": [
+          "Incorrect type for parameter 'isRange'. Expected type boolean, got str. Parameter value: 'True'."
+        ],
+        "possible_answer": [
+          {
+            "InsnDecoder.invokePolymorphic": {
+              "insn": [
+                "instructionData"
+              ],
+              "isRange": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[InsnDecoder.invokePolymorphic(insn=instructionData, isRange=True)]",
+        "model_result_decoded": [
+          {
+            "InsnDecoder.invokePolymorphic": {
+              "insn": "instructionData",
+              "isRange": "True"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_25",
+        "error": [
+          "Incorrect type for parameter 'id'. Expected type long, got str. Parameter value: '42'."
+        ],
+        "possible_answer": [
+          {
+            "SmsHomeRecommendSubjectController.updateSort": {
+              "id": [
+                42
+              ],
+              "sort": [
+                5
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "SmsHomeRecommendSubjectController.updateSort(id=42, sort=5)",
+        "model_result_decoded": [
+          {
+            "SmsHomeRecommendSubjectController.updateSort": {
+              "id": "42",
+              "sort": "5"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:others": [
+      {
+        "id": "simple_java_26",
+        "error": [
+          "Invalid value for parameter 'resultSetType': 1002. Expected one of ['ResultSet.TYPE_SCROLL_INSENSITIVE']."
+        ],
+        "possible_answer": [
+          {
+            "ProxyConnection.prepareCall": {
+              "sql": [
+                "CALL totalSales(?)"
+              ],
+              "resultSetType": [
+                "ResultSet.TYPE_SCROLL_INSENSITIVE"
+              ],
+              "concurrency": [
+                "ResultSet.CONCUR_READ_ONLY"
+              ],
+              "holdability": [
+                "ResultSet.CLOSE_CURSORS_AT_COMMIT"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[ProxyConnection.prepareCall(sql=\"CALL totalSales(?)\", resultSetType=1002, concurrency=1008, holdability=2)]",
+        "model_result_decoded": [
+          {
+            "ProxyConnection.prepareCall": {
+              "sql": "CALL totalSales(?)",
+              "resultSetType": "1002",
+              "concurrency": "1008",
+              "holdability": "2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "simple_java_69",
+        "error": [
+          "Invalid value for parameter 'end': 6. Expected one of [5]."
+        ],
+        "possible_answer": [
+          {
+            "DurationImpl.alignSigns": {
+              "buf": [
+                "durations"
+              ],
+              "start": [
+                2
+              ],
+              "end": [
+                5
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[DurationImpl.alignSigns(buf=durations, start=2, end=6)]",
+        "model_result_decoded": [
+          {
+            "DurationImpl.alignSigns": {
+              "buf": "durations",
+              "start": "2",
+              "end": "6"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

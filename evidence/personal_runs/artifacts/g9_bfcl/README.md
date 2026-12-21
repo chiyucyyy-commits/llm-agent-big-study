@@ -1,13 +1,23 @@
 # G9 BFCL 离线实跑证据
 
-本目录记录 2026-12-21 由助手在本机执行的 BFCL 离线实跑，`operator=assistant`，用户尚未审阅。证据分两层：根目录保留最早的 12 条最小子集证据（原样未改），`full400/` 为 simple_python 全量 400 条复跑结果。详细尝试与阻塞核查报告留在项目外 `.tmp/round2/bfcl_report.md`，不随项目分发；项目内只保留本说明与脱敏后的产物。
+本目录记录 2026-12-21 由助手在本机执行的 BFCL 离线实跑，`operator=assistant`，用户尚未审阅。证据分四层：根目录保留最早的 12 条最小子集证据（原样未改），`full400/` 为 simple_python 全量 400 条复跑结果，`simple_java100/` 与 `simple_javascript50/` 为第四轮补跑的两个单轮类别全量。详细尝试与阻塞核查报告留在项目外 `.tmp/round2/bfcl_report.md`，不随项目分发；项目内只保留本说明与脱敏后的产物。
 
 ## 共同设置
 
 - 上游：`ShishirPatil/gorilla`，子目录 `berkeley-function-call-leaderboard`，commit `6ea57973c7a6097fd7c5915698c54c17c5b1b6c8`。GitHub 直连不通，经镜像浅克隆；独立 venv 与克隆均在项目外，上游与项目代码未被改动。
-- 数据：官方包内置 BFCL v4 `simple_python`，共 400 条。
+- 数据：官方包内置 BFCL v4；`simple_python` 400 条、`simple_java` 100 条、`simple_javascript` 50 条，均为该类别全量。
 - 推理：本地 Ollama 的 OpenAI 兼容 chat 端点，实际服务模型 `qwen2.5-coder-local:7b`，`temperature=0.001`，`max_tokens=512`，单线程串行；messages 由官方 `system_prompt_pre_processing_chat_model` 按官方函数文档拼出。
 - 评分：官方 `bfcl_eval` AST checker，`--partial-eval`，只评结果文件中出现的 ID。为通过官方 `MODEL_CONFIG_MAPPING` 注册表校验，结果目录复用已注册别名 `google/gemma-3-4b-it`；展示名、价格与耗时字段来自该别名，与真实服务模型无关，判分未手写。
+
+## 汇总（官方 `--partial-eval`，逐类别）
+
+| 类别 | 条数 | 正确 | 准确率 | 推理错误 | 证据目录 |
+| --- | --- | --- | --- | --- | --- |
+| `simple_python` | 400 | 366 | **91.50%** | 0 | `full400/` |
+| `simple_java` | 100 | 50 | **50.00%** | 0 | `simple_java100/` |
+| `simple_javascript` | 50 | 38 | **76.00%** | 0 | `simple_javascript50/` |
+
+三类共 550 条，各自使用官方评分器第一行 header 的 `correct_count/total_count/accuracy`；都是 `--partial-eval` 子集分数，不可与 BFCL 全量榜单比较。
 
 ## full400：simple_python 全量 400 条
 
@@ -37,6 +47,54 @@
 - 墙钟总时长约 1608.77 秒（约 26.8 分钟）；逐条延迟求和 1618.57 秒，平均 4.046 秒/条，中位数 1.518 秒，p95 23.115 秒，最短 0.6 秒，最长 145.84 秒。
 - 本次运行与 A3、OCR 等并行任务竞争 CPU/内存，墙钟与逐条延迟受负载影响，p95 与最大值偏高；延迟数字只反映本机本次竞争环境，不作为模型推理速度的基准。
 
+## simple_java100：simple_java 全量 100 条
+
+### 真实分数
+
+- `correct_count=50`、`total_count=100`、`accuracy=0.5`，即 **50/100 = 50.00%**（见 `simple_java100/score/BFCL_v4_simple_java_score.json` 首行 header 与 `simple_java100/score_summary_simple_java.json`）。
+- 推理错误 0 条；50 条被官方 AST checker 判错。
+
+### 失败类型分布
+
+| 失败类型 | 条数 |
+| --- | --- |
+| `ast_decoder:decoder_failed` | 26 |
+| `type_error:simple` | 15 |
+| `value_error:string` | 7 |
+| `value_error:others` | 2 |
+| **合计** | **50** |
+
+`decoder_failed` 占比过半（26/50）：Java 类型/构造签名更容易让模型输出的调用文本在 Python AST 侧无法解析，属于官方 checker 对 Java 类别的解码口径，照实记录。逐条明细见 `simple_java100/score_summary_simple_java.json`。
+
+### 耗时
+
+- 生成分两段：首段 80 条后进程中断（elapsed 1232.05 秒），第四轮续跑最后 20 条（25.47 秒），墙钟合计约 1257.52 秒；逐条延迟求和 1257.299 秒，平均 12.573 秒/条，中位数 6.501 秒，p95 31.545 秒，最短 0.593 秒，最长 44.354 秒。
+- 首段与 simple_python 等任务并行、负载更高，延迟数字同样只反映本机本次环境，不作为模型速度基准。
+
+## simple_javascript50：simple_javascript 全量 50 条
+
+### 真实分数
+
+- `correct_count=38`、`total_count=50`、`accuracy=0.76`，即 **38/50 = 76.00%**（见 `simple_javascript50/score/BFCL_v4_simple_javascript_score.json` 首行 header 与 `simple_javascript50/score_summary_simple_javascript.json`）。
+- 推理错误 0 条；12 条被官方 AST checker 判错。
+
+### 失败类型分布
+
+| 失败类型 | 条数 |
+| --- | --- |
+| `type_error:simple` | 5 |
+| `value_error:dict_value` | 2 |
+| `value_error:string` | 1 |
+| `value_error:list/tuple` | 1 |
+| `ast_decoder:decoder_wrong_output_format` | 1 |
+| `type_error:nested` | 1 |
+| `ast_decoder:decoder_failed` | 1 |
+| **合计** | **12** |
+
+### 耗时
+
+- 墙钟 45.35 秒；逐条延迟求和 45.316 秒，平均 0.906 秒/条，中位数 0.867 秒，p95 1.295 秒，最短 0.533 秒，最长 2.096 秒。运行时模型已加载、机器空闲，速度显著快于前两类。
+
 ## 根目录：12 条最小子集（首轮证据，原样保留）
 
 - 仅取前 12 条 `simple_python_0` … `simple_python_11`，官方评分 **11/12 = 91.67%**。
@@ -45,9 +103,8 @@
 
 ## 读法与边界
 
-- 两轮都是 `--partial-eval` 子集评分，未覆盖 simple_java、simple_javascript、multiple、parallel、parallel_multiple、irrelevance、live、multi_turn、agentic、memory、web_search，分数不可与全量 BFCL 榜单比较。
+- 已跑 `simple_python`、`simple_java`、`simple_javascript` 三类单轮，共 550 条；未覆盖 `multiple`、`parallel`、`parallel_multiple`、`irrelevance`、live、multi_turn、agentic、memory、web_search 与 GAIA，分数不可与全量 BFCL 榜单比较。
 - 官方聚合 CSV（`data_non_live.csv`、`data_overall.csv`）中未评分类别按 0 填充，其汇总百分比是伪汇总，不引用、不对外当作成绩。
-- simple_java / simple_javascript 曾尝试启动推理，中途停止、未评分、未归档到本目录；GAIA 未跑。
 - `faiss-cpu`、`sentence-transformers`、`rank_bm25` 未安装，只阻断 memory/web_search 懒加载类别，不影响本次 AST 评分。
 - 未记录任何密钥；本地端点认证填占位值。
 
@@ -61,11 +118,14 @@
 - `generation_meta.json`：服务模型、端点、评分别名、类别、条数与数据来源。
 - `data_non_live.csv`、`data_overall.csv`：官方聚合 CSV，存在零填充，读法见上。
 
-`full400/`（400 条全量）：
+`full400/`（simple_python 400 条全量）：`result/BFCL_v4_simple_python_result.json`、`score/BFCL_v4_simple_python_score.json`、`score_summary_simple_python.json`、`transcript_simple_python.jsonl`、`generation_meta_simple_python.json`、`data_non_live.csv`、`data_overall.csv`。
 
-- `result/BFCL_v4_simple_python_result.json`：400 条模型响应 JSONL。
-- `score/BFCL_v4_simple_python_score.json`：官方评分输出，首行 header，其后为 34 条失败明细。
-- `score_summary_simple_python.json`：官方 header 结果、失败类型分布、逐条延迟统计与失败示例。
-- `transcript_simple_python.jsonl`：每条样本的完整 messages、回复与耗时。
-- `generation_meta_simple_python.json`：运行元数据。
-- `data_non_live.csv`、`data_overall.csv`：官方聚合 CSV，存在零填充，读法见上。
+`simple_java100/`（simple_java 100 条全量）：
+
+- `result/BFCL_v4_simple_java_result.json`：100 条模型响应 JSONL。
+- `score/BFCL_v4_simple_java_score.json`：官方评分输出，首行 header，其后为 50 条失败明细。
+- `score_summary_simple_java.json`：官方 header 结果、失败类型分布、逐条延迟统计与失败示例。
+- `transcript_simple_java.jsonl`：每条样本的完整 messages、回复与耗时。
+- `generation_meta_simple_java.json`：运行元数据；`wall_time_seconds` 为两段合计（含 `wall_time_note` 说明）。
+
+`simple_javascript50/`（simple_javascript 50 条全量）：`result/BFCL_v4_simple_javascript_result.json`、`score/BFCL_v4_simple_javascript_score.json`、`score_summary_simple_javascript.json`、`transcript_simple_javascript.jsonl`、`generation_meta_simple_javascript.json`。
