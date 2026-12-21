@@ -1,0 +1,40 @@
+{
+  "schema": "personal_ab_prereg/v1",
+  "track": "A",
+  "frozen_on": "2026-12-21",
+  "frozen_by": "助手（本机代跑，operator=assistant）",
+  "cases_file": "prompt_lab/eval_cases.json",
+  "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+  "grader_file": "prompt_lab/run_ab.py",
+  "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+  "model": {
+    "name": "qwen2.5-coder-local:7b",
+    "access": "local",
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "params": {
+      "temperature": 0,
+      "max_tokens": 768,
+      "stream": false
+    },
+    "notes": "Ollama 0.32.5；Q4_K_M；模型 digest 4de9d90a5cafc4926c7766512d5ac9d7d9f2fc0fdb3fa5d355be6bafffdd06e3；由助手在本机通过 OpenAI 兼容端点代跑，非用户亲手；等待用户审阅"
+  },
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "max_tokens": 768,
+    "temperature": 0,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言自动判定，不手改",
+    "endpoint_type": "Ollama OpenAI 兼容 /v1/chat/completions",
+    "runner": "tools/run_personal_ab.py",
+    "freeze_rule": "先填 model 与 prereg_frozen=true，再采集输出；跑完不改断言"
+  },
+  "prereg_sha256": "ef03385470a9d383201b49da6be533a09bed05567b117d060d4a3fb4176673b9"
+}

@@ -99,21 +99,19 @@
     {
       "name": "entries_count",
       "ok": true,
-      "detail": 52
+      "detail": {
+        "rows": 52,
+        "stats_total": 52,
+        "gate": 52
+      }
     },
     {
       "name": "category_coverage",
       "ok": true,
-      "detail": [
-        "仓库审计",
-        "元提示词",
-        "学术写作",
-        "技术方案",
-        "研究调研",
-        "系统人格",
-        "视觉设计",
-        "风格约束"
-      ]
+      "detail": {
+        "categories": 8,
+        "gate": 8
+      }
     },
     {
       "name": "unique_ids",
@@ -128,24 +126,12 @@
     {
       "name": "keep_entries_no_regression",
       "ok": true,
-      "detail": {
-        "REF-07": 10,
-        "CHAT-10": 2,
-        "RESEARCH-01": 3
-      }
+      "detail": {}
     },
     {
       "name": "new_entry_improves",
       "ok": true,
-      "detail": {
-        "PLAT-01": 11,
-        "NOTE-16": 16,
-        "NOTE-21": 17,
-        "NOTE-23": 18,
-        "NOTE-26": 17,
-        "NOTE-27": 17,
-        "NOTE-31": 16
-      }
+      "detail": {}
     },
     {
       "name": "optimized_score_floor",
@@ -160,10 +146,7 @@
     {
       "name": "style_fragment_gains",
       "ok": true,
-      "detail": {
-        "REF-01": 5,
-        "NOTE-15": 9
-      }
+      "detail": {}
     },
     {
       "name": "mean_score_improves",
@@ -2854,23 +2837,680 @@
   "author": "池鱼cy",
   "limits": [
     "本评测只测提示词契约的静态完备度，不代表真实模型下的效果提升。",
-    "模型黑盒 A/B 尚未运行：本地 qwen3:4b 在 15.8 秒内未完成最小 JSON 指令且输出思考文本；无可用外部 API Key。",
-    "预注册的模型黑盒评测用例与断言在 prompt_lab/eval_cases.json 与 prompt_lab/run_ab.py，可后续接任意模型执行。",
+    "真实模型黑盒 A/B 已由助手在本机 Ollama 上代跑（operator=assistant，review_status=pending），结果与边界见 eval/personal_paths.md；不写成用户亲手或普遍结论。",
+    "预注册的模型黑盒评测用例与断言在 prompt_lab/eval_cases.json 与 prompt_lab/run_ab.py；v2 同义扩展在 eval_cases_v2.json 与 run_ab_v2.py。",
     "静态分可被模板化写法抬高，因此结论只用于定位缺口与回归比较，不作为质量排名。"
   ],
   "blackbox_eval": {
-    "status": "not_run",
+    "status": "ready",
+    "operator": "assistant",
+    "review_status": "pending",
     "cases": 12,
-    "harness_selftest": "ok",
-    "sampling_prereg": {
-      "temperature": 0,
-      "repeats_min": 3,
-      "report": [
-        "pass@3",
-        "pass^3"
-      ]
-    },
-    "reason": "本地 qwen3:4b 未按最小 JSON 指令完成且只输出思考文本；无可用外部 API Key。"
+    "models": [
+      {
+        "track": "A",
+        "model": "qwen2.5-coder-local:7b",
+        "operator": "assistant",
+        "review_status": "pending",
+        "summary": {
+          "original": {
+            "pass_at_3_mean": 0.5,
+            "pass_caret_3_mean": 0.4167,
+            "fully_passed_cases": 5
+          },
+          "optimized": {
+            "pass_at_3_mean": 0.5833,
+            "pass_caret_3_mean": 0.5833,
+            "fully_passed_cases": 7
+          },
+          "delta": {
+            "pass_at_3_mean": 0.0833,
+            "pass_caret_3_mean": 0.1666
+          }
+        },
+        "integrity_root_sha256": "1b59bce3b94300ce0712a615a16b88cdfc6ce05f9232c1a750e3e27465f59358"
+      },
+      {
+        "track": "A2",
+        "model": "minicpm-v:8b",
+        "operator": "assistant",
+        "review_status": "pending",
+        "summary": {
+          "original": {
+            "pass_at_3_mean": 0.5,
+            "pass_caret_3_mean": 0.5,
+            "fully_passed_cases": 6
+          },
+          "optimized": {
+            "pass_at_3_mean": 0.5833,
+            "pass_caret_3_mean": 0.4167,
+            "fully_passed_cases": 5
+          },
+          "delta": {
+            "pass_at_3_mean": 0.0833,
+            "pass_caret_3_mean": -0.0833
+          }
+        },
+        "integrity_root_sha256": "3c68d5af1ec541e4b92ac9d3b795d271f83e126312eee4d72ce7774acfa46a70"
+      }
+    ],
+    "v2_assertion": {
+      "schema": "personal_assertion_crosscheck/v1",
+      "title": "E03 关键词断言同义扩展（v2）对既有输出的复核",
+      "operator": "assistant",
+      "review_status": "pending",
+      "updated_on": "2026-12-21",
+      "cases_file": "prompt_lab/eval_cases_v2.json",
+      "cases_sha256": "9bfc91215b71e5472ae00e2ef24829ffdd255a8d5c696a185a624d6de46e17d5",
+      "grader_file": "prompt_lab/run_ab_v2.py",
+      "grader_sha256": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6",
+      "v1_cases_file": "prompt_lab/eval_cases.json",
+      "v1_cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+      "v1_grader_file": "prompt_lab/run_ab.py",
+      "v1_grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+      "change_scope": "仅扩充 E03 第一条 contains_any 断言的同义表达；v1 断言、v1 评分器与既有输出未修改。",
+      "models": {
+        "qwen2.5-coder-local:7b": {
+          "track": "evidence/personal_runs/track_a_blackbox_ab.json",
+          "artifacts_dir": "evidence/personal_runs/artifacts/track_a",
+          "v1_summary": {
+            "original": {
+              "pass_at_3_mean": 0.5,
+              "pass_caret_3_mean": 0.4167,
+              "fully_passed_cases": 5
+            },
+            "optimized": {
+              "pass_at_3_mean": 0.5833,
+              "pass_caret_3_mean": 0.5833,
+              "fully_passed_cases": 7
+            },
+            "delta": {
+              "pass_at_3_mean": 0.0833,
+              "pass_caret_3_mean": 0.1666
+            }
+          },
+          "v2_summary": {
+            "original": {
+              "pass_at_3_mean": 0.5,
+              "pass_caret_3_mean": 0.4167,
+              "fully_passed_cases": 5
+            },
+            "optimized": {
+              "pass_at_3_mean": 0.5833,
+              "pass_caret_3_mean": 0.5833,
+              "fully_passed_cases": 7
+            },
+            "delta": {
+              "pass_at_3_mean": 0.0833,
+              "pass_caret_3_mean": 0.1666
+            }
+          },
+          "v2_results": {
+            "E01": {
+              "original": {
+                "passes": [
+                  false,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E02": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E03": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E04": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E05": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E06": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E07": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E08": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E09": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E10": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E11": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E12": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            }
+          },
+          "summary_changed": false,
+          "e03_v2": {
+            "original": {
+              "passes": [
+                false,
+                false,
+                false
+              ],
+              "pass_at_3": 0.0,
+              "pass_caret_3": 0.0
+            },
+            "optimized": {
+              "passes": [
+                false,
+                false,
+                false
+              ],
+              "pass_at_3": 0.0,
+              "pass_caret_3": 0.0
+            }
+          }
+        },
+        "minicpm-v:8b": {
+          "track": "evidence/personal_runs/track_a2_second_model.json",
+          "artifacts_dir": "evidence/personal_runs/artifacts/track_a2",
+          "v1_summary": {
+            "original": {
+              "pass_at_3_mean": 0.5,
+              "pass_caret_3_mean": 0.5,
+              "fully_passed_cases": 6
+            },
+            "optimized": {
+              "pass_at_3_mean": 0.5833,
+              "pass_caret_3_mean": 0.4167,
+              "fully_passed_cases": 5
+            },
+            "delta": {
+              "pass_at_3_mean": 0.0833,
+              "pass_caret_3_mean": -0.0833
+            }
+          },
+          "v2_summary": {
+            "original": {
+              "pass_at_3_mean": 0.5,
+              "pass_caret_3_mean": 0.5,
+              "fully_passed_cases": 6
+            },
+            "optimized": {
+              "pass_at_3_mean": 0.5833,
+              "pass_caret_3_mean": 0.4167,
+              "fully_passed_cases": 5
+            },
+            "delta": {
+              "pass_at_3_mean": 0.0833,
+              "pass_caret_3_mean": -0.0833
+            }
+          },
+          "v2_results": {
+            "E01": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E02": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E03": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E04": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E05": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  false,
+                  false
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E06": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E07": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E08": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E09": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E10": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              }
+            },
+            "E11": {
+              "original": {
+                "passes": [
+                  false,
+                  false,
+                  false
+                ],
+                "pass_at_3": 0.0,
+                "pass_caret_3": 0.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            },
+            "E12": {
+              "original": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              },
+              "optimized": {
+                "passes": [
+                  true,
+                  true,
+                  true
+                ],
+                "pass_at_3": 1.0,
+                "pass_caret_3": 1.0
+              }
+            }
+          },
+          "summary_changed": false,
+          "e03_v2": {
+            "original": {
+              "passes": [
+                false,
+                false,
+                false
+              ],
+              "pass_at_3": 0.0,
+              "pass_caret_3": 0.0
+            },
+            "optimized": {
+              "passes": [
+                true,
+                true,
+                true
+              ],
+              "pass_at_3": 1.0,
+              "pass_caret_3": 1.0
+            }
+          }
+        }
+      },
+      "notes": "两模型输出均未重采样；结论仅说明关键词断言扩充后自动判定是否变化，不外推其他用例或其他模型。"
+    }
   },
   "corpus_notes": {
     "merged_duplicates": [

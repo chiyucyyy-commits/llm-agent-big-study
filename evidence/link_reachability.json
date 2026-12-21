@@ -1,0 +1,824 @@
+{
+  "schema": "link_reachability/v1",
+  "checked_on": "2026-12-21",
+  "operator": "assistant",
+  "note": "脚本按当时网络环境做 HTTP GET 探测并记录状态码；仅表示探测时点可达性，不改变 sources.md 或台账的既有核验结论。",
+  "source_files": [
+    "sources.md",
+    "data\\intake_ledger.json"
+  ],
+  "timeout_seconds": 8,
+  "total": 101,
+  "reachable": 78,
+  "unreachable": 23,
+  "results": [
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.anthropic.com/research/building-effective-agents",
+      "elapsed_seconds": 1.32,
+      "error": ""
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "elapsed_seconds": 0.92,
+      "error": ""
+    },
+    {
+      "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "elapsed_seconds": 1.31,
+      "error": ""
+    },
+    {
+      "url": "https://platform.openai.com/docs/guides/function-calling",
+      "status": 403,
+      "ok": false,
+      "final_url": "https://platform.openai.com/docs/guides/function-calling",
+      "elapsed_seconds": 0.29,
+      "error": ""
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 9.08,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='modelcontextprotocol.io', port=443): Max retries exceeded with url: /specification/2026-07-28 (Caused by ConnectTimeoutError(<HTTPSCon"
+    },
+    {
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.04,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /learn/agents-course/unit0/introduction (Caused by ConnectTimeoutError(<HTT"
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "elapsed_seconds": 1.58,
+      "error": ""
+    },
+    {
+      "url": "https://huggingface.co/docs/smolagents/index",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.04,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /docs/smolagents/index (Caused by ConnectTimeoutError(<HTTPSConnection(host"
+    },
+    {
+      "url": "https://www.promptfoo.dev/docs/（living",
+      "status": 404,
+      "ok": false,
+      "final_url": "https://www.promptfoo.dev/docs/%EF%BC%88living",
+      "elapsed_seconds": 0.98,
+      "error": ""
+    },
+    {
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11）",
+      "status": 404,
+      "ok": false,
+      "final_url": "https://www.anthropic.com/research/writing-tools-for-agents%EF%BC%882025-09-11%EF%BC%89",
+      "elapsed_seconds": 1.08,
+      "error": ""
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26）",
+      "status": 404,
+      "ok": false,
+      "final_url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents%EF%BC%882025-11-26%EF%BC%89",
+      "elapsed_seconds": 1.97,
+      "error": ""
+    },
+    {
+      "url": "https://www.anthropic.com/news/agent-skills",
+      "status": 404,
+      "ok": false,
+      "final_url": "https://www.anthropic.com/news/agent-skills",
+      "elapsed_seconds": 0.76,
+      "error": ""
+    },
+    {
+      "url": "https://openai.github.io/openai-agents-python/",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 9.29,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='openai.github.io', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://academy.openai.com",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://academy.openai.com/",
+      "elapsed_seconds": 0.94,
+      "error": ""
+    },
+    {
+      "url": "https://www.kaggle.com/learn-guide/5-day-agents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.kaggle.com/learn-guide/5-day-agents",
+      "elapsed_seconds": 0.61,
+      "error": ""
+    },
+    {
+      "url": "https://adk.dev",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://adk.dev/",
+      "elapsed_seconds": 2.94,
+      "error": ""
+    },
+    {
+      "url": "https://codelabs.developers.google.com/build-ai-agent-google-adk",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.02,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='codelabs.developers.google.com', port=443): Max retries exceeded with url: /build-ai-agent-google-adk (Caused by ConnectTimeoutError(<"
+    },
+    {
+      "url": "https://microsoft.github.io/ai-agents-for-beginners/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://microsoft.github.io/ai-agents-for-beginners/",
+      "elapsed_seconds": 3.73,
+      "error": ""
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/foundry/agents/overview",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview",
+      "elapsed_seconds": 2.96,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/microsoft/agent-framework",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/microsoft/agent-framework",
+      "elapsed_seconds": 0.85,
+      "error": ""
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition",
+      "elapsed_seconds": 0.38,
+      "error": ""
+    },
+    {
+      "url": "https://help.aliyun.com/zh/document_detail/3033860.html",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://help.aliyun.com/zh/agentloop/product-overview/what-is-agentloop",
+      "elapsed_seconds": 0.43,
+      "error": ""
+    },
+    {
+      "url": "https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759",
+      "elapsed_seconds": 0.74,
+      "error": ""
+    },
+    {
+      "url": "https://www.infoq.cn/article/QGaIWSgd9uwx2WGw0yFv",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.infoq.cn/article/QGaIWSgd9uwx2WGw0yFv",
+      "elapsed_seconds": 0.49,
+      "error": ""
+    },
+    {
+      "url": "http://news.qq.com/rain/a/20261117A0AQ0O00",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://news.qq.com/rain/a/20261117A0AQ0O00",
+      "elapsed_seconds": 0.23,
+      "error": ""
+    },
+    {
+      "url": "https://adp.tencent.com/zh/blog/agent-harness-engineering-adp-practice",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://adp.tencent.com/zh/blog/agent-harness-engineering-adp-practice",
+      "elapsed_seconds": 0.26,
+      "error": ""
+    },
+    {
+      "url": "https://www.codebuddy.ai/docs/cli/sub-agents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.codebuddy.ai/docs/cli/sub-agents",
+      "elapsed_seconds": 0.2,
+      "error": ""
+    },
+    {
+      "url": "https://docs.coze.cn/guides/vibe_coding_agent",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://docs.coze.cn/guides_vibe_coding_agent",
+      "elapsed_seconds": 0.5,
+      "error": ""
+    },
+    {
+      "url": "https://tech.meituan.com/2026/05/07/Agent-AI-Coding.html",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://tech.meituan.com/2026/05/07/Agent-AI-Coding.html",
+      "elapsed_seconds": 0.2,
+      "error": ""
+    },
+    {
+      "url": "https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html",
+      "elapsed_seconds": 0.21,
+      "error": ""
+    },
+    {
+      "url": "https://deepseek.com/en/harness",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.deepseek.com/en/harness/",
+      "elapsed_seconds": 0.33,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "elapsed_seconds": 4.09,
+      "error": ""
+    },
+    {
+      "url": "https://www.kimi.ai/resources/agent-harness",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.kimi.ai/resources/agent-harness",
+      "elapsed_seconds": 0.99,
+      "error": ""
+    },
+    {
+      "url": "http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf",
+      "status": 200,
+      "ok": true,
+      "final_url": "http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf",
+      "elapsed_seconds": 0.53,
+      "error": ""
+    },
+    {
+      "url": "https://www.promptingguide.ai/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.promptingguide.ai/",
+      "elapsed_seconds": 0.95,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/humanlayer/12-factor-agents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/humanlayer/12-factor-agents",
+      "elapsed_seconds": 1.04,
+      "error": ""
+    },
+    {
+      "url": "https://datawhalechina.github.io/llm-universe/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://datawhalechina.github.io/llm-universe/",
+      "elapsed_seconds": 0.29,
+      "error": ""
+    },
+    {
+      "url": "https://www.alibabacloud.com/blog/603305",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.alibabacloud.com/blog/603305",
+      "elapsed_seconds": 0.41,
+      "error": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.11988",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://arxiv.org/abs/2602.11988",
+      "elapsed_seconds": 0.32,
+      "error": ""
+    },
+    {
+      "url": "https://ai.engineer/code/2026/talks/lauren-tan",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://ai.engineer/code/2026/talks/lauren-tan",
+      "elapsed_seconds": 4.61,
+      "error": ""
+    },
+    {
+      "url": "https://news.sulat.com/2026/11/16/lauren-tan-ai-engineer-talk/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://news.sulat.com/2026/11/16/lauren-tan-ai-engineer-talk/",
+      "elapsed_seconds": 1.73,
+      "error": ""
+    },
+    {
+      "url": "https://dosi.dev/poteto-agent-text-liability-ablation-prompt/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://dosi.dev/poteto-agent-text-liability-ablation-prompt/",
+      "elapsed_seconds": 2.17,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md",
+      "elapsed_seconds": 0.94,
+      "error": ""
+    },
+    {
+      "url": "https://poteto.fyi/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://poteto.fyi/",
+      "elapsed_seconds": 2.89,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/morluto/rea",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/morluto/rea",
+      "elapsed_seconds": 1.46,
+      "error": ""
+    },
+    {
+      "url": "https://news.qq.com/rain/a/20261121A0CEZ400",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://news.qq.com/rain/a/20261121A0CEZ400",
+      "elapsed_seconds": 0.18,
+      "error": ""
+    },
+    {
+      "url": "https://www.bilibili.com/video/BV1qtWC6jE2e/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.bilibili.com/video/BV1qtWC6jE2e/",
+      "elapsed_seconds": 0.25,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/cursor/plugins/pull/1422",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/cursor/plugins/pull/1422",
+      "elapsed_seconds": 3.06,
+      "error": ""
+    },
+    {
+      "url": "https://36kr.com/p/4030781004502915",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://36kr.com/p/4030781004502915",
+      "elapsed_seconds": 0.13,
+      "error": ""
+    },
+    {
+      "url": "http://news.qq.com/rain/a/20260420A05FZT00",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://news.qq.com/rain/a/20260420A05FZT00",
+      "elapsed_seconds": 0.21,
+      "error": ""
+    },
+    {
+      "url": "https://c.m.163.com/news/a/LAQCRF8L00019HUL.html",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://c.m.163.com/news/a/LAQCRF8L00019HUL.html",
+      "elapsed_seconds": 0.34,
+      "error": ""
+    },
+    {
+      "url": "https://xie.infoq.cn/article/576781f5b30b30bc1920c6e60",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://xie.infoq.cn/article/576781f5b30b30bc1920c6e60",
+      "elapsed_seconds": 0.34,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/cloudspannerecosystem/spannercg",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/cloudspannerecosystem/spannercg",
+      "elapsed_seconds": 1.03,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/datawhalechina/hello-agents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/datawhalechina/hello-agents",
+      "elapsed_seconds": 1.53,
+      "error": ""
+    },
+    {
+      "url": "https://copybook.page/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://copybook.page/",
+      "elapsed_seconds": 1.0,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/the-shop/mitnc",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/the-shop/mitnc",
+      "elapsed_seconds": 0.89,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh",
+      "elapsed_seconds": 0.9,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/Minglink/dsh-infinite-gen-n",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/Minglink/dsh-infinite-gen-n",
+      "elapsed_seconds": 1.4,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/confident-ai/deepeval",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/confident-ai/deepeval",
+      "elapsed_seconds": 1.18,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/NVIDIA/garak",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/NVIDIA/garak",
+      "elapsed_seconds": 1.33,
+      "error": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.02442",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://arxiv.org/abs/2612.02442",
+      "elapsed_seconds": 0.25,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/f/prompts.chat",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/f/prompts.chat",
+      "elapsed_seconds": 2.23,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/AlephAITech/DoubaoWorkGuide",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/AlephAITech/DoubaoWorkGuide",
+      "elapsed_seconds": 1.13,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/p-e-w/heretic",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/p-e-w/heretic",
+      "elapsed_seconds": 1.01,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/andyhuo520/digital-human-koubo",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/andyhuo520/digital-human-koubo",
+      "elapsed_seconds": 0.84,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/nexu-io/openmotion",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/nexu-io/openmotion",
+      "elapsed_seconds": 0.98,
+      "error": ""
+    },
+    {
+      "url": "https://open.maic.chat/tagi",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://open.maic.chat/tagi",
+      "elapsed_seconds": 0.16,
+      "error": ""
+    },
+    {
+      "url": "https://mineru.net/OpenSourceTools/Extractor",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://mineru.net/OpenSourceTools/Extractor",
+      "elapsed_seconds": 0.12,
+      "error": ""
+    },
+    {
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory（2026-12-02）",
+      "status": 404,
+      "ok": false,
+      "final_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory%EF%BC%882026-12-02%EF%BC%89",
+      "elapsed_seconds": 3.37,
+      "error": ""
+    },
+    {
+      "url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.03,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='thecuriousmak.substack.com', port=443): Max retries exceeded with url: /p/my-ai-handbooks (Caused by ConnectTimeoutError(<HTTPSConnect"
+    },
+    {
+      "url": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+      "elapsed_seconds": 1.49,
+      "error": ""
+    },
+    {
+      "url": "https://www.pen.dev/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.pen.dev/",
+      "elapsed_seconds": 2.35,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/togg53192-cmd/jailbreaks",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/togg53192-cmd/jailbreaks",
+      "elapsed_seconds": 1.19,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/Jamailar/Beav",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/Jamailar/Beav",
+      "elapsed_seconds": 1.01,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/jjyaoao/HelloAgents",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/jjyaoao/HelloAgents",
+      "elapsed_seconds": 1.28,
+      "error": ""
+    },
+    {
+      "url": "https://x.com/0xCodez/status/2132190934905622563",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.23,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://scrolltide.co/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.scrolltide.co/",
+      "elapsed_seconds": 3.46,
+      "error": ""
+    },
+    {
+      "url": "https://navbar.gallery/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.navbar.gallery/",
+      "elapsed_seconds": 2.09,
+      "error": ""
+    },
+    {
+      "url": "https://scrolltide.co/components",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.scrolltide.co/components",
+      "elapsed_seconds": 3.86,
+      "error": ""
+    },
+    {
+      "url": "https://footer.design/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.footer.design/",
+      "elapsed_seconds": 1.6,
+      "error": ""
+    },
+    {
+      "url": "https://scrolltide.co/shaders",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.scrolltide.co/shaders",
+      "elapsed_seconds": 3.7,
+      "error": ""
+    },
+    {
+      "url": "https://styles.refero.design/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://styles.refero.design/",
+      "elapsed_seconds": 1.59,
+      "error": ""
+    },
+    {
+      "url": "https://scrolltide.co/ui",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://www.scrolltide.co/ui",
+      "elapsed_seconds": 2.03,
+      "error": ""
+    },
+    {
+      "url": "https://lucide.dev/",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://lucide.dev/",
+      "elapsed_seconds": 1.1,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/hkUDS/nanobot",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/hkUDS/nanobot",
+      "elapsed_seconds": 1.23,
+      "error": ""
+    },
+    {
+      "url": "https://github.com/HKUDS/nanobot",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/HKUDS/nanobot",
+      "elapsed_seconds": 1.26,
+      "error": ""
+    },
+    {
+      "url": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.23,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://x.com/chengyongru/status/2133118826011357482",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.22,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://github.com/promptfoo/promptfoo",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://github.com/promptfoo/promptfoo",
+      "elapsed_seconds": 1.45,
+      "error": ""
+    },
+    {
+      "url": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.24,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2612.02442",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://arxiv.org/pdf/2612.02442",
+      "elapsed_seconds": 0.86,
+      "error": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.02442v2",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://arxiv.org/abs/2612.02442v2",
+      "elapsed_seconds": 1.06,
+      "error": ""
+    },
+    {
+      "url": "https://x.com/iykshani/status/2132494929977065958",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 9.22,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://t.co/DfRzqG5DB3",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.23,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://t.co/KTkEfzK5uL",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.23,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://open.maic.chat/tagi#course",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://open.maic.chat/tagi#course",
+      "elapsed_seconds": 0.15,
+      "error": ""
+    },
+    {
+      "url": "https://t.co/4HYGfNbrB0",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.26,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "status": 200,
+      "ok": true,
+      "final_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "elapsed_seconds": 1.05,
+      "error": ""
+    },
+    {
+      "url": "https://x.com/mentalium_/status/2134727931536494821",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.21,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://t.co/93cFXGcCBr",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.25,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "url": "https://t.co/e6wd5z8QK0",
+      "status": null,
+      "ok": false,
+      "final_url": "",
+      "elapsed_seconds": 8.22,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=8)"
+    }
+  ]
+}

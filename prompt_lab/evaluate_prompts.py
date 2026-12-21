@@ -6,6 +6,7 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parent
 ROOT = LAB.parent
 PROMPTS = json.loads((LAB / "prompts.json").read_text(encoding="utf-8"))
+GATES = PROMPTS["quality_gates"]
 OUT = ROOT / "evidence" / "prompt_library_eval.json"
 
 DIMS = [
@@ -94,6 +95,29 @@ def score_prompt(text):
     return {"scores": s, "total": total, "max": 20, "rule_count": rule_count, "gaps": gaps}
 
 
+def _blackbox_snapshot():
+    snapshot = {"status": "ready", "operator": "assistant", "review_status": "pending", "cases": 12, "models": []}
+    for key, rel in (("A", "evidence/personal_runs/track_a_blackbox_ab.json"), ("A2", "evidence/personal_runs/track_a2_second_model.json")):
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if doc.get("status") != "ready":
+            continue
+        snapshot["models"].append({
+            "track": key,
+            "model": doc.get("model", {}).get("name"),
+            "operator": doc.get("operator"),
+            "review_status": doc.get("review_status"),
+            "summary": doc.get("summary"),
+            "integrity_root_sha256": (doc.get("integrity") or {}).get("root_sha256"),
+        })
+    v2_path = ROOT / "evidence" / "personal_runs" / "track_a_v2_assertion.json"
+    if v2_path.exists():
+        snapshot["v2_assertion"] = json.loads(v2_path.read_text(encoding="utf-8"))
+    return snapshot
+
+
 def main():
     rows = []
     by_cat = {}
@@ -125,18 +149,18 @@ def main():
     def rec(name, ok, detail):
         checks.append({"name": name, "ok": bool(ok), "detail": detail})
 
-    rec("entries_count", len(rows) == 52, len(rows))
-    rec("category_coverage", len(by_cat) >= 8, sorted(by_cat))
+    rec("entries_count", len(rows) == PROMPTS["stats"]["total"] == GATES["entries_count"], {"rows": len(rows), "stats_total": PROMPTS["stats"]["total"], "gate": GATES["entries_count"]})
+    rec("category_coverage", len(by_cat) >= GATES["category_min"], {"categories": len(by_cat), "gate": GATES["category_min"]})
     rec("unique_ids", len({r["id"] for r in rows}) == len(rows), len(rows))
-    rec("revise_entries_improve", all(r["delta"] >= 2 for r in rows if r["action"] == "revise"), {r["id"]: r["delta"] for r in rows if r["action"] == "revise" and r["delta"] < 2})
-    rec("keep_entries_no_regression", all(r["delta"] >= 0 for r in rows if r["action"] == "keep"), {r["id"]: r["delta"] for r in rows if r["action"] == "keep"})
-    rec("new_entry_improves", all(r["delta"] >= 2 for r in rows if r["action"] == "new"), {r["id"]: r["delta"] for r in rows if r["action"] == "new"})
+    rec("revise_entries_improve", all(r["delta"] >= GATES["revise_min_delta"] for r in rows if r["action"] == "revise"), {r["id"]: r["delta"] for r in rows if r["action"] == "revise" and r["delta"] < GATES["revise_min_delta"]})
+    rec("keep_entries_no_regression", all(r["delta"] >= GATES["keep_min_delta"] for r in rows if r["action"] == "keep"), {r["id"]: r["delta"] for r in rows if r["action"] == "keep" and r["delta"] < GATES["keep_min_delta"]})
+    rec("new_entry_improves", all(r["delta"] >= GATES["new_min_delta"] for r in rows if r["action"] == "new"), {r["id"]: r["delta"] for r in rows if r["action"] == "new" and r["delta"] < GATES["new_min_delta"]})
     non_style = [r for r in rows if PROMPTS["entries"][[e["id"] for e in PROMPTS["entries"]].index(r["id"])]["kind"] != "style"]
-    rec("optimized_score_floor", all(r["optimized"]["total"] >= 16 for r in non_style), {r["id"]: r["optimized"]["total"] for r in non_style if r["optimized"]["total"] < 16})
+    rec("optimized_score_floor", all(r["optimized"]["total"] >= GATES["optimized_score_floor"] for r in non_style), {r["id"]: r["optimized"]["total"] for r in non_style if r["optimized"]["total"] < GATES["optimized_score_floor"]})
     rec("optimized_has_no_zero_dim", all(not r["optimized"]["gaps"] for r in non_style), {r["id"]: r["optimized"]["gaps"] for r in non_style if r["optimized"]["gaps"]})
     style_rows = [r for r in rows if r not in non_style]
-    rec("style_fragment_gains", all(r["delta"] >= 4 for r in style_rows), {r["id"]: r["delta"] for r in style_rows})
-    rec("mean_score_improves", sum(opt_totals) / len(opt_totals) > sum(orig_totals) / len(orig_totals), {"orig_mean": round(sum(orig_totals) / len(orig_totals), 2), "opt_mean": round(sum(opt_totals) / len(opt_totals), 2)})
+    rec("style_fragment_gains", all(r["delta"] >= GATES["style_min_delta"] for r in style_rows), {r["id"]: r["delta"] for r in style_rows if r["delta"] < GATES["style_min_delta"]})
+    rec("mean_score_improves", sum(opt_totals) / len(opt_totals) > sum(orig_totals) / len(orig_totals) if GATES.get("mean_score_improves") else True, {"orig_mean": round(sum(orig_totals) / len(orig_totals), 2), "opt_mean": round(sum(opt_totals) / len(opt_totals), 2)})
 
     for c in by_cat:
         by_cat[c]["orig_mean"] = round(by_cat[c]["orig"] / by_cat[c]["n"], 2)
@@ -163,17 +187,11 @@ def main():
         "author": "池鱼cy",
         "limits": [
             "本评测只测提示词契约的静态完备度，不代表真实模型下的效果提升。",
-            "模型黑盒 A/B 尚未运行：本地 qwen3:4b 在 15.8 秒内未完成最小 JSON 指令且输出思考文本；无可用外部 API Key。",
-            "预注册的模型黑盒评测用例与断言在 prompt_lab/eval_cases.json 与 prompt_lab/run_ab.py，可后续接任意模型执行。",
+            "真实模型黑盒 A/B 已由助手在本机 Ollama 上代跑（operator=assistant，review_status=pending），结果与边界见 eval/personal_paths.md；不写成用户亲手或普遍结论。",
+            "预注册的模型黑盒评测用例与断言在 prompt_lab/eval_cases.json 与 prompt_lab/run_ab.py；v2 同义扩展在 eval_cases_v2.json 与 run_ab_v2.py。",
             "静态分可被模板化写法抬高，因此结论只用于定位缺口与回归比较，不作为质量排名。",
         ],
-        "blackbox_eval": {
-            "status": "not_run",
-            "cases": 12,
-            "harness_selftest": "ok",
-            "sampling_prereg": {"temperature": 0, "repeats_min": 3, "report": ["pass@3", "pass^3"]},
-            "reason": "本地 qwen3:4b 未按最小 JSON 指令完成且只输出思考文本；无可用外部 API Key。",
-        },
+        "blackbox_eval": _blackbox_snapshot(),
         "corpus_notes": {
             "merged_duplicates": [
                 {"entry": "CHAT-05", "reason": "同一套四问重写模板在多轮对话与随手记中重复出现，合并为一条"},

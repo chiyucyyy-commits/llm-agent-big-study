@@ -1,0 +1,195 @@
+{
+  "schema": "batch_shard/v1",
+  "source": "data/intake_ledger.json",
+  "shard_index": 2,
+  "shard_count": 4,
+  "shard_size": 12,
+  "item_count": 12,
+  "item_ids": [
+    "B4-13",
+    "B4-14",
+    "B4-15",
+    "B4-16",
+    "B4-17",
+    "B4-18",
+    "B4-19",
+    "B4-20",
+    "B4-21",
+    "B4-22",
+    "B4-23",
+    "B4-24"
+  ],
+  "items": [
+    {
+      "id": "B4-13",
+      "raw": "https://scrolltide.co/shaders",
+      "resolved_url": "https://scrolltide.co/shaders",
+      "type": "site",
+      "title": "Scrolltide：动画着色器背景（WebGL）",
+      "disposition": "resource_list",
+      "placement": [
+        "prompt_lab/notes_ideas.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-14",
+      "raw": "https://styles.refero.design/",
+      "resolved_url": "https://styles.refero.design/",
+      "type": "site",
+      "title": "Refero Styles：真实网站风格与 DESIGN.md 库",
+      "disposition": "resource_list",
+      "placement": [
+        "prompt_lab/notes_ideas.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-15",
+      "raw": "https://scrolltide.co/ui",
+      "resolved_url": "https://scrolltide.co/ui",
+      "type": "site",
+      "title": "Scrolltide：仪表盘与 App 界面提示词",
+      "disposition": "resource_list",
+      "placement": [
+        "prompt_lab/notes_ideas.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-16",
+      "raw": "https://lucide.dev/",
+      "resolved_url": "https://lucide.dev/",
+      "type": "site",
+      "title": "Lucide：开源图标库",
+      "disposition": "resource_list",
+      "placement": [
+        "prompt_lab/notes_ideas.md",
+        "prompt_lab/library.md#NOTE-22"
+      ],
+      "dedupe_of": "NOTE-22（技术栈已列 Lucide React，此处只登记资源入口）",
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-17",
+      "raw": "https://github.com/the-shop/mitnc",
+      "resolved_url": "https://github.com/the-shop/mitnc",
+      "type": "repo",
+      "title": "the-shop/mitnc（MIT + NO CLAUDE License，MITNC-1.0）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S81",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-18",
+      "raw": "https://github.com/hkUDS/nanobot",
+      "resolved_url": "https://github.com/HKUDS/nanobot",
+      "type": "repo",
+      "title": "HKUDS/nanobot（轻量开源个人 Agent）",
+      "disposition": "duplicate",
+      "placement": [
+        "external_landscape.md"
+      ],
+      "dedupe_of": "external_landscape.md 2.6 节已列 HKUDS/nanobot；路径大小写重定向",
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-19",
+      "raw": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "type": "x",
+      "title": "X @jasonbuildai 帖文",
+      "disposition": "lead_only",
+      "placement": [
+        "prompt_lab/notes_batch4.md"
+      ],
+      "dedupe_of": null,
+      "verify": "unreachable",
+      "status": "filed",
+      "note": "X 返回登录墙/JS 外壳，正文未获取，只作线索"
+    },
+    {
+      "id": "B4-20",
+      "raw": "https://x.com/chengyongru/status/2133118826011357482",
+      "type": "x",
+      "title": "X @chengyongru 帖文",
+      "disposition": "lead_only",
+      "placement": [
+        "prompt_lab/notes_batch4.md"
+      ],
+      "dedupe_of": null,
+      "verify": "unreachable",
+      "status": "filed",
+      "note": "X 返回登录墙/JS 外壳，正文未获取，只作线索"
+    },
+    {
+      "id": "B4-21",
+      "raw": "https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh",
+      "resolved_url": "https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh",
+      "type": "repo",
+      "title": "PixVerseAI/enterprise · plugin/dsh（PixVerse 视频 OpenAPI 的 dsh 插件）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S82",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-22",
+      "raw": "https://github.com/promptfoo/promptfoo",
+      "resolved_url": "https://github.com/promptfoo/promptfoo",
+      "type": "repo",
+      "title": "promptfoo/promptfoo（提示词、Agent 与 RAG 测试）",
+      "disposition": "duplicate",
+      "placement": [
+        "sources.md#S37",
+        "evidence/batch4_links_snapshot.json"
+      ],
+      "dedupe_of": "S37（promptfoo 文档已登记），仓库元数据只入快照",
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-23",
+      "raw": "Minimize thinking tokens. Reason only as much as necessary. Do not loop…",
+      "type": "text",
+      "title": "精简思考令牌指令（含执行前读 SOP、交付前逐项核查）",
+      "disposition": "note_idea",
+      "placement": [
+        "prompt_lab/notes_ideas.md",
+        "stations/01_prompt/讲义.md"
+      ],
+      "dedupe_of": null,
+      "verify": "not_applicable",
+      "status": "filed"
+    },
+    {
+      "id": "B4-24",
+      "raw": "Use DeepSeek V4.1 flash model running locally on spark1 port 8888… Delegation rules…",
+      "type": "text",
+      "title": "本地小模型委派规则（主控保留决策权）",
+      "disposition": "prompt_entry",
+      "placement": [
+        "prompt_lab/entries_notes_batch4.py#NOTE-29"
+      ],
+      "dedupe_of": null,
+      "verify": "not_applicable",
+      "status": "filed"
+    }
+  ]
+}

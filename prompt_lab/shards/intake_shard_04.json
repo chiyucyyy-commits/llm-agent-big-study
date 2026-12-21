@@ -1,0 +1,209 @@
+{
+  "schema": "batch_shard/v1",
+  "source": "data/intake_ledger.json",
+  "shard_index": 4,
+  "shard_count": 4,
+  "shard_size": 12,
+  "item_count": 12,
+  "item_ids": [
+    "B4-37",
+    "B4-38",
+    "B4-39",
+    "B4-40",
+    "B4-41",
+    "B4-42",
+    "B4-43",
+    "B4-44",
+    "B4-45",
+    "B4-46",
+    "B4-47",
+    "B4-48"
+  ],
+  "items": [
+    {
+      "id": "B4-37",
+      "raw": "https://t.co/KTkEfzK5uL",
+      "resolved_url": "https://github.com/nexu-io/openmotion",
+      "type": "shortlink",
+      "title": "nexu-io/openmotion（开源动效图形）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S91",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-38",
+      "raw": "https://open.maic.chat/tagi#course",
+      "resolved_url": "https://open.maic.chat/tagi",
+      "type": "course",
+      "title": "OpenMAIC（AI 互动课堂）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S92",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-39",
+      "raw": "https://github.com/p-e-w/heretic",
+      "resolved_url": "https://github.com/p-e-w/heretic",
+      "type": "repo",
+      "title": "p-e-w/heretic（免训练模型改写；已归档）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S89",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-40",
+      "raw": "https://mineru.net/OpenSourceTools/Extractor",
+      "resolved_url": "https://mineru.net/OpenSourceTools/Extractor",
+      "type": "tool",
+      "title": "MinerU 在线文档解析",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S93",
+        "external_landscape.md",
+        "stations/02_context_rag/讲义.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-41",
+      "raw": "https://t.co/4HYGfNbrB0",
+      "resolved_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "type": "shortlink",
+      "title": "The bitter lesson for agent memory（Hatchery，Arjun Kumar，2026-12-02）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S94",
+        "prompt_lab/notes_ideas.md",
+        "stations/05_memory_state/讲义.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-42",
+      "raw": "https://x.com/mentalium_/status/2134727931536494821",
+      "type": "x",
+      "title": "X @mentalium_ 帖文",
+      "disposition": "lead_only",
+      "placement": [
+        "prompt_lab/notes_batch4.md"
+      ],
+      "dedupe_of": null,
+      "verify": "unreachable",
+      "status": "filed",
+      "note": "X 返回登录墙/JS 外壳，正文未获取，只作线索"
+    },
+    {
+      "id": "B4-43",
+      "raw": "能用机器拦的，加硬检查……属于偏好或约定的，补前置规则……",
+      "type": "text",
+      "title": "两条纠错分流：硬检查与前置规则",
+      "disposition": "note_idea",
+      "placement": [
+        "prompt_lab/notes_ideas.md",
+        "research/agent_surface_and_rea/调研报告_指令面治理.md"
+      ],
+      "dedupe_of": null,
+      "verify": "not_applicable",
+      "status": "filed"
+    },
+    {
+      "id": "B4-44",
+      "raw": "https://t.co/93cFXGcCBr",
+      "resolved_url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "type": "shortlink",
+      "title": "My AI Handbooks（The Curious Mak）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S95",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-45",
+      "raw": "https://t.co/e6wd5z8QK0",
+      "resolved_url": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+      "type": "shortlink",
+      "title": "NextAgentX/qoder-trae-workbuddy-switch（账号切换桌面工具）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S96",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-46",
+      "raw": "https://www.pen.dev/",
+      "resolved_url": "https://www.pen.dev/",
+      "type": "site",
+      "title": "pen.dev（Claude / ChatGPT design canvas）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S97",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-47",
+      "raw": "附件截图：GPT-6.3 ASTRA · Build your first full AI team（@AnatoliKopadze）",
+      "type": "image",
+      "title": "AI 团队架构蓝图提示词截图（<role>/<goal>/…/<start>）",
+      "disposition": "prompt_entry",
+      "placement": [
+        "prompt_lab/entries_notes_batch4.py#NOTE-31",
+        "eval/personal_paths.md",
+        "evidence/personal_runs/track_b_agent_team.json",
+        "tools/personal_paths_check.py"
+      ],
+      "dedupe_of": null,
+      "verify": "not_applicable",
+      "status": "filed"
+    },
+    {
+      "id": "B4-48",
+      "raw": "本批诉求：上述内容信息量巨大，需要组建 agent team 来工作；以后还会更多，需要长期建设方案",
+      "type": "request",
+      "title": "第四批流程诉求：agent team 分工 + 可扩展入库机制",
+      "disposition": "process_meta",
+      "placement": [
+        "prompt_lab/intake_playbook.md",
+        "tools/intake_check.py",
+        "data/intake_ledger.json",
+        "prompt_lab/closure_batch4.md",
+        "tools/personal_paths_check.py",
+        "tools/personal_ab_tally.py",
+        "eval/personal_paths.md"
+      ],
+      "dedupe_of": null,
+      "verify": "not_applicable",
+      "status": "filed"
+    }
+  ]
+}

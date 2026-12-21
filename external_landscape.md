@@ -248,7 +248,7 @@
 
 - 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes_ideas.md`，来源进 `sources.md` S78–S100，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/notes_batch4.md`，逐项落地闭环见 `prompt_lab/closure_batch4.md`。
 - 新增 `tools/intake_check.py` 与 `prompt_lab/intake_playbook.md`，把批次入库的编号、去重、落点与校验固化下来。
-- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`coverage-gap.md` 第八节与缺口 G8/G9；三条实证路径由助手在本机代跑并留证，待用户审阅，见 `eval/personal_paths.md` 与 `evidence/personal_runs/`。
+- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`coverage-gap.md` 第八节与缺口 G8/G9；实证路径与第二模型 A2 由助手在本机代跑并留证，待用户审阅，见 `eval/personal_paths.md` 与 `evidence/personal_runs/`。路径 C 扩展第 8/9 章（部分跑通）与 Extra05/08 清点；G9 的 BFCL 仅 `simple_python` 12 条离线子集（11/12），不等同全量榜单。
 
 ---
 

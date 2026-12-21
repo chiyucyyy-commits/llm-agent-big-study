@@ -31,6 +31,41 @@
       ],
       "outputs_file": "evidence/personal_runs/artifacts/track_c/chapter7_run.txt",
       "reflection": "三个入口都退出 0。my_simple_agent 识别到工具调用标记，但模型拒绝使用计算器并自己手算得 112；my_react_agent 第 1 步调 calculate 得 112，第 2 步 Finish；test_react_agent 用例 1 算对，用例 2 在没有搜索密钥的 5 步里反复调用 search 后超步数，用例 3 与自定义提示词也未在限定步数内 Finish。与平台第 8 站框架读码对照：真实循环的故障点在工具缺失时的死循环、步数上限与 Finish 解析，本地 7B 模型对严格格式遵循不稳。"
+    },
+    "chapter8": {
+      "title": "第 8 章 记忆（部分跑通，外部服务缺失处如实记为 blocked/fail）",
+      "done": true,
+      "status": "partial_pass",
+      "commands": [
+        "python 03_WorkingMemory_Implementation.py (cwd=code/chapter8; LLM_BASE_URL=http://127.0.0.1:11434/v1, EMBED_MODEL_TYPE=tfidf)",
+        "python 01_MemoryTool_Basic_Operations.py (same env; blocked by qdrant-client/Qdrant)",
+        "python 05_RAGTool_Advanced_Search.py (same env; fail: zero division after init failure)"
+      ],
+      "outputs_file": "evidence/personal_runs/artifacts/track_c/chapter8_run.txt",
+      "reflection": "11 个脚本中仅 03_WorkingMemory 完整执行（容量、重要性、混合检索、时间衰减与遗忘清理均有输出）。01/02/04/05/06/07/08/09/10 全部因 qdrant-client 未安装被阻断：部分脚本捕获异常后仍以退出码 0 结束，04/07/10 在 RAG 初始化失败后一路打印错误，05 与 10 末尾还触发除零错误；11 缺 gradio 导入失败退出 1。结论：纯工作记忆可本地验证，episodic/semantic/RAG 链路需要安装 qdrant-client 并启动向量库，本轮没有伪造检索结果或评分。"
+    },
+    "chapter9": {
+      "title": "第 9 章 GSSC/NoteTool/TerminalTool（GSSC 与 NoteTool 跑通，Terminal 示例受 Windows 与接口错位限制）",
+      "done": true,
+      "status": "partial_pass",
+      "commands": [
+        "python 01_context_builder_basic.py (cwd=code/chapter9; local Ollama, EMBED_MODEL_TYPE=tfidf)",
+        "python 03_note_tool_operations.py (same env)",
+        "python 04_note_tool_integration.py (same env)",
+        "python 06_three_day_workflow.py (same env; fail: MemoryTool.execute mismatch + KeyError tool_calls)"
+      ],
+      "outputs_file": "evidence/personal_runs/artifacts/track_c/chapter9_run.txt",
+      "reflection": "01 上下文构建、03 NoteTool CRUD/搜索/摘要、04 NoteTool+ContextBuilder 两轮对话与 project/main.py 跑通。02 因框架 0.2.9 的 invoke 返回 str 而脚本取 .content 报错；05 的 Unix 命令在 Windows 不可用（rm 与目录逃逸拦截生效）；06 中 Agent 只输出工具调用 JSON、实际执行数为 0，MemoryTool 没有 .execute 且结尾触发 KeyError tool_calls。结论：GSSC 四段结构与 NoteTool 可在本地验证，Terminal 示例需类 Unix 环境与接口适配。"
+    },
+    "extra_skills": {
+      "title": "Extra05 / Extra08 Skills 文档核对",
+      "done": true,
+      "status": "blocked_no_executable",
+      "commands": [
+        "只读清点 Extra05/Extra08 文档与 code 目录，未发现可执行技能入口"
+      ],
+      "outputs_file": "evidence/personal_runs/artifacts/track_c/extra_skills_run.txt",
+      "reflection": "Extra05（839 行）与 Extra08（745 行）都是 Markdown 概念/写作规范文档，代码片段为示意，引用的 database_mcp_server.py 与技能目录未随仓库提供，code/ 下没有可执行入口；本轮只做材料清点，不抽片段冒充已运行。BFCL/GAIA 仍未跑，未记录任何得分。"
     }
   },
   "checklist": {
@@ -41,9 +76,9 @@
   },
   "artifacts_dir": "evidence/personal_runs/artifacts/track_c",
   "passed": true,
-  "notes": "已在固定 commit 上跑第 4 章与第 7 章；由助手在本机代跑，非用户亲手；用户尚未审阅（operator=assistant，review_status=pending）。搜索类用例因无 SERPAPI_API_KEY 未联网，按实际行为记录。",
+  "notes": "第 4/7 章与扩展的第 8/9 章、Extra05/08 均由助手在本机项目外运行目录执行，非用户亲手；第 8/9 章部分脚本被外部服务或接口错位阻断，按实际输出记录；用户尚未审阅（operator=assistant，review_status=pending）。",
   "operator": "assistant",
   "review_status": "pending",
   "execution_note": "由助手在本机独立 venv 中执行，上游脚本未改，模型经环境变量接本地 Ollama 的 OpenAI 兼容端点；非用户亲手，用户尚未审阅。",
-  "environment": "本机 Windows；Python 3.10.2 独立 venv；hello-agents==0.1.1；Ollama 0.32.5；qwen2.5-coder-local:7b"
+  "environment": "本机 Windows；Python 3.10 独立 venv；第 4/7 章用 hello-agents==0.1.1，第 8/9 章按脚本需要升级到 0.2.9 并补 numpy/networkx/tiktoken/scikit-learn/huggingface_hub（升级前 freeze 已留在项目外）；Ollama 0.32.5；qwen2.5-coder-local:7b；嵌入回退 TF-IDF"
 }

@@ -1,6 +1,9 @@
 import argparse
+import hashlib
+import importlib
 import json
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -12,7 +15,22 @@ VARIANTS = ("original", "optimized")
 REPEATS = 3
 
 sys.path.insert(0, str(ROOT / "prompt_lab"))
-import run_ab
+
+
+def canon_bytes(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def sha_obj(obj):
+    return hashlib.sha256(canon_bytes(obj)).hexdigest()
+
+
+def sha_file(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_grader(module_name):
+    return importlib.import_module(module_name or "run_ab")
 
 
 def summarize(passes):
@@ -39,7 +57,8 @@ def aggregate(results):
     return summary
 
 
-def collect(artifacts_dir):
+def collect(artifacts_dir, grader=None):
+    grader = grader or load_grader("run_ab")
     results = {}
     run_paths = []
     missing = []
@@ -54,29 +73,210 @@ def collect(artifacts_dir):
                     missing.append(rel)
                     continue
                 text = path.read_text(encoding="utf-8")
-                passes.append(bool(run_ab.check_response(case_id, text)["passed"]))
+                passes.append(bool(grader.check_response(case_id, text)["passed"]))
                 run_paths.append(rel)
             results[case_id][variant] = summarize(passes)
     return results, run_paths, missing
 
 
-def tally(track_path=TRACK, artifacts_dir=ARTIFACTS):
+def build_manifest(artifacts_dir, prereg_sha):
+    entries = []
+    prev = "0" * 64
+    for case_id in CASES:
+        for variant in VARIANTS:
+            for index in range(1, REPEATS + 1):
+                rel = f"{case_id}/{variant}/run{index}.txt"
+                path = artifacts_dir / rel
+                digest = sha_file(path)
+                entry = {
+                    "index": len(entries) + 1,
+                    "path": rel,
+                    "bytes": path.stat().st_size,
+                    "sha256": digest,
+                    "prev_sha256": prev,
+                }
+                entry["entry_sha256"] = hashlib.sha256(f"{prev}|{rel}|{digest}".encode("utf-8")).hexdigest()
+                prev = entry["entry_sha256"]
+                entries.append(entry)
+    requests = []
+    for case_id in CASES:
+        for variant in VARIANTS:
+            rel = f"{case_id}/{variant}/request.json"
+            path = artifacts_dir / rel
+            if path.exists():
+                requests.append({"path": rel, "bytes": path.stat().st_size, "sha256": sha_file(path)})
+    return {
+        "schema": "personal_ab_output_hashes/v1",
+        "algorithm": "sha256",
+        "generated_on": date.today().isoformat(),
+        "operator": "assistant",
+        "prereg_sha256": prereg_sha,
+        "count": len(entries),
+        "root_sha256": prev,
+        "entries": entries,
+        "requests": requests,
+    }
+
+
+def verify_manifest(artifacts_dir, manifest, prereg_sha):
+    errors = []
+    if manifest.get("schema") != "personal_ab_output_hashes/v1":
+        errors.append("manifest schema 不匹配")
+    if manifest.get("algorithm") != "sha256":
+        errors.append("manifest algorithm 必须是 sha256")
+    if manifest.get("prereg_sha256") != prereg_sha:
+        errors.append("manifest.prereg_sha256 与预注册快照不一致")
+    entries = manifest.get("entries") or []
+    if len(entries) != len(CASES) * len(VARIANTS) * REPEATS:
+        errors.append(f"manifest 条目数应为 72，实际 {len(entries)}")
+        return errors
+    prev = "0" * 64
+    expected = [(c, v, i) for c in CASES for v in VARIANTS for i in (1, 2, 3)]
+    for pos, entry in enumerate(entries):
+        c, v, i = expected[pos]
+        rel = f"{c}/{v}/run{i}.txt"
+        path = artifacts_dir / rel
+        if entry.get("index") != pos + 1 or entry.get("path") != rel:
+            errors.append(f"manifest 第 {pos + 1} 项顺序或路径不对")
+            continue
+        if entry.get("prev_sha256") != prev:
+            errors.append(f"manifest 链在 {rel} 断开（prev 不一致）")
+        if not path.exists():
+            errors.append(f"缺少输出文件 {rel}")
+            continue
+        digest = sha_file(path)
+        if entry.get("sha256") != digest:
+            errors.append(f"输出哈希不一致（文件被改动）: {rel}")
+        if entry.get("bytes") != path.stat().st_size:
+            errors.append(f"输出字节数不一致: {rel}")
+        expected_entry = hashlib.sha256(f"{prev}|{rel}|{digest}".encode("utf-8")).hexdigest()
+        if entry.get("entry_sha256") != expected_entry:
+            errors.append(f"manifest 条目哈希不一致: {rel}")
+        prev = expected_entry
+    if manifest.get("root_sha256") != prev:
+        errors.append("manifest.root_sha256 与链尾不一致")
+    reqs = manifest.get("requests") or []
+    if len(reqs) != len(CASES) * len(VARIANTS):
+        errors.append(f"manifest 请求条目数应为 24，实际 {len(reqs)}")
+    for req in reqs:
+        path = artifacts_dir / req.get("path", "")
+        if not path.exists():
+            errors.append(f"缺少请求文件 {req.get('path')}")
+        elif sha_file(path) != req.get("sha256"):
+            errors.append(f"请求哈希不一致（文件被改动）: {req.get('path')}")
+    return errors
+
+
+def verify_integrity(doc):
+    errors = []
+    integrity = doc.get("integrity") or {}
+    if integrity.get("schema") != "personal_ab_integrity/v1":
+        errors.append("integrity.schema 必须为 personal_ab_integrity/v1")
+        return errors
+    prereg_rel = integrity.get("prereg_file", "")
+    prereg_path = ROOT / prereg_rel
+    if not prereg_path.exists():
+        errors.append(f"缺少预注册快照: {prereg_rel}")
+        return errors
+    snapshot = json.loads(prereg_path.read_text(encoding="utf-8"))
+    recomputed = sha_obj({k: v for k, v in snapshot.items() if k != "prereg_sha256"})
+    if snapshot.get("prereg_sha256") != recomputed:
+        errors.append("预注册快照内部哈希不一致（快照被改动）")
+    if integrity.get("prereg_sha256") != recomputed:
+        errors.append("预注册快照哈希与 track 记录不一致（快照被改动）")
+    if snapshot.get("model") != doc.get("model"):
+        errors.append("track.model 与预注册快照不一致（冻结后被改动）")
+    if snapshot.get("prereg") != doc.get("prereg"):
+        errors.append("track.prereg 与预注册快照不一致（冻结后被改动）")
+    for key in ("cases_file", "grader_file"):
+        rel = snapshot.get(key, "")
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"预注册引用的文件不存在: {rel}")
+            continue
+        digest = sha_file(path)
+        if snapshot.get(key.replace("_file", "_sha256")) != digest:
+            errors.append(f"{rel} 的哈希与预注册快照不一致（断言或评分脚本被改动）")
+        if integrity.get(key.replace("_file", "_sha256")) != digest:
+            errors.append(f"track.integrity 的 {key} 哈希与当前文件不一致")
+    for rel, digest in (snapshot.get("extra_files") or {}).items():
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"预注册引用的扩展文件不存在: {rel}")
+            continue
+        if sha_file(path) != digest:
+            errors.append(f"{rel} 的哈希与预注册快照不一致（扩展断言或评分脚本被改动）")
+        if (integrity.get("extra_files") or {}).get(rel) != digest:
+            errors.append(f"track.integrity 的扩展文件哈希与当前文件不一致: {rel}")
+    return errors
+
+
+def tally(track_path=TRACK, artifacts_dir=ARTIFACTS, module_name=""):
+    track_path = Path(track_path).resolve()
+    artifacts_dir = Path(artifacts_dir).resolve()
     doc = json.loads(track_path.read_text(encoding="utf-8"))
-    results, run_paths, missing = collect(artifacts_dir)
-    if missing:
-        return {"ok": False, "missing_count": len(missing), "missing_sample": missing[:12]}
+    errors = verify_integrity(doc)
+    if errors:
+        return {"ok": False, "errors": errors}
     if doc.get("prereg_frozen") is not True:
         return {"ok": False, "error": "prereg_frozen 不是 true：先把模型、参数与判据冻结再跑并统计"}
     if not str(doc.get("model", {}).get("name", "")).strip():
         return {"ok": False, "error": "model.name 为空：先填写真实模型名"}
+    integrity = doc["integrity"]
+    grader_module = module_name or integrity.get("grader_module") or "run_ab"
+    grader = load_grader(grader_module)
+    results, run_paths, missing = collect(artifacts_dir, grader)
+    if missing:
+        return {"ok": False, "missing_count": len(missing), "missing_sample": missing[:12]}
+    prereg_sha = integrity["prereg_sha256"]
+    manifest = build_manifest(artifacts_dir, prereg_sha)
+    manifest_errors = verify_manifest(artifacts_dir, manifest, prereg_sha)
+    if manifest_errors:
+        return {"ok": False, "errors": manifest_errors}
+    manifest_path = artifacts_dir / "output_hashes.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     doc["runs"] = sorted(run_paths)
     doc["results"] = results
     doc["summary"] = aggregate(results)
+    integrity["manifest_file"] = manifest_path.relative_to(ROOT).as_posix()
+    integrity["manifest_sha256"] = sha_file(manifest_path)
+    integrity["root_sha256"] = manifest["root_sha256"]
+    integrity["output_count"] = manifest["count"]
+    integrity["requests_count"] = len(manifest["requests"])
+    integrity["grader_module"] = grader_module
     doc["status"] = "ready"
     doc["passed"] = True
     doc["updated_on"] = date.today().isoformat()
     track_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"ok": True, "summary": doc["summary"], "status": "ready"}
+    return {"ok": True, "summary": doc["summary"], "status": "ready", "root_sha256": manifest["root_sha256"], "manifest_sha256": integrity["manifest_sha256"]}
+
+
+def check(track_path=TRACK, artifacts_dir=ARTIFACTS, module_name=""):
+    track_path = Path(track_path).resolve()
+    artifacts_dir = Path(artifacts_dir).resolve()
+    doc = json.loads(track_path.read_text(encoding="utf-8"))
+    errors = verify_integrity(doc)
+    integrity = doc.get("integrity") or {}
+    grader = load_grader(module_name or integrity.get("grader_module") or "run_ab")
+    results, run_paths, missing = collect(artifacts_dir, grader)
+    if missing:
+        errors.append(f"缺少 {len(missing)} 份输出，示例 {missing[:3]}")
+    manifest_rel = integrity.get("manifest_file", "")
+    manifest_path = ROOT / manifest_rel
+    if not manifest_rel or not manifest_path.exists():
+        errors.append("缺少 output_hashes.json 哈希清单")
+    else:
+        if sha_file(manifest_path) != integrity.get("manifest_sha256"):
+            errors.append("output_hashes.json 文件哈希与 track.integrity 不一致（清单被改动）")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        errors.extend(verify_manifest(artifacts_dir, manifest, integrity.get("prereg_sha256", "")))
+    if not missing:
+        expected_summary = aggregate(results)
+        if doc.get("summary") != expected_summary:
+            errors.append("summary 与 72 份输出重算结果不一致")
+        if not manifest_path.exists() or integrity.get("root_sha256") != json.loads(manifest_path.read_text(encoding="utf-8")).get("root_sha256"):
+            errors.append("root_sha256 与清单不一致")
+    return {"ok": not errors, "present": len(run_paths), "expected": len(CASES) * len(VARIANTS) * REPEATS, "missing_count": len(missing), "missing_sample": missing[:12], "errors": errors}
 
 
 def selftest():
@@ -88,10 +288,23 @@ def selftest():
     assert summary["original"] == summary["optimized"]
     assert summary["delta"]["pass_at_3_mean"] == 0.0
     assert summary["original"]["fully_passed_cases"] == 0
-    missing_dir = ROOT / "evidence" / "personal_runs" / "artifacts" / "__no_such_track__"
-    _, _, missing = collect(missing_dir)
-    assert len(missing) == len(CASES) * len(VARIANTS) * REPEATS
-    print(json.dumps({"selftest": "ok", "cells": len(CASES) * len(VARIANTS), "repeats": REPEATS}, ensure_ascii=False))
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        for c in CASES:
+            for v in VARIANTS:
+                cell = tmp_path / c / v
+                cell.mkdir(parents=True)
+                (cell / "request.json").write_text("{}", encoding="utf-8")
+                for i in range(1, 4):
+                    (cell / f"run{i}.txt").write_text(f"{c}-{v}-{i}", encoding="utf-8")
+        manifest = build_manifest(tmp_path, "p" * 64)
+        assert not verify_manifest(tmp_path, manifest, "p" * 64)
+        assert verify_manifest(tmp_path, manifest, "q" * 64)
+        (tmp_path / "E01" / "original" / "run1.txt").write_text("tampered", encoding="utf-8")
+        assert verify_manifest(tmp_path, manifest, "p" * 64)
+        doc_bad = {"model": {"name": "m"}, "prereg": {"repeats": 3}, "integrity": {"schema": "personal_ab_integrity/v1", "prereg_file": str(tmp_path / "x.json"), "prereg_sha256": "bad"}}
+        assert verify_integrity(doc_bad)
+    print(json.dumps({"selftest": "ok", "cells": len(CASES) * len(VARIANTS), "repeats": REPEATS, "hash_chain": "sha256"}, ensure_ascii=False))
     return 0
 
 
@@ -101,14 +314,15 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--track", default=str(TRACK))
     parser.add_argument("--artifacts", default=str(ARTIFACTS))
+    parser.add_argument("--module", default="")
     args = parser.parse_args()
     if args.selftest:
         return selftest()
     if args.check:
-        _, run_paths, missing = collect(Path(args.artifacts))
-        print(json.dumps({"ok": not missing, "present": len(run_paths), "expected": len(CASES) * len(VARIANTS) * REPEATS, "missing_count": len(missing), "missing_sample": missing[:12]}, ensure_ascii=False, indent=2))
-        return 0 if not missing else 1
-    result = tally(Path(args.track), Path(args.artifacts))
+        result = check(Path(args.track), Path(args.artifacts), args.module)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result.get("ok") else 1
+    result = tally(Path(args.track), Path(args.artifacts), args.module)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result.get("ok") else 1
 

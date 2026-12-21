@@ -2,12 +2,12 @@
   "schema": "agent_surface_report/v1",
   "run_on": "2026-12-21",
   "summary": {
-    "markdown_files": 77,
-    "markdown_bytes": 747190,
+    "markdown_files": 78,
+    "markdown_bytes": 768790,
     "by_category": {
       "提示词库": {
         "files": 11,
-        "bytes": 276704
+        "bytes": 278277
       },
       "十站讲义与题库": {
         "files": 40,
@@ -15,29 +15,29 @@
       },
       "根导航文档": {
         "files": 8,
-        "bytes": 163487
+        "bytes": 166582
       },
       "调研": {
         "files": 5,
-        "bytes": 62048
+        "bytes": 63884
       },
       "评测": {
         "files": 6,
-        "bytes": 39255
+        "bytes": 48516
       },
       "其他": {
-        "files": 6,
-        "bytes": 23153
+        "files": 7,
+        "bytes": 26183
       },
       "更新记录": {
         "files": 1,
-        "bytes": 10864
+        "bytes": 13669
       }
     },
     "agent_rules": {},
     "unbudgeted_agent_dirs": {},
-    "registered_docs": 77,
-    "path_refs_checked": 54,
+    "registered_docs": 78,
+    "path_refs_checked": 55,
     "evidence_items": 44,
     "claim_checks": [
       {
@@ -176,7 +176,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 16329,
+        "bytes": 16226,
         "limit": 16384,
         "ok": true
       },
@@ -188,7 +188,7 @@
       },
       {
         "label": "external_landscape.md",
-        "bytes": 34015,
+        "bytes": 34184,
         "limit": 40960,
         "ok": true
       },
@@ -200,7 +200,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 747190,
+        "bytes": 768790,
         "limit": 1200000,
         "ok": true
       },
@@ -230,7 +230,7 @@
       },
       {
         "label": "research research/hello_agents/拆解报告.md",
-        "bytes": 9635,
+        "bytes": 11471,
         "limit": 65536,
         "ok": true
       }
@@ -244,12 +244,12 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 10864,
+      "bytes": 13669,
       "category": "更新记录"
     },
     {
       "path": "coverage-gap.md",
-      "bytes": 10973,
+      "bytes": 14002,
       "category": "根导航文档"
     },
     {
@@ -259,7 +259,7 @@
     },
     {
       "path": "eval/personal_paths.md",
-      "bytes": 10967,
+      "bytes": 20228,
       "category": "评测"
     },
     {
@@ -281,6 +281,11 @@
       "path": "eval/rubric_capstone.md",
       "bytes": 2411,
       "category": "评测"
+    },
+    {
+      "path": "evidence/personal_runs/artifacts/g9_bfcl/README.md",
+      "bytes": 3030,
+      "category": "其他"
     },
     {
       "path": "evidence/personal_runs/artifacts/track_b/handoff_01_env.md",
@@ -314,7 +319,7 @@
     },
     {
       "path": "external_landscape.md",
-      "bytes": 34015,
+      "bytes": 34184,
       "category": "根导航文档"
     },
     {
@@ -344,7 +349,7 @@
     },
     {
       "path": "prompt_lab/intake_playbook.md",
-      "bytes": 8253,
+      "bytes": 9274,
       "category": "提示词库"
     },
     {
@@ -369,7 +374,7 @@
     },
     {
       "path": "prompt_lab/README.md",
-      "bytes": 6516,
+      "bytes": 7068,
       "category": "提示词库"
     },
     {
@@ -384,7 +389,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 16329,
+      "bytes": 16226,
       "category": "根导航文档"
     },
     {
@@ -409,7 +414,7 @@
     },
     {
       "path": "research/hello_agents/拆解报告.md",
-      "bytes": 9635,
+      "bytes": 11471,
       "category": "调研"
     },
     {

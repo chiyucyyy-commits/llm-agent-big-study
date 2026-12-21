@@ -106,6 +106,7 @@ DOC_GROUPS = [
         ("evidence/personal_runs/artifacts/track_b/lessons.md", "路径 B 复盘"),
         ("evidence/personal_runs/artifacts/track_b/handoff_01_env.md", "路径 B 环境核查交接"),
         ("evidence/personal_runs/artifacts/track_b/handoff_02_audit.md", "路径 B 证据审查交接"),
+        ("evidence/personal_runs/artifacts/g9_bfcl/README.md", "G9 BFCL 离线最小实跑证据"),
     ]},
 ]
 for _s in STATIONS:
@@ -554,7 +555,7 @@ html{scroll-behavior:auto}
         <a class="text-link" href="README.md">使用说明</a>
       </div>
       <p class="facts-line">10 站 · 21 个概念节点 / 43 条关系 · 13/13 复现与预期输出一致 · 52 条提示词 · 100 条来源 + 19 条误区</p>
-      <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。三条实证路径已由助手在本机代跑并留证，待用户审阅，详见 eval/personal_paths.md。</p>
+      <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见 eval/personal_paths.md。</p>
     </section>
 
     <section id="stations" class="sec">

@@ -1,0 +1,61 @@
+摘要：
+在20至130公里的视距下，某山区景区的像素预算为每米约6.7万像素（假设视口高度为54cm）。由于没有建筑数据，只能进行影像和地形展示。
+
+JSON结果：
+
+{
+"region": "某山区景区",
+"view": {
+"distance": [
+20,
+130
+],
+"fov": 45,
+"viewport_height": 54
+},
+"pixel_budget": 67000.0,
+"fidelity_table": null,
+"lod_plan": {
+"LOD0": "影像和地形",
+"LOD1": "影像和轮廓白模，屋顶色取自影像",
+"LOD2": "坡屋顶、檐口、材质",
+"LOD3": "单栋可走近的照相建模"
+},
+"primary_sources": [
+{
+"type": "影像数据",
+"data_source": "某山区景区影像库"
+},
+{
+"type": "地形数据",
+"data_source": "国家高程基准1985，CGCS2000坐标系"
+}
+],
+"pipeline": {
+"step1": {
+"type": "影像处理",
+"description": "对原始影像进行预处理和裁剪"
+},
+"step2": {
+"type": "地形建模",
+"description": "基于国家高程基准生成地形模型"
+},
+"step3": {
+"type": "白模构建",
+"description": "根据影像数据和地形模型构建建筑轮廓白模，屋顶色取自影像。"
+}
+},
+"risks": [
+{
+"type": "合规风险",
+"description": "未提供测绘资质、地图审核与审图号、空域报备等信息，需进一步核实"
+}
+],
+"unknowns": {
+"building_data": null,
+"compliance_info": null
+},
+"open_questions": []
+}
+
+注：由于没有建筑数据，只能进行影像和地形展示。

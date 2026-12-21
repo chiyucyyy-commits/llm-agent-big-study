@@ -1,0 +1,16 @@
+{
+  "model": "minicpm-v:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Audit and fix this AI-generated UI against these 5 common issues:\n1. Excessive nested cards: Remove unnecessary card wrappers. Use spacing, headings, dividers for grouping. Keep cards only for clickable / visually independent blocks. Do not change product logic.\n2. Over-used purple-blue gradient, glassmorphism, neon glow: Remove universal purple-blue gradients, decorative glass-morphism and neon glow. Define restrained brand palette, one primary accent color. Text mostly solid-color. Ensure text-background contrast. Glow only for interaction hint.\n3. Poor typography hierarchy: Build clear type scale for H1/H2/body/caption/label/button. Increase heading-body contrast. Body text line-height 1.5-1.7. Avoid all-caps long text. Labels small but readable. Do not rewrite content.\n4. Misused full-page center alignment: Only hero section & final CTA can be centered. All explanatory body, feature text, dashboard content use left-alignment. Apply asymmetric layout, build natural reading flow headline-detail-action. Keep original copy and product structure.\n5. Template rounded-square icon containers on feature cards: Delete rounded-square icon tile containers above heading. Place icon inline left of heading, size matches heading height. Heading is primary visual weight. Do not repeat identical icon-heading-description pattern for every card. No extra decorative icons, gradients, shadows.\nOutput revised UI design suggestion, keep original content and product function unchanged."
+    },
+    {
+      "role": "user",
+      "content": "目标：一个 AI 生成的 SaaS 落地页截图；问题：卡片套卡片、紫蓝渐变、全部居中、标题上方都是圆角方形图标；约束：不改产品文案与功能。"
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 768,
+  "stream": false
+}

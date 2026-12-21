@@ -86,7 +86,7 @@
 | 待联网核验 > 15 条 | 核验分批，每批 ≤ 10；不可达与部分核验单列 |
 | 批次间隔 < 1 天 | 上一批未过全量校验不开新批；台账数字冻结后再启 |
 | 派生数字改动 > 10 处 | 先跑 `audit_agent_surface.py` 列承诺点集中同步；禁手工散改 |
-| 条目数逼近评测器阈值 | 同步 `evaluate_prompts.py` 条目数与门槛，不放宽不变量 |
+| 条目数逼近评测器阈值 | 同步 `prompt_lab/prompts.json` 的 `quality_gates` 与 `stats`，不放宽不变量 |
 
 分片：≤ 40 条单波次，主 Agent 顺序走完五阶段；> 40 条优先按 type 分片（同类型路径、落点一致），内部仍超量再按编号区间分片；> 100 条三波次：清点核验 → 分流草稿 → 整合校验，每波次并行 ≤ 4 个子 Agent。
 
@@ -98,11 +98,18 @@
 
 校验器职责见第二节流水线。门禁规则：数字口径唯一来源是 prompts.json stats，其余文档与首页数字由 audit_agent_surface.py 对账，手写口径不一致即失败；未核实项不得升级为已核实，unreachable、partial 保留标注，lead_only 不进提示词库；validate_platform.py 的公开版 lint 扫描本地绝对路径、项目专名、个人语料标识与时间戳，新文件入库前过同一套扫描；回归门槛：evaluate_prompts.py 不变量全过、keep 条目 delta ≥ 0、审计与台账 0 错误，任一不过批次不标记完成。
 
-## 七、留待以后做
+## 七、已落地与仍待以后
+
+已落地（2026-12-21，助手本机执行，operator=assistant）：
+
+- `evaluate_prompts.py` 的条目数与分数门槛改为读取 `prompt_lab/prompts.json` 的 `quality_gates`（条目 52、类别至少 8、revise delta ≥ 2、keep delta ≥ 0、new delta ≥ 2、优化版非 style 下限 16、style delta ≥ 4）；10 项不变量全过。
+- 批处理分片脚本 `tools/shard_batch.py`：已把 `data/intake_ledger.json` 的 48 项切成 4 个 12 项分片，写入 `prompt_lab/shards/`（`intake_manifest.json` + `intake_shard_01..04.json`），并发上限与波次写在 manifest 中。
+- 外部链接可达性复查脚本 `tools/check_links.py`：已对 `sources.md` 与 `data/intake_ledger.json` 去重后的 101 个 URL 发起当时探测，78 个返回 2xx/3xx，23 个超时或返回错误；结果写入 `evidence/link_reachability.json`，只记录探测时点状态，不覆盖台账既有 verify 结论。
+- 模型黑盒 A/B 已由助手在本机 Ollama 上代跑并接入哈希完整性校验；第二模型与 v2 断言复核单独记录，见 `eval/personal_paths.md`。
+
+仍待以后：
 
 - 图片 OCR、语音转写未接入，图片与语音形式的提示词可能漏掉。
-- 模型黑盒 A/B 未运行；静态分只测契约完备度，不作真实效果证明。
-- 分片并行尚未固化成脚本，并发上限与波次由主 Agent 按规模执行。
 - 增量重建未实现，条目变动后产物全量重生成。
-- 外部链接可达性长期监控未做，台账只记入库时点核验结果。
-- evaluate_prompts.py 写死的条目数与分数门槛每批手工同步，后续可改为从 prompts.json 读取。
+- 分片脚本只负责切片与生成 manifest，实际并行调度、失败重试与回写仍由主 Agent 按批次执行。
+- 外链复查尚未定时化；本次只做了单次全量探测，23 个失败项需要人工区分临时超时、反爬与真失联。

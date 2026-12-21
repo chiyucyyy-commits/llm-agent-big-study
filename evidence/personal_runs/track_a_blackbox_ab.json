@@ -373,5 +373,20 @@
   "notes": "结果：原版 pass@3 均值 0.5000、pass^3 均值 0.4167（5/12 全过）；优化版 pass@3 0.5833、pass^3 0.5833（7/12 全过）；差值 +0.0833 / +0.1666。方差：仅 E01 原版在 3 次中翻转（[False, True, True]），其余 23 个 cell 三次一致；E08 优化版全失败而原版全过（回归），E04、E09 优化版全过而原版全失败，E03、E06、E10、E11 两版均全失败。截断：E08 优化版 3 次与 E11 原版 3 次均达到 max_tokens=768；E03 失败含关键词判定局限。边界：单一本地 7.6B Q4_K_M 模型、12 条规则断言用例、每格 3 次，不能外推到在线大模型或其他任务；pass@3/pass^3 差值小，不能宣称优化版全面更优。执行：助手在本机 Ollama 代跑，非用户亲手，待用户审阅。",
   "operator": "assistant",
   "review_status": "pending",
-  "execution_note": "由助手于本机 Windows 环境执行，非用户亲手；模型为本地 Ollama qwen2.5-coder-local:7b，温度 0，每用例每变体独立 3 次。"
+  "execution_note": "由助手于本机 Windows 环境执行，非用户亲手；模型为本地 Ollama qwen2.5-coder-local:7b，温度 0，每用例每变体独立 3 次。",
+  "integrity": {
+    "schema": "personal_ab_integrity/v1",
+    "prereg_file": "evidence/personal_runs/prereg/track_a_blackbox_ab.prereg.json",
+    "prereg_sha256": "ef03385470a9d383201b49da6be533a09bed05567b117d060d4a3fb4176673b9",
+    "cases_file": "prompt_lab/eval_cases.json",
+    "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+    "grader_file": "prompt_lab/run_ab.py",
+    "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+    "manifest_file": "evidence/personal_runs/artifacts/track_a/output_hashes.json",
+    "manifest_sha256": "e757d95aed128a90775c2c639883bb71a0b786184307c21fd6c3e7e516254a8c",
+    "root_sha256": "1b59bce3b94300ce0712a615a16b88cdfc6ce05f9232c1a750e3e27465f59358",
+    "output_count": 72,
+    "requests_count": 24,
+    "grader_module": "run_ab"
+  }
 }

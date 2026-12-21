@@ -1,6 +1,6 @@
 # Prompt Lab：提示词清洗、评测与结构化库
 
-位置：`LLM Agent Big Study/prompt_lab`｜当前状态：静态契约评测已通过；模型黑盒 A/B 未运行（如实标注）。
+位置：`LLM Agent Big Study/prompt_lab`｜当前状态：静态契约评测已通过；两条本地模型黑盒 A/B 与 E03 断言 v2 复核已由助手代跑，待用户审阅（`operator=assistant`）。
 
 ## 这个目录解决什么
 
@@ -17,11 +17,12 @@
 | `closure_batch4.md` | 第四批 48 项逐项落地闭环：材料 → 落点 → 验证 → 判定，只登记项写清理由 |
 | `intake_playbook.md` | 材料入库长期方案：五阶段流水线、agent team 边界、台账 schema、规模扩展策略与质量门禁 |
 | `synthesis.md` | 前两轮 19 条随手记条目的归纳：六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断（第三批见 `notes_batch3.md`） |
-| `evaluate_prompts.py` | 10 维 × 0–2 分静态契约评测，写 `evidence/prompt_library_eval.json` |
+| `evaluate_prompts.py` | 10 维 × 0–2 分静态契约评测，门槛从 `prompts.json.quality_gates` 读取，写 `evidence/prompt_library_eval.json`（内含 A/A2/v2 黑盒快照） |
 | `benchmarks.md` | 一手来源调研：PromptRobust、FormatSpread、MT-Bench、G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent、promptfoo |
 | `rubric.md` | 静态契约 rubric 与黑盒 A/B 验收规则 |
 | `eval_cases.json` | 12 条预注册黑盒用例（正常、缺输入、对抗、冲突、高风险） |
-| `run_ab.py` | 黑盒 A/B 的请求构造与断言校验；`--selftest` 已通过 |
+| `run_ab.py` | 黑盒 A/B 的请求构造与 v1 断言校验；`--selftest` 已通过 |
+| `eval_cases_v2.json`、`run_ab_v2.py` | 仅扩充 E03 同义表达的 v2 断言与独立评分器；不改 v1 文件，复核记录见 `evidence/personal_runs/track_a_v2_assertion.json` |
 | `corpus_cleaning.md` | 语料来源、清洗规则、去重记录、未处理项与隐私边界 |
 
 ## 当前结果（先看数字）
@@ -29,9 +30,9 @@
 - 条目：52 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31）；处置：42 条改写、3 条保留（`REF-07`、`CHAT-10`、`RESEARCH-01`）、7 条新增（`PLAT-01`、`NOTE-16`、`NOTE-21`、`NOTE-23`、`NOTE-26`、`NOTE-27`、`NOTE-31`）。
 - 分类：8 类（系统人格 9、风格约束 3、学术写作 5、研究调研 10、仓库审计 5、视觉设计 5、技术方案 5、元提示词 10）。
 - 静态契约分（满分 20）：原版均值 5.83，优化版均值 18.92，均值差 +13.10；52 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 50 条均 ≥16。第三批新增 6 条均 20 分、第四批新增 6 条为 20 / 19 / 20 / 20 / 20 / 18，来自套用六段模板，只说明要素齐全。
-- 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 通过（12 用例 × 52 条目引用合法）。
+- 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 与 `run_ab_v2.py --selftest` 通过（12 用例 × 52 条目引用合法）。
 - 注：`synthesis.md` 属归纳文档，前两轮 19 条随手记条目的结构、原则与反模式已整理在内；第三批 6 条见 `notes_batch3.md`，第四批 6 条见 `notes_batch4.md`。
-- **已代跑（待用户审阅）**：真实模型黑盒 A/B 由助手在本机 Ollama `qwen2.5-coder-local:7b` 上执行：12 用例 × 原版/优化版 × 3 次 = 72 份输出；原版 pass@3 0.5000 / pass^3 0.4167，优化版 pass@3 0.5833 / pass^3 0.5833。详见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；A/B 汇总用 `tools/personal_ab_tally.py`。
+- **已代跑（待用户审阅）**：黑盒 A/B 由助手在本机 Ollama 执行，`operator=assistant`。路径 A `qwen2.5-coder-local:7b` 72 份输出：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833。第二模型 A2 `minicpm-v:8b` 另 72 份：原版 0.5000 / 0.5000，优化版 0.5833 / 0.4167；两个本地小样本、12 条规则断言，不外推。E03 同义词 v2 对 144 份输出重打分，汇总与逐格不变。详见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`review_status=pending`）；A/B 汇总与哈希链用 `tools/personal_ab_tally.py`。
 
 ## 怎么用
 

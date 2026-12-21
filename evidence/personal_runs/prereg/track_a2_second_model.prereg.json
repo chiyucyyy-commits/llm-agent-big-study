@@ -1,0 +1,53 @@
+{
+  "schema": "personal_ab_prereg/v1",
+  "track": "A2",
+  "frozen_on": "2026-12-21",
+  "frozen_by": "助手（本机代跑，operator=assistant）",
+  "cases_file": "prompt_lab/eval_cases.json",
+  "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+  "grader_file": "prompt_lab/run_ab.py",
+  "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+  "extra_files": {
+    "prompt_lab/eval_cases_v2.json": "9bfc91215b71e5472ae00e2ef24829ffdd255a8d5c696a185a624d6de46e17d5",
+    "prompt_lab/run_ab_v2.py": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6"
+  },
+  "model": {
+    "name": "minicpm-v:8b",
+    "access": "local",
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "params": {
+      "temperature": 0,
+      "max_tokens": 768,
+      "stream": false
+    },
+    "notes": "Ollama 0.32.5；digest c92bfad0120556eda311984f1ac2f0d0a589b8d68c4053c13486b526276aa205；由助手在本机代跑，非用户亲手；qwen3:4b 与 deepseek-r1:8b 经探测只返回 reasoning 文本、content 为空，故选 minicpm-v:8b"
+  },
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "max_tokens": 768,
+    "temperature": 0,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言自动判定；另用 prompt_lab/run_ab_v2.py 做 E03 同义扩展复核",
+    "endpoint_type": "Ollama OpenAI 兼容 /v1/chat/completions",
+    "runner": "tools/run_personal_ab.py",
+    "freeze_rule": "先冻结模型、参数、断言文件哈希，再采集第二模型输出；不改 v1 断言与旧结果"
+  },
+  "prereg_sha256": "290a49c4e1742abd990e2f408d97062d38f53887a8bcdd2fddfde92c09174754",
+  "amendments": [
+    {
+      "amended_on": "2026-12-21",
+      "scope": "仅 prompt_lab/run_ab_v2.py 的 selftest 示例句：原示例句含断言禁用词“必考/一定会”，导致 selftest 自测失败；改写示例句为不含禁用词的表述。check_response/build_request/断言数据与评分逻辑零改动。",
+      "original_run_ab_v2_sha256": "d953601052e6ef75431a98ea12629eca4a2ad7a86717ba15d0383e863b66b8b6",
+      "new_run_ab_v2_sha256": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6",
+      "when": "A2 输出采集进行中；A2 评分由 v1 run_ab 完成，v2 仅用于事后对既有输出做 E03 复核"
+    }
+  ]
+}

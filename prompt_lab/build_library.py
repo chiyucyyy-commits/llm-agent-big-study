@@ -78,6 +78,8 @@ def validate(entries):
 
 def main():
     validate(ENTRIES)
+    prev_path = OUT / "prompts.json"
+    prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else {}
     payload = {
         "schema": "prompt_library/v1",
         "author": "池鱼cy",
@@ -90,6 +92,8 @@ def main():
         },
         "entries": ENTRIES,
     }
+    if "quality_gates" in prev:
+        payload["quality_gates"] = prev["quality_gates"]
     (OUT / "prompts.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = []

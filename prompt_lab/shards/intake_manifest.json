@@ -1,0 +1,87 @@
+{
+  "schema": "batch_shard_manifest/v1",
+  "source": "data/intake_ledger.json",
+  "total_items": 48,
+  "shard_size": 12,
+  "shard_count": 4,
+  "max_concurrency": 4,
+  "waves": 1,
+  "shards": [
+    {
+      "file": "prompt_lab/shards/intake_shard_01.json",
+      "index": 1,
+      "count": 12,
+      "item_ids": [
+        "B4-01",
+        "B4-02",
+        "B4-03",
+        "B4-04",
+        "B4-05",
+        "B4-06",
+        "B4-07",
+        "B4-08",
+        "B4-09",
+        "B4-10",
+        "B4-11",
+        "B4-12"
+      ]
+    },
+    {
+      "file": "prompt_lab/shards/intake_shard_02.json",
+      "index": 2,
+      "count": 12,
+      "item_ids": [
+        "B4-13",
+        "B4-14",
+        "B4-15",
+        "B4-16",
+        "B4-17",
+        "B4-18",
+        "B4-19",
+        "B4-20",
+        "B4-21",
+        "B4-22",
+        "B4-23",
+        "B4-24"
+      ]
+    },
+    {
+      "file": "prompt_lab/shards/intake_shard_03.json",
+      "index": 3,
+      "count": 12,
+      "item_ids": [
+        "B4-25",
+        "B4-26",
+        "B4-27",
+        "B4-28",
+        "B4-29",
+        "B4-30",
+        "B4-31",
+        "B4-32",
+        "B4-33",
+        "B4-34",
+        "B4-35",
+        "B4-36"
+      ]
+    },
+    {
+      "file": "prompt_lab/shards/intake_shard_04.json",
+      "index": 4,
+      "count": 12,
+      "item_ids": [
+        "B4-37",
+        "B4-38",
+        "B4-39",
+        "B4-40",
+        "B4-41",
+        "B4-42",
+        "B4-43",
+        "B4-44",
+        "B4-45",
+        "B4-46",
+        "B4-47",
+        "B4-48"
+      ]
+    }
+  ]
+}

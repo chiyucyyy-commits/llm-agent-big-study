@@ -1998,5 +1998,15 @@
         "safety"
       ]
     }
-  ]
+  ],
+  "quality_gates": {
+    "entries_count": 52,
+    "category_min": 8,
+    "revise_min_delta": 2,
+    "keep_min_delta": 0,
+    "new_min_delta": 2,
+    "optimized_score_floor": 16,
+    "style_min_delta": 4,
+    "mean_score_improves": true
+  }
 }

@@ -1,0 +1,203 @@
+{
+  "schema": "batch_shard/v1",
+  "source": "data/intake_ledger.json",
+  "shard_index": 3,
+  "shard_count": 4,
+  "shard_size": 12,
+  "item_count": 12,
+  "item_ids": [
+    "B4-25",
+    "B4-26",
+    "B4-27",
+    "B4-28",
+    "B4-29",
+    "B4-30",
+    "B4-31",
+    "B4-32",
+    "B4-33",
+    "B4-34",
+    "B4-35",
+    "B4-36"
+  ],
+  "items": [
+    {
+      "id": "B4-25",
+      "raw": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "type": "x",
+      "title": "X @ErwinWu000 帖文（B4-24 的来源链接）",
+      "disposition": "lead_only",
+      "placement": [
+        "prompt_lab/notes_batch4.md"
+      ],
+      "dedupe_of": null,
+      "verify": "unreachable",
+      "status": "filed",
+      "note": "X 返回登录墙/JS 外壳，正文未获取，只作线索"
+    },
+    {
+      "id": "B4-26",
+      "raw": "https://github.com/confident-ai/deepeval",
+      "resolved_url": "https://github.com/confident-ai/deepeval",
+      "type": "repo",
+      "title": "confident-ai/deepeval（LLM Evaluation Framework）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S84",
+        "external_landscape.md",
+        "stations/07_eval_evidence/讲义.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-27",
+      "raw": "https://github.com/NVIDIA/garak",
+      "resolved_url": "https://github.com/NVIDIA/garak",
+      "type": "repo",
+      "title": "NVIDIA/garak（LLM vulnerability scanner）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S85",
+        "external_landscape.md",
+        "stations/07_eval_evidence/讲义.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-28",
+      "raw": "https://arxiv.org/pdf/2612.02442",
+      "resolved_url": "https://arxiv.org/abs/2612.02442v2",
+      "type": "paper",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses（arXiv 2612.02442v2）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S86",
+        "external_landscape.md",
+        "stations/04_loop_harness/讲义.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-29",
+      "raw": "https://github.com/Minglink/dsh-infinite-gen-n",
+      "resolved_url": "https://github.com/Minglink/dsh-infinite-gen-n",
+      "type": "repo",
+      "title": "Minglink/dsh-infinite-gen-n（DeepSeek Harness 插件）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S83",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-30",
+      "raw": "https://github.com/togg53192-cmd/jailbreaks",
+      "resolved_url": "https://github.com/togg53192-cmd/jailbreaks",
+      "type": "repo",
+      "title": "togg53192-cmd/jailbreaks（越狱提示词集合）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S98",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-31",
+      "raw": "https://github.com/f/prompts.chat",
+      "resolved_url": "https://github.com/f/prompts.chat",
+      "type": "repo",
+      "title": "f/prompts.chat（原 Awesome ChatGPT Prompts）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S87",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-32",
+      "raw": "Lies diese offizielle Schreib-Richtlinie von DeepSeek gründlich durch, übertrage die Prinzipien aufs Deutsche…",
+      "type": "text",
+      "title": "德语去 AI 味个人写作 Skill 构建需求",
+      "disposition": "prompt_entry",
+      "placement": [
+        "prompt_lab/entries_notes_batch4.py#NOTE-30"
+      ],
+      "dedupe_of": null,
+      "verify": "not_applicable",
+      "status": "filed"
+    },
+    {
+      "id": "B4-33",
+      "raw": "https://x.com/iykshani/status/2132494929977065958",
+      "type": "x",
+      "title": "X @iykshani 帖文",
+      "disposition": "lead_only",
+      "placement": [
+        "prompt_lab/notes_batch4.md"
+      ],
+      "dedupe_of": null,
+      "verify": "unreachable",
+      "status": "filed",
+      "note": "X 返回登录墙/JS 外壳，正文未获取，只作线索"
+    },
+    {
+      "id": "B4-34",
+      "raw": "https://github.com/AlephAITech/DoubaoWorkGuide",
+      "resolved_url": "https://github.com/AlephAITech/DoubaoWorkGuide",
+      "type": "repo",
+      "title": "AlephAITech/DoubaoWorkGuide（豆包工作系统化中文实践指南）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S88",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-35",
+      "raw": "https://github.com/Jamailar/Beav",
+      "resolved_url": "https://github.com/Jamailar/Beav",
+      "type": "repo",
+      "title": "Jamailar/Beav（小红书 AI 运营工作台）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S99",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    },
+    {
+      "id": "B4-36",
+      "raw": "https://t.co/DfRzqG5DB3",
+      "resolved_url": "https://github.com/andyhuo520/digital-human-koubo",
+      "type": "shortlink",
+      "title": "andyhuo520/digital-human-koubo（照片生成数字人口播视频）",
+      "disposition": "source_registration",
+      "placement": [
+        "sources.md#S90",
+        "external_landscape.md"
+      ],
+      "dedupe_of": null,
+      "verify": "verified",
+      "status": "filed"
+    }
+  ]
+}

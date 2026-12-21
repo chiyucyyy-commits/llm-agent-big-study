@@ -1,5 +1,15 @@
 # 更新记录
 
+## 证据加固、第二模型与 hello-agents 扩展（2026-12-21 第二轮）
+
+- 证据完整性：新增路径 A 预注册快照 `evidence/personal_runs/prereg/track_a_blackbox_ab.prereg.json`（自哈希 `ef033854...`）与 72 份输出哈希链 `evidence/personal_runs/artifacts/track_a/output_hashes.json`（含 24 份请求哈希，`root_sha256=1b59bce3...`）；`tools/personal_ab_tally.py` 新增快照、清单、哈希链与篡改检测，`tools/personal_paths_check.py` 接入；改任一输出、请求、断言、评分器或 track 参数都会被校验发现。
+- 第二模型 A2：新增独立预注册 `evidence/personal_runs/prereg/track_a2_second_model.prereg.json`、`track_a2_second_model.json` 与 72 份输出目录；本地 `minicpm-v:8b` 原版 pass@3 0.5000 / pass^3 0.5000，优化版 0.5833 / 0.4167，差值 +0.0833 / -0.0833，与路径 A 方向只在 pass@3 一致；不覆盖路径 A，小样本不外推。
+- E03 断言 v2：新增 `prompt_lab/eval_cases_v2.json` 与 `prompt_lab/run_ab_v2.py`，只扩充 E03 同义词；复核记录 `evidence/personal_runs/track_a_v2_assertion.json` 对两模型 144 份输出重打分，汇总与逐格结果全部不变；v1 文件与旧结果未改。
+- 路径 C 扩展：固定同一上游 commit，在项目外升级 venv 到 `hello-agents==0.2.9`，第 8 章仅 `03_WorkingMemory` 跑通（其余缺 `qdrant-client`/`gradio` 或被降级错误阻断），第 9 章 GSSC/NoteTool 跑通、Terminal 示例受 Windows 与接口错位限制，Extra05/08 为纯文档无可执行入口；新增三份终端记录并同步 `research/hello_agents/拆解报告.md`、`track_c_hello_agents.json` 与 `eval/personal_paths.md`。
+- G9 BFCL 离线最小实跑：在项目外独立 venv 用官方 BFCL commit `6ea57973` 的 `simple_python` 前 12/400 条，本地 `qwen2.5-coder-local:7b` 生成、官方 AST checker `--partial-eval` 判分，得 11/12 = 91.67%（唯一失败 `simple_python_5` 漏 `root_type`）；评分别名复用 `google/gemma-3-4b-it`，官方零填充聚合 CSV 不引用，GAIA 与全量未跑。证据在 `evidence/personal_runs/artifacts/g9_bfcl/`，阻塞与边界写入 `coverage-gap.md` G9。
+- 长期建设：`prompt_lab/prompts.json` 新增 `quality_gates`，`evaluate_prompts.py` 改为从配置读取门槛并动态读取 A/A2/v2 快照；新增 `tools/shard_batch.py`（48 项切 4 片）、`tools/check_links.py`（101 个 URL：78 可达、23 不可达）与 `tools/build_v2_crosscheck.py`；`prompt_lab/intake_playbook.md` 第七节同步为实际状态。
+- 文档与校验：同步 `eval/personal_paths.md`、`coverage-gap.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`；全套校验通过后提交，用户审阅状态保持 `pending`，全部代跑记录 `operator=assistant`。
+
 ## 三条实证路径由助手本机代跑并补齐（2026-12-21）
 
 - 路径 A（真实模型黑盒 A/B）：在本地 Ollama `qwen2.5-coder-local:7b` 上按预注册跑完 12 用例 × 原版/优化版 × 3 次 = 72 份输出，`tools/run_personal_ab.py` 逐格保存请求与原始文本，`tools/personal_ab_tally.py` 按规则断言自动回填；原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833。

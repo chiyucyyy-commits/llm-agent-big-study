@@ -142,6 +142,24 @@ def check_track_a(doc, status, errors):
     for variant in TRACK_A_VARIANTS:
         if variant not in summary:
             errors.append(f"track A: summary 缺少 {variant}")
+    integrity = doc.get("integrity") or {}
+    if integrity.get("schema") != "personal_ab_integrity/v1":
+        errors.append("track A: ready 时必须提供 personal_ab_integrity/v1 哈希锚点")
+    else:
+        import personal_ab_tally
+        errors.extend(f"track A 完整性: {e}" for e in personal_ab_tally.verify_integrity(doc))
+        manifest_rel = integrity.get("manifest_file", "")
+        manifest_path = ROOT / manifest_rel
+        if not manifest_rel or not manifest_path.exists():
+            errors.append("track A: 缺少 output_hashes.json 哈希清单")
+        else:
+            if personal_ab_tally.sha_file(manifest_path) != integrity.get("manifest_sha256"):
+                errors.append("track A: output_hashes.json 文件哈希与 track.integrity 不一致")
+            manifest = load_json(manifest_path)
+            artifacts_dir = ARTIFACTS / "track_a"
+            errors.extend(f"track A 哈希链: {e}" for e in personal_ab_tally.verify_manifest(artifacts_dir, manifest, integrity.get("prereg_sha256", "")))
+            if manifest.get("root_sha256") != integrity.get("root_sha256"):
+                errors.append("track A: root_sha256 与 track.integrity 不一致")
     if doc.get("passed") is not True:
         errors.append("track A: ready 时 passed 必须为 true（表示证据完备且通过校验，不表示哪个变体更优）")
 
@@ -237,6 +255,95 @@ def check_track_c(doc, status, errors):
         errors.append("track C: ready 时 passed 必须为 true")
 
 
+def check_track_a2(errors):
+    path = RUNS / "track_a2_second_model.json"
+    if not path.exists():
+        return None
+    doc = load_json(path)
+    if doc.get("schema") != "personal_path_run/v1":
+        errors.append("track A2: schema 必须为 personal_path_run/v1")
+    if doc.get("track") != "A2":
+        errors.append("track A2: track 字段必须为 A2")
+    if doc.get("owner") not in ALLOWED_OWNER or doc.get("operator") not in ALLOWED_OPERATOR:
+        errors.append("track A2: owner/operator 越界")
+    if doc.get("operator") == "assistant" and doc.get("owner") != "助手（本机代跑）":
+        errors.append("track A2: operator=assistant 时 owner 必须是 助手（本机代跑）")
+    if doc.get("review_status") not in ALLOWED_REVIEW:
+        errors.append("track A2: review_status 越界")
+    if doc.get("status") != "ready" or doc.get("passed") is not True:
+        errors.append("track A2: ready 且 passed=true 才可计入")
+    if doc.get("prereg_frozen") is not True:
+        errors.append("track A2: prereg_frozen 必须为 true")
+    if not str(doc.get("model", {}).get("name", "")).strip():
+        errors.append("track A2: 缺少 model.name")
+    integrity = doc.get("integrity") or {}
+    if integrity.get("schema") != "personal_ab_integrity/v1":
+        errors.append("track A2: 缺少 personal_ab_integrity/v1 哈希锚点")
+    else:
+        import personal_ab_tally as tally_mod
+        errors.extend(f"track A2 完整性: {e}" for e in tally_mod.verify_integrity(doc))
+        manifest_path = ROOT / integrity.get("manifest_file", "")
+        if not integrity.get("manifest_file") or not manifest_path.exists():
+            errors.append("track A2: 缺少 output_hashes.json 哈希清单")
+        else:
+            if tally_mod.sha_file(manifest_path) != integrity.get("manifest_sha256"):
+                errors.append("track A2: output_hashes.json 文件哈希与 track.integrity 不一致")
+            manifest = load_json(manifest_path)
+            artifacts_dir = (ARTIFACTS / "track_a2").resolve()
+            errors.extend(f"track A2 哈希链: {e}" for e in tally_mod.verify_manifest(artifacts_dir, manifest, integrity.get("prereg_sha256", "")))
+            if manifest.get("root_sha256") != integrity.get("root_sha256"):
+                errors.append("track A2: root_sha256 与 track.integrity 不一致")
+        module_name = integrity.get("grader_module") or "run_ab"
+        sys.path.insert(0, str(LAB))
+        import importlib
+        grader = importlib.import_module(module_name)
+        results, run_paths, missing = tally_mod.collect((ARTIFACTS / "track_a2").resolve(), grader)
+        if missing:
+            errors.append(f"track A2: 缺少 {len(missing)} 份输出")
+        elif doc.get("results") != results or doc.get("summary") != tally_mod.aggregate(results):
+            errors.append("track A2: results/summary 与 72 份输出重算不一致")
+    return {"status": doc.get("status"), "passed": doc.get("passed")}
+
+
+def check_v2_assertion(errors):
+    path = RUNS / "track_a_v2_assertion.json"
+    if not path.exists():
+        return None
+    doc = load_json(path)
+    if doc.get("schema") != "personal_assertion_crosscheck/v1":
+        errors.append("v2 断言复核: schema 不匹配")
+    if doc.get("operator") != "assistant" or doc.get("review_status") != "pending":
+        errors.append("v2 断言复核: operator 必须为 assistant 且 review_status 保持 pending")
+    for key in ("cases_file", "grader_file"):
+        rel = doc.get(key, "")
+        path_rel = ROOT / rel
+        if not path_rel.exists():
+            errors.append(f"v2 断言复核: 缺少 {rel}")
+        elif load_json_hash(path_rel) != doc.get(key.replace("_file", "_sha256")):
+            errors.append(f"v2 断言复核: {rel} 哈希不一致")
+    sys.path.insert(0, str(LAB))
+    import importlib
+    import personal_ab_tally as tally_mod
+    v2 = importlib.import_module("run_ab_v2")
+    models = doc.get("models") or {}
+    if not models:
+        errors.append("v2 断言复核: models 为空")
+    for name, block in models.items():
+        artifacts_dir = (ROOT / block.get("artifacts_dir", "")).resolve()
+        results, run_paths, missing = tally_mod.collect(artifacts_dir, v2)
+        if missing:
+            errors.append(f"v2 断言复核 {name}: 缺少 {len(missing)} 份输出")
+            continue
+        if block.get("v2_results") != results or block.get("v2_summary") != tally_mod.aggregate(results):
+            errors.append(f"v2 断言复核 {name}: v2_results/v2_summary 与原始输出重算不一致")
+    return {"models": list(models), "updated_on": doc.get("updated_on")}
+
+
+def load_json_hash(path):
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def check_all():
     errors = []
     summary = {}
@@ -260,6 +367,12 @@ def check_all():
         else:
             check_track_c(doc, status, errors)
         summary[track] = {"status": status, "passed": doc.get("passed")}
+    a2 = check_track_a2(errors)
+    if a2:
+        summary["A2"] = a2
+    v2 = check_v2_assertion(errors)
+    if v2:
+        summary["v2_assertion"] = v2
     return {"ok": not errors, "tracks": summary, "errors": errors}
 
 
