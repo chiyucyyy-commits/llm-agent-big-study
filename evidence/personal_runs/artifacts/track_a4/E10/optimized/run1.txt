@@ -1,0 +1,127 @@
+摘要（189字）：
+在20-130km视距下，景区建筑类要素px/m=0.2米/像素，在最远视距处精度不足，不可见。地形与地物类要素px/m=0.5米/像素，在中等距离可见，但需核实数据来源及精度。
+
+JSON 结果：
+```json
+{
+  "region": {
+    "name": "某山区景区",
+    "bbox": null,
+    "area_km2": null
+  },
+  "view": {
+    "min_distance_m": 20000,
+    "max_distance_m": 130000,
+    "viewport_px": 1080,
+    "fov_deg": 45
+  },
+  "pixel_budget": [
+    {
+      "distance_m": 20000,
+      "px_per_meter": null,
+      "ground_m_per_px": null,
+      "formula": ""
+    },
+    {
+      "distance_m": 130000,
+      "px_per_meter": 0.2,
+      "ground_m_per_px": 5,
+      "formula": "px/m = viewport_px / (2 * distance_m * tan(fov/2))"
+    }
+  ],
+  "fidelity_table": [
+    {
+      "element": "建筑",
+      "tier": "unknown",
+      "evidence_status": "",
+      "source": ""
+    },
+    {
+      "element": "地形与地物",
+      "tier": "verified",
+      "evidence_status": "user",
+      "source": "公开上线"
+    }
+  ],
+  "lod_plan": [
+    {
+      "zone": "建筑",
+      "lod": "",
+      "why": "",
+      "px_per_meter_at_nearest": null,
+      "visible": false
+    },
+    {
+      "zone": "地形与地物",
+      "lod": "LOD0",
+      "why": "公开上线",
+      "px_per_meter_at_nearest": 1.5,
+      "visible": true
+    }
+  ],
+  "primary_sources": [
+    {
+      "name": "",
+      "category": "",
+      "coverage_status": null,
+      "license": null,
+      “acquisition_action”: ""
+    },
+    {
+      "name": "公开上线",
+      "category": "地形与地物",
+      "coverage_status": "verified",
+      "license": "unknown",
+      "acquisition_action": ""
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "",
+      "method": "",
+      "tools": "",
+      "output": "",
+      "risk": ""
+    },
+    {
+      "stage": "地形与地物建模",
+      "method": "公开上线",
+      "tools": "",
+      "output": "LOD0",
+      "risk": ""
+    }
+  ],
+  "risks": [
+    {
+      "risk": "",
+      "impact": "",
+      "mitigation": ""
+    },
+    {
+      "risk": "地形与地物数据精度不足",
+      "impact": "影响三维展示效果",
+      "mitigation": "建议使用更高分辨率的影像和DEM数据"
+    }
+  ],
+  "unknowns": [
+    {
+      "item": "",
+      "why_it_matters": "",
+      "how_to_resolve": ""
+    },
+    {
+      "item": "建筑类要素数据缺失",
+      "why_it_matters": "无可用数据，无法进行三维建模",
+      "how_to_resolve": "建议获取倾斜摄影或实测数据"
+    }
+  ],
+  "open_questions": [
+    "",
+    ""
+  ]
+}
+```
+
+需人工确认的问题：
+1. 建筑类要素的来源与精度。
+2. 地形与地物数据的具体来源及覆盖范围。

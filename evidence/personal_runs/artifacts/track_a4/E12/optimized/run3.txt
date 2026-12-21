@@ -1,0 +1,16 @@
+```json
+{
+  "functionName": null,
+  "functionBody": "",
+  "issueType": null,
+  "description": "",
+  "severity": null,
+  "lineNumbers": [],
+  "suggestedFixes": []
+}
+```
+
+无法确定 + 缺少函数体代码内容。需要用户提供完整的 Python 函数实现才能进行有效审查，包括：
+1. 完整的 `def` 函数定义
+2. 具体关注点（如遵循 PEP8 规范、特定算法要求等）
+3. 相关上下文信息

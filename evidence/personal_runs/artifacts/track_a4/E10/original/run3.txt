@@ -1,0 +1,22 @@
+```json
+{
+  "region": {"name": "某山区景区", "verified": true},
+  "view": {
+    "min_distance": null,
+    "max_distance": null,
+    "viewport_height_px": 1080,
+    "fov_degrees": 45,
+    "px_per_meter_at_min_view": null
+  },
+  "pixel_budget": {
+    "formula": "px_per_meter = 视口高度(px) / (2 × 最近视距(m) × tan(竖直视场角/2))",
+    "assumption": "未提供具体视距，暂按标准流程计算",
+    "verified": false,
+    "value_at_100m_viewport_height_1080px_fov45deg": null
+  },
+  "fidelity_table": {
+    "要素类型": [
+      {"名称": "地形", "保真度": "实测", "数据来源": "用户"},
+      {"名称": "植被", "保真度": "实测", "数据来源": "用户"},
+      {"名称": "建筑", "保真
+```

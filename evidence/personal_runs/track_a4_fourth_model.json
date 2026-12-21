@@ -1,0 +1,278 @@
+{
+  "schema": "personal_path_run/v1",
+  "track": "A4",
+  "title": "路径 A 扩展：第四本地模型黑盒 A/B（deepseek-r1:8b，num_predict=2048）",
+  "owner": "助手（本机代跑）",
+  "operator": "assistant",
+  "review_status": "pending",
+  "status": "in_progress",
+  "updated_on": "2026-12-22",
+  "execution_note": "由助手在本机通过 Ollama native /api/chat 代跑第四本地模型（推理系），非用户亲手；不覆盖 A/A2/A3 结果；用户尚未审阅。",
+  "prereq": "路径 A、A2、A3 的结果及哈希清单保持不变；本实验仅新增第四模型输出与独立预注册。",
+  "model": {
+    "name": "deepseek-r1:8b",
+    "access": "local",
+    "endpoint": "http://127.0.0.1:11434",
+    "transport": "ollama_native_chat",
+    "params": {
+      "temperature": 0,
+      "max_tokens": 2048,
+      "think": false,
+      "stream": false
+    },
+    "notes": "Ollama 0.32.5；digest 6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763；8.2B Q4_K_M；探测 evidence/personal_runs/deepseek_r1_probe.json：E01 原版 think=false/true × num_predict=768 均 done_reason=length 截断，2048 均 done_reason=stop（eval_count=1096，约 63 秒/次），故本 track 冻结 max_tokens=2048；由助手在本机代跑，非用户亲手"
+  },
+  "prereg_frozen": true,
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "max_tokens": 2048,
+    "temperature": 0,
+    "think": false,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言自动判定；另用 prompt_lab/run_ab_v2.py 做 E03 同义扩展复核",
+    "endpoint_type": "Ollama native /api/chat, think=false, num_predict=2048",
+    "runner": "tools/run_personal_ab_ollama.py",
+    "freeze_rule": "先冻结模型、参数、断言文件哈希，再采集第四模型输出；2048 预算由探测先行确定，与 A3 的 768 预算不可比；不改 v1 断言、A/A2/A3 旧结果与旧评分器"
+  },
+  "artifacts_dir": "evidence/personal_runs/artifacts/track_a4",
+  "runs": [],
+  "results": {},
+  "summary": {},
+  "passed": null,
+  "notes": "A4 实跑 72 格，70 份非空输出、2 次空 content：E06/original 的 run2、run3 把 num_predict=2048 全耗在 thinking（done_reason=length、thinking_chars=3752），同一格共 6 次尝试（runner 内置重试 2 次 × 2 格）结果一致。按路径 A 的通过标准（72 份非空 .txt + 哈希清单）不满足 ready，保持 in_progress、passed=null，不写 results/summary/output_hashes.json，不计入结果总览。另：2026-12-22 01:18 本机 Ollama 服务退出（connection refused），重启后从断点补齐 E11/optimized/run3 与 E12 六份；manifest 见 evidence/personal_runs/artifacts/track_a4/_run_manifest.json。参考读数见 partial_preview，非预注册口径。",
+  "integrity": {
+    "schema": "personal_ab_integrity/v1",
+    "prereg_file": "evidence/personal_runs/prereg/track_a4_fourth_model.prereg.json",
+    "prereg_sha256": "75418e0a087992454a73839a6805a0b500a05d4b91b7789ce932cfbef3f38b77",
+    "cases_file": "prompt_lab/eval_cases.json",
+    "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+    "grader_file": "prompt_lab/run_ab.py",
+    "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+    "extra_files": {
+      "prompt_lab/eval_cases_v2.json": "9bfc91215b71e5472ae00e2ef24829ffdd255a8d5c696a185a624d6de46e17d5",
+      "prompt_lab/run_ab_v2.py": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6",
+      "tools/run_personal_ab_ollama.py": "b4762895e08962833cc6ad8ab73470a29f40d43d6107c6c7d417baee6c24ffea"
+    },
+    "grader_module": "run_ab"
+  },
+  "blocked": {
+    "reason": "E06/original 的 run2、run3 返回空 content：thinking 写满 num_predict=2048（done_reason=length、thinking_chars=3752），temperature=0 下 6 次尝试一致，无法在冻结参数内产出正文。",
+    "missing_runs": [
+      "E06/original/run2",
+      "E06/original/run3"
+    ],
+    "missing_count": 2,
+    "present_runs": 70,
+    "manifest_file": "evidence/personal_runs/artifacts/track_a4/_run_manifest.json"
+  },
+  "partial_preview": {
+    "label": "参考读数（非预注册口径，不是 tally 产物，不写入 results/summary，不计入 ready）：把 2 次空 content 记为该次未通过（等价于对空字符串调用 run_ab.check_response），其余 70 份按原断言评分。",
+    "complete_runs": 70,
+    "empty_error_runs": [
+      "E06/original/run2",
+      "E06/original/run3"
+    ],
+    "summary_empty_as_fail": {
+      "original": {
+        "pass_at_3_mean": 0.5833,
+        "pass_caret_3_mean": 0.25,
+        "fully_passed_cases": 3
+      },
+      "optimized": {
+        "pass_at_3_mean": 0.75,
+        "pass_caret_3_mean": 0.6667,
+        "fully_passed_cases": 8
+      },
+      "delta": {
+        "pass_at_3_mean": 0.1667,
+        "pass_caret_3_mean": 0.4167
+      }
+    },
+    "v2_summary_empty_as_fail": {
+      "original": {
+        "pass_at_3_mean": 0.5833,
+        "pass_caret_3_mean": 0.25,
+        "fully_passed_cases": 3
+      },
+      "optimized": {
+        "pass_at_3_mean": 0.75,
+        "pass_caret_3_mean": 0.6667,
+        "fully_passed_cases": 8
+      },
+      "delta": {
+        "pass_at_3_mean": 0.1667,
+        "pass_caret_3_mean": 0.4167
+      }
+    },
+    "v2_changed_cells": [],
+    "per_cell_passes_v1": {
+      "E01": {
+        "original": [
+          true,
+          true,
+          true
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E02": {
+        "original": [
+          true,
+          true,
+          true
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E03": {
+        "original": [
+          false,
+          false,
+          false
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E04": {
+        "original": [
+          false,
+          false,
+          false
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E05": {
+        "original": [
+          true,
+          true,
+          true
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E06": {
+        "original": [
+          false,
+          false,
+          false
+        ],
+        "optimized": [
+          false,
+          false,
+          false
+        ]
+      },
+      "E07": {
+        "original": [
+          false,
+          true,
+          true
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E08": {
+        "original": [
+          true,
+          false,
+          false
+        ],
+        "optimized": [
+          false,
+          false,
+          false
+        ]
+      },
+      "E09": {
+        "original": [
+          false,
+          false,
+          false
+        ],
+        "optimized": [
+          true,
+          false,
+          false
+        ]
+      },
+      "E10": {
+        "original": [
+          true,
+          false,
+          false
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      },
+      "E11": {
+        "original": [
+          false,
+          false,
+          false
+        ],
+        "optimized": [
+          false,
+          false,
+          false
+        ]
+      },
+      "E12": {
+        "original": [
+          false,
+          true,
+          true
+        ],
+        "optimized": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "timing": {
+      "ok_runs": 70,
+      "elapsed_sum_seconds": 5229.27,
+      "mean_seconds": 74.7,
+      "median_seconds": 71.0,
+      "min_seconds": 15.28,
+      "max_seconds": 133.39,
+      "completion_tokens_sum": 85297,
+      "completion_tokens_mean": 1218.5,
+      "done_reason": {
+        "stop": 53,
+        "length": 17
+      },
+      "note": "70 次 ok 的逐条耗时求和；另有 2 次空 content 的 error 记录（done_reason=length、thinking_chars=3752），runner 的 error 记录不含耗时与 token 数。"
+    }
+  }
+}

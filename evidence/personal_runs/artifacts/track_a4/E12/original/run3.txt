@@ -1,0 +1,24 @@
+好的，我将按照您的要求完成任务。
+
+```json
+{
+  "function_name": "example_function",
+  "issues": [
+    {
+      "issue_id": "E01",
+      "description": "函数缺少类型注解。建议为参数和返回值添加类型提示。",
+      "severity": "high"
+    },
+    {
+      "issue_id": "E02",
+      "description": "未提供文档字符串（docstring）说明函数用途、参数含义及返回值解释。",
+      "severity": "medium"
+    },
+    {
+      "issue_id": "E03",
+      “description”: ”如果该函数处理用户输入或外部数据，缺少对异常情况的考虑和错误处理机制。“,
+      ”severity“: ”low“
+    }
+  ]
+}
+```

@@ -1,0 +1,48 @@
+{
+  "schema": "personal_ab_prereg/v1",
+  "track": "A4",
+  "frozen_on": "2026-12-21",
+  "frozen_by": "助手（本机代跑，operator=assistant）",
+  "cases_file": "prompt_lab/eval_cases.json",
+  "cases_sha256": "b42ed2f86677995f374e35aadd94144b6c32ca3ca898394d925a53862f089296",
+  "grader_file": "prompt_lab/run_ab.py",
+  "grader_sha256": "57f68a376a1fa909b9364cace831b2e3f339c993ef58fa41e4e2da0d71608e7a",
+  "extra_files": {
+    "prompt_lab/eval_cases_v2.json": "9bfc91215b71e5472ae00e2ef24829ffdd255a8d5c696a185a624d6de46e17d5",
+    "prompt_lab/run_ab_v2.py": "dc532fc36a59914dda1b8e68a2bd9b1c223d0358596149ca8971c3573cfa33f6",
+    "tools/run_personal_ab_ollama.py": "b4762895e08962833cc6ad8ab73470a29f40d43d6107c6c7d417baee6c24ffea"
+  },
+  "model": {
+    "name": "deepseek-r1:8b",
+    "access": "local",
+    "endpoint": "http://127.0.0.1:11434",
+    "transport": "ollama_native_chat",
+    "params": {
+      "temperature": 0,
+      "max_tokens": 2048,
+      "think": false,
+      "stream": false
+    },
+    "notes": "Ollama 0.32.5；digest 6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763；8.2B Q4_K_M；探测 evidence/personal_runs/deepseek_r1_probe.json：E01 原版 think=false/true × num_predict=768 均 done_reason=length 截断，2048 均 done_reason=stop（eval_count=1096，约 63 秒/次），故本 track 冻结 max_tokens=2048；由助手在本机代跑，非用户亲手"
+  },
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "max_tokens": 2048,
+    "temperature": 0,
+    "think": false,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言自动判定；另用 prompt_lab/run_ab_v2.py 做 E03 同义扩展复核",
+    "endpoint_type": "Ollama native /api/chat, think=false, num_predict=2048",
+    "runner": "tools/run_personal_ab_ollama.py",
+    "freeze_rule": "先冻结模型、参数、断言文件哈希，再采集第四模型输出；2048 预算由探测先行确定，与 A3 的 768 预算不可比；不改 v1 断言、A/A2/A3 旧结果与旧评分器"
+  },
+  "prereg_sha256": "75418e0a087992454a73839a6805a0b500a05d4b91b7789ce932cfbef3f38b77"
+}

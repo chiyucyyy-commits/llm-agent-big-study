@@ -271,8 +271,14 @@ def check_extra_model_track(errors, track, filename, artifacts_subdir):
         errors.append(f"{label}: operator=assistant 时 owner 必须是 助手（本机代跑）")
     if doc.get("review_status") not in ALLOWED_REVIEW:
         errors.append(f"{label}: review_status 越界")
-    if doc.get("status") != "ready" or doc.get("passed") is not True:
-        errors.append(f"{label}: ready 且 passed=true 才可计入")
+    status = doc.get("status")
+    if status not in ("in_progress", "ready"):
+        errors.append(f"{label}: status 只能是 in_progress 或 ready（实际 {status}）")
+        return {"status": status, "passed": doc.get("passed")}
+    if status == "in_progress" and doc.get("passed") is not None:
+        errors.append(f"{label}: in_progress 时 passed 必须为 null")
+    if status == "ready" and doc.get("passed") is not True:
+        errors.append(f"{label}: ready 时 passed 必须为 true（证据完备且自动校验通过）")
     if doc.get("prereg_frozen") is not True:
         errors.append(f"{label}: prereg_frozen 必须为 true")
     if not str(doc.get("model", {}).get("name", "")).strip():
@@ -283,6 +289,8 @@ def check_extra_model_track(errors, track, filename, artifacts_subdir):
     else:
         import personal_ab_tally as tally_mod
         errors.extend(f"{label} 完整性: {e}" for e in tally_mod.verify_integrity(doc))
+        if status != "ready":
+            return {"status": status, "passed": None}
         manifest_path = ROOT / integrity.get("manifest_file", "")
         if not integrity.get("manifest_file") or not manifest_path.exists():
             errors.append(f"{label}: 缺少 output_hashes.json 哈希清单")
@@ -303,7 +311,7 @@ def check_extra_model_track(errors, track, filename, artifacts_subdir):
             errors.append(f"{label}: 缺少 {len(missing)} 份输出")
         elif doc.get("results") != results or doc.get("summary") != tally_mod.aggregate(results):
             errors.append(f"{label}: results/summary 与 72 份输出重算不一致")
-    return {"status": doc.get("status"), "passed": doc.get("passed")}
+    return {"status": status, "passed": doc.get("passed")}
 
 
 def check_v2_assertion(errors):

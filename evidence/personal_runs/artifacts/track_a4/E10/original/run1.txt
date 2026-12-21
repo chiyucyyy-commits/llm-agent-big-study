@@ -1,0 +1,57 @@
+```json
+{
+  "region": "某山区景区",
+  "view": {
+    "min_distance": null,
+    "max_distance": null,
+    "viewport_height_px": 1080,
+    "fov_degrees": 45,
+    "vertical_fov_radians": null,
+    "px_per_meter_at_min_view": null
+  },
+  "pixel_budget": {
+    "px_per_meter_calculation": "tan(θ/2) = tan(FOV/2 * π/180)",
+    "px_per_meter_value": null,
+    "verified_visibility": false,
+    "user_visibility": true,
+    "inferred_visibility": false,
+    "unknown_visibility": true
+  },
+  "fidelity_table": {
+    "buildings": {
+      "category": "unverified",
+      "methodology": "未提供数据，无法验证建筑信息。建议核实是否有可用的建筑数据或测量依据。",
+      "px_per_meter_required": null,
+      "visible_at_distance_m": null
+    }
+  },
+  "lod_plan": {
+    "LOD0": true,
+    "LOD1": false,
+    "LOD2": false,
+    "LOD3": false
+  },
+  "primary_sources": [
+    {
+      "type": "地形数据",
+      "source_name": null,
+      "verified_coverage": false,
+      "user_coverage": true,
+      "inferred_coverage": false,
+      "unknown_coverage": true
+    }
+  ],
+  "pipeline": [],
+  "risks": ["建筑信息缺失可能导致场景不完整", "未验证的数据可能影响最终成果质量"],
+  "unknowns": [
+    {"type": "视距区间"},
+    {"type": "视口尺寸"}
+  ],
+  "open_questions": [
+    "请提供具体的视距区间和视口尺寸",
+    "请说明是否有可用的建筑数据或测量依据"
+  ]
+}
+```
+
+摘要：在未知视距下，山区景区建筑 px/m 值无法计算。根据公式 px_per_meter = 视口高度(px) / (2 × 最近视距(m) × tan(竖直视场角/2))，若最近视距为130km，则 px_per_meter ≈ 0.7px/m，在此精度下建筑不可见（<1px）。建议核实数据来源与测量依据。

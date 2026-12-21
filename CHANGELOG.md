@@ -1,5 +1,11 @@
 # 更新记录
 
+## 第五轮补齐：第四模型 A4 尝试（deepseek-r1:8b，num_predict=2048）与 70/72 输出（2026-12-22）
+
+- 第四模型 A4：新增独立预注册 `evidence/personal_runs/prereg/track_a4_fourth_model.prereg.json`（`prereg_sha256=75418e0a...`，预算 2048 由第四轮探测先行确定，与 A3 的 768 不可比）与 `track_a4_fourth_model.json`；`deepseek-r1:8b` 原生 `/api/chat` `think=false`、`temperature=0`、`num_predict=2048` 自 2026-12-21 23:39 起串行实跑 72 格，中途 01:18 本机 Ollama 服务退出，重启后续跑补齐 7 格；最终 70 份非空输出 + 2 次空 content（E06/original run2、run3 把 2048 全耗在 thinking，`done_reason=length`、`thinking_chars=3752`，6 次尝试一致）。按 72 份非空 + 哈希清单的通过标准不满足 ready，记 `status=in_progress`、`passed=null`，未写 results/summary/output_hashes.json；`tools/personal_paths_check.py` 的额外模型 track 校验相应支持 in_progress。
+- 参考读数（非预注册口径，track 的 `partial_preview` 字段）：空 content 计未通过时原版 0.5833 / 0.2500，优化版 0.7500 / 0.6667，差值 +0.1667 / +0.4167（pass@3 / pass^3，3 次全过 3 → 8）；70 次成功调用逐条耗时求和 5229.27 秒、均值 74.7 秒，`done_reason=length` 17 次；v2 复核逐格与汇总不变；只作参考，不进入 track summary。
+- 文档与收尾：`eval/personal_paths.md` 新增 A4 节并更新总览表，`coverage-gap.md` G1/G8、`README.md`、`CHANGELOG.md`、`prompt_lab/intake_playbook.md` 同步；重建 `index.html`；全套校验通过，用户审阅保持 `pending`，代跑 `operator=assistant`。
+
 ## 第四轮补齐：BFCL 单轮扩类、deepseek-r1 探测与链接二轮复测（2026-12-21）
 
 - G9 BFCL 单轮扩类：同一官方 commit `6ea57973` 与本地 `qwen2.5-coder-local:7b`；续完 `simple_java` 100/100 条（首段 80 条后中断，续跑最后 20 条），官方 AST checker `--partial-eval` 得 **50/100 = 50.00%**（失败：decoder_failed 26、type_error:simple 15、value_error:string 7、value_error:others 2）；新跑 `simple_javascript` 50/50 条得 **38/50 = 76.00%**（失败：type_error:simple 5、value_error:dict_value 2、value_error:string 1、value_error:list/tuple 1、decoder_wrong_output_format 1、type_error:nested 1、decoder_failed 1）；两类推理错误 0，证据在 `evidence/personal_runs/artifacts/g9_bfcl/simple_java100/` 与 `simple_javascript50/`；`simple_python` 400 条 366/400 既有结果未变，零填充聚合 CSV 仍不引用；未跑 multiple/parallel 等多轮、live、agentic 与 GAIA。

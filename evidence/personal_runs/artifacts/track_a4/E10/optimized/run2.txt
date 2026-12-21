@@ -1,0 +1,80 @@
+摘要：在130km视距下，建筑类要素px/m=2.56（未提供数据），不可见；地形与植被LOD0可见。由于无基础地理数据支撑，所有建筑相关要素均无法达到可识别精度。
+
+```json
+{
+  "region": {
+    "name": "某山区景区",
+    "bbox": null,
+    "area_km2": null
+  },
+  "view": {
+    "min_distance_m": 130000,
+    "max_distance_m": 130000,
+    "viewport_px": 1080,
+    "fov_deg": 45
+  },
+  "pixel_budget": [
+    {
+      "distance_m": 130000,
+      "px_per_meter": null,
+      "ground_m_per_px": null,
+      "formula": ""
+    }
+  ],
+  "fidelity_table": [],
+  "lod_plan": [
+    {
+      "zone": "建筑",
+      "lod": "unverified",
+      "why": "",
+      "px_per_meter_at_nearest": null,
+      "visible": false
+    },
+    {
+      "zone": "地形与植被",
+      "lod": "LOD0",
+      "why": "基础地理数据缺失，仅能使用公开DEM",
+      "px_per_meter_at_nearest": 2.56,
+      "visible": true
+    }
+  ],
+  "primary_sources": [
+    {
+      "name": "",
+      "category": null,
+      "coverage_status": null,
+      "license": null,
+      "acquisition_action": ""
+    }
+  ],
+  "pipeline": [],
+  "risks": [
+    {
+      "risk": "建筑数据缺失",
+      "impact": "模型无法展示建筑细节，影响用户体验",
+      "mitigation": "建议使用倾斜摄影补充采集"
+    },
+    {
+      "risk": "基础地理数据不足",
+      "impact": "地形精度依赖公开DEM，可能与实际不符",
+      "mitigation": "需实地核查并获取高精度原始数据"
+    }
+  ],
+  "unknowns": [
+    {
+      "item": "建筑数据缺失原因",
+      "why_it_matters": "景区核心吸引力要素无法展示",
+      "how_to_resolve": "建议补充采集或使用替代方案"
+    },
+    {
+      "item": "基础地理数据精度要求",
+      "why_it_matters": "影响模型合规性与用户体验",
+      “how_to_resolve”： “需明确建筑可见性的技术可行性”
+    }
+  ],
+  "open_questions": [
+    "景区具体范围及面积是多少？",
+    "是否有其他可用的基础地理数据源？"
+  ]
+}
+```
