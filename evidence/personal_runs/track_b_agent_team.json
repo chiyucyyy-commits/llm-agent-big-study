@@ -1,0 +1,31 @@
+{
+  "schema": "personal_path_run/v1",
+  "track": "B",
+  "title": "按 NOTE-31 亲手搭一个 agent team 并完成一个真实任务",
+  "owner": "用户本人",
+  "status": "not_started",
+  "updated_on": "",
+  "prereq": "读 prompt_lab/notes_batch4.md 的 NOTE-31；自备可用模型与三个可区分的角色设定；先读 eval/personal_paths.md 路径 B",
+  "team": {
+    "name": "",
+    "lead": "",
+    "members": []
+  },
+  "real_task": {
+    "title": "",
+    "input": "",
+    "definition_of_done": ""
+  },
+  "checklist": {
+    "lead_plus_two_members": false,
+    "team_md_written": false,
+    "run_log_kept": false,
+    "lessons_md_written": false,
+    "real_task_completed": false,
+    "output_reviewed_by_user": false
+  },
+  "artifacts_dir": "evidence/personal_runs/artifacts/track_b",
+  "artifacts": [],
+  "passed": null,
+  "notes": ""
+}

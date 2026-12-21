@@ -215,8 +215,9 @@
 
 | 项目 | 来源 | 快照（star / 状态） | 定位 | 落点 |
 |---|---|---|---|---|
-| datawhalechina/hello-agents | S79 | 90,428 | 《从零开始构建智能体》中文教程 | 第 0–1 站中文选读 |
-| cloudspannerecosystem/spannercg | S78 | 532 | 企业代码库图谱，给编码 Agent 上下文 | 第 3 站外部对照 |
+| datawhalechina/hello-agents | S79 | 90,428 | 《从零开始构建智能体》中文教程 | 第 2–9 站外部对照；深度拆解见 `research/hello_agents/拆解报告.md` |
+| jjyaoao/HelloAgents | S100 | 3,545 | hello-agents 配套独立框架包（Python） | 第 8 站选读线索，未安装运行 |
+| cloudspannerecosystem/spannercg | S78 | 532 | 企业代码库图谱，给编码 Agent 上下文 | 只登记（生态坐标，不进十站） |
 | f/prompts.chat | S87 | 180,460 | 社区提示词集合（原 Awesome ChatGPT Prompts） | 提示词库外部参照 |
 | confident-ai/deepeval | S84 | 20,373 | LLM 评测框架 | 第 7 站工具对照 |
 | NVIDIA/garak | S85 | 11,220 | LLM 漏洞扫描器 | 第 7 站安全对照 |
@@ -239,14 +240,15 @@
 
 ### 7.2 论文与文章
 
-- **Freehand: The Bitter Lesson Comes to Agent Harnesses**（S86，arXiv 2612.02442v2，2026-12-01）：只给模型 shell、自有记忆与计量，其余交给模型决定；论文自述在五个领域、三个前沿模型家族上评分更高、成本更低、速度更快。未复现，作第 4 站外部对照。
+- **Freehand: The Bitter Lesson Comes to Agent Harnesses**（S86，arXiv 2612.02442v2，2026-12-01）：只给模型 shell、自有记忆与计量，其余交给模型决定；论文自述在五个领域、三个前沿模型家族上评分更高、成本更低、速度更快。未复现，第 4 站 §6 已引为选读对照。
 - **The bitter lesson for agent memory**（S94，Hatchery，2026-12-02）：让 Agent 对自有事件日志直接做 SQL 与 FTS5 查询，在作者自测的多个记忆基准上达到或超过专用记忆系统，并提出 L0 / L1 / L2 三层视图；作者自述，未独立复现，作第 5 站外部对照。
 - **设计资源清单**：Scrolltide 系列（站点、组件、着色器、整屏界面）、Navbar Gallery、Footer.design、Refero Styles、Lucide、pen.dev，统一收在 `prompt_lab/notes_ideas.md` 十二。
 
 ### 7.3 对平台的落点
 
-- 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes_ideas.md`，来源进 `sources.md` S78–S99，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/notes_batch4.md`。
+- 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes_ideas.md`，来源进 `sources.md` S78–S100，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/notes_batch4.md`，逐项落地闭环见 `prompt_lab/closure_batch4.md`。
 - 新增 `tools/intake_check.py` 与 `prompt_lab/intake_playbook.md`，把批次入库的编号、去重、落点与校验固化下来。
+- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`coverage-gap.md` 第八节与缺口 G8/G9；用户本人实证路径见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（当前均 not_started）。
 
 ---
 

@@ -1,0 +1,38 @@
+{
+  "schema": "personal_path_run/v1",
+  "track": "C",
+  "title": "亲手完成 hello-agents 第 4 章与第 7 章动手章节",
+  "owner": "用户本人",
+  "status": "not_started",
+  "updated_on": "",
+  "prereq": "固定 commit 8e7cfaac1449512e12d85d8bf10271bfa39a8b9e；自备 Python 环境与模型 Key；先读 eval/personal_paths.md 路径 C",
+  "repo": {
+    "name": "datawhalechina/hello-agents",
+    "commit": ""
+  },
+  "chapters": {
+    "chapter4": {
+      "title": "第四章 智能体经典范式构建",
+      "done": false,
+      "commands": [],
+      "outputs_file": "",
+      "reflection": ""
+    },
+    "chapter7": {
+      "title": "第七章 构建你的Agent框架",
+      "done": false,
+      "commands": [],
+      "outputs_file": "",
+      "reflection": ""
+    }
+  },
+  "checklist": {
+    "commit_recorded": false,
+    "commands_recorded": false,
+    "outputs_saved": false,
+    "reflection_written": false
+  },
+  "artifacts_dir": "evidence/personal_runs/artifacts/track_c",
+  "passed": null,
+  "notes": ""
+}

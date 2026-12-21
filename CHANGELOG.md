@@ -1,5 +1,15 @@
 # 更新记录
 
+## 第四批闭环：hello-agents 拆解、两条复现与本人实证路径（2026-12-21）
+
+- 新增 `research/hello_agents/拆解报告.md` 与 `evidence.json`：按固定 commit `8e7cfaac` 逐章、逐脚本核对行号，给出吸收、选读、不做三类判断；新增 S100（`jjyaoao/HelloAgents` 独立框架包）。
+- 第 2、4 站各新增一条确定性复现并接入 `tools/build_repro_runs.py`：`gssc_budget.py`（GSSC 选材、分槽、压缩，预算 72 token 时从 88 压到 72）与 `reflection_anchor.py`（无锚点反思 3 轮失败、验证器反馈 2 轮收敛），全站复现 11/11 → 13/13。
+- 第 1 站 §9、第 2 站 §3/§7、第 3 站 §6、第 4 站 §5/§6、第 5 站 §6、第 6 站 §6、第 7 站 §10、第 8 站 §5、第 9 站 §6 增补外部对照；第 7 站新增诊断题 S7-Q5 与自动评估盲区失败样本；修复第 4 站 §8 标题粘连。
+- 新增 `prompt_lab/closure_batch4.md`：B4-01 至 B4-48 逐项“材料 → 落点 → 验证 → 判定”，其中 15 项进入项目实体、3 项去重、6 项 X 线索不可达只留档、24 项生态资源只登记并写明理由；同步更新 `data/intake_ledger.json` 落点。
+- 新增必须由本人完成的实证路径：`eval/personal_paths.md`、`evidence/personal_runs/` 三份模板与产物位、`tools/personal_paths_check.py`、`tools/personal_ab_tally.py`；三条路径（黑盒 A/B、NOTE-31 搭 agent team、hello-agents 第 4/7 章动手）当前全部 `not_started`，校验器接入 `validate_platform.py`。
+- `coverage-gap.md` 新增对 hello-agents 对照表与缺口 G8（本人实证路径）、G9（BFCL/GAIA 未实跑）；`sources.md` 的 S 编号正则扩到三位（支持 S100）。
+- 同步更新 `README.md`、`prompt_lab/README.md`、`external_landscape.md`、`tools/build_index.py`、`tools/validate_platform.py`、`tools/intake_check.py`、`tools/build_repro_runs.py`、`evidence/repro_runs.json`、`index.html`；内嵌文档 68 → 71 篇。
+
 ## 第四批材料归档与长期入库机制（2026-12-21）
 
 - 链接、X 帖、短链、截图与口述共 48 项逐项编号进台账 `data/intake_ledger.json`（B4-01 至 B4-48）；32 个链接联网核验、6 条 X 帖不可达只作线索，快照见 `evidence/batch4_links_snapshot.json`。

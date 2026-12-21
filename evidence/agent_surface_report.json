@@ -2,39 +2,39 @@
   "schema": "agent_surface_report/v1",
   "run_on": "2026-12-21",
   "summary": {
-    "markdown_files": 68,
-    "markdown_bytes": 671534,
+    "markdown_files": 71,
+    "markdown_bytes": 721712,
     "by_category": {
       "提示词库": {
-        "files": 10,
-        "bytes": 266136
-      },
-      "根导航文档": {
-        "files": 8,
-        "bytes": 159512
+        "files": 11,
+        "bytes": 276653
       },
       "十站讲义与题库": {
         "files": 40,
-        "bytes": 158406
+        "bytes": 171679
+      },
+      "根导航文档": {
+        "files": 8,
+        "bytes": 163154
       },
       "调研": {
-        "files": 4,
-        "bytes": 51996
+        "files": 5,
+        "bytes": 62044
       },
       "评测": {
-        "files": 5,
-        "bytes": 28288
+        "files": 6,
+        "bytes": 38982
       },
       "更新记录": {
         "files": 1,
-        "bytes": 7196
+        "bytes": 9200
       }
     },
     "agent_rules": {},
     "unbudgeted_agent_dirs": {},
-    "registered_docs": 68,
-    "path_refs_checked": 39,
-    "evidence_items": 26,
+    "registered_docs": 71,
+    "path_refs_checked": 54,
+    "evidence_items": 44,
     "claim_checks": [
       {
         "where": "README.md",
@@ -172,19 +172,19 @@
       },
       {
         "label": "README.md",
-        "bytes": 15797,
+        "bytes": 16287,
         "limit": 16384,
         "ok": true
       },
       {
         "label": "sources.md",
-        "bytes": 32469,
+        "bytes": 32964,
         "limit": 40960,
         "ok": true
       },
       {
         "label": "external_landscape.md",
-        "bytes": 33432,
+        "bytes": 33994,
         "limit": 40960,
         "ok": true
       },
@@ -196,7 +196,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 671534,
+        "bytes": 721712,
         "limit": 1200000,
         "ok": true
       },
@@ -220,7 +220,13 @@
       },
       {
         "label": "research research/agent_surface_and_rea/调研报告_指令面治理.md",
-        "bytes": 22456,
+        "bytes": 22873,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/hello_agents/拆解报告.md",
+        "bytes": 9631,
         "limit": 65536,
         "ok": true
       }
@@ -234,17 +240,22 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 7196,
+      "bytes": 9200,
       "category": "更新记录"
     },
     {
       "path": "coverage-gap.md",
-      "bytes": 8608,
+      "bytes": 10703,
       "category": "根导航文档"
     },
     {
       "path": "eval/criteria.md",
       "bytes": 4737,
+      "category": "评测"
+    },
+    {
+      "path": "eval/personal_paths.md",
+      "bytes": 10694,
       "category": "评测"
     },
     {
@@ -269,7 +280,7 @@
     },
     {
       "path": "external_landscape.md",
-      "bytes": 33432,
+      "bytes": 33994,
       "category": "根导航文档"
     },
     {
@@ -285,6 +296,11 @@
     {
       "path": "prompt_lab/benchmarks.md",
       "bytes": 6303,
+      "category": "提示词库"
+    },
+    {
+      "path": "prompt_lab/closure_batch4.md",
+      "bytes": 10107,
       "category": "提示词库"
     },
     {
@@ -309,7 +325,7 @@
     },
     {
       "path": "prompt_lab/notes_batch4.md",
-      "bytes": 12905,
+      "bytes": 13011,
       "category": "提示词库"
     },
     {
@@ -319,7 +335,7 @@
     },
     {
       "path": "prompt_lab/README.md",
-      "bytes": 6215,
+      "bytes": 6519,
       "category": "提示词库"
     },
     {
@@ -334,7 +350,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 15797,
+      "bytes": 16287,
       "category": "根导航文档"
     },
     {
@@ -354,7 +370,12 @@
     },
     {
       "path": "research/agent_surface_and_rea/调研报告_指令面治理.md",
-      "bytes": 22456,
+      "bytes": 22873,
+      "category": "调研"
+    },
+    {
+      "path": "research/hello_agents/拆解报告.md",
+      "bytes": 9631,
       "category": "调研"
     },
     {
@@ -364,7 +385,7 @@
     },
     {
       "path": "sources.md",
-      "bytes": 32469,
+      "bytes": 32964,
       "category": "根导航文档"
     },
     {
@@ -404,7 +425,7 @@
     },
     {
       "path": "stations/01_prompt/讲义.md",
-      "bytes": 11663,
+      "bytes": 12104,
       "category": "十站讲义与题库"
     },
     {
@@ -424,7 +445,7 @@
     },
     {
       "path": "stations/02_context_rag/讲义.md",
-      "bytes": 6521,
+      "bytes": 8372,
       "category": "十站讲义与题库"
     },
     {
@@ -444,7 +465,7 @@
     },
     {
       "path": "stations/03_tools_interfaces/讲义.md",
-      "bytes": 5952,
+      "bytes": 6666,
       "category": "十站讲义与题库"
     },
     {
@@ -464,7 +485,7 @@
     },
     {
       "path": "stations/04_loop_harness/讲义.md",
-      "bytes": 6202,
+      "bytes": 7944,
       "category": "十站讲义与题库"
     },
     {
@@ -484,7 +505,7 @@
     },
     {
       "path": "stations/05_memory_state/讲义.md",
-      "bytes": 5540,
+      "bytes": 6905,
       "category": "十站讲义与题库"
     },
     {
@@ -504,7 +525,7 @@
     },
     {
       "path": "stations/06_multi_agent_graph/讲义.md",
-      "bytes": 5985,
+      "bytes": 7056,
       "category": "十站讲义与题库"
     },
     {
@@ -514,17 +535,17 @@
     },
     {
       "path": "stations/07_eval_evidence/failure.md",
-      "bytes": 2255,
+      "bytes": 3376,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/07_eval_evidence/quiz.md",
-      "bytes": 3997,
+      "bytes": 5070,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/07_eval_evidence/讲义.md",
-      "bytes": 8468,
+      "bytes": 10170,
       "category": "十站讲义与题库"
     },
     {
@@ -544,7 +565,7 @@
     },
     {
       "path": "stations/08_frameworks_finetune/讲义.md",
-      "bytes": 6084,
+      "bytes": 7432,
       "category": "十站讲义与题库"
     },
     {
@@ -564,7 +585,7 @@
     },
     {
       "path": "stations/09_capstone/讲义.md",
-      "bytes": 6405,
+      "bytes": 7250,
       "category": "十站讲义与题库"
     }
   ],

@@ -58,7 +58,7 @@ def check_placement(token, prompts, source_ids, errors, item_id):
             if re.fullmatch(r"NOTE-\d+", anchor) or re.fullmatch(r"[A-Z]+-\d+", anchor):
                 if anchor not in prompts:
                     errors.append(f"{item_id} placement 提示词不存在: {anchor}")
-            elif re.fullmatch(r"S\d{2}", anchor):
+            elif re.fullmatch(r"S\d{2,3}", anchor):
                 if anchor not in source_ids:
                     errors.append(f"{item_id} placement 来源不存在: {anchor}")
         return
@@ -66,7 +66,7 @@ def check_placement(token, prompts, source_ids, errors, item_id):
         if token not in prompts:
             errors.append(f"{item_id} placement 提示词不存在: {token}")
         return
-    if re.fullmatch(r"S\d{2}", token):
+    if re.fullmatch(r"S\d{2,3}", token):
         if token not in source_ids:
             errors.append(f"{item_id} placement 来源不存在: {token}")
         return
@@ -90,7 +90,7 @@ def main():
     if prompts_path.exists():
         prompts = {e.get("id") for e in json.loads(prompts_path.read_text(encoding="utf-8")).get("entries", [])}
     sources_text = (ROOT / "sources.md").read_text(encoding="utf-8") if (ROOT / "sources.md").exists() else ""
-    source_ids = set(re.findall(r"^\|\s*(S\d{2})\s*\|", sources_text, re.M))
+    source_ids = set(re.findall(r"^\|\s*(S\d{2,3})\s*\|", sources_text, re.M))
 
     seen_ids = set()
     url_owner = {}

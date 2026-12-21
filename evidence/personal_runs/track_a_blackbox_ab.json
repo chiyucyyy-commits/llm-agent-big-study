@@ -1,0 +1,39 @@
+{
+  "schema": "personal_path_run/v1",
+  "track": "A",
+  "title": "真实模型黑盒 A/B 实测（12 用例 × 2 变体 × 3 次）",
+  "owner": "用户本人",
+  "status": "not_started",
+  "updated_on": "",
+  "prereq": "一份可用的模型 API Key 或本地模型；先读 eval/personal_paths.md 路径 A",
+  "model": {
+    "name": "",
+    "access": "",
+    "endpoint": "",
+    "params": {
+      "temperature": 0
+    },
+    "notes": ""
+  },
+  "prereg_frozen": false,
+  "prereg": {
+    "cases": 12,
+    "variants": [
+      "original",
+      "optimized"
+    ],
+    "repeats": 3,
+    "report": [
+      "pass@3",
+      "pass^3"
+    ],
+    "judge": "prompt_lab/run_ab.py 的规则断言",
+    "freeze_rule": "先填 model 与 prereg_frozen=true，再采集输出；跑完不改断言"
+  },
+  "artifacts_dir": "evidence/personal_runs/artifacts/track_a",
+  "runs": [],
+  "results": {},
+  "summary": {},
+  "passed": null,
+  "notes": ""
+}

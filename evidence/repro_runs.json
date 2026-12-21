@@ -42,6 +42,19 @@
       "stdout_path": "evidence/runs/02_context_rag.stdout.txt",
       "stderr_tail": ""
     },
+    "02_context_rag__gssc": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/02_context_rag/repro/gssc_budget.py\"",
+      "selftest_command": "python -X utf8 \"stations/02_context_rag/repro/gssc_budget.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/02_context_rag/repro/gssc_expected.txt",
+      "expected_sha256": "a8b74b6006b66e8e",
+      "stdout_path": "evidence/runs/02_context_rag__gssc.stdout.txt",
+      "stderr_tail": ""
+    },
     "03_tools_interfaces": {
       "status": "pass",
       "command": "python -X utf8 \"stations/03_tools_interfaces/repro/mini_tool_loop.py\"",
@@ -66,6 +79,19 @@
       "expected_path": "stations/04_loop_harness/repro/expected.txt",
       "expected_sha256": "76ca70366edd8fff",
       "stdout_path": "evidence/runs/04_loop_harness.stdout.txt",
+      "stderr_tail": ""
+    },
+    "04_loop_harness__reflection": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/04_loop_harness/repro/reflection_anchor.py\"",
+      "selftest_command": "python -X utf8 \"stations/04_loop_harness/repro/reflection_anchor.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/04_loop_harness/repro/reflection_expected.txt",
+      "expected_sha256": "05e3e53aed3fa3cd",
+      "stdout_path": "evidence/runs/04_loop_harness__reflection.stdout.txt",
       "stderr_tail": ""
     },
     "05_memory_state": {

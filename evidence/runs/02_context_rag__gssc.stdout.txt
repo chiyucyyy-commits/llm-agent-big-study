@@ -1,0 +1,26 @@
+{
+  "budget_tokens": 72,
+  "system_tokens": 18,
+  "candidate_scores": {
+    "mem-1": 0.495,
+    "rag-1": 0.815,
+    "note-1": 0.86,
+    "noise-1": 0.0447,
+    "note-2": 0.59
+  },
+  "selected": [
+    "mem-1",
+    "rag-1",
+    "note-1",
+    "note-2"
+  ],
+  "dropped": [
+    "noise-1"
+  ],
+  "structured_tokens_before_compress": 88,
+  "compressed": true,
+  "kept_section_count": 4,
+  "final_tokens": 72,
+  "system_retained": true,
+  "context": "[Role & Policies]\n系统规则：只依据证据回答，缺证据写未提供。\n\n[Evidence]\n幂等键 = 请求 ID + 用户 ID。\n\n[Context]\n上次决定：重试上限 2 次，超时 5 秒。\n阻塞：timeout=0 触发重[...]\n\n[User Query]\n如何给重试配置加幂等键并修完未决问题？"
+}

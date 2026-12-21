@@ -91,7 +91,7 @@
 | S76 | 网易新闻, *DeepSeek 许愿式编程实测，普通人也能轻松造软件* | https://c.m.163.com/news/a/LAQCRF8L00019HUL.html | 易变（测评，2026-11-02） | 词源、盲盒式许愿与 94 项自动验收对照；`prompt_lab/notes_ideas.md` |
 | S77 | InfoQ 写作社区, *13 万 Star 的 Spec Kit……目标要可验收，不是许愿* | https://xie.infoq.cn/article/576781f5b30b30bc1920c6e60 | 易变（技术文章，2026-10-30） | Spec Coding / 目标模式与可验收愿望；`prompt_lab/synthesis.md` |
 | S78 | cloudspannerecosystem/spannercg（Spanner Code Graph） | https://github.com/cloudspannerecosystem/spannercg | 易变（开源仓库，快照 2026-12-21） | 给编码 Agent 的企业代码库上下文；532 star；`external_landscape.md`、第 3 站外部对照 |
-| S79 | datawhalechina/hello-agents | https://github.com/datawhalechina/hello-agents | 易变（开源教程，快照 2026-12-21） | 《从零开始构建智能体》中文教程；90,428 star；`external_landscape.md`、第 0–1 站中文选读 |
+| S79 | datawhalechina/hello-agents | https://github.com/datawhalechina/hello-agents | 易变（开源教程，快照 2026-12-21；拆解固定 commit `8e7cfaac`） | 《从零开始构建智能体》中文教程；90,428 star；`external_landscape.md`、`research/hello_agents/` 拆解、第 2–9 站外部对照 |
 | S80 | Copybook | https://copybook.page/ | 易变（提示词站，快照 2026-12-21） | 面向 coding agent 的复制粘贴提示词与 skills；`prompt_lab/notes_ideas.md` |
 | S81 | the-shop/mitnc（MITNC-1.0） | https://github.com/the-shop/mitnc | 易变（开源许可文本，快照 2026-12-21） | MIT + NO CLAUDE License；17,389 star；`external_landscape.md` |
 | S82 | PixVerseAI/enterprise · plugin/dsh | https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh | 易变（开源仓库，快照 2026-12-21） | PixVerse CLI / 远程 MCP / dsh 插件；`external_landscape.md`、第 3 站 MCP 对照 |
@@ -112,8 +112,9 @@
 | S97 | pen.dev | https://www.pen.dev/ | 易变（在线产品，快照 2026-12-21） | Claude / ChatGPT design canvas；`external_landscape.md`、`prompt_lab/notes_ideas.md` |
 | S98 | togg53192-cmd/jailbreaks | https://github.com/togg53192-cmd/jailbreaks | 易变（开源仓库，快照 2026-12-21） | 越狱提示词集合，只登记不引用内容；29,126 star；`external_landscape.md` |
 | S99 | Jamailar/Beav | https://github.com/Jamailar/Beav | 易变（开源仓库，快照 2026-12-21） | 小红书 AI 运营工作台；2,808 star；`external_landscape.md` |
+| S100 | jjyaoao/HelloAgents | https://github.com/jjyaoao/HelloAgents | 易变（开源仓库，快照 2026-12-21；HEAD `c597a7ca`） | hello-agents 配套的独立 Agent 框架包；Python；3,545 star，许可证 NOASSERTION；`research/hello_agents/` 与第 8 站只读参照 |
 
-> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，S74–S77 只用于 `prompt_lab/notes_ideas.md` 与 `prompt_lab/synthesis.md` 的许愿式编程小节，S78–S99 只用于 `external_landscape.md` 第四批增补与 `prompt_lab/notes_batch4.md` / `notes_ideas.md` 的资源索引（快照 `evidence/batch4_links_snapshot.json`），不替换任何站内一手来源。
+> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，S74–S77 只用于 `prompt_lab/notes_ideas.md` 与 `prompt_lab/synthesis.md` 的许愿式编程小节，S78–S99 只用于 `external_landscape.md` 第四批增补、`research/hello_agents/` 拆解、第 2–9 站外部对照与 `prompt_lab/notes_batch4.md` / `notes_ideas.md` 的资源索引（快照 `evidence/batch4_links_snapshot.json`；S100 为 2026-12-21 GitHub API 实查），不替换任何站内一手来源。
 
 ## 三、参考项目真实仓库锚点（只读）
 
@@ -204,7 +205,7 @@
 <!-- volatile:end -->
 
 <!-- volatile:start id=V06 anchor="第四批链接快照 2026-12-21" -->
-- S78–S99 的 star、pushed_at、archived 状态为 2026-12-21 抓取值（`evidence/batch4_links_snapshot.json`）；6 条 X 帖文未打开核对，只作线索。
+- S78–S100 的 star、pushed_at、archived 状态为 2026-12-21 抓取值（S78–S99 见 `evidence/batch4_links_snapshot.json`，S100 见 GitHub API 实查）；6 条 X 帖文未打开核对，只作线索。
 <!-- volatile:end -->
 
 ## 七、核不到就不写

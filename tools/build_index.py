@@ -97,6 +97,7 @@ DOC_GROUPS = [
         ("eval/criteria.md", "判据与观察点"),
         ("eval/rubric_blind.md", "盲评 rubric"),
         ("eval/rubric_capstone.md", "结业 rubric"),
+        ("eval/personal_paths.md", "本人实证路径"),
     ]},
 ]
 for _s in STATIONS:
@@ -112,6 +113,7 @@ DOC_GROUPS += [
         ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
         ("prompt_lab/notes_batch3.md", "第三批材料盘点"),
         ("prompt_lab/notes_batch4.md", "第四批材料盘点"),
+        ("prompt_lab/closure_batch4.md", "第四批落地闭环"),
         ("prompt_lab/intake_playbook.md", "材料入库方案"),
         ("prompt_lab/synthesis.md", "随手记提示词归纳"),
         ("prompt_lab/benchmarks.md", "评测基准调研"),
@@ -122,6 +124,7 @@ DOC_GROUPS += [
         ("research/agent_surface_and_rea/调研报告_指令面治理.md", "指令面治理调研报告"),
         ("research/agent_surface_and_rea/REA_skill_逆向拆解.md", "REA skill 逆向拆解"),
         ("research/agent_surface_and_rea/85个界面交互术语.md", "85 个界面交互术语"),
+        ("research/hello_agents/拆解报告.md", "hello-agents 深度拆解"),
     ]},
 ]
 
@@ -542,8 +545,8 @@ html{scroll-behavior:auto}
         <a class="btn" href="#stations">从第 0 站开始</a>
         <a class="text-link" href="README.md">使用说明</a>
       </div>
-      <p class="facts-line">10 站 · 21 个概念节点 / 43 条关系 · 11/11 复现与预期输出一致 · 52 条提示词 · 99 条来源 + 19 条误区</p>
-      <p class="footnote">复现实跑 11/11 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。</p>
+      <p class="facts-line">10 站 · 21 个概念节点 / 43 条关系 · 13/13 复现与预期输出一致 · 52 条提示词 · 100 条来源 + 19 条误区</p>
+      <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，本人实证清单见 eval/personal_paths.md，不把静态分写成实测效果。</p>
     </section>
 
     <section id="stations" class="sec">
@@ -626,7 +629,7 @@ html{scroll-behavior:auto}
           <h3>大厂公开内容</h3>
           <div>
             <p>Anthropic 的上下文工程、长程任务 harness 与工具设计；OpenAI、Google、Microsoft 的官方指南与课程；阿里 AgentScope、腾讯 LoopForge、DeepSeek Harness、Kimi 资源页与信通院《驾驭工程》报告。中心词从 Prompt 转向 Harness。</p>
-            <p class="entry-links"><a href="external_landscape.md">外部生态调研全文</a><a href="sources.md">来源清单（新增 S38–S63）</a></p>
+            <p class="entry-links"><a href="external_landscape.md">外部生态调研全文</a><a href="sources.md">来源清单（S01–S100）</a></p>
           </div>
         </article>
         <article class="entry">
@@ -700,7 +703,7 @@ html{scroll-behavior:auto}
         <li class="step">
           <span class="step-num">第二步</span>
           <h3>站内 · 边学边验</h3>
-          <p>每站 4 道诊断题，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，记录到 evidence/。</p>
+          <p>每站 4–5 道诊断题，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，记录到 evidence/。</p>
           <div class="step-links">
             <a href="evidence/repro_runs.json">复现实跑汇总</a>
             <a href="misconceptions.md">19 条误区清单</a>
@@ -724,7 +727,7 @@ html{scroll-behavior:auto}
 
     <section id="docs" class="sec">
       <h2><span class="ch">八</span>文档索引</h2>
-      <p class="sec-lead">全部 <span id="docCount">66</span> 篇文档都内嵌在这个页面里，点开即在页内阅读；打开后按 <kbd>/</kbd> 可在左侧搜索全文。</p>
+      <p class="sec-lead">全部 <span id="docCount">71</span> 篇文档都内嵌在这个页面里，点开即在页内阅读；打开后按 <kbd>/</kbd> 可在左侧搜索全文。</p>
       <div class="doc-index" id="docIndex"></div>
     </section>
   </main>

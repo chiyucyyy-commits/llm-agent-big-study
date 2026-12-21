@@ -1,0 +1,88 @@
+{
+  "task": {
+    "retries": 2,
+    "timeout": 5
+  },
+  "initial_state": {
+    "retries": 5,
+    "timeout": 0
+  },
+  "max_iterations": 3,
+  "self_reflect": {
+    "policy": "self_reflect",
+    "status": "failed_budget",
+    "iterations_used": 3,
+    "llm_calls": 4,
+    "final_state": {
+      "retries": 2,
+      "timeout": 0
+    },
+    "remaining_issues": [
+      "timeout_must_be_5"
+    ],
+    "trace": [
+      {
+        "iteration": 1,
+        "field": "retries",
+        "before": 5,
+        "after": 2,
+        "critique": "先把 retries 调到 2。",
+        "issues_after": [
+          "timeout_must_be_5"
+        ]
+      },
+      {
+        "iteration": 2,
+        "field": "retries",
+        "before": 2,
+        "after": 2,
+        "critique": "上一轮已经围绕 retries 反思，继续沿用同一方向。",
+        "issues_after": [
+          "timeout_must_be_5"
+        ]
+      },
+      {
+        "iteration": 3,
+        "field": "retries",
+        "before": 2,
+        "after": 2,
+        "critique": "上一轮已经围绕 retries 反思，继续沿用同一方向。",
+        "issues_after": [
+          "timeout_must_be_5"
+        ]
+      }
+    ]
+  },
+  "verifier_anchor": {
+    "policy": "verifier_anchor",
+    "status": "done",
+    "iterations_used": 2,
+    "llm_calls": 3,
+    "final_state": {
+      "retries": 2,
+      "timeout": 5
+    },
+    "remaining_issues": [],
+    "trace": [
+      {
+        "iteration": 1,
+        "field": "retries",
+        "before": 5,
+        "after": 2,
+        "critique": "外部验证器指出 retries_must_be_2。",
+        "issues_after": [
+          "timeout_must_be_5"
+        ]
+      },
+      {
+        "iteration": 2,
+        "field": "timeout",
+        "before": 0,
+        "after": 5,
+        "critique": "外部验证器指出 timeout_must_be_5。",
+        "issues_after": []
+      }
+    ]
+  },
+  "takeaway": "反思循环要有外部验证反馈才收敛；没有新信息的自我复述只增加调用成本。"
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "research_evidence/v1",
+  "fetched": "2026-12-21",
+  "labels": {
+    "confidence": [
+      "observed",
+      "derived",
+      "inferred"
+    ],
+    "authority": [
+      "primary",
+      "secondary",
+      "local-measure",
+      "user-provided"
+    ]
+  },
+  "items": [
+    {
+      "id": "EV-01",
+      "claim": "hello-agents 拆解固定到 commit 8e7cfaac1449512e12d85d8bf10271bfa39a8b9e，2026-12-16 推送；仓库约 315 MB，docs 含 16 章中文正文，code 含 chapter1 到 16。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "GitHub API repos/datawhalechina/hello-agents 与 git trees",
+      "status": "verified"
+    },
+    {
+      "id": "EV-02",
+      "claim": "GitHub API 2026-12-21 实查 star 90,430，与 sources.md 原快照 90,428 相差 2；以抓取时点为准，不修正任一方。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "S79",
+      "location": "GitHub API 与 sources.md S79 行",
+      "status": "verified"
+    },
+    {
+      "id": "EV-03",
+      "claim": "第 2 章把明斯基的“心智社会”列为多智能体思想来源，正文位于 docs/chapter2/第二章 智能体发展史.md:288。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter2/第二章 智能体发展史.md:288",
+      "status": "verified"
+    },
+    {
+      "id": "EV-04",
+      "claim": "第 4 章给出 Reflection 的成本清单（每轮至少多两次 LLM 调用、串行延迟、提示工程更复杂），位于 docs/chapter4/第四章 智能体经典范式构建.md:1203-1227；Reflection.py:98 默认 max_iterations=3，ReAct.py:27 默认 max_steps=5。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter4/第四章 智能体经典范式构建.md:1203-1227; code/chapter4/Reflection.py:98; code/chapter4/ReAct.py:27",
+      "status": "verified"
+    },
+    {
+      "id": "EV-05",
+      "claim": "第 7 章主张“除了核心的 Agent 类，一切皆为 Tools”，目录并列 SimpleAgent、ReActAgent、ReflectionAgent、PlanAndSolveAgent；配套代码含 test_react_agent.py，但本平台未运行。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter7/第七章 构建你的Agent框架.md:58,68-79; code/chapter7/",
+      "status": "verified"
+    },
+    {
+      "id": "EV-06",
+      "claim": "第 8 章把记忆分为工作、情景、语义、感知四类（docs/chapter8/第八章 记忆与检索.md:92-96,701-763），工作记忆示例默认 TTL 60 分钟（code/chapter8/03_WorkingMemory_Implementation.py:32），并演示 consolidation；本平台未安装运行。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter8/第八章 记忆与检索.md:92-96,701-763; code/chapter8/03_WorkingMemory_Implementation.py:32; code/chapter8/06_Memory_Consolidation_Demo.py",
+      "status": "verified"
+    },
+    {
+      "id": "EV-07",
+      "claim": "第 8 章高级检索包含 MQE 与 HyDE（docs/chapter8/第八章 记忆与检索.md:1521；code/chapter8/05_RAGTool_Advanced_Search.py:207,250），本平台只在讲义点名，未并入复现。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter8/第八章 记忆与检索.md:1521; code/chapter8/05_RAGTool_Advanced_Search.py:207,250",
+      "status": "verified"
+    },
+    {
+      "id": "EV-08",
+      "claim": "第 9 章 GSSC 四步位于 docs/chapter9/第九章 上下文工程.md:217-221，Compress 位于 :497-540；示例脚本 01_context_builder_basic.py:31,34 设 max_tokens=3000 与 enable_compression=True。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter9/第九章 上下文工程.md:217-221,497-540; code/chapter9/01_context_builder_basic.py:31,34",
+      "status": "verified"
+    },
+    {
+      "id": "EV-09",
+      "claim": "第 9 章 NoteTool 位于 docs/chapter9/第九章 上下文工程.md:788-811，TerminalTool 位于 :1585；本平台吸收 NoteTool 作说明，不做 TerminalTool。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter9/第九章 上下文工程.md:788-811,1585",
+      "status": "verified"
+    },
+    {
+      "id": "EV-10",
+      "claim": "第 10 章区分 MCP、A2A、ANP 三种协议（docs/chapter10/第十章 智能体通信协议.md:5,103,114），MCP 传输方式位于 :165,599；本平台未接入 A2A/ANP 网络。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter10/第十章 智能体通信协议.md:5,103,114,165,599",
+      "status": "verified"
+    },
+    {
+      "id": "EV-11",
+      "claim": "第 11 章讲 SFT 与 GRPO 训练（docs/chapter11/第十一章 Agentic-RL.md:836,1145，配套 code/chapter11/05_grpo_training.py）；本平台列为选读，未运行训练。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter11/第十一章 Agentic-RL.md:7,57,65,836,1145; code/chapter11/05_grpo_training.py",
+      "status": "verified"
+    },
+    {
+      "id": "EV-12",
+      "claim": "第 12 章介绍 BFCL（:65,164）与 GAIA（:73,989），以及 LLM Judge、Win Rate、人工验证（:106-109,1841-1929）；本平台未下载数据集、未跑分。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter12/第十二章 智能体性能评估.md:65,73,106-109,164,989,1841-1929",
+      "status": "verified"
+    },
+    {
+      "id": "EV-13",
+      "claim": "第 12 章标明 Win Rate 理想值约 50%（:1925），并记录 LLM 评估局限（:905）与 LLM Judge 偏见（:2717）；配套脚本 09_data_generation_win_rate.py:92-100 将 0.45-0.55 判为“优秀，接近真题水平”。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "docs/chapter12/第十二章 智能体性能评估.md:905,1925-1929,2717; code/chapter12/09_data_generation_win_rate.py:92-100",
+      "status": "verified"
+    },
+    {
+      "id": "EV-14",
+      "claim": "Extra05 讲 Skills 渐进式披露三层（:65,75,83,89），Extra08 讲 Skill 文档的 frontmatter 与正文（:43-45），Extra10 讲自进化四类闭环与可评估可回滚（:11,17,26-28）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S79",
+      "location": "Extra-Chapter/Extra05-AgentSkills解读.md:65-89; Extra-Chapter/Extra08-如何写出好的Skill.md:43-45; Extra-Chapter/Extra10-Agent自进化.md:11-28",
+      "status": "verified"
+    },
+    {
+      "id": "EV-15",
+      "claim": "配套独立包 jjyaoao/HelloAgents 为 Python 仓库，许可证 NOASSERTION，快照 star 3,545，HEAD c597a7ca46ea9969e5b21d9e130549ab69626ff9。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S100",
+      "location": "GitHub API repos/jjyaoao/HelloAgents 与 commits?per_page=1",
+      "status": "verified"
+    },
+    {
+      "id": "EV-16",
+      "claim": "第 2、4 站新增复现按 hello-agents 机制用标准库重写，不移植原仓库代码；预算 72 token 压缩到 72、反思无锚点 3 轮失败/有锚点 2 轮完成的输出由本平台脚本实际运行得到。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "S79",
+      "location": "stations/02_context_rag/repro/gssc_budget.py; stations/04_loop_harness/repro/reflection_anchor.py; evidence/repro_runs.json",
+      "status": "verified"
+    },
+    {
+      "id": "EV-17",
+      "claim": "Co-creation-projects 约 2070 个文件、Additional-Chapter 与其余 Extra 未读，不能据此声称已评审整个仓库。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "S79",
+      "location": "GitHub API git trees 与本次下载清单",
+      "status": "verified"
+    },
+    {
+      "id": "EV-18",
+      "claim": "低代码平台、全框架对比、Agentic RL 训练与 BFCL/GAIA 实跑超出本平台边界，只作选读或登记缺口（G4、G5、G9），不写成已完成。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "S79",
+      "location": "coverage-gap.md; research/hello_agents/拆解报告.md",
+      "status": "verified"
+    }
+  ]
+}

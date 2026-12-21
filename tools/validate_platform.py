@@ -15,7 +15,7 @@ STATIONS = [
     "00_baseline", "01_prompt", "02_context_rag", "03_tools_interfaces", "04_loop_harness",
     "05_memory_state", "06_multi_agent_graph", "07_eval_evidence", "08_frameworks_finetune", "09_capstone",
 ]
-REQUIRED = ["README.md", "index.html", "capabilities.md", "roadmap.md", "sources.md", "misconceptions.md", "known_uncertainties.md", "coverage-gap.md", "CHANGELOG.md", "eval/criteria.md", "eval/rubric_blind.md", "eval/rubric_capstone.md", "eval/pre_test.json", "eval/post_test.json", "eval/answer_key.json", "tools/score_test.py"]
+REQUIRED = ["README.md", "index.html", "capabilities.md", "roadmap.md", "sources.md", "misconceptions.md", "known_uncertainties.md", "coverage-gap.md", "CHANGELOG.md", "eval/criteria.md", "eval/rubric_blind.md", "eval/rubric_capstone.md", "eval/pre_test.json", "eval/post_test.json", "eval/answer_key.json", "eval/personal_paths.md", "evidence/personal_runs/track_a_blackbox_ab.json", "evidence/personal_runs/track_b_agent_team.json", "evidence/personal_runs/track_c_hello_agents.json", "tools/score_test.py", "tools/personal_paths_check.py", "tools/personal_ab_tally.py"]
 VOLATILE_START = "<!-- volatile:start"
 VOLATILE_END = "<!-- volatile:end -->"
 
@@ -30,7 +30,7 @@ def main():
             errors.append(f"missing required file: {rel}")
 
     sources_text = (ROOT / "sources.md").read_text(encoding="utf-8") if (ROOT / "sources.md").exists() else ""
-    source_ids = set(re.findall(r"^\|\s*(S\d{2})\s*\|", sources_text, re.M))
+    source_ids = set(re.findall(r"^\|\s*(S\d{2,3})\s*\|", sources_text, re.M))
 
     roadmap_path = ROOT / "data" / "roadmap.json"
     if roadmap_path.exists():
@@ -44,7 +44,7 @@ def main():
             missing = NODE_FIELDS - set(n)
             if missing:
                 errors.append(f"roadmap node {n.get('id')} missing fields {sorted(missing)}")
-            for ref in re.findall(r"\bS\d{2}\b", str(n.get("source", ""))):
+            for ref in re.findall(r"\bS\d{2,3}\b", str(n.get("source", ""))):
                 if ref not in source_ids:
                     errors.append(f"roadmap node {n.get('id')} references unknown source {ref}")
         types = Counter()
@@ -102,7 +102,7 @@ def main():
         text = path.read_text(encoding="utf-8")
         if text.count(VOLATILE_START) != text.count(VOLATILE_END):
             errors.append(f"unbalanced volatile markers in {path.relative_to(ROOT)}")
-        for sid in set(re.findall(r"\bS\d{2}\b", text)):
+        for sid in set(re.findall(r"\bS\d{2,3}\b", text)):
             if sid not in source_ids and path.name not in ("sources.md",):
                 errors.append(f"{path.relative_to(ROOT)} references unknown source {sid}")
 
@@ -234,6 +234,18 @@ def main():
     if intake.returncode != 0:
         tail = (intake.stdout or intake.stderr or "").strip().splitlines()[-12:]
         errors.append("intake check failed: " + " | ".join(tail))
+
+    personal = subprocess.run(
+        [sys.executable, "-X", "utf8", str(ROOT / "tools" / "personal_paths_check.py"), "--check"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    info["personal_paths_check_exit"] = personal.returncode
+    if personal.returncode != 0:
+        tail = (personal.stdout or personal.stderr or "").strip().splitlines()[-12:]
+        errors.append("personal paths check failed: " + " | ".join(tail))
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))
