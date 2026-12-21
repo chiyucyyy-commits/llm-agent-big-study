@@ -4,7 +4,7 @@
 
 **让AI更会用AI。** 从会用大模型，到真正理解并会做 LLM Agent。
 
-本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：40 条提示词的结构化库、随手记思路汇总、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
+本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：46 条提示词的结构化库、随手记思路汇总、第三批材料盘点、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
 
 作者：池鱼cy
 
@@ -78,7 +78,7 @@
 | [`sources.md`](sources.md) | 一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，参考项目给 `REF:` 行号） |
 | `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
 | [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本 |
-| [`prompt_lab/`](prompt_lab/README.md) | 40 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
+| [`prompt_lab/`](prompt_lab/README.md) | 46 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、第三批材料盘点（`notes_batch3.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
 | [`external_landscape.md`](external_landscape.md) | 大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目与现成教学网站/课程的对照表 |
 | [`misconceptions.md`](misconceptions.md) | 19 条误区，每条挂对应诊断题 |
 | [`known_uncertainties.md`](known_uncertainties.md) | 参考项目调研文档中继承下来的「边界与未核实」 |
@@ -135,10 +135,10 @@ python -X utf8 prompt_lab/evaluate_prompts.py
 python -X utf8 prompt_lab/run_ab.py --selftest
 ```
 
-- 40 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19；8 类；35 条改写、3 条保留、2 条新增。
-- 静态契约分（10 维 × 0–2，满分 20）：原版均值 6.80，优化版均值 18.68，均值差 +11.88；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
-- 非提示词形态的高质思路（85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索）收在 `prompt_lab/notes_ideas.md`。
-- 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`。
+- 46 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 25；8 类；39 条改写、3 条保留、4 条新增。
+- 静态契约分（10 维 × 0–2，满分 20）：原版均值 6.28，优化版均值 18.85，均值差 +12.57；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
+- 非提示词形态的高质思路（85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索）收在 `prompt_lab/notes_ideas.md`；第三批的论文语言检查、UI 设计方法、语域错配代号表、后端词汇与元提示词也收在内，盘点见 `prompt_lab/notes_batch3.md`。
+- 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条的结构见 `prompt_lab/notes_batch3.md`。
 - 黑盒 A/B 尚未运行：本地小模型 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令，且没有外部 API Key。`eval_cases.json` 12 条用例与 `run_ab.py` 已备好；不把静态分写成实测效果提升。
 - 来源构成与筛选口径见 `prompt_lab/corpus_cleaning.md`：原始文本、转写版本与去重合并都逐条登记，不补写未取得的材料。
 

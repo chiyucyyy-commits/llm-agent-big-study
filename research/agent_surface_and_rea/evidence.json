@@ -2,8 +2,17 @@
   "schema": "research_evidence/v1",
   "fetched": "2026-12-21",
   "labels": {
-    "confidence": ["observed", "derived", "inferred"],
-    "authority": ["primary", "secondary", "local-measure", "user-provided"]
+    "confidence": [
+      "observed",
+      "derived",
+      "inferred"
+    ],
+    "authority": [
+      "primary",
+      "secondary",
+      "local-measure",
+      "user-provided"
+    ]
   },
   "items": [
     {
@@ -206,7 +215,7 @@
     },
     {
       "id": "EV-23",
-      "claim": "本平台当前 prompt_lab 40 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19）；8 类；35 条改写、3 条保留、2 条新增；roadmap 21 个节点与 43 条关系。",
+      "claim": "本平台当前 prompt_lab 46 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 25）；8 类；39 条改写、3 条保留、4 条新增；roadmap 21 个节点与 43 条关系。",
       "confidence": "observed",
       "authority": "local-measure",
       "source": "prompt_lab/prompts.json；data/roadmap.json",
@@ -220,6 +229,15 @@
       "authority": "local-measure",
       "source": "tools/validate_platform.py；tools/audit_agent_surface.py",
       "location": "main()",
+      "status": "verified"
+    },
+    {
+      "id": "EV-25",
+      "claim": "2026-12-21 第三批材料：23 张截图去重后 20 项与 1 段粘贴文本，新增 NOTE-20 至 NOTE-25 六条；静态契约 46 条均值原版 6.28 到优化版 18.85；未读全 2 项，未核实来源 5 处。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "prompt_lab/notes_batch3.md；prompt_lab/prompts.json；evidence/prompt_library_eval.json",
+      "location": "第五节落点与自查",
       "status": "verified"
     }
   ]

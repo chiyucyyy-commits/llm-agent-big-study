@@ -110,6 +110,7 @@ DOC_GROUPS += [
         ("prompt_lab/README.md", "说明"),
         ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
         ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
+        ("prompt_lab/notes_batch3.md", "第三批材料盘点"),
         ("prompt_lab/synthesis.md", "随手记提示词归纳"),
         ("prompt_lab/benchmarks.md", "评测基准调研"),
         ("prompt_lab/rubric.md", "评测 rubric"),
@@ -531,7 +532,7 @@ html{scroll-behavior:auto}
       <div class="stat"><b>10</b><span>站点，第 0–9 站</span></div>
       <div class="stat"><b>21</b><span>概念节点，六类关系 43 条</span></div>
       <div class="stat"><b>11/11</b><span>复现与预期输出一致</span></div>
-      <div class="stat"><b>40</b><span>提示词条目，8 类；静态契约 6.80 → 18.68</span></div>
+      <div class="stat"><b>46</b><span>提示词条目，8 类；静态契约 6.28 → 18.85</span></div>
       <div class="stat"><b>63</b><span>来源条目 + 19 条误区</span></div>
       <p class="stats-foot">复现实跑 11/11 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。</p>
     </aside>
@@ -560,17 +561,18 @@ html{scroll-behavior:auto}
         <p class="kicker">02 / 提示词</p>
         <h2>提示词库与评测</h2>
       </div>
-      <p>40 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
+      <p>46 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
     </div>
     <div class="bento">
       <article class="panel feature">
-        <div class="feature-num"><b>40</b><span>条 · 8 类</span></div>
-        <p>参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19。35 条改写、3 条保留、2 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
+        <div class="feature-num"><b>46</b><span>条 · 8 类</span></div>
+        <p>参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 25。39 条改写、3 条保留、4 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
         <div class="links">
           <a href="prompt_lab/library.md">提示词库（人读版）</a>
           <a href="prompt_lab/prompts.json">机器可读 JSON</a>
           <a href="prompt_lab/corpus_cleaning.md">语料清洗记录</a>
           <a href="prompt_lab/notes_ideas.md">随手记思路汇总</a>
+          <a href="prompt_lab/notes_batch3.md">第三批材料盘点</a>
           <a href="prompt_lab/synthesis.md">提示词归纳</a>
         </div>
       </article>
@@ -586,7 +588,7 @@ html{scroll-behavior:auto}
         </article>
         <article class="panel">
           <h3>对照与边界</h3>
-          <p>静态契约 6.80 → 18.68（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
+          <p>静态契约 6.28 → 18.85（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
           <div class="links">
             <a href="prompt_lab/eval_cases.json">12 条黑盒用例</a>
             <a href="prompt_lab/run_ab.py">A/B 断言脚本</a>

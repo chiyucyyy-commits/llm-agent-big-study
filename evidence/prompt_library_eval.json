@@ -14,10 +14,10 @@
     "version": "版本可追溯"
   },
   "summary": {
-    "entries": 40,
-    "original_mean": 6.8,
-    "optimized_mean": 18.68,
-    "mean_delta": 11.88,
+    "entries": 46,
+    "original_mean": 6.28,
+    "optimized_mean": 18.85,
+    "mean_delta": 12.57,
     "original_range": [
       2,
       16
@@ -44,44 +44,44 @@
         "delta_mean": 9.62
       },
       "学术写作": {
-        "n": 4,
-        "orig": 29,
-        "opt": 78,
-        "orig_mean": 7.25,
-        "opt_mean": 19.5,
-        "delta_mean": 12.25
+        "n": 5,
+        "orig": 34,
+        "opt": 98,
+        "orig_mean": 6.8,
+        "opt_mean": 19.6,
+        "delta_mean": 12.8
       },
       "研究调研": {
-        "n": 9,
-        "orig": 56,
-        "opt": 172,
-        "orig_mean": 6.22,
-        "opt_mean": 19.11,
-        "delta_mean": 12.89
+        "n": 10,
+        "orig": 59,
+        "opt": 192,
+        "orig_mean": 5.9,
+        "opt_mean": 19.2,
+        "delta_mean": 13.3
       },
       "元提示词": {
-        "n": 6,
-        "orig": 36,
-        "opt": 113,
-        "orig_mean": 6.0,
-        "opt_mean": 18.83,
-        "delta_mean": 12.83
+        "n": 7,
+        "orig": 39,
+        "opt": 133,
+        "orig_mean": 5.57,
+        "opt_mean": 19.0,
+        "delta_mean": 13.43
       },
       "仓库审计": {
-        "n": 4,
-        "orig": 24,
-        "opt": 76,
-        "orig_mean": 6.0,
-        "opt_mean": 19.0,
-        "delta_mean": 13.0
+        "n": 5,
+        "orig": 26,
+        "opt": 96,
+        "orig_mean": 5.2,
+        "opt_mean": 19.2,
+        "delta_mean": 14.0
       },
       "视觉设计": {
-        "n": 3,
-        "orig": 15,
-        "opt": 57,
-        "orig_mean": 5.0,
-        "opt_mean": 19.0,
-        "delta_mean": 14.0
+        "n": 5,
+        "orig": 19,
+        "opt": 97,
+        "orig_mean": 3.8,
+        "opt_mean": 19.4,
+        "delta_mean": 15.6
       },
       "技术方案": {
         "n": 4,
@@ -99,7 +99,7 @@
     {
       "name": "entries_count",
       "ok": true,
-      "detail": 40
+      "detail": 46
     },
     {
       "name": "category_coverage",
@@ -118,7 +118,7 @@
     {
       "name": "unique_ids",
       "ok": true,
-      "detail": 40
+      "detail": 46
     },
     {
       "name": "revise_entries_improve",
@@ -139,7 +139,9 @@
       "ok": true,
       "detail": {
         "PLAT-01": 11,
-        "NOTE-16": 16
+        "NOTE-16": 16,
+        "NOTE-21": 17,
+        "NOTE-23": 18
       }
     },
     {
@@ -164,8 +166,8 @@
       "name": "mean_score_improves",
       "ok": true,
       "detail": {
-        "orig_mean": 6.8,
-        "opt_mean": 18.68
+        "orig_mean": 6.28,
+        "opt_mean": 18.85
       }
     }
   ],
@@ -2203,6 +2205,325 @@
         "gaps": []
       },
       "delta": 18
+    },
+    {
+      "id": "NOTE-20",
+      "title": "论文防御性写作审查（六种模式）",
+      "category": "学术写作",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 1,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 5,
+        "max": 20,
+        "rule_count": 7,
+        "gaps": [
+          "goal",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 14,
+        "gaps": []
+      },
+      "delta": 15
+    },
+    {
+      "id": "NOTE-21",
+      "title": "开题报告框架与文献综述原文组装",
+      "category": "研究调研",
+      "action": "new",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-22",
+      "title": "AI 前端界面实现提示词（组件库与状态覆盖）",
+      "category": "视觉设计",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 14,
+        "gaps": []
+      },
+      "delta": 18
+    },
+    {
+      "id": "NOTE-23",
+      "title": "空上下文界面设计评审（10 分制）",
+      "category": "视觉设计",
+      "action": "new",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 18
+    },
+    {
+      "id": "NOTE-24",
+      "title": "全项目体检与自信修复（损坏、不一致、低效、冗余）",
+      "category": "仓库审计",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 15,
+        "gaps": []
+      },
+      "delta": 18
+    },
+    {
+      "id": "NOTE-25",
+      "title": "认知负担减负系统提案",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 17
     }
   ],
   "author": "池鱼cy",
@@ -2263,10 +2584,36 @@
       {
         "entry": "NOTE-08",
         "reason": "毕设审查的加长版与 NOTE-08 同源，只登记不新增"
+      },
+      {
+        "entry": "NOTE-01",
+        "reason": "2026-12-21 批次里的“自定义指令系统审计”提示词与 NOTE-01 原文一致，不新增"
+      },
+      {
+        "entry": "NOTE-02",
+        "reason": "10 条复盘与思维提示词与 NOTE-02 原文一致，不新增"
+      },
+      {
+        "entry": "NOTE-05",
+        "reason": "项目全面复盘提示词与 NOTE-05 原文一致，不新增"
+      },
+      {
+        "entry": "NOTE-15",
+        "reason": "写作风格逐句调整约束与 NOTE-15 原文逐条一致，不新增"
+      },
+      {
+        "entry": "NOTE-18",
+        "reason": "科技类企业校招检索提示词与 NOTE-18 同源，只登记"
+      },
+      {
+        "entry": "CHAT-05",
+        "reason": "卡兹克“把任务做透”四问与 CHAT-05 近似，第 4 问不同，只登记"
       }
     ],
     "not_processed": [
-      "随手记：两轮复筛 409 条文本（其中 100 字以上 144 条），入库 19 条（NOTE-01..NOTE-19）、补全 1 条（CHAT-07）；未入 prompt 库的思路与术语汇总见 prompt_lab/notes_ideas.md",
+      "随手记：前两轮复筛 409 条文本（其中 100 字以上 144 条），入库 19 条（NOTE-01..NOTE-19）、补全 1 条（CHAT-07）；未入 prompt 库的思路与术语汇总见 prompt_lab/notes_ideas.md",
+      "第三批（2026-12-21）：23 张截图与 1 段粘贴文本，去重后入库 6 条（NOTE-20..NOTE-25），其余思路、术语与提示词片段记入 prompt_lab/notes_ideas.md 与 prompt_lab/notes_batch3.md",
+      "第三批未读全：弹窗组件长图正文截断、论文格式修改指令截图缺图，均只登记未成条",
       "其他聊天会话：仅检索本人发出的 80 字以上长文本，未发现新增提示词；未收录他人消息",
       "随手记图片、语音、视频：未做 OCR 或转写，可能漏掉图片形式的提示词；卡片文章正文未抓取"
     ],
