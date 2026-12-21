@@ -7,10 +7,11 @@ from entries_external import ENTRIES as EXT_ENTRIES
 from entries_notes import ENTRIES as NOTE_ENTRIES
 from entries_notes_extra import ENTRIES as NOTE_EXTRA_ENTRIES
 from entries_notes_batch3 import ENTRIES as NOTE_BATCH3_ENTRIES
+from entries_notes_batch4 import ENTRIES as NOTE_BATCH4_ENTRIES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
-ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES + NOTE_EXTRA_ENTRIES + NOTE_BATCH3_ENTRIES
+ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES + NOTE_EXTRA_ENTRIES + NOTE_BATCH3_ENTRIES + NOTE_BATCH4_ENTRIES
 
 CATEGORY_ORDER = ["系统人格", "风格约束", "学术写作", "研究调研", "仓库审计", "视觉设计", "技术方案", "元提示词"]
 CATEGORY_DEF = {

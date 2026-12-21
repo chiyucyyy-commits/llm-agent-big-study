@@ -14,10 +14,10 @@
     "version": "版本可追溯"
   },
   "summary": {
-    "entries": 46,
-    "original_mean": 6.28,
-    "optimized_mean": 18.85,
-    "mean_delta": 12.57,
+    "entries": 52,
+    "original_mean": 5.83,
+    "optimized_mean": 18.92,
+    "mean_delta": 13.1,
     "original_range": [
       2,
       16
@@ -28,20 +28,20 @@
     ],
     "by_category": {
       "风格约束": {
-        "n": 2,
-        "orig": 9,
-        "opt": 23,
-        "orig_mean": 4.5,
-        "opt_mean": 11.5,
-        "delta_mean": 7.0
+        "n": 3,
+        "orig": 11,
+        "opt": 43,
+        "orig_mean": 3.67,
+        "opt_mean": 14.33,
+        "delta_mean": 10.67
       },
       "系统人格": {
-        "n": 8,
-        "orig": 74,
-        "opt": 151,
-        "orig_mean": 9.25,
-        "opt_mean": 18.88,
-        "delta_mean": 9.62
+        "n": 9,
+        "orig": 76,
+        "opt": 170,
+        "orig_mean": 8.44,
+        "opt_mean": 18.89,
+        "delta_mean": 10.44
       },
       "学术写作": {
         "n": 5,
@@ -60,12 +60,12 @@
         "delta_mean": 13.3
       },
       "元提示词": {
-        "n": 7,
-        "orig": 39,
-        "opt": 133,
-        "orig_mean": 5.57,
-        "opt_mean": 19.0,
-        "delta_mean": 13.43
+        "n": 10,
+        "orig": 46,
+        "opt": 191,
+        "orig_mean": 4.6,
+        "opt_mean": 19.1,
+        "delta_mean": 14.5
       },
       "仓库审计": {
         "n": 5,
@@ -84,12 +84,12 @@
         "delta_mean": 15.6
       },
       "技术方案": {
-        "n": 4,
-        "orig": 29,
-        "opt": 77,
-        "orig_mean": 7.25,
-        "opt_mean": 19.25,
-        "delta_mean": 12.0
+        "n": 5,
+        "orig": 32,
+        "opt": 97,
+        "orig_mean": 6.4,
+        "opt_mean": 19.4,
+        "delta_mean": 13.0
       }
     },
     "checks_passed": 10,
@@ -99,7 +99,7 @@
     {
       "name": "entries_count",
       "ok": true,
-      "detail": 46
+      "detail": 52
     },
     {
       "name": "category_coverage",
@@ -118,7 +118,7 @@
     {
       "name": "unique_ids",
       "ok": true,
-      "detail": 46
+      "detail": 52
     },
     {
       "name": "revise_entries_improve",
@@ -141,7 +141,10 @@
         "PLAT-01": 11,
         "NOTE-16": 16,
         "NOTE-21": 17,
-        "NOTE-23": 18
+        "NOTE-23": 18,
+        "NOTE-26": 17,
+        "NOTE-27": 17,
+        "NOTE-31": 16
       }
     },
     {
@@ -166,8 +169,8 @@
       "name": "mean_score_improves",
       "ok": true,
       "detail": {
-        "orig_mean": 6.28,
-        "opt_mean": 18.85
+        "orig_mean": 5.83,
+        "opt_mean": 18.92
       }
     }
   ],
@@ -2524,6 +2527,328 @@
         "gaps": []
       },
       "delta": 17
+    },
+    {
+      "id": "NOTE-26",
+      "title": "口述共创写作搭档（起点口述，共同成稿）",
+      "category": "元提示词",
+      "action": "new",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-27",
+      "title": "最近发展区每日认知拓展文章",
+      "category": "系统人格",
+      "action": "new",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-28",
+      "title": "狂想式工程指令四则（提速、删减、属性测试、不变量）",
+      "category": "技术方案",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-29",
+      "title": "本地小模型委派规则（主控保留决策权）",
+      "category": "元提示词",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 5,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 18
+    },
+    {
+      "id": "NOTE-30",
+      "title": "德语去 AI 味个人写作 Skill 构建",
+      "category": "风格约束",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 9,
+        "gaps": []
+      },
+      "delta": 18
+    },
+    {
+      "id": "NOTE-31",
+      "title": "从零搭建 AI 团队蓝图（成员、提示词、工具、工作流、上线计划）",
+      "category": "元提示词",
+      "action": "new",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 18,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 16
     }
   ],
   "author": "池鱼cy",
@@ -2608,11 +2933,17 @@
       {
         "entry": "CHAT-05",
         "reason": "卡兹克“把任务做透”四问与 CHAT-05 近似，第 4 问不同，只登记"
+      },
+      {
+        "entry": "CHAT-07",
+        "reason": "2026-12-21 第四批粘贴的英文仓库文本审计提示词与 CHAT-07 原文同源（777 字），只登记不新增"
       }
     ],
     "not_processed": [
       "随手记：前两轮复筛 409 条文本（其中 100 字以上 144 条），入库 19 条（NOTE-01..NOTE-19）、补全 1 条（CHAT-07）；未入 prompt 库的思路与术语汇总见 prompt_lab/notes_ideas.md",
       "第三批（2026-12-21）：23 张截图与 1 段粘贴文本，去重后入库 6 条（NOTE-20..NOTE-25），其余思路、术语与提示词片段记入 prompt_lab/notes_ideas.md 与 prompt_lab/notes_batch3.md",
+      "第四批（2026-12-21）：链接、X 帖、短链、截图与口述共 41 项，入库 6 条（NOTE-26..NOTE-31），其余进 notes_ideas.md、sources.md 与 data/intake_ledger.json，盘点见 prompt_lab/notes_batch4.md",
+      "第四批未核实：X 帖文只作线索，未打开原帖；短链已解析，外部站点按抓取时点记录",
       "第三批未读全：弹窗组件长图正文截断、论文格式修改指令截图缺图，均只登记未成条",
       "其他聊天会话：仅检索本人发出的 80 字以上长文本，未发现新增提示词；未收录他人消息",
       "随手记图片、语音、视频：未做 OCR 或转写，可能漏掉图片形式的提示词；卡片文章正文未抓取"

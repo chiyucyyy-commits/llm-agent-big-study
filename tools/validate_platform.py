@@ -223,6 +223,18 @@ def main():
         tail = (audit.stdout or audit.stderr or "").strip().splitlines()[-12:]
         errors.append("agent surface audit failed: " + " | ".join(tail))
 
+    intake = subprocess.run(
+        [sys.executable, "-X", "utf8", str(ROOT / "tools" / "intake_check.py"), "--check"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    info["intake_check_exit"] = intake.returncode
+    if intake.returncode != 0:
+        tail = (intake.stdout or intake.stderr or "").strip().splitlines()[-12:]
+        errors.append("intake check failed: " + " | ".join(tail))
+
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(0 if not errors else 1)

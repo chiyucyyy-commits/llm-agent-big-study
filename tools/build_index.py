@@ -111,6 +111,8 @@ DOC_GROUPS += [
         ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
         ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
         ("prompt_lab/notes_batch3.md", "第三批材料盘点"),
+        ("prompt_lab/notes_batch4.md", "第四批材料盘点"),
+        ("prompt_lab/intake_playbook.md", "材料入库方案"),
         ("prompt_lab/synthesis.md", "随手记提示词归纳"),
         ("prompt_lab/benchmarks.md", "评测基准调研"),
         ("prompt_lab/rubric.md", "评测 rubric"),
@@ -540,7 +542,7 @@ html{scroll-behavior:auto}
         <a class="btn" href="#stations">从第 0 站开始</a>
         <a class="text-link" href="README.md">使用说明</a>
       </div>
-      <p class="facts-line">10 站 · 21 个概念节点 / 43 条关系 · 11/11 复现与预期输出一致 · 46 条提示词 · 63 条来源 + 19 条误区</p>
+      <p class="facts-line">10 站 · 21 个概念节点 / 43 条关系 · 11/11 复现与预期输出一致 · 52 条提示词 · 99 条来源 + 19 条误区</p>
       <p class="footnote">复现实跑 11/11 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。</p>
     </section>
 
@@ -583,8 +585,8 @@ html{scroll-behavior:auto}
 
     <section id="promptlab" class="sec">
       <h2><span class="ch">四</span>提示词库与评测</h2>
-      <p class="sec-lead">46 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
-      <p class="counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>1</b> · 随手记 <b>25</b>，合计 <b>46</b> 条；39 条改写、3 条保留、4 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>
+      <p class="sec-lead">52 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
+      <p class="counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>1</b> · 随手记 <b>31</b>，合计 <b>52</b> 条；42 条改写、3 条保留、7 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>
       <div class="blocks">
         <div class="block">
           <h3>提示词库</h3>
@@ -594,13 +596,15 @@ html{scroll-behavior:auto}
             <li><a href="prompt_lab/corpus_cleaning.md">语料清洗记录</a></li>
             <li><a href="prompt_lab/notes_ideas.md">随手记思路汇总</a></li>
             <li><a href="prompt_lab/notes_batch3.md">第三批材料盘点</a></li>
+            <li><a href="prompt_lab/notes_batch4.md">第四批材料盘点</a></li>
+            <li><a href="prompt_lab/intake_playbook.md">材料入库方案</a></li>
             <li><a href="prompt_lab/synthesis.md">提示词归纳</a></li>
           </ul>
         </div>
         <div class="block">
           <h3>基准、rubric 与对照</h3>
           <p>一手调研 PromptRobust、FormatSpread、MT-Bench / G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent 与 promptfoo；落地为 10 维静态 lint 与 12 条预注册黑盒用例。</p>
-          <p>静态契约 6.28 → 18.85（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
+          <p>静态契约 5.83 → 18.92（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
           <ul class="link-list">
             <li><a href="prompt_lab/benchmarks.md">评测基准调研</a></li>
             <li><a href="prompt_lab/rubric.md">评测 rubric</a></li>

@@ -1,5 +1,13 @@
 # 更新记录
 
+## 第四批材料归档与长期入库机制（2026-12-21）
+
+- 链接、X 帖、短链、截图与口述共 48 项逐项编号进台账 `data/intake_ledger.json`（B4-01 至 B4-48）；32 个链接联网核验、6 条 X 帖不可达只作线索，快照见 `evidence/batch4_links_snapshot.json`。
+- 提示词库由 46 条扩到 52 条：新增 `NOTE-26`（口述共创写作）、`NOTE-27`（最近发展区每日认知文章）、`NOTE-28`（狂想式工程指令四则）、`NOTE-29`（本地小模型委派规则）、`NOTE-30`（德语去 AI 味个人写作 Skill 构建）、`NOTE-31`（从零搭建 AI 团队蓝图，截图转写）；随手记来源 25→31。静态契约原版均值 6.28→5.83，优化版 18.85→18.92，均值差 +13.10，10/10 条不变量通过。
+- 新增 `prompt_lab/notes_batch4.md`（逐项清单、去重结论、核验边界与数字口径）、`prompt_lab/intake_playbook.md`（五阶段入库流水线、agent team 边界、扩展策略）；`notes_ideas.md` 增补第四批外部资源索引与协作笔记。
+- 新增 `tools/intake_check.py`：校验台账编号唯一、URL 去重、落点存在、批次报告覆盖全部条目，并接入 `tools/validate_platform.py`。
+- `sources.md` 新增 S78–S99 共 22 条来源与易变块 V06；`external_landscape.md` 新增第七节第四批增补；同步更新 `README.md`、`prompt_lab/README.md`、`corpus_cleaning.md`、`rubric.md`、`synthesis.md`、`stations/01_prompt` 讲义、`research/agent_surface_and_rea/evidence.json`、首页模板与 `index.html`。
+
 ## 首页第三轮改版：讲义式排版（2026-12-21）
 
 - 首页与阅读器去掉暖纸底、松绿强调、大数字统计、圆角卡片、径向渐变与滚动浮现动效，改为白底墨黑、群青强调的讲义式排版：黑体标题配宋体正文，章节序号、链接与进度用强调色，其余一律靠细线与表格分行。

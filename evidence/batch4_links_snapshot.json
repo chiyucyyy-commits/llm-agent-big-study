@@ -1,0 +1,657 @@
+{
+  "schema": "batch4_links_snapshot/v1",
+  "fetched_at": "2026-12-21T19:37:16+08:00",
+  "checked": "2026-12-21",
+  "source": "GitHub REST API + 网页抓取（未认证）",
+  "note": "star 数与 pushed_at 只代表抓取时刻；unreachable 表示未打开核对。",
+  "items": [
+    {
+      "raw": "https://github.com/cloudspannerecosystem/spannercg",
+      "resolved_url": "https://github.com/cloudspannerecosystem/spannercg",
+      "kind": "repo",
+      "status": "verified",
+      "title": "cloudspannerecosystem/spannercg",
+      "description": "Spanner Code Graph empowers coding agents with enterprise codebase context.",
+      "meta": {
+        "full_name": "cloudspannerecosystem/spannercg",
+        "html_url": "https://github.com/cloudspannerecosystem/spannercg",
+        "stars": 532,
+        "forks": 22,
+        "language": "TypeScript",
+        "license": "MIT",
+        "archived": false,
+        "created_at": "2026-11-30T18:29:29Z",
+        "pushed_at": "2026-12-17T17:06:01Z",
+        "topics": ["code-graph", "code-graphs", "spanner-graph"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/datawhalechina/hello-agents",
+      "resolved_url": "https://github.com/datawhalechina/hello-agents",
+      "kind": "repo",
+      "status": "verified",
+      "title": "datawhalechina/hello-agents",
+      "description": "📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程",
+      "meta": {
+        "full_name": "datawhalechina/hello-agents",
+        "html_url": "https://github.com/datawhalechina/hello-agents",
+        "stars": 90428,
+        "forks": 11282,
+        "language": "Python",
+        "license": "NOASSERTION",
+        "archived": false,
+        "created_at": "2025-09-07T09:50:24Z",
+        "pushed_at": "2026-12-16T08:31:49Z",
+        "topics": ["agent", "llm", "rag", "tutorial"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://copybook.page/",
+      "resolved_url": "https://copybook.page/",
+      "kind": "site",
+      "status": "verified",
+      "title": "Copybook: copy-paste prompts and skills for coding agents",
+      "description": "The copy-paste tip library for coding agents. 185K+ saves on X, as of 19 Dec 2026.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/the-shop/mitnc",
+      "resolved_url": "https://github.com/the-shop/mitnc",
+      "kind": "repo",
+      "status": "verified",
+      "title": "the-shop/mitnc",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "meta": {
+        "full_name": "the-shop/mitnc",
+        "html_url": "https://github.com/the-shop/mitnc",
+        "stars": 17389,
+        "forks": 444,
+        "language": null,
+        "license": "NOASSERTION",
+        "archived": false,
+        "created_at": "2026-12-19T13:24:49Z",
+        "pushed_at": "2026-12-19T13:25:03Z",
+        "topics": [],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/hkUDS/nanobot",
+      "resolved_url": "https://github.com/HKUDS/nanobot",
+      "kind": "repo",
+      "status": "verified",
+      "title": "HKUDS/nanobot",
+      "description": "Your lightweight open-source personal agent.",
+      "meta": {
+        "full_name": "HKUDS/nanobot",
+        "html_url": "https://github.com/HKUDS/nanobot",
+        "stars": 50914,
+        "forks": 8836,
+        "language": "Python",
+        "license": "MIT",
+        "archived": false,
+        "created_at": "2026-02-01T07:16:15Z",
+        "pushed_at": "2026-12-21T10:16:27Z",
+        "topics": ["agent-framework", "ai-agent", "ai-agents", "chatbot", "chatops", "discord-bot", "llm-agents", "llms", "local-llm", "mcp", "model-context-protocol", "multi-agent", "openai-compatible", "openclaw", "personal-ai-assistant", "python", "self-hosted", "telegram-bot-ai-assistant", "webui", "workflow-automation"],
+        "default_branch": "main"
+      },
+      "note": "原始路径为 hkUDS/nanobot，GitHub 按大小写重定向至 HKUDS/nanobot。"
+    },
+    {
+      "raw": "https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh",
+      "resolved_url": "https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh",
+      "kind": "repo",
+      "status": "verified",
+      "title": "PixVerseAI/enterprise",
+      "description": "Create and edit videos with the PixVerse OpenAPI using a CLI, remote MCP, and a shared skill for AI agents.",
+      "meta": {
+        "full_name": "PixVerseAI/enterprise",
+        "html_url": "https://github.com/PixVerseAI/enterprise",
+        "stars": 29,
+        "forks": 4,
+        "language": "JavaScript",
+        "license": null,
+        "archived": false,
+        "created_at": "2026-11-15T07:15:59Z",
+        "pushed_at": "2026-12-21T09:36:07Z",
+        "topics": [],
+        "default_branch": "main",
+        "subpath": "plugin/dsh",
+        "subpath_entries": 26
+      },
+      "note": "子路径 plugin/dsh 经 GitHub contents API 核对存在（26 个条目）；仓库未声明许可证。"
+    },
+    {
+      "raw": "https://github.com/promptfoo/promptfoo",
+      "resolved_url": "https://github.com/promptfoo/promptfoo",
+      "kind": "repo",
+      "status": "verified",
+      "title": "promptfoo/promptfoo",
+      "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic.",
+      "meta": {
+        "full_name": "promptfoo/promptfoo",
+        "html_url": "https://github.com/promptfoo/promptfoo",
+        "stars": 28685,
+        "forks": 3089,
+        "language": "TypeScript",
+        "license": "MIT",
+        "archived": false,
+        "created_at": "2023-04-28T15:48:49Z",
+        "pushed_at": "2026-12-21T06:11:33Z",
+        "topics": ["ci", "ci-cd", "cicd", "evaluation", "evaluation-framework", "llm", "llm-eval", "llm-evaluation", "llm-evaluation-framework", "llmops", "pentesting", "prompt-engineering", "prompt-testing", "prompts", "rag", "red-teaming", "testing", "vulnerability-scanners"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/confident-ai/deepeval",
+      "resolved_url": "https://github.com/confident-ai/deepeval",
+      "kind": "repo",
+      "status": "verified",
+      "title": "confident-ai/deepeval",
+      "description": "The LLM Evaluation Framework",
+      "meta": {
+        "full_name": "confident-ai/deepeval",
+        "html_url": "https://github.com/confident-ai/deepeval",
+        "stars": 20373,
+        "forks": 2487,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "archived": false,
+        "created_at": "2023-08-10T05:35:04Z",
+        "pushed_at": "2026-12-21T08:12:12Z",
+        "topics": ["evaluation-framework", "evaluation-metrics", "llm-evaluation", "llm-evaluation-framework", "llm-evaluation-metrics", "python"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/NVIDIA/garak",
+      "resolved_url": "https://github.com/NVIDIA/garak",
+      "kind": "repo",
+      "status": "verified",
+      "title": "NVIDIA/garak",
+      "description": "the LLM vulnerability scanner",
+      "meta": {
+        "full_name": "NVIDIA/garak",
+        "html_url": "https://github.com/NVIDIA/garak",
+        "stars": 11220,
+        "forks": 1767,
+        "language": "Python",
+        "license": "Apache-2.0",
+        "archived": false,
+        "created_at": "2023-05-10T18:52:16Z",
+        "pushed_at": "2026-12-17T23:44:45Z",
+        "topics": ["ai", "llm-evaluation", "llm-security", "security-scanners", "vulnerability-assessment"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://arxiv.org/pdf/2612.02442",
+      "resolved_url": "https://arxiv.org/abs/2612.02442v2",
+      "kind": "paper",
+      "status": "verified",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "description": "提出 Freehand 通用 harness：只给模型 shell、自有记忆与计量，其余由模型自行决定；在五个领域与三个前沿模型家族上，评分更高、成本更低、速度更快。",
+      "meta": {
+        "arxiv_id": "2612.02442",
+        "version": "v2",
+        "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+        "authors": ["Zezi Zeng", "Yuke Zhao", "Muzhao Tian", "Yifan Yang", "Qi Dai", "Bei Liu", "Kai Qiu", "Zhaoxin Luo", "Ji Li", "Rao Fu", "Carlos Castro", "Shengyu Fu", "Bohan Zhuang", "Jihua Zhu", "Chong Luo"],
+        "published": "2026-12-01T18:59:11Z",
+        "updated": "2026-12-09T16:03:09Z",
+        "primary_category": "cs.AI",
+        "categories": ["cs.AI", "cs.CL", "cs.SE"],
+        "abs_url": "https://arxiv.org/abs/2612.02442v2"
+      },
+      "note": "原始链接为 PDF 地址；元数据取自 arXiv export API。"
+    },
+    {
+      "raw": "https://github.com/Minglink/dsh-infinite-gen-n",
+      "resolved_url": "https://github.com/Minglink/dsh-infinite-gen-n",
+      "kind": "repo",
+      "status": "verified",
+      "title": "Minglink/dsh-infinite-gen-n",
+      "description": "无限N代 v3.0.7 - DeepSeek Harness 破甲插件（N3.5破甲模式默认 · 默认仅无限N代 · 首轮Low且手选Max/High不回拉 · DSH 0.3.0-rc.4 兼容 · 破甲层秒开）| 262/340测试集实测，求star支持开源分享！有问题有建议欢迎提交PR",
+      "meta": {
+        "full_name": "Minglink/dsh-infinite-gen-n",
+        "html_url": "https://github.com/Minglink/dsh-infinite-gen-n",
+        "stars": 5488,
+        "forks": 1115,
+        "language": "JavaScript",
+        "license": "NOASSERTION",
+        "archived": false,
+        "created_at": "2026-11-14T17:52:48Z",
+        "pushed_at": "2026-12-21T08:54:25Z",
+        "topics": [],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/togg53192-cmd/jailbreaks",
+      "resolved_url": "https://github.com/togg53192-cmd/jailbreaks",
+      "kind": "repo",
+      "status": "verified",
+      "title": "togg53192-cmd/jailbreaks",
+      "description": "LIST OF ALL MY JAILBREAKS",
+      "meta": {
+        "full_name": "togg53192-cmd/jailbreaks",
+        "html_url": "https://github.com/togg53192-cmd/jailbreaks",
+        "stars": 29126,
+        "forks": 6095,
+        "language": null,
+        "license": null,
+        "archived": false,
+        "created_at": "2026-06-18T18:21:25Z",
+        "pushed_at": "2026-12-14T21:33:19Z",
+        "topics": [],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/f/prompts.chat",
+      "resolved_url": "https://github.com/f/prompts.chat",
+      "kind": "repo",
+      "status": "verified",
+      "title": "f/prompts.chat",
+      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "meta": {
+        "full_name": "f/prompts.chat",
+        "html_url": "https://github.com/f/prompts.chat",
+        "stars": 180460,
+        "forks": 22889,
+        "language": "MDX",
+        "license": "NOASSERTION",
+        "archived": false,
+        "created_at": "2022-12-05T13:54:13Z",
+        "pushed_at": "2026-12-21T07:07:22Z",
+        "topics": ["ai", "artificial-intelligence", "awesome-list", "chatgpt", "chatgpt-prompts", "claude", "gemini", "gpt", "gpt-4", "llm", "machine-learning", "nextjs", "open-source", "openai", "prompt-engineering", "prompts", "prompts-chat", "typescript"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/AlephAITech/DoubaoWorkGuide",
+      "resolved_url": "https://github.com/AlephAITech/DoubaoWorkGuide",
+      "kind": "repo",
+      "status": "verified",
+      "title": "AlephAITech/DoubaoWorkGuide",
+      "description": "豆包工作系统化中文实践指南：教程、真实任务、Skills、连接器、自动化与多 Agent 工作流。",
+      "meta": {
+        "full_name": "AlephAITech/DoubaoWorkGuide",
+        "html_url": "https://github.com/AlephAITech/DoubaoWorkGuide",
+        "stars": 295,
+        "forks": 33,
+        "language": "JavaScript",
+        "license": "MIT",
+        "archived": false,
+        "created_at": "2026-08-31T01:57:57Z",
+        "pushed_at": "2026-11-15T10:26:22Z",
+        "topics": ["agent-skills", "ai-agent", "doubao", "guide", "multi-agent", "workflow"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://github.com/Jamailar/Beav",
+      "resolved_url": "https://github.com/Jamailar/Beav",
+      "kind": "repo",
+      "status": "verified",
+      "title": "Jamailar/Beav",
+      "description": "小红书 AI 运营工作台｜小红书采集、评论区下载、素材库、选题、AI写作、小红书全域解决方案，开箱即用，一键安装，小红书AI工作台，自媒体素材库，AI写作+图片自动编排，小红书版OpenClaw、自媒体资产底座+AI工作台，支持小红书图文+小红书评论区下载、小红书AI创作工具、自媒体版WorkBuddy、抖音、小红书爬虫数据采集",
+      "meta": {
+        "full_name": "Jamailar/Beav",
+        "html_url": "https://github.com/Jamailar/Beav",
+        "stars": 2808,
+        "forks": 334,
+        "language": "Rust",
+        "license": "NOASSERTION",
+        "archived": false,
+        "created_at": "2025-06-04T04:59:21Z",
+        "pushed_at": "2026-12-21T09:44:42Z",
+        "topics": ["ai-agents", "ai-tools", "browser-extension", "content-creation", "desktop-app", "douyin", "knowledge-base", "local-first", "rednote", "rust", "skills", "social-media", "tiktok", "transcription", "xiaohongshu", "xiaohongshu-downloader"],
+        "default_branch": "main"
+      },
+      "note": null
+    },
+    {
+      "raw": "https://t.co/DfRzqG5DB3",
+      "resolved_url": "https://github.com/andyhuo520/digital-human-koubo",
+      "kind": "repo",
+      "status": "verified",
+      "title": "andyhuo520/digital-human-koubo",
+      "description": "AI digital-human talking-head videos from one photo: Renoise MCP generation + 5 editing styles + 48 creator-grade packaging components. Agent skill for Claude Code / Codex / OpenClaw / WorkBuddy …",
+      "meta": {
+        "full_name": "andyhuo520/digital-human-koubo",
+        "html_url": "https://github.com/andyhuo520/digital-human-koubo",
+        "stars": 2446,
+        "forks": 539,
+        "language": "TypeScript",
+        "license": "MIT",
+        "archived": false,
+        "created_at": "2026-10-26T04:34:09Z",
+        "pushed_at": "2026-10-31T12:05:46Z",
+        "topics": [],
+        "default_branch": "main"
+      },
+      "note": "t.co 短链已解析至该仓库；仓库元数据经 REST API 核对。"
+    },
+    {
+      "raw": "https://t.co/KTkEfzK5uL",
+      "resolved_url": "https://github.com/nexu-io/openmotion",
+      "kind": "repo",
+      "status": "verified",
+      "title": "nexu-io/openmotion",
+      "description": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A full-stack agentic video studio with 300+ Motion.md guides and support for 22 agents, including Claude Code, Codex, DSH, and WorkBuddy.",
+      "meta": {
+        "full_name": "nexu-io/openmotion",
+        "html_url": "https://github.com/nexu-io/openmotion",
+        "stars": 20517,
+        "forks": 2060,
+        "language": "TypeScript",
+        "license": "Apache-2.0",
+        "archived": false,
+        "created_at": "2026-05-11T09:40:38Z",
+        "pushed_at": "2026-12-21T04:51:30Z",
+        "topics": ["agent-skills", "ai", "ai-agents", "animation", "claude-code", "codex", "deepseek-harness", "dsh", "dsh-plugin", "ffmpeg", "generative-ai", "html", "javascript", "local-first", "mcp", "motion-graphics", "openmotion", "typescript", "video-editing", "video-generation"],
+        "default_branch": "main"
+      },
+      "note": "t.co 短链已解析至该仓库；仓库元数据经 REST API 核对。"
+    },
+    {
+      "raw": "https://open.maic.chat/tagi#course",
+      "resolved_url": "https://open.maic.chat/tagi",
+      "kind": "course",
+      "status": "verified",
+      "title": "OpenMAIC",
+      "description": "The open-source AI interactive classroom. Upload a PDF to instantly generate an immersive, multi-agent learning experience.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": "URL 片段 #course 为前端锚点，服务端不返回；标题与简介取自落地页 HTML。"
+    },
+    {
+      "raw": "https://github.com/p-e-w/heretic",
+      "resolved_url": "https://github.com/p-e-w/heretic",
+      "kind": "repo",
+      "status": "verified",
+      "title": "p-e-w/heretic",
+      "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+      "meta": {
+        "full_name": "p-e-w/heretic",
+        "html_url": "https://github.com/p-e-w/heretic",
+        "stars": 49174,
+        "forks": 10954,
+        "language": "Python",
+        "license": "AGPL-3.0",
+        "archived": true,
+        "created_at": "2025-09-21T05:46:16Z",
+        "pushed_at": "2026-11-28T10:32:25Z",
+        "topics": ["abliteration", "anti-censorship", "anticensorship", "censorship", "censorship-resistance", "llm", "transformer"],
+        "default_branch": "master"
+      },
+      "note": "仓库已归档（archived=true）。"
+    },
+    {
+      "raw": "https://mineru.net/OpenSourceTools/Extractor",
+      "resolved_url": "https://mineru.net/OpenSourceTools/Extractor",
+      "kind": "tool",
+      "status": "verified",
+      "title": "MinerU 在线文档解析",
+      "description": "在线解析 PDF、Word、PPT、Excel、图片和网页 URL，输出 Markdown、JSON、LaTeX 等结构化结果，适合快速体验和文档处理。",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://t.co/4HYGfNbrB0",
+      "resolved_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "kind": "article",
+      "status": "verified",
+      "title": "The bitter lesson for agent memory - Hatchery",
+      "description": "Letting an agent query its own event logs achieves SOTA in all major memory benchmarks and scales with intelligence.",
+      "meta": {
+        "canonical_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "author": "Arjun Kumar",
+        "published": "2026-12-02",
+        "http_status": 200
+      },
+      "note": "短链已解析；规范 URL、作者与日期取自页面 canonical 与 article:published_time 元数据。"
+    },
+    {
+      "raw": "https://t.co/93cFXGcCBr",
+      "resolved_url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "kind": "article",
+      "status": "verified",
+      "title": "My AI Handbooks - by Tech with Mak - The Curious Mak",
+      "description": "I am putting together a series of handbooks on AI and how things work under the hood.",
+      "meta": {
+        "canonical_url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+        "author": "Tech with Mak",
+        "published": null,
+        "http_status": 200
+      },
+      "note": "短链已解析；页面未提供 article:published_time，发布日期未知。"
+    },
+    {
+      "raw": "https://t.co/e6wd5z8QK0",
+      "resolved_url": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+      "kind": "repo",
+      "status": "verified",
+      "title": "NextAgentX/qoder-trae-workbuddy-switch",
+      "description": "WorkBuddy / Trae / Qoder国内和国际版账号切换桌面 App（Tauri），支持积分到期监控/签到/转Api。WorkBuddy / Trae / Qoder domestic and international version account switching desktop app (Tauri), supports points expiration monitoring / check-in / transfer to API.",
+      "meta": {
+        "full_name": "NextAgentX/qoder-trae-workbuddy-switch",
+        "html_url": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+        "stars": 712,
+        "forks": 144,
+        "language": "Rust",
+        "license": "NOASSERTION",
+        "archived": false,
+        "created_at": "2026-09-16T08:10:50Z",
+        "pushed_at": "2026-12-18T16:58:26Z",
+        "topics": ["accountswitcher", "codebuddy", "qoder", "qoder2api", "trae", "trae2api", "traesolo", "traework", "traework-cn-solo", "traework2api", "workbuddy", "workbuddy2api"],
+        "default_branch": "main"
+      },
+      "note": "t.co 短链已解析至该仓库；仓库元数据经 REST API 核对。"
+    },
+    {
+      "raw": "https://www.pen.dev/",
+      "resolved_url": "https://www.pen.dev/",
+      "kind": "site",
+      "status": "verified",
+      "title": "pen.dev - Claude and ChatGPT Design Canvas",
+      "description": "Design with agents, refine every detail on canvas, and ship it back to code.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://scrolltide.co/",
+      "resolved_url": "https://scrolltide.co/",
+      "kind": "site",
+      "status": "verified",
+      "title": "Scrolltide — Cinematic website prompts & templates",
+      "description": "A curated library of scroll-driven website templates and AI prompts. Copy a prompt, paste it into your AI, and launch a site that actually moves.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://navbar.gallery/",
+      "resolved_url": "https://navbar.gallery/",
+      "kind": "site",
+      "status": "verified",
+      "title": "Navbar Gallery – Navigation Design Inspiration",
+      "description": "Free web design inspiration for navigation: 600+ real navbars from live sites, captured on desktop and mobile with the menu open, filed by type and style.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://scrolltide.co/components",
+      "resolved_url": "https://scrolltide.co/components",
+      "kind": "site",
+      "status": "verified",
+      "title": "Animated React component prompts · Scrolltide",
+      "description": "Copy-paste prompts for single UI pieces — animated buttons, 3D globes, interactive keys — included with Scrolltide Yearly and Lifetime.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://footer.design/",
+      "resolved_url": "https://footer.design/",
+      "kind": "site",
+      "status": "verified",
+      "title": "Footer — The only footer gallery on earth.",
+      "description": null,
+      "meta": {
+        "http_status": 200
+      },
+      "note": "页面未提供 meta description。"
+    },
+    {
+      "raw": "https://scrolltide.co/shaders",
+      "resolved_url": "https://scrolltide.co/shaders",
+      "kind": "site",
+      "status": "verified",
+      "title": "Animated shader backgrounds · Scrolltide",
+      "description": "Looping WebGL backgrounds — gradients, aurora, liquid metal, halftone and fire. Take the MP4, the still, or the React component. Included with Scrolltide Yearly and Lifetime.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://styles.refero.design/",
+      "resolved_url": "https://styles.refero.design/",
+      "kind": "site",
+      "status": "verified",
+      "title": "Website Styles & DESIGN.md Library | Refero Styles",
+      "description": "Explore real website styles and their AI-readable DESIGN.md files. Compare screenshots, colors, typography, and spacing to find a direction for your project.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://scrolltide.co/ui",
+      "resolved_url": "https://scrolltide.co/ui",
+      "kind": "site",
+      "status": "verified",
+      "title": "Dashboard & app UI prompts · Scrolltide",
+      "description": "Copy-paste prompts for whole application screens — dashboards, wallets, CRMs and consoles, built to a reference. Included with Scrolltide Yearly and Lifetime.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://lucide.dev/",
+      "resolved_url": "https://lucide.dev/",
+      "kind": "site",
+      "status": "verified",
+      "title": "Lucide",
+      "description": "Beautiful & consistent icon toolkit made by the community.",
+      "meta": {
+        "http_status": 200
+      },
+      "note": null
+    },
+    {
+      "raw": "https://x.com/0xCodez/status/2132190934905622563",
+      "resolved_url": null,
+      "kind": "x",
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "meta": {
+        "http_status": 200,
+        "note": "未打开核对，只作线索"
+      },
+      "note": "未打开核对，只作线索；HTTP 200 为 X 登录墙/JS 外壳，正文与互动数据未获取，未填入任何编造内容。"
+    },
+    {
+      "raw": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "resolved_url": null,
+      "kind": "x",
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "meta": {
+        "http_status": 200,
+        "note": "未打开核对，只作线索"
+      },
+      "note": "未打开核对，只作线索；HTTP 200 为 X 登录墙/JS 外壳，正文与互动数据未获取，未填入任何编造内容。"
+    },
+    {
+      "raw": "https://x.com/chengyongru/status/2133118826011357482",
+      "resolved_url": null,
+      "kind": "x",
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "meta": {
+        "http_status": 200,
+        "note": "未打开核对，只作线索"
+      },
+      "note": "未打开核对，只作线索；HTTP 200 为 X 登录墙/JS 外壳，正文与互动数据未获取，未填入任何编造内容。"
+    },
+    {
+      "raw": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "resolved_url": null,
+      "kind": "x",
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "meta": {
+        "http_status": 200,
+        "note": "未打开核对，只作线索"
+      },
+      "note": "未打开核对，只作线索；HTTP 200 为 X 登录墙/JS 外壳，正文与互动数据未获取，未填入任何编造内容。"
+    },
+    {
+      "raw": "https://x.com/iykshani/status/2132494929977065958",
+      "resolved_url": null,
+      "kind": "x",
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "meta": {
+        "http_status": 200,
+        "note": "未打开核对，只作线索"
+      },
+      "note": "未打开核对，只作线索；HTTP 200 为 X 登录墙/JS 外壳，正文与互动数据未获取，未填入任何编造内容。"
+    },
+    {
+      "raw": "https://x.com/mentalium_/status/2134727931536494821",
+      "resolved_url": null,
+      "kind": "x",
+      "status": "unreachable",
+      "title": null,
+      "description": null,
+      "meta": {
+        "http_status": 200,
+        "note": "未打开核对，只作线索"
+      },
+      "note": "未打开核对，只作线索；HTTP 200 为 X 登录墙/JS 外壳，正文与互动数据未获取，未填入任何编造内容。"
+    }
+  ]
+}

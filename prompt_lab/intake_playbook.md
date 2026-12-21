@@ -1,0 +1,108 @@
+# 材料入库建设方案
+
+材料入库的长期流水线，配套台账 `data/intake_ledger.json` 与校验器 `tools/intake_check.py`，适用批次材料（链接、截图、X 帖、口述想法混合到达）。
+
+口径：本批（第四批，2026-12-21）新增 6 条提示词（NOTE-26 至 NOTE-31），提示词库 46 条 → 52 条。其余数字以 `prompts.json` 的 stats 为准。
+
+## 一、为什么需要台账与机器校验
+
+批次变大后人工记忆不可靠：材料是否读过、与哪条重复、落点在哪份文件，翻文档核对容易漏，同源变体容易重复建条；派生数字分散在 README、提示词库说明、人读版库与首页，口径错一处要等到对账才暴露。台账把编号、处置、落点、核验状态结构化，校验器自动查编号唯一、URL 去重、落点存在、报告覆盖全部条目；机器能查的不交给记忆，人只做裁决与改写。
+
+## 二、批次流水线
+
+五阶段顺序执行，每阶段含输入、执行者、输出、失败处理。
+
+### 1. 清点编号
+
+- 输入：本批全部原始材料。
+- 执行者：主 Agent。
+- 输出：台账新增批次（id 如 B4），条目编号 B4-01 起，填 raw、type、title；批次报告 `prompt_lab/notes_batch4.md` 建逐项清单框架。
+- 失败处理：材料残缺或 type 无法识别，标 deferred 并在报告写明缺什么；不猜类型、不补内容；编号重复退回重做。
+
+### 2. 联网核验与去重
+
+- 输入：条目 raw 中的链接与题录。
+- 执行者：核验子 Agent 并行，主 Agent 裁决。
+- 输出：回写 verify；重复条目的 dedupe_of 指向既有条目 id；结论进批次报告。
+- 失败处理：打不开、截断、数字无法核对的记 unreachable 或 partial，只当线索引用；重复来源必须写 dedupe_of，否则校验器报错。
+
+### 3. 分流落点
+
+- 输入：核验后条目与归档规则（沿用 `synthesis.md` 判断口径、`notes_batch3.md` 处置样例）。
+- 执行者：主 Agent 分流，草稿可交条目草稿子 Agent。
+- 输出：成条的进 `entries_*.py`；思路术语进 `notes_ideas.md`；外部链接登记 `sources.md`（S 编号）与 `external_landscape.md`；同源变体只登记；个案与平台绑定内容只留索引。
+- 失败处理：落点文件或锚点不存在，先补落点再回填 placement；无法归类标 lead_only 或 deferred，不硬塞进提示词库。
+
+### 4. 条目改写与评审
+
+- 输入：prompt_entry 条目原文。
+- 执行者：草稿子 Agent 写分区草稿，主 Agent 裁决、去重、合并、定稿。
+- 输出：条目字段沿用 `entries_*.py` 现有 schema，每个 `{{var}}` 必须出现在 optimized_text；新批次条目可另建 `entries_notes_batch4.py` 并在 `build_library.py` 登记。
+- 失败处理：变量缺失、枚举越界、原文与优化版区分不清，退回草稿；草稿子 Agent 不得直接合并到主条目文件。
+
+### 5. 派生数字同步与全量校验
+
+- 输入：定稿条目、台账、批次报告。
+- 执行者：主 Agent。
+- 输出：依次跑 `build_library.py`、`evaluate_prompts.py`、`tools/build_index.py`、`tools/audit_agent_surface.py`、`tools/validate_platform.py`，产物由脚本重新生成。
+- 失败处理：任一报错先修错误项再重跑后续；数字承诺以 prompts.json 为唯一来源回改 README、说明文档与首页模板，不改产物凑数。
+
+## 三、Agent 团队角色与边界
+
+主 Agent（主编排）持有台账与批次报告，负责编号、去重裁决、分流定稿、合并落库、数字同步与最终校验；子 Agent 草稿由主 Agent 做核对、重复判定与取舍，结论冲突由主 Agent 裁决。
+
+可并行子 Agent：链接核验子 Agent 只回写核验状态与可核对题录；条目草稿子 Agent 按 schema 产分区草稿，不改既有条目文件；文档子 Agent 维护流程文档、归档规则与报告结构。
+
+边界：子代理只产出分区草稿，主 Agent 负责去重、裁决、整合与最终校验；子 Agent 无权合并条目、改数字承诺、改校验规则。绝不外包：编号与去重裁决、条目定稿合并、数字同步、门禁判定、公开版隐私合规检查。
+
+## 四、台账 schema 与校验规则
+
+`data/intake_ledger.json`：`batches[]`，每批含 `id`（B4 形式）、`report`（报告相对路径）、`items[]`。条目字段：
+
+| 字段 | 含义 |
+|---|---|
+| id | B4-01 形式，与批次前缀匹配，全库唯一 |
+| raw | 原始链接、粘贴文本或截图摘要 |
+| type | 材料形态，取值枚举见校验器 TYPES |
+| title | 暂定标题 |
+| disposition | 处置去向，取值枚举见校验器 DISPOSITIONS |
+| placement | 落点数组：文件路径（可带 #提示词 id 或 #S 编号）、提示词 id、S 编号 |
+| dedupe_of | 重复对象或既有条目 id（可附说明），无则 null |
+| verify | 核验状态，取值枚举见校验器 VERIFY |
+| status | 归档状态，取值枚举见校验器 STATUS |
+| 可选 | resolved_url、urls[]，供 URL 规范化去重 |
+
+`tools/intake_check.py` 检查：id 唯一且前缀匹配；必填字段齐全、枚举合法；URL 规范化（去 `www.`、去尾斜杠、路径归一）后去重，重复须写 dedupe_of；placement 落点存在；filed 须有 placement；lead_only 且 verified 给警告；报告覆盖每个条目 id；NOTE- 条目未入台账列入 info。
+
+新增一批：`batches` 追加批次填台账；写 `prompt_lab/notes_batchN.md` 覆盖全部条目 id；跑 `python -X utf8 tools/intake_check.py --check`，通过后再跑 `python -X utf8 tools/validate_platform.py`；台账与报告随批次提交。
+
+## 五、规模扩展策略
+
+| 触发条件 | 动作 |
+|---|---|
+| 单批 > 40 条 | 先全量编号，再按类型分簇波次处理；禁止边编号边分流 |
+| 出现新类型链接 | 先在校验器 TYPES 登记枚举再入库；未登记报错 |
+| 同一来源重复出现 | dedupe_of 指向既有条目；URL 重复且无 dedupe_of 报错 |
+| 待联网核验 > 15 条 | 核验分批，每批 ≤ 10；不可达与部分核验单列 |
+| 批次间隔 < 1 天 | 上一批未过全量校验不开新批；台账数字冻结后再启 |
+| 派生数字改动 > 10 处 | 先跑 `audit_agent_surface.py` 列承诺点集中同步；禁手工散改 |
+| 条目数逼近评测器阈值 | 同步 `evaluate_prompts.py` 条目数与门槛，不放宽不变量 |
+
+分片：≤ 40 条单波次，主 Agent 顺序走完五阶段；> 40 条优先按 type 分片（同类型路径、落点一致），内部仍超量再按编号区间分片；> 100 条三波次：清点核验 → 分流草稿 → 整合校验，每波次并行 ≤ 4 个子 Agent。
+
+必须串行：编号与去重裁决、条目合并落库、数字同步、全量校验。草稿与核验可并行。
+
+缓存与增量：已核验 URL 结论留在 verify 字段，下一批复查只对未核验或变更项重跑；生成脚本当前全量重生成；历史批次结论不覆盖，去重只引用既有 id。
+
+## 六、质量门禁与防回归
+
+校验器职责见第二节流水线。门禁规则：数字口径唯一来源是 prompts.json stats，其余文档与首页数字由 audit_agent_surface.py 对账，手写口径不一致即失败；未核实项不得升级为已核实，unreachable、partial 保留标注，lead_only 不进提示词库；validate_platform.py 的公开版 lint 扫描本地绝对路径、项目专名、个人语料标识与时间戳，新文件入库前过同一套扫描；回归门槛：evaluate_prompts.py 不变量全过、keep 条目 delta ≥ 0、审计与台账 0 错误，任一不过批次不标记完成。
+
+## 七、留待以后做
+
+- 图片 OCR、语音转写未接入，图片与语音形式的提示词可能漏掉。
+- 模型黑盒 A/B 未运行；静态分只测契约完备度，不作真实效果证明。
+- 分片并行尚未固化成脚本，并发上限与波次由主 Agent 按规模执行。
+- 增量重建未实现，条目变动后产物全量重生成。
+- 外部链接可达性长期监控未做，台账只记入库时点核验结果。
+- evaluate_prompts.py 写死的条目数与分数门槛每批手工同步，后续可改为从 prompts.json 读取。

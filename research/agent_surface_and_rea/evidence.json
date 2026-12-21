@@ -215,7 +215,7 @@
     },
     {
       "id": "EV-23",
-      "claim": "本平台当前 prompt_lab 46 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 25）；8 类；39 条改写、3 条保留、4 条新增；roadmap 21 个节点与 43 条关系。",
+      "claim": "本平台当前 prompt_lab 52 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31）；8 类；42 条改写、3 条保留、7 条新增；roadmap 21 个节点与 43 条关系。",
       "confidence": "observed",
       "authority": "local-measure",
       "source": "prompt_lab/prompts.json；data/roadmap.json",
@@ -238,6 +238,15 @@
       "authority": "local-measure",
       "source": "prompt_lab/notes_batch3.md；prompt_lab/prompts.json；evidence/prompt_library_eval.json",
       "location": "第五节落点与自查",
+      "status": "verified"
+    },
+    {
+      "id": "EV-26",
+      "claim": "2026-12-21 第四批材料：48 项（链接、X 帖、短链、截图与口述），新增 NOTE-26 至 NOTE-31 六条；静态契约 52 条均值原版 5.83 到优化版 18.92；32 个链接已核验，6 条 X 帖不可达只作线索。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "prompt_lab/notes_batch4.md；data/intake_ledger.json；evidence/batch4_links_snapshot.json；evidence/prompt_library_eval.json",
+      "location": "第四批盘点与台账",
       "status": "verified"
     }
   ]

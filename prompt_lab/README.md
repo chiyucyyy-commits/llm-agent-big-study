@@ -8,11 +8,13 @@
 
 | 文件 | 作用 |
 |---|---|
-| `prompts.json` | 机器可读提示词库：46 条，含来源、分类、原版、问题、优化版、变更、变量、风险 |
+| `prompts.json` | 机器可读提示词库：52 条，含来源、分类、原版、问题、优化版、变更、变量、风险 |
 | `library.md` | 人读版：按 8 类分组，列出每条的问题、改动与可直接复制的优化版 |
-| `build_library.py` | 从 `entries_reference.py`、`entries_external.py`、`entries_notes.py`、`entries_notes_extra.py`、`entries_notes_batch3.py` 重新生成 `prompts.json` 与 `library.md` |
-| `notes_ideas.md` | 随手记里不入 prompt 库的高质思路：85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、许愿式编程（Wish Coding）与最小模板、求职提示词索引、文章线索，以及第三批的论文语言检查、UI 设计方法、语域错配代号表、后端词汇与元提示词 |
+| `build_library.py` | 从 `entries_reference.py`、`entries_external.py`、`entries_notes.py`、`entries_notes_extra.py`、`entries_notes_batch3.py`、`entries_notes_batch4.py` 重新生成 `prompts.json` 与 `library.md` |
+| `notes_ideas.md` | 随手记里不入 prompt 库的高质思路：85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、许愿式编程（Wish Coding）与最小模板、求职提示词索引、文章线索，第三批的论文语言检查、UI 设计方法、语域错配代号表、后端词汇与元提示词，以及第四批的外部资源索引与协作笔记 |
 | `notes_batch3.md` | 第三批（2026-12-21）23 张截图与粘贴文本的盘点、去重结论、未读全清单与落点 |
+| `notes_batch4.md` | 第四批（2026-12-21）链接、X 帖、短链、截图与口述共 48 项的盘点、核验结论与落点 |
+| `intake_playbook.md` | 材料入库长期方案：五阶段流水线、agent team 边界、台账 schema、规模扩展策略与质量门禁 |
 | `synthesis.md` | 前两轮 19 条随手记条目的归纳：六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断（第三批见 `notes_batch3.md`） |
 | `evaluate_prompts.py` | 10 维 × 0–2 分静态契约评测，写 `evidence/prompt_library_eval.json` |
 | `benchmarks.md` | 一手来源调研：PromptRobust、FormatSpread、MT-Bench、G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent、promptfoo |
@@ -23,11 +25,11 @@
 
 ## 当前结果（先看数字）
 
-- 条目：46 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 25）；处置：39 条改写、3 条保留（`REF-07`、`CHAT-10`、`RESEARCH-01`）、4 条新增（`PLAT-01`、`NOTE-16`、`NOTE-21`、`NOTE-23`）。
-- 分类：8 类（系统人格 8、风格约束 2、学术写作 5、研究调研 10、仓库审计 5、视觉设计 5、技术方案 4、元提示词 7）。
-- 静态契约分（满分 20）：原版均值 6.28，优化版均值 18.85，均值差 +12.57；46 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 44 条均 ≥16。新增 6 条均 20 分，来自严格套用六段模板，只说明要素齐全。
-- 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 通过（12 用例 × 46 条目引用合法）。
-- 注：`synthesis.md` 属归纳文档，前两轮 19 条随手记条目的结构、原则与反模式已整理在内；第三批 6 条见 `notes_batch3.md`。
+- 条目：52 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31）；处置：42 条改写、3 条保留（`REF-07`、`CHAT-10`、`RESEARCH-01`）、7 条新增（`PLAT-01`、`NOTE-16`、`NOTE-21`、`NOTE-23`、`NOTE-26`、`NOTE-27`、`NOTE-31`）。
+- 分类：8 类（系统人格 9、风格约束 3、学术写作 5、研究调研 10、仓库审计 5、视觉设计 5、技术方案 5、元提示词 10）。
+- 静态契约分（满分 20）：原版均值 5.83，优化版均值 18.92，均值差 +13.10；52 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 50 条均 ≥16。第三批新增 6 条均 20 分、第四批新增 6 条为 20 / 19 / 20 / 20 / 20 / 18，来自套用六段模板，只说明要素齐全。
+- 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 通过（12 用例 × 52 条目引用合法）。
+- 注：`synthesis.md` 属归纳文档，前两轮 19 条随手记条目的结构、原则与反模式已整理在内；第三批 6 条见 `notes_batch3.md`，第四批 6 条见 `notes_batch4.md`。
 - **未运行**：真实模型黑盒 A/B。本地小模型 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令且只输出思考文本；没有可用外部 API Key。已有 `eval_cases.json` 与 `run_ab.py`，不把静态分写成实测质量提升。
 
 ## 怎么用
@@ -36,12 +38,12 @@
 2. 查原版与差异：在 `prompts.json` 里按 `id` 搜索，看 `original_text`、`issues`、`changes`。
 3. 改完提示词后回归：把 `entry["optimized_text"]` 改写为新的 `original_text`，运行 `build_library.py` 与 `evaluate_prompts.py`，检查 10 条不变量与分数变化。
 4. 接真实模型做黑盒：用 `run_ab.py --request E01 --variant optimized` 生成请求，跑 3 次后用 `--check E01 --response-file ...` 校验；不要只跑一次就宣布提升。
-5. 新增条目：在 `entries_external.py`、`entries_notes.py`、`entries_notes_extra.py` 或 `entries_notes_batch3.py` 按同 schema 添加；非提示词的思路与术语放 `notes_ideas.md`；`variables` 里每个 `{{var}}` 必须出现在 `optimized_text`，`build_library.py` 会校验。
+5. 新增条目：在 `entries_external.py`、`entries_notes.py`、`entries_notes_extra.py`、`entries_notes_batch3.py` 或 `entries_notes_batch4.py` 按同 schema 添加，并在 `build_library.py` 的 `ENTRIES` 里登记；非提示词的思路与术语放 `notes_ideas.md`；新批次按 `intake_playbook.md` 先写台账 `data/intake_ledger.json` 并用 `tools/intake_check.py --check` 校验；`variables` 里每个 `{{var}}` 必须出现在 `optimized_text`，`build_library.py` 会校验。
 
 ## 三条边界
 
 - 静态契约分只测“要素齐不齐、边界清不清”，不测“模型答得对不对”，且可被模板化写法抬高；不作质量排名。
-- 随手记来源经过两轮全量复筛（409 条文本，100 字以上 144 条）：入库 19 条（`NOTE-01` 至 `NOTE-19`，其中 `NOTE-16` 由阅读笔记转化）并补全 `CHAT-07` 原文；2026-12-21 第三批从 23 张截图与粘贴文本再入 6 条（`NOTE-20` 至 `NOTE-25`，其中 `NOTE-21`、`NOTE-23` 由笔记转化），盘点见 `notes_batch3.md`；重复、过短、求职个案与非提示词思路不入库（思路见 `notes_ideas.md`）；图片与语音未做 OCR 转写，其他聊天只复查本人长文本且无新增。
+- 随手记来源经过两轮全量复筛（409 条文本，100 字以上 144 条）：入库 19 条（`NOTE-01` 至 `NOTE-19`，其中 `NOTE-16` 由阅读笔记转化）并补全 `CHAT-07` 原文；2026-12-21 第三批从 23 张截图与粘贴文本再入 6 条（`NOTE-20` 至 `NOTE-25`，其中 `NOTE-21`、`NOTE-23` 由笔记转化），盘点见 `notes_batch3.md`；第四批从链接、截图与口述文本再入 6 条（`NOTE-26` 至 `NOTE-31`），盘点见 `notes_batch4.md`；重复、过短、求职个案与非提示词思路不入库（思路见 `notes_ideas.md`）；图片与语音未做 OCR 转写，其他聊天只复查本人长文本且无新增。
 - 参考项目只读：9 条参考项目提示词的优化版只存在本库，未回写原仓库；要落到参考项目需另开副本与回归评测。
 
 ---

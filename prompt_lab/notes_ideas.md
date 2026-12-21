@@ -1,6 +1,6 @@
 # 随手记里的高质思路与术语汇总
 
-范围：前两轮全量复筛随手记文本 409 条（其中 100 字以上 144 条），加上第三批 2026-12-21 的 23 张截图与粘贴文本（盘点见 [`notes_batch3.md`](notes_batch3.md)）。凡是能写成完整提示词的已入 [`library.md`](library.md)（NOTE-01 至 NOTE-25）；本文件只放非提示词形态的术语表、工作原则、流程、经验短句、热点概念、求职提示词索引与文章线索，避免把笔记硬塞成低质条目。
+范围：前两轮全量复筛随手记文本 409 条（其中 100 字以上 144 条），加上第三批 2026-12-21 的 23 张截图与粘贴文本，以及第四批 2026-12-21 的链接、X 帖、短链与口述文本（盘点见 [`notes_batch3.md`](notes_batch3.md)、[`notes_batch4.md`](notes_batch4.md)）。凡是能写成完整提示词的已入 [`library.md`](library.md)（NOTE-01 至 NOTE-31）；本文件只放非提示词形态的术语表、工作原则、流程、经验短句、热点概念、资源索引与文章线索，避免把笔记硬塞成低质条目。
 
 ## 一、Vibe Coding 设计交互词汇（85 个）
 
@@ -200,6 +200,41 @@
 - **全项目体检**（2026-11 截图，Alex Albert，2026-11-10，58.4 万查看）：读整个项目，找出损坏、不一致、低效或不再需要的东西；修复确信的部分，其余列出供审查。已整理为 `NOTE-24`。
 - **认知负担减负**（2026-11 截图，Alex Finn，2026-11-11，8.8 万查看）：合作目标是减轻认知负担，完成更多工作但减少个人投入；据此提议做哪些系统、构建哪些子代理、创建哪些例程。已整理为 `NOTE-25`。
 - **MiniMax Code 效率报告线索**（2026-12 截图，未核实）：53 页报告《MiniMax Code: Harness Engineering for Agent Efficiency》，arXiv `https://arxiv.org/abs/2612.13801`；三层效率为 Token Efficiency、Attention Efficiency、Leverage Efficiency；相比 Claude Code 省 57% tokens（20.7M 对 48.2M 每任务）；定义 “efficiency = accepted work per unit of scarce resource”。Token 项含 quadratic context re-reading、Prefix Freeze、Tool Search、PTC、CLI/UI；Attention 项含 One thread、只在关键决策停、Coordinator、Non-blocking、Self-check；复利项含 fixed focus 后打包已验证流程。数字与编号来自截图转述，未打开原文核对，只作线索。
+
+## 十二、第四批外部资源索引（2026-12-21）
+
+全部条目已联网核验（`evidence/batch4_links_snapshot.json`，2026-12-21 快照）；star 数与归档状态为快照值。带 S 编号的已登记 `sources.md`。
+
+### 1. 设计与前端资源（8 个）
+
+来源：用户粘贴清单，核验后补全站点定位。
+
+- Scrolltide（`https://scrolltide.co/`）：滚动驱动网站模板与 AI 提示词库；子页含组件提示词（`/components`，200+ 动画 UI 组件）、着色器背景（`/shaders`，270+ WebGL 背景）、整屏界面（`/ui`，仪表盘与 App 界面）。组件与着色器为付费档权益。
+- Navbar Gallery（`https://navbar.gallery/`）：600+ 真实站点导航栏，按类型与样式归档。
+- Footer.design（`https://footer.design/`）：页脚设计画廊。
+- Refero Styles（`https://styles.refero.design/`）：真实网站风格与 AI 可读的 DESIGN.md 文件库，可查截图、配色、字体与间距。
+- Lucide（`https://lucide.dev/`）：开源图标库；Lucide React 已在 `NOTE-22` 技术栈里。
+- pen.dev（`https://www.pen.dev/`，S97）：Claude / ChatGPT design canvas，和 agent 一起设计、在画布上改、再回到代码。
+
+用途：`NOTE-09` 网页复刻与 `NOTE-22` 前端实现的参考来源；先看结构与风格，不直接照搬付费模板。
+
+### 2. 提示词、评测与工程工具
+
+- Copybook（`https://copybook.page/`，S80）：面向 coding agent 的复制粘贴提示词与 skills 站，页面自述 185K+ saves。
+- prompts.chat（S87，180,460 star）：原 Awesome ChatGPT Prompts，社区提示词集合，可自托管。
+- deepeval（S84）：LLM 评测框架；garak（S85）：LLM 漏洞扫描器；promptfoo 仓库（快照）：提示词 / Agent / RAG 测试与红队扫描，文档已登记为 S37。
+- Freehand（S86，arXiv 2612.02442v2）：只给模型 shell、自有记忆与计量的通用 harness，论文自述在五个领域、三个前沿模型家族上评分更高、成本更低；未复现，只作第 4 站外部对照。
+- The bitter lesson for agent memory（S94，Hatchery，2026-12-02）：让 agent 直接对自有事件日志做 SQL / FTS5 查询，在多个记忆基准上达到或超过专用记忆系统；提出 L0 热缓存 / L1 索引 / L2 事件日志三层结构。作者自述，未独立复现，只作第 5 站外部对照。
+- Spanner Code Graph（S78）：给编码 agent 的企业代码库上下文；dsh 相关插件两条：PixVerseAI 的 `plugin/dsh`（S82）与 Minglink/dsh-infinite-gen-n（S83）；jailbreaks（S98，只登记不引用内容）；heretic（S89，免训练模型改写，已归档）。
+- 其他线索：mitnc 许可文本（S81，MIT + NO CLAUDE License）、hello-agents 中文教程（S79，90,428 star）、DoubaoWorkGuide（S88）、My AI Handbooks（S95）、qoder-trae-workbuddy-switch（S96）、digital-human-koubo（S90）、openmotion（S91，开源动效图形）、OpenMAIC（S92，AI 互动课堂）、MinerU 在线解析（S93，PDF / Office / 图片转 Markdown）、Beav（S99，小红书 AI 运营工作台）。
+
+## 十三、写作、协作与工程方法笔记（2026-12-21 第四批）
+
+- **精简思考指令**（用户粘贴原文）：Minimize thinking tokens. Reason only as much as necessary. Do not loop, re-evaluate correct ideas, or generate long theoretical discussions. Prefer action and verification over endless deliberation. Be concise in both thinking and final response. 另附两条运行纪律：动手前完整阅读 governing SOP / 政策 / 约束；交付前逐项自查不留规则与例外。未成条原因：通用运行纪律，无可参数化的任务形态；可拼进系统提示的末尾。
+- **两条纠错分流**（用户粘贴）：能用机器拦的，加硬检查：补一条单测 / E2E、类型约束、Linter、Hook 或 CI，下次再犯直接报错卡死；属于偏好或约定的，补前置规则：直接写进 CLAUDE.md / AGENTS.md 或对应的 Skill，让它动手前就知道，别等写完再返工。与 `research/agent_surface_and_rea/` 的指令面治理同一方向：可机检的进代码，剩下的人工判断才留文本。
+- **思维碎片化成因**（用户口述旁注）：可能涉及个人、家庭、环境、社会、时代等多个因素。未成条，留作 `NOTE-26` 口述材料与后续写作的提纲线索。
+- **口述到文章的分工**（见 `NOTE-26`）：作者负责上限与下限里的人工判断，模型负责拉高上限、主动挑战与跨领域连接；初稿大胆，定稿由作者删减。
+- **最近发展区每日文章**（见 `NOTE-27`）：know more words / concepts / mental models = you can describe your vision more clearly；难度动态调整，配案例、反问与跨学科联想，主体性不外包。
 
 ---
 

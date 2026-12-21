@@ -125,7 +125,7 @@ def main():
     def rec(name, ok, detail):
         checks.append({"name": name, "ok": bool(ok), "detail": detail})
 
-    rec("entries_count", len(rows) == 46, len(rows))
+    rec("entries_count", len(rows) == 52, len(rows))
     rec("category_coverage", len(by_cat) >= 8, sorted(by_cat))
     rec("unique_ids", len({r["id"] for r in rows}) == len(rows), len(rows))
     rec("revise_entries_improve", all(r["delta"] >= 2 for r in rows if r["action"] == "revise"), {r["id"]: r["delta"] for r in rows if r["action"] == "revise" and r["delta"] < 2})
@@ -191,10 +191,13 @@ def main():
                 {"entry": "NOTE-15", "reason": "写作风格逐句调整约束与 NOTE-15 原文逐条一致，不新增"},
                 {"entry": "NOTE-18", "reason": "科技类企业校招检索提示词与 NOTE-18 同源，只登记"},
                 {"entry": "CHAT-05", "reason": "卡兹克“把任务做透”四问与 CHAT-05 近似，第 4 问不同，只登记"},
+                {"entry": "CHAT-07", "reason": "2026-12-21 第四批粘贴的英文仓库文本审计提示词与 CHAT-07 原文同源（777 字），只登记不新增"},
             ],
             "not_processed": [
                 "随手记：前两轮复筛 409 条文本（其中 100 字以上 144 条），入库 19 条（NOTE-01..NOTE-19）、补全 1 条（CHAT-07）；未入 prompt 库的思路与术语汇总见 prompt_lab/notes_ideas.md",
                 "第三批（2026-12-21）：23 张截图与 1 段粘贴文本，去重后入库 6 条（NOTE-20..NOTE-25），其余思路、术语与提示词片段记入 prompt_lab/notes_ideas.md 与 prompt_lab/notes_batch3.md",
+                "第四批（2026-12-21）：链接、X 帖、短链、截图与口述共 41 项，入库 6 条（NOTE-26..NOTE-31），其余进 notes_ideas.md、sources.md 与 data/intake_ledger.json，盘点见 prompt_lab/notes_batch4.md",
+                "第四批未核实：X 帖文只作线索，未打开原帖；短链已解析，外部站点按抓取时点记录",
                 "第三批未读全：弹窗组件长图正文截断、论文格式修改指令截图缺图，均只登记未成条",
                 "其他聊天会话：仅检索本人发出的 80 字以上长文本，未发现新增提示词；未收录他人消息",
                 "随手记图片、语音、视频：未做 OCR 或转写，可能漏掉图片形式的提示词；卡片文章正文未抓取",

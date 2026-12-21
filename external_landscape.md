@@ -207,6 +207,47 @@
 - **REA skill**：`morluto/rea`（`rea-agents@6.4.0`，MIT）把结论写成 Evidence 合同：`confidence` 三态（observed / derived / inferred）、`authority` 五档、`locations` 五种与 `evidence_links`；用 `architecture-guards`、`scan-todos`、`readmeConsistency` 等检查把文档事实变成可执行约束；Skill 本体做路由，详表按需读（S70）。
 - **落点**：新增 `research/agent_surface_and_rea/` 调研包与 `tools/audit_agent_surface.py`，并把数字承诺对账、未登记文档检查、路径引用检查接入 `validate_platform.py`；不新建常驻 AGENTS.md。详见 `research/agent_surface_and_rea/调研报告_指令面治理.md`、`research/agent_surface_and_rea/REA_skill_逆向拆解.md`、`research/agent_surface_and_rea/85个界面交互术语.md`。
 
+## 七、增补：第四批链接（2026-12-21）
+
+本批 32 个链接已联网核验（`evidence/batch4_links_snapshot.json`，2026-12-21 快照），6 条 X 帖文只返回登录墙，未打开核对，只作线索。star 与归档状态为快照值，引用前重拉。
+
+### 7.1 仓库、工具与站点
+
+| 项目 | 来源 | 快照（star / 状态） | 定位 | 落点 |
+|---|---|---|---|---|
+| datawhalechina/hello-agents | S79 | 90,428 | 《从零开始构建智能体》中文教程 | 第 0–1 站中文选读 |
+| cloudspannerecosystem/spannercg | S78 | 532 | 企业代码库图谱，给编码 Agent 上下文 | 第 3 站外部对照 |
+| f/prompts.chat | S87 | 180,460 | 社区提示词集合（原 Awesome ChatGPT Prompts） | 提示词库外部参照 |
+| confident-ai/deepeval | S84 | 20,373 | LLM 评测框架 | 第 7 站工具对照 |
+| NVIDIA/garak | S85 | 11,220 | LLM 漏洞扫描器 | 第 7 站安全对照 |
+| promptfoo/promptfoo | S37（文档） | 28,685 | 提示词 / Agent / RAG 测试与红队扫描 | 已登记，仓库只入快照 |
+| PixVerseAI/enterprise · plugin/dsh | S82 | 29 | PixVerse CLI、远程 MCP 与 dsh 插件 | 第 3 站 MCP 对照 |
+| Minglink/dsh-infinite-gen-n | S83 | 5,488 | DeepSeek Harness 插件 | 趋势参照 |
+| p-e-w/heretic | S89 | 49,174（已归档） | 免训练模型改写 | 只登记，不选 |
+| nexu-io/openmotion | S91 | 20,517 | 开源动效图形 | 多媒体创作线索 |
+| andyhuo520/digital-human-koubo | S90 | 2,446 | 照片生成数字人口播视频 | 多媒体创作线索 |
+| AlephAITech/DoubaoWorkGuide | S88 | 295 | 豆包工作系统化中文指南 | 第 3 站中文对照 |
+| Jamailar/Beav | S99 | 2,808 | 小红书 AI 运营工作台 | 应用形态参照 |
+| NextAgentX/qoder-trae-workbuddy-switch | S96 | 712 | 账号切换桌面工具 | 只登记 |
+| the-shop/mitnc | S81 | 17,389 | MIT + NO CLAUDE License 文本 | 许可讨论参照 |
+| togg53192-cmd/jailbreaks | S98 | 29,126 | 越狱提示词集合 | 只登记，不引用内容 |
+| pen.dev | S97 | 站点 200 | Claude / ChatGPT design canvas | 视觉设计工具线索 |
+| MinerU Extractor | S93 | 站点 200 | PDF / Office / 图片转 Markdown、JSON | 文档处理工具线索 |
+| OpenMAIC | S92 | 站点 200 | 开源 AI 互动课堂 | 教学形态线索 |
+| Copybook | S80 | 站点 200 | coding agent 复制粘贴提示词站 | 提示词库外部参照 |
+| My AI Handbooks | S95 | 页面 200 | AI 底层原理手册系列 | 选读线索 |
+
+### 7.2 论文与文章
+
+- **Freehand: The Bitter Lesson Comes to Agent Harnesses**（S86，arXiv 2612.02442v2，2026-12-01）：只给模型 shell、自有记忆与计量，其余交给模型决定；论文自述在五个领域、三个前沿模型家族上评分更高、成本更低、速度更快。未复现，作第 4 站外部对照。
+- **The bitter lesson for agent memory**（S94，Hatchery，2026-12-02）：让 Agent 对自有事件日志直接做 SQL 与 FTS5 查询，在作者自测的多个记忆基准上达到或超过专用记忆系统，并提出 L0 / L1 / L2 三层视图；作者自述，未独立复现，作第 5 站外部对照。
+- **设计资源清单**：Scrolltide 系列（站点、组件、着色器、整屏界面）、Navbar Gallery、Footer.design、Refero Styles、Lucide、pen.dev，统一收在 `prompt_lab/notes_ideas.md` 十二。
+
+### 7.3 对平台的落点
+
+- 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes_ideas.md`，来源进 `sources.md` S78–S99，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/notes_batch4.md`。
+- 新增 `tools/intake_check.py` 与 `prompt_lab/intake_playbook.md`，把批次入库的编号、去重、落点与校验固化下来。
+
 ---
 
 作者：池鱼cy · 让AI更会用AI
