@@ -1,5 +1,12 @@
 # 更新记录
 
+## 三条实证路径由助手本机代跑并补齐（2026-12-21）
+
+- 路径 A（真实模型黑盒 A/B）：在本地 Ollama `qwen2.5-coder-local:7b` 上按预注册跑完 12 用例 × 原版/优化版 × 3 次 = 72 份输出，`tools/run_personal_ab.py` 逐格保存请求与原始文本，`tools/personal_ab_tally.py` 按规则断言自动回填；原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833。
+- 路径 B（NOTE-31 agent team）：助手作为 lead 创建环境核查员与证据审查员 2 名子代理成员，完成一次环境与证据诚实性审计，产出 `team.md`、`run_log.md`、`task_output.md`、`lessons.md` 与两份交接；`output_reviewed_by_user=false`、`review_status=pending` 如实记录。
+- 路径 C（hello-agents 第 4/7 章）：固定 commit `8e7cfaac1449512e12d85d8bf10271bfa39a8b9e`，独立 venv 安装 `hello-agents==0.1.1`，用环境变量接本地 Ollama，上游脚本未改；第 4 章 ReAct/Reflection 与第 7 章 `my_simple_agent`/`my_react_agent`/`test_react_agent` 终端输出存入 `evidence/personal_runs/artifacts/track_c/`。
+- 三份模板补 `operator=assistant`、`review_status=pending`、`owner=助手（本机代跑）`、`execution_note`；`tools/personal_paths_check.py` 改为校验 owner/operator 一致性、reviewed 必填项、Track B 自审与用户审阅拆分；新增 `tools/run_personal_ab.py`；`eval/personal_paths.md`、`coverage-gap.md` G1/G8、`README.md`、`prompt_lab/README.md`、`external_landscape.md`、`research/hello_agents/拆解报告.md` 同步更新；重建 `index.html`（内嵌文档 71 → 77 篇，新增“实证路径产物”分组）。
+
 ## 第四批闭环：hello-agents 拆解、两条复现与本人实证路径（2026-12-21）
 
 - 新增 `research/hello_agents/拆解报告.md` 与 `evidence.json`：按固定 commit `8e7cfaac` 逐章、逐脚本核对行号，给出吸收、选读、不做三类判断；新增 S100（`jjyaoao/HelloAgents` 独立框架包）。

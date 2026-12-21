@@ -16,7 +16,7 @@
 
 ![内置文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。内置 Markdown 文档阅读器——站内 `.md` 链接点击即在页内打开，左侧分组目录与全文搜索，右侧小节导航，顶部返回与「原文件 ↗」；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。页面为白底墨黑、群青强调的讲义式排版（系统字体栈，打开时零外链请求）：左侧是粘性目录与站点索引，文末列全部 71 篇文档的索引；支持窄屏、键盘操作、跳过导航链接与 `prefers-reduced-motion`。
+`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。内置 Markdown 文档阅读器——站内 `.md` 链接点击即在页内打开，左侧分组目录与全文搜索，右侧小节导航，顶部返回与「原文件 ↗」；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。页面为白底墨黑、群青强调的讲义式排版（系统字体栈，打开时零外链请求）：左侧是粘性目录与站点索引，文末列全部 77 篇文档的索引；支持窄屏、键盘操作、跳过导航链接与 `prefers-reduced-motion`。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -77,7 +77,7 @@
 | [`roadmap.md`](roadmap.md) | 10 个站点定位 ＋ 外部基线 9 站与参考项目五层地图两次对账 |
 | [`sources.md`](sources.md) | 一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，参考项目给 `REF:` 行号） |
 | `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
-| [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本，以及必须由用户本人完成的实证路径（`eval/personal_paths.md`） |
+| [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本，以及三条实证路径的记录（`eval/personal_paths.md`，助手本机代跑，待用户审阅） |
 | [`prompt_lab/`](prompt_lab/README.md) | 52 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、第三批与第四批材料盘点（`notes_batch3.md` / `notes_batch4.md`）、第四批逐项落地闭环（`closure_batch4.md`）、材料入库方案（`intake_playbook.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
 | [`external_landscape.md`](external_landscape.md) | 大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目与现成教学网站/课程的对照表 |
 | [`misconceptions.md`](misconceptions.md) | 19 条误区，每条挂对应诊断题 |
@@ -87,7 +87,7 @@
 | [`research/hello_agents/`](research/hello_agents/拆解报告.md) | hello-agents 深度拆解：固定 commit 的章节/代码行号、吸收与不做判断、证据 JSON |
 | `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用智能体技能图谱 schema |
 | `data/intake_ledger.json` | 材料入库台账：批次、条目编号、处置、落点、去重对象、核验状态；`tools/intake_check.py` 校验 |
-| `evidence/` | 每次实跑的输出快照、环境、锚点快照、框架运行记录、提示词库评测报告与指令面审计报告；`evidence/personal_runs/` 放用户本人三条实证路径的模板与产物位（当前均 not_started） |
+| `evidence/` | 每次实跑的输出快照、环境、锚点快照、框架运行记录、提示词库评测报告与指令面审计报告；`evidence/personal_runs/` 放三条实证路径的模板与产物（助手本机代跑，待用户审阅） |
 | `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、指令面审计、首页生成、本人实证校验与 A/B 汇总等脚本 |
 | `assets/readme/` | 本页用到的 SVG 图与站点截图 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 公开版整理说明 |
@@ -142,7 +142,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 - 非提示词形态的高质思路（85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索）收在 `prompt_lab/notes_ideas.md`；第三批的论文语言检查、UI 设计方法、语域错配代号表、后端词汇与元提示词，以及第四批的设计资源索引与协作笔记也收在内，盘点见 `prompt_lab/notes_batch3.md` 与 `prompt_lab/notes_batch4.md`。
 - 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条（`NOTE-26` 至 `NOTE-31`）见 `prompt_lab/notes_batch4.md`。
 - 批次入库机制：`data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md` 与第四批逐项闭环 `prompt_lab/closure_batch4.md`（48 项：材料 → 落点 → 验证）。
-- 黑盒 A/B 尚未运行：本地 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令，没有外部 API Key。`eval_cases.json` 与 `run_ab.py` 已备好，不把静态分写成实测提升。本人操作清单与证据位见 `eval/personal_paths.md`，模板均为 `not_started`。
+- 黑盒 A/B 已由助手在本机 Ollama `qwen2.5-coder-local:7b` 上代跑：12 用例 × 原版/优化版 × 3 次 = 72 份输出，原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833；详见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`，待用户审阅）。
 - 来源构成与筛选口径见 `prompt_lab/corpus_cleaning.md`：原始文本、转写版本与去重合并都逐条登记，不补写未取得的材料。
 
 ## 结构与首页构建
@@ -153,7 +153,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 python -X utf8 tools/validate_platform.py
 ```
 
-校验脚本默认不依赖参考项目；如需核对快照哈希是否漂移，可设置环境变量 `REFERENCE_REPO` 指向参考项目根目录。校验同时调用指令面审计、材料台账与本人实证路径校验，也可单独运行：
+校验脚本默认不依赖参考项目；如需核对快照哈希是否漂移，可设置环境变量 `REFERENCE_REPO` 指向参考项目根目录。校验同时调用指令面审计、材料台账与实证路径校验，也可单独运行：
 
 ```powershell
 python -X utf8 tools/audit_agent_surface.py --check

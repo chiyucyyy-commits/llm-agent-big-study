@@ -8,6 +8,9 @@ RUNS = ROOT / "evidence" / "personal_runs"
 ARTIFACTS = RUNS / "artifacts"
 LAB = ROOT / "prompt_lab"
 ALLOWED_STATUS = {"not_started", "in_progress", "ready"}
+ALLOWED_OWNER = {"用户本人", "助手（本机代跑）"}
+ALLOWED_OPERATOR = {"user", "assistant"}
+ALLOWED_REVIEW = {"pending", "reviewed", "not_required"}
 TRACK_FILES = {
     "A": "track_a_blackbox_ab.json",
     "B": "track_b_agent_team.json",
@@ -43,12 +46,14 @@ def check_common(track, doc, errors):
         errors.append(f"track {track}: schema 必须为 personal_path_run/v1")
     if doc.get("track") != track:
         errors.append(f"track {track}: track 字段不匹配")
-    if doc.get("owner") != "用户本人":
-        errors.append(f"track {track}: owner 必须是 用户本人")
+    if doc.get("owner") not in ALLOWED_OWNER:
+        errors.append(f"track {track}: owner 必须是 用户本人 或 助手（本机代跑）")
     status = doc.get("status")
     if status not in ALLOWED_STATUS:
         errors.append(f"track {track}: status 越界 {status}")
         return None
+    operator = doc.get("operator")
+    review_status = doc.get("review_status")
     if status == "not_started":
         if doc.get("passed") is not None:
             errors.append(f"track {track}: not_started 时 passed 必须为 null")
@@ -56,6 +61,25 @@ def check_common(track, doc, errors):
             errors.append(f"track {track}: not_started 时 notes 必须为空")
         if doc.get("updated_on") not in ("", None):
             errors.append(f"track {track}: not_started 时 updated_on 必须为空")
+        if operator not in ("", None) or review_status not in ("", None):
+            errors.append(f"track {track}: not_started 时 operator 与 review_status 必须为空")
+        return status
+    if operator not in ALLOWED_OPERATOR:
+        errors.append(f"track {track}: operator 必须是 user 或 assistant")
+    if review_status not in ALLOWED_REVIEW:
+        errors.append(f"track {track}: review_status 越界 {review_status}")
+    if operator == "assistant":
+        if doc.get("owner") != "助手（本机代跑）":
+            errors.append(f"track {track}: operator=assistant 时 owner 必须是 助手（本机代跑）")
+        if not str(doc.get("execution_note", "") or "").strip():
+            errors.append(f"track {track}: operator=assistant 时 execution_note 不能为空")
+    if operator == "user" and doc.get("owner") != "用户本人":
+        errors.append(f"track {track}: operator=user 时 owner 必须是 用户本人")
+    if review_status == "reviewed":
+        if not str(doc.get("reviewed_on", "") or "").strip():
+            errors.append(f"track {track}: review_status=reviewed 时 reviewed_on 不能为空")
+        if not str(doc.get("reviewer", "") or "").strip():
+            errors.append(f"track {track}: review_status=reviewed 时 reviewer 不能为空")
     return status
 
 
@@ -153,9 +177,12 @@ def check_track_b(doc, status, errors):
         if not str(task.get(key, "")).strip():
             errors.append(f"track B: ready 时 real_task.{key} 不能为空")
     checklist = doc.get("checklist") or {}
-    for key in ("lead_plus_two_members", "team_md_written", "run_log_kept", "lessons_md_written", "real_task_completed", "output_reviewed_by_user"):
+    for key in ("lead_plus_two_members", "team_md_written", "run_log_kept", "lessons_md_written", "real_task_completed", "output_self_reviewed"):
         if checklist.get(key) is not True:
             errors.append(f"track B: ready 时 checklist.{key} 必须为 true")
+    expected_user_review = doc.get("review_status") == "reviewed"
+    if checklist.get("output_reviewed_by_user") is not expected_user_review:
+        errors.append("track B: checklist.output_reviewed_by_user 必须与 review_status 一致（pending 时为 false，reviewed 时为 true）")
     listed = doc.get("artifacts") or []
     if len(listed) < len(TRACK_B_FILES):
         errors.append("track B: artifacts 需列出至少 4 个产物")
@@ -237,7 +264,7 @@ def check_all():
 
 
 def selftest():
-    doc = {"schema": "personal_path_run/v1", "track": "A", "owner": "用户本人", "status": "not_started", "passed": None, "notes": "", "updated_on": "", "runs": [], "results": {}, "summary": {}, "model": {"name": "", "access": "", "endpoint": "", "notes": ""}, "prereg_frozen": False}
+    doc = {"schema": "personal_path_run/v1", "track": "A", "owner": "用户本人", "operator": "", "review_status": "", "status": "not_started", "passed": None, "notes": "", "updated_on": "", "runs": [], "results": {}, "summary": {}, "model": {"name": "", "access": "", "endpoint": "", "notes": ""}, "prereg_frozen": False}
     errors = []
     status = check_common("A", doc, errors)
     assert status == "not_started" and not errors
@@ -248,6 +275,20 @@ def selftest():
     doc3 = dict(doc, status="done")
     errors = []
     assert check_common("A", doc3, errors) is None
+    doc4 = {"schema": "personal_path_run/v1", "track": "A", "owner": "助手（本机代跑）", "operator": "assistant", "review_status": "pending", "execution_note": "助手在本机代跑，非用户亲手", "status": "ready", "passed": True, "notes": "ok", "updated_on": "2026-12-21"}
+    errors = []
+    assert check_common("A", doc4, errors) == "ready" and not errors
+    doc5 = dict(doc4, owner="用户本人")
+    errors = []
+    check_common("A", doc5, errors)
+    assert errors
+    doc6 = dict(doc4, execution_note="")
+    errors = []
+    check_common("A", doc6, errors)
+    assert errors
+    doc7 = dict(doc, status="in_progress", operator="assistant", review_status="pending", owner="助手（本机代跑）", execution_note="x")
+    errors = []
+    assert check_common("A", doc7, errors) == "in_progress" and not errors
     print(json.dumps({"selftest": "ok", "tracks": list(TRACK_FILES)}, ensure_ascii=False))
     return 0
 

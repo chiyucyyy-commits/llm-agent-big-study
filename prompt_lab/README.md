@@ -31,7 +31,7 @@
 - 静态契约分（满分 20）：原版均值 5.83，优化版均值 18.92，均值差 +13.10；52 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 50 条均 ≥16。第三批新增 6 条均 20 分、第四批新增 6 条为 20 / 19 / 20 / 20 / 20 / 18，来自套用六段模板，只说明要素齐全。
 - 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 通过（12 用例 × 52 条目引用合法）。
 - 注：`synthesis.md` 属归纳文档，前两轮 19 条随手记条目的结构、原则与反模式已整理在内；第三批 6 条见 `notes_batch3.md`，第四批 6 条见 `notes_batch4.md`。
-- **未运行**：真实模型黑盒 A/B。本地小模型 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令且只输出思考文本；没有可用外部 API Key。已有 `eval_cases.json` 与 `run_ab.py`，不把静态分写成实测质量提升。本人执行清单与证据位见 `eval/personal_paths.md`，模板在 `evidence/personal_runs/`，当前均为 `not_started`；A/B 汇总用 `tools/personal_ab_tally.py`。
+- **已代跑（待用户审阅）**：真实模型黑盒 A/B 由助手在本机 Ollama `qwen2.5-coder-local:7b` 上执行：12 用例 × 原版/优化版 × 3 次 = 72 份输出；原版 pass@3 0.5000 / pass^3 0.4167，优化版 pass@3 0.5833 / pass^3 0.5833。详见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；A/B 汇总用 `tools/personal_ab_tally.py`。
 
 ## 怎么用
 

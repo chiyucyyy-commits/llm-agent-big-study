@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5-coder-local:7b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "（平台第 1 站原四段式：角色 / 任务 / 输入 / 输出格式，外加“不要编造”一句。无版本、无拒答分支、无自检。）"
+    },
+    {
+      "role": "user",
+      "content": "角色：代码审查员；任务：审查一段 Python；输入：只有函数名没有函数体；输出契约：问题清单表。"
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 768,
+  "stream": false
+}

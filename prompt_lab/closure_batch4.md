@@ -54,15 +54,15 @@
 | B4-44 | My AI Handbooks | `sources.md#S95`、`external_landscape.md` | S95 行；快照 verified | 只登记：个人手册合集，导航 |
 | B4-45 | qoder-trae-workbuddy-switch | `sources.md#S96`、`external_landscape.md` | S96 行；快照 verified | 只登记：账号切换桌面工具，不属 Agent 机制 |
 | B4-46 | pen.dev | `sources.md#S97`、`external_landscape.md` | S97 行；快照 verified | 只登记：设计画布，G2/视觉边界外 |
-| B4-47 | AI 团队架构蓝图截图（NOTE-31） | `prompt_lab/prompts.json#NOTE-31`、`library.md`、`eval/personal_paths.md` 路径 B、`evidence/personal_runs/track_b_agent_team.json`、`tools/personal_paths_check.py` | 52 条内；`personal_paths_check.py --check` 报 not_started 且无错 | 入库 + 预留本人实证路径；用户尚未亲手搭团队，状态保持 not_started |
-| B4-48 | 第四批诉求（agent team + 长期入库） | `prompt_lab/intake_playbook.md`、`tools/intake_check.py`、`data/intake_ledger.json`、`prompt_lab/closure_batch4.md`、`tools/personal_paths_check.py`、`tools/personal_ab_tally.py`、`coverage-gap.md` G8/G9 | `intake_check.py --check` 0 errors；四个校验器全过 | 流程诉求已落成 SOP、校验器与本人实证模板；团队搭建本身转入路径 B，不写成已完成 |
+| B4-47 | AI 团队架构蓝图截图（NOTE-31） | `prompt_lab/prompts.json#NOTE-31`、`library.md`、`eval/personal_paths.md` 路径 B、`evidence/personal_runs/track_b_agent_team.json`、`tools/personal_paths_check.py` | 52 条内；`personal_paths_check.py --check` 通过 | 入库 + 路径 B 后续由助手在本机真实搭建并留证，待用户审阅 |
+| B4-48 | 第四批诉求（agent team + 长期入库） | `prompt_lab/intake_playbook.md`、`tools/intake_check.py`、`data/intake_ledger.json`、`prompt_lab/closure_batch4.md`、`tools/personal_paths_check.py`、`tools/personal_ab_tally.py`、`coverage-gap.md` G8/G9 | `intake_check.py --check` 0 errors；四个校验器全过 | 流程诉求已落成 SOP、校验器与实证路径模板；团队搭建转入路径 B，后由助手本机代跑完成，待用户审阅 |
 
 ## 二、验证口径
 
 - 机制类落点：`python -X utf8 tools/build_repro_runs.py` 全 13 条 pass（新复现的输出与 expected 逐字对照，并在 `evidence/repro_runs.json` 记录哈希）。
 - 结构与口径：`python -X utf8 tools/validate_platform.py`、`tools/audit_agent_surface.py --check`、`tools/intake_check.py --check`、`prompt_lab/run_ab.py --selftest`、`tools/personal_paths_check.py --check` 全部通过。
 - 来源类落点：`sources.md` 的 S78–S100 均有行；链接状态见 `evidence/batch4_links_snapshot.json`（S100 为 GitHub API 实查）。
-- 用户实证类落点：只建模板与检查器，三条路径状态均为 `not_started`；完成标准与操作清单在 `eval/personal_paths.md`。
+- 用户实证类落点：先建模板与检查器；三条路径后续由助手在本机代跑完成（`operator=assistant`，`review_status=pending`），状态 `ready`，说明见 `eval/personal_paths.md`。
 
 ---
 

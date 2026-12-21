@@ -97,7 +97,15 @@ DOC_GROUPS = [
         ("eval/criteria.md", "判据与观察点"),
         ("eval/rubric_blind.md", "盲评 rubric"),
         ("eval/rubric_capstone.md", "结业 rubric"),
-        ("eval/personal_paths.md", "本人实证路径"),
+        ("eval/personal_paths.md", "三条实证路径"),
+    ]},
+    {"label": "实证路径产物", "items": [
+        ("evidence/personal_runs/artifacts/track_b/team.md", "路径 B 团队分工"),
+        ("evidence/personal_runs/artifacts/track_b/run_log.md", "路径 B 运行日志"),
+        ("evidence/personal_runs/artifacts/track_b/task_output.md", "路径 B 任务结论"),
+        ("evidence/personal_runs/artifacts/track_b/lessons.md", "路径 B 复盘"),
+        ("evidence/personal_runs/artifacts/track_b/handoff_01_env.md", "路径 B 环境核查交接"),
+        ("evidence/personal_runs/artifacts/track_b/handoff_02_audit.md", "路径 B 证据审查交接"),
     ]},
 ]
 for _s in STATIONS:
@@ -546,7 +554,7 @@ html{scroll-behavior:auto}
         <a class="text-link" href="README.md">使用说明</a>
       </div>
       <p class="facts-line">10 站 · 21 个概念节点 / 43 条关系 · 13/13 复现与预期输出一致 · 52 条提示词 · 100 条来源 + 19 条误区</p>
-      <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，本人实证清单见 eval/personal_paths.md，不把静态分写成实测效果。</p>
+      <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。三条实证路径已由助手在本机代跑并留证，待用户审阅，详见 eval/personal_paths.md。</p>
     </section>
 
     <section id="stations" class="sec">
@@ -588,7 +596,7 @@ html{scroll-behavior:auto}
 
     <section id="promptlab" class="sec">
       <h2><span class="ch">四</span>提示词库与评测</h2>
-      <p class="sec-lead">52 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
+      <p class="sec-lead">52 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒 A/B 已由助手在本地 Ollama 上代跑，结果见 eval/personal_paths.md。</p>
       <p class="counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>1</b> · 随手记 <b>31</b>，合计 <b>52</b> 条；42 条改写、3 条保留、7 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>
       <div class="blocks">
         <div class="block">
@@ -727,7 +735,7 @@ html{scroll-behavior:auto}
 
     <section id="docs" class="sec">
       <h2><span class="ch">八</span>文档索引</h2>
-      <p class="sec-lead">全部 <span id="docCount">71</span> 篇文档都内嵌在这个页面里，点开即在页内阅读；打开后按 <kbd>/</kbd> 可在左侧搜索全文。</p>
+      <p class="sec-lead">全部 <span id="docCount">77</span> 篇文档都内嵌在这个页面里，点开即在页内阅读；打开后按 <kbd>/</kbd> 可在左侧搜索全文。</p>
       <div class="doc-index" id="docIndex"></div>
     </section>
   </main>

@@ -51,14 +51,14 @@
 
 | 缺口 | 类型 | 说明 | 处理 |
 |---|---|---|---|
-| G1 真实在线模型横向实验 | 条件不足 | 平台复现避免依赖 API Key；多数以确定性模型验证控制流，真实模型方差只在参考项目失败样本出现 | 留作后续；本人执行路径见 `eval/personal_paths.md` 路径 A 与 `evidence/personal_runs/track_a_blackbox_ab.json`（当前 not_started），跑之前必须预注册、冻结环境 |
+| G1 真实在线模型横向实验 | 已完成（助手本机代跑，待用户审阅） | 平台复现避免依赖 API Key；真实模型方差改用本地 Ollama 测试 | 路径 A 用 `qwen2.5-coder-local:7b` 跑 12 用例 × 2 变体 × 3 次 = 72 份输出（温度 0，max_tokens 768）：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833，差值 +0.0833 / +0.1666；仅 E01 原版有方差，E08 优化版回归；单一本地 7.6B 模型与 12 条规则断言，不外推；证据见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`） |
 | G2 多模态 / 浏览器 / 游戏 Agent | 刻意不做 | 超出“理解 LLM Agent 核心机制”的最小闭环，会稀释五层地图 | 不列入学时；作为选学线索 |
 | G3 生产部署、权限系统与密钥管理 | 刻意不做 | 用户要求不先搭前后端与数据库；平台先以内容与复现成立 | 只在第 3、6 站做设计层判断 |
 | G4 微调训练实操 | 边界外 | 与作品集包装同属外围；保留决策层 | 不做；需要时另开课程 |
 | G5 Dify 与其他框架全景 | 边界外 | 全览容易变成 API 导览，无法验证理解深度 | 只固定两框架读循环 |
 | G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在参考项目锚点说明 |
 | G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处 |
-| G8 用户本人实证路径 | 尚未开始 | 黑盒 A/B 实测、按 NOTE-31 亲手搭 agent team、hello-agents 动手章节三项都要求本人操作并留证 | 清单、模板与证据位见 `eval/personal_paths.md`、`evidence/personal_runs/`；`tools/personal_paths_check.py` 只登记状态，不代填 |
+| G8 实证路径（原定本人，助手本机代跑） | 已完成，待用户审阅 | 黑盒 A/B、按 NOTE-31 搭 agent team、hello-agents 第 4/7 章由助手在本机执行，非用户亲手 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过 |
 | G9 第三方基准实跑（BFCL / GAIA） | 条件不足 | hello-agents 第 12 章的基准需要下载数据集、申请模型并严格对齐官方脚本；本轮只吸收判分机制 | 第 7 站 §10 与 S7-Q5 明示未跑；等有预算与数据集再单独立项 |
 
 ## 八、对 hello-agents 对照（第四批闭环补充）
