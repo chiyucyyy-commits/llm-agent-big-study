@@ -6,7 +6,7 @@
 
 ## 先打开哪里
 
-- `index.html`：一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口。本地直接双击打开即可；学习进度存在浏览器 `localStorage`，不上传。
+- `index.html`：一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口。本地直接双击打开即可；学习进度存在浏览器 `localStorage`，不上传。内置 Markdown 文档阅读器：站内 `.md` 链接点击即在页内打开，全部 61 篇文档随页面内嵌（无外链依赖、`file://` 可用），左侧 14 组分组目录与全文搜索，右侧小节导航，顶部返回与「原文件 ↗」；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。
 - `capabilities.md`：学完能做什么（5 条可观察行为）与前测/后测设计。
 - `roadmap.md`：9 站定位（第 0–9 站共 10 个站点）＋ 外部黑马 9 站与 参考项目 五层地图两次对账。
 - `sources.md`：一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，仓库给 `file:line`）。
@@ -33,7 +33,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `index.html` | 本地静态索引页，无外链 JS、无后端 |
+| `index.html` | 本地静态索引页，内置 md 文档阅读器（61 篇内嵌），无外链 JS、无后端 |
 | `README.md` | 本说明 |
 | `capabilities.md` / `roadmap.md` / `sources.md` / `misconceptions.md` / `known_uncertainties.md` / `coverage-gap.md` | 交付顺序第 1–3 项与诚实边界 |
 | `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用 参考项目 智能体技能图谱 schema |
@@ -120,6 +120,13 @@ cd "<local-work>\Project Library\LLM Agent Big Study"
 结构校验：
 
 ```powershell
+& "<local-python>\Python310\python.exe" -X utf8 tools\validate_platform.py
+```
+
+重建 `index.html`（新增、改名或删除 md 后必须重跑；`tools/build_index.py` 会重新内嵌全部文档，并在有 md 未登记到 `STATION_DOCS` / `DOC_GROUPS` 时报错）：
+
+```powershell
+& "<local-python>\Python310\python.exe" -X utf8 tools\build_index.py
 & "<local-python>\Python310\python.exe" -X utf8 tools\validate_platform.py
 ```
 

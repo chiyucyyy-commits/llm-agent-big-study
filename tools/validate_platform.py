@@ -165,9 +165,19 @@ def main():
         for st in STATIONS:
             if st not in html:
                 errors.append(f"index.html missing station {st}")
-        if "border-left" in html and "4px" in html:
+        style = re.search(r"<style>([\s\S]*?)</style>", html)
+        if style and "border-left" in style.group(1):
             warnings.append("index.html contains left-border accent; check design preference")
+        if "__DOCS__" in html or "__DOC_LIB__" in html:
+            errors.append("index.html still has unembedded doc placeholder; rebuild with tools/build_index.py")
+        md_docs = sorted(
+            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md") if ".venv" not in p.parts
+        )
+        missing_docs = [rel for rel in md_docs if rel not in html]
+        if missing_docs:
+            errors.append(f"index.html missing embedded docs (rebuild tools/build_index.py): {missing_docs}")
         info["index_html_chars"] = len(html)
+        info["embedded_docs"] = len(md_docs)
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))

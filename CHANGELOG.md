@@ -2,6 +2,17 @@
 
 每条内容记核对日期与变更原因。易变层（API、模型名、框架版本、行号）变更必须同时更新版本锚点与来源条目。
 
+## 2026-12-21
+
+### 首页内置 Markdown 文档阅读器
+
+- `tools/build_index.py`：构建时内嵌 61 篇 md 与 14 组目录（开始 9、评测 5、第 00–09 站各 4、提示词库 5、门禁 2），新增 `collect_docs()`（有 md 未登记即构建失败）与 `js_json()`（转义 `<`、`>`、`&`）；`index.html` 重建后内嵌 61 篇文档（`validate_platform.py` 的 `embedded_docs`）。
+- 阅读器：单文件原生 JS，无外链依赖，`file://` 双击可用。站内 `.md` 链接委托拦截进阅读器（hash `#/doc/<路径>`，文档间切换用 `replaceState` 不堆历史，`Esc` 或返回关闭）；顶栏返回、面包屑、原文新标签打开、顶部阅读进度；左侧分组目录与跨文档全文搜索（命中数排序、摘要高亮、回车开首条），右侧 sticky 目录滚动高亮；文末上一份/下一份分页；移动端侧栏抽屉化。首页顶栏新增「文档库」入口。
+- Markdown 渲染：标题、段落（单换行保留为换行）、围栏代码块（语言头与复制按钮，复制失败回退 `execCommand`）、表格（对齐、横向滚动、单元格 inline code 中的竖线不拆列）、引用递归渲染、嵌套有序/无序列表、`volatile` 注释渲染为易变块（含 V 编号、核对日期、anchor）、行内代码、链接、粗斜体、删除线、分隔线、图片；原始 HTML 一律转义。
+- `tools/validate_platform.py`：`border-left` 仅查 `<style>` 块（避免正文文本误报）；新增占位符残留检查与全部 md 已内嵌检查；info 增加 `embedded_docs`。
+- 验收（Playwright + 本机 Chrome，`file://`）：61 篇全部渲染成功，桌面 1440×900 与移动端 390×844，控制台与页面错误均为 0；首页 10 站 / 21 节点 / 43 边正常；锚点表 5 列、引用内标题与表格、README 与 capabilities 嵌套列表、quiz 选项换行、library.md 39 条目录均通过；搜索、目录点击滚动与高亮、复制、`Esc`、浏览器返回、深链 `#/doc/eval/pre_test.md`、移动端抽屉交互通过。`validate_platform.py`：`ok=true`、`errors=[]`、`warnings=[]`。
+- 回退点：分支 `prompt-lab` 基线 tag `md-reader-baseline-20261221`（commit `acd92dc`）。参考项目 原仓库未修改。
+
 ## 2026-12-20
 
 ### 微信语料入库 + 外部生态调研（Prompt Lab 扩到 29 条）

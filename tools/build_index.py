@@ -72,6 +72,79 @@ STATIONS = [
     },
 ]
 
+STATION_DOCS = [
+    ("讲义.md", "讲义"),
+    ("anchor.md", "锚点"),
+    ("failure.md", "失败样本"),
+    ("quiz.md", "诊断题"),
+]
+
+DOC_GROUPS = [
+    {"label": "开始", "items": [
+        ("README.md", "使用说明"),
+        ("capabilities.md", "能力终点"),
+        ("roadmap.md", "路线与对账"),
+        ("external_landscape.md", "外部生态调研"),
+        ("sources.md", "来源清单"),
+        ("misconceptions.md", "误区清单"),
+        ("known_uncertainties.md", "已知不确定"),
+        ("coverage-gap.md", "覆盖差距"),
+        ("CHANGELOG.md", "变更记录"),
+    ]},
+    {"label": "评测", "items": [
+        ("eval/pre_test.md", "前测卷"),
+        ("eval/post_test.md", "后测卷"),
+        ("eval/criteria.md", "判据与观察点"),
+        ("eval/rubric_blind.md", "盲评 rubric"),
+        ("eval/rubric_capstone.md", "结业 rubric"),
+    ]},
+]
+for _s in STATIONS:
+    DOC_GROUPS.append({
+        "label": f"第 {_s['num']} 站 · {_s['title']}",
+        "items": [(f"stations/{_s['id']}/{name}", label) for name, label in STATION_DOCS],
+    })
+DOC_GROUPS += [
+    {"label": "提示词库", "items": [
+        ("prompt_lab/library.md", "提示词库"),
+        ("prompt_lab/README.md", "说明"),
+        ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
+        ("prompt_lab/benchmarks.md", "评测基准调研"),
+        ("prompt_lab/rubric.md", "评测 rubric"),
+    ]},
+    {"label": "门禁", "items": [
+        ("gates/gate_1_2_3_prereg.md", "预注册"),
+        ("gates/gate_1_2_3_review.md", "评审记录"),
+    ]},
+]
+
+
+def collect_docs():
+    listed = [rel for group in DOC_GROUPS for rel, _ in group["items"]]
+    missing = [rel for rel in listed if not (ROOT / rel).exists()]
+    if missing:
+        raise SystemExit(f"build_index: 文档不存在: {missing}")
+    docs = {rel: (ROOT / rel).read_text(encoding="utf-8") for rel in listed}
+    extra = sorted(
+        p.relative_to(ROOT).as_posix()
+        for p in ROOT.rglob("*.md")
+        if ".venv" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
+    )
+    if extra:
+        raise SystemExit(f"build_index: 以下 Markdown 未加入 DOC_GROUPS: {extra}")
+    lib = [{"label": g["label"], "items": [{"p": rel, "l": label} for rel, label in g["items"]]} for g in DOC_GROUPS]
+    return lib, docs
+
+
+def js_json(obj):
+    return (
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
+
+
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -195,6 +268,101 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
 .foot-note{text-align:right;line-height:1.9}
 @media (max-width:960px){.hero{grid-template-columns:1fr;gap:36px;padding-top:52px}.graph-layout{grid-template-columns:1fr}.recon{grid-template-columns:1fr;gap:34px}.testing{grid-template-columns:1fr;gap:28px}.recon-summary{grid-template-columns:1fr 1fr}.recon-summary div:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.recon-summary div:nth-child(4){border-top:1px solid var(--line)}.layer{width:100%!important;flex-wrap:wrap;gap:8px 18px}.layer .where{white-space:normal}.sec-head{flex-direction:column;align-items:flex-start}.sec-head p{text-align:left}.node-detail{min-height:0}}
 @media (max-width:680px){.wrap{width:calc(100% - 32px)}.stations{grid-template-columns:1fr}.top nav{display:none}.hero h1{font-size:38px}.station{min-height:0}.top .progress-mini{display:none}}
+/* ---------- 文档阅读器 ---------- */
+.reader{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--paper);color:var(--ink)}
+.reader.open{display:flex}
+body.reading{overflow:hidden}
+.rd-bar{position:relative;display:flex;align-items:center;gap:14px;height:56px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(243,239,230,.94);backdrop-filter:blur(14px);flex:none}
+.rd-back,.rd-menu{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);background:var(--surface);border-radius:2px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.rd-back:hover,.rd-menu:hover{color:var(--ink);border-color:var(--ink)}
+.rd-menu{display:none}
+.rd-crumb{display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-crumb b{font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.rd-crumb i{font-style:normal;color:var(--line-strong);margin:0 1px}
+.rd-crumb span{color:var(--ink)}
+.rd-bar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.rd-raw{font-size:12.5px;color:var(--accent);padding:5px 2px;border-bottom:1px solid transparent;white-space:nowrap}
+.rd-raw:hover{border-color:var(--accent)}
+.rd-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.rd-progress i{display:block;height:100%;width:0;background:var(--accent)}
+.rd-body{flex:1;min-height:0;display:grid;grid-template-columns:276px minmax(0,1fr)}
+.rd-side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--surface)}
+.rd-search{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.rd-search input{width:100%;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--paper);font:inherit;font-size:13px;color:var(--ink);outline:none}
+.rd-search input:focus{border-color:var(--accent)}
+.rd-search input::placeholder{color:var(--faint)}
+.rd-lib{flex:1;overflow-y:auto;padding:6px 0 36px}
+.rd-group{margin-top:16px}
+.rd-group:first-child{margin-top:8px}
+.rd-group-title{margin:0;padding:0 20px 5px;font-size:10.5px;letter-spacing:.12em;color:var(--faint)}
+.rd-item{display:block;width:100%;text-align:left;padding:5px 20px;font-size:13px;line-height:1.6;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-item:hover{color:var(--ink);background:rgba(29,27,24,.04)}
+.rd-item.active{color:var(--ink);background:rgba(36,87,78,.1)}
+.rd-hits{padding:4px 0 36px}
+.rd-hits-sum{margin:0;padding:10px 20px 4px;font-size:11.5px;color:var(--faint)}
+.rd-hit{display:block;width:100%;text-align:left;padding:10px 20px;border-top:1px solid var(--line)}
+.rd-hits-sum + .rd-hit{border-top:0}
+.rd-hit:hover{background:rgba(29,27,24,.04)}
+.rd-hit b{display:block;font-size:13px;font-weight:500;color:var(--ink)}
+.rd-hit small{display:block;margin-top:2px;font-size:10.5px;color:var(--faint);font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;word-break:break-all}
+.rd-hit p{margin:4px 0 0;font-size:12px;line-height:1.65;color:var(--muted);word-break:break-word}
+.rd-hit mark{background:rgba(36,87,78,.16);color:var(--ink);padding:0 1px}
+.rd-main{position:relative;overflow-y:auto;min-height:0;background:var(--paper);outline:none}
+.rd-doc{display:grid;grid-template-columns:minmax(0,780px) 212px;gap:52px;justify-content:center;padding:46px 44px 120px;align-items:start}
+.rd-doc.no-toc{grid-template-columns:minmax(0,780px)}
+.rd-doc.no-toc .rd-toc{display:none}
+.rd-article{min-width:0}
+.rd-title{margin:0 0 16px;font-size:clamp(28px,3.3vw,40px);line-height:1.28;font-weight:700;letter-spacing:-.015em}
+.rd-meta{display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:18px;margin-bottom:30px;border-bottom:1px solid var(--ink);font-size:11.5px;color:var(--faint)}
+.rd-meta code{font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;font-size:11.5px;color:var(--muted)}
+.rd-content{font-size:15px;line-height:1.92;overflow-wrap:break-word}
+.rd-content > :first-child{margin-top:0}
+.rd-content h2{margin:48px 0 16px;padding-top:20px;border-top:1px solid var(--line);font-size:25px;line-height:1.4}
+.rd-content h3{margin:32px 0 12px;font-size:19px;line-height:1.5}
+.rd-content h4,.rd-content h5,.rd-content h6{margin:24px 0 10px;font-size:16px}
+.rd-content p{margin:0 0 16px}
+.rd-content ul,.rd-content ol{margin:0 0 16px;padding-left:1.6em}
+.rd-content li{margin:5px 0}
+.rd-content li > ul,.rd-content li > ol{margin:4px 0 4px}
+.rd-content code{font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;font-size:.86em;padding:1.5px 6px;border-radius:2px;background:rgba(29,27,24,.065);color:#2b2925;word-break:break-word}
+.rd-content a{color:var(--accent);border-bottom:1px solid rgba(36,87,78,.35)}
+.rd-content a:hover{border-color:var(--accent)}
+.rd-content strong{font-weight:600;color:var(--ink)}
+.rd-content hr{margin:36px 0;border:0;border-top:1px solid var(--line)}
+.rd-content .codeblock{margin:18px 0 22px;background:#211f1c;color:#e8e2d6;border-radius:2px;overflow:hidden}
+.rd-content .code-head{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.06em;color:#a39c8e}
+.rd-content .copy-btn{font-size:11px;color:#a39c8e;padding:2px 6px;margin-right:-6px}
+.rd-content .copy-btn:hover{color:#e8e2d6}
+.rd-content .codeblock pre{margin:0;padding:14px 18px;overflow-x:auto;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;font-size:12.5px;line-height:1.75;tab-size:2}
+.rd-content .codeblock code{padding:0;background:none;color:inherit;font-size:inherit;white-space:pre;word-break:normal}
+.rd-content .table-wrap{margin:18px 0 24px;overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.rd-content table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.7}
+.rd-content th{padding:10px 14px;text-align:left;font-weight:500;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line-strong);vertical-align:bottom}
+.rd-content td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#45413a}
+.rd-content tr:last-child td{border-bottom:0}
+.rd-content td code{font-size:11.5px;white-space:normal}
+.rd-content blockquote{margin:20px 0 24px;padding:18px 24px 2px;border:1px solid var(--line);background:var(--surface)}
+.rd-content blockquote blockquote{background:var(--paper)}
+.rd-content blockquote h2{margin:6px 0 12px;padding-top:0;border-top:0;font-size:21px}
+.rd-content blockquote h3{font-size:17px;margin:24px 0 8px}
+.rd-content blockquote > :last-child,.rd-content .vol > :last-child{margin-bottom:14px}
+.rd-content .vol{margin:22px 0;padding:16px 22px 2px;border:1px solid rgba(154,85,48,.28);background:rgba(154,85,48,.055)}
+.rd-content .vol-tag{margin:0 0 10px;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;font-size:11px;letter-spacing:.03em;color:var(--warm)}
+.rd-pager{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.rd-page{display:flex;flex-direction:column;gap:3px;padding:14px 18px;border:1px solid var(--line);background:var(--surface);text-align:left;border-radius:2px;min-width:0}
+.rd-page:hover{border-color:var(--ink)}
+.rd-page small{font-size:11px;color:var(--faint);letter-spacing:.08em}
+.rd-page span{font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-page.next{text-align:right;grid-column:2}
+.rd-toc{position:sticky;top:34px;max-height:calc(100vh - 120px);overflow-y:auto;padding:4px 0;font-size:12px}
+.rd-toc-title{margin:0 0 10px;font-size:10.5px;letter-spacing:.16em;color:var(--faint)}
+.rd-toc a{display:block;padding:4px 0;color:var(--muted);line-height:1.55}
+.rd-toc a.lv3{padding-left:14px;font-size:11.5px}
+.rd-toc a:hover{color:var(--ink)}
+.rd-toc a.active{color:var(--ink);font-weight:500}
+@media (max-width:1320px){.rd-doc{gap:36px;padding:42px 34px 110px}.rd-toc{font-size:11.5px}}
+@media (max-width:1120px){.rd-doc{grid-template-columns:minmax(0,800px);padding:36px 34px 110px}.rd-toc{display:none}}
+@media (max-width:860px){.rd-body{grid-template-columns:1fr}.rd-side{position:absolute;left:0;top:56px;bottom:0;z-index:3;width:min(82vw,320px);transform:translateX(-103%);transition:transform .18s ease;box-shadow:14px 0 30px -22px rgba(29,27,24,.45)}.reader.side-open .rd-side{transform:none}.rd-menu{display:inline-flex}.rd-crumb{display:none}.rd-doc{padding:28px 22px 90px}.rd-bar{padding:0 14px}}
 </style>
 </head>
 <body>
@@ -209,6 +377,7 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
       <a href="#concepts">概念依赖</a>
       <a href="#recon">路线对账</a>
       <a href="#testing">怎么测自己</a>
+      <a href="#/doc/README.md">文档库</a>
     </nav>
     <div class="progress-mini" id="miniProgress">已学 0 / 10</div>
   </div>
@@ -467,6 +636,33 @@ footer{padding:38px 0 46px;border-top:1px solid var(--line);font-size:12px;color
   </div>
 </footer>
 
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="文档阅读器">
+  <div class="rd-bar">
+    <button class="rd-back" id="rdBack" type="button">← 返回</button>
+    <button class="rd-menu" id="rdMenu" type="button">目录</button>
+    <div class="rd-crumb" id="rdCrumb"></div>
+    <div class="rd-bar-right"><a class="rd-raw" id="rdRaw" href="#" target="_blank" rel="noopener">原文件 ↗</a></div>
+    <div class="rd-progress"><i id="rdProgress"></i></div>
+  </div>
+  <div class="rd-body">
+    <aside class="rd-side" id="rdSide">
+      <div class="rd-search"><input id="rdSearch" type="search" placeholder="搜索文档" autocomplete="off" spellcheck="false" aria-label="搜索文档"></div>
+      <nav class="rd-lib" id="rdLib" aria-label="文档目录"></nav>
+    </aside>
+    <div class="rd-main" id="rdMain" tabindex="-1">
+      <article class="rd-doc" id="rdDoc">
+        <div class="rd-article">
+          <h1 class="rd-title" id="rdTitle"></h1>
+          <div class="rd-meta" id="rdMeta"></div>
+          <div class="rd-content" id="rdContent"></div>
+          <nav class="rd-pager" id="rdPager" aria-label="相邻文档"></nav>
+        </div>
+        <nav class="rd-toc" id="rdToc" aria-label="本文目录"></nav>
+      </article>
+    </div>
+  </div>
+</div>
+
 <script>
 const STATIONS = __STATIONS__;
 const NODES = __NODES__;
@@ -648,13 +844,654 @@ renderStations();
 buildGraph();
 buildLegend();
 showNode(null);
+
+/* ---------- 文档阅读器 ---------- */
+const DOC_LIB = __DOC_LIB__;
+const DOCS = __DOCS__;
+const DOC_AT = {};
+const DOC_ORDER = [];
+DOC_LIB.forEach(g => g.items.forEach(it => {
+  DOC_AT[it.p] = { g: g.label, l: it.l, i: DOC_ORDER.length };
+  DOC_ORDER.push(it.p);
+}));
+const DOC_COUNT = DOC_ORDER.length;
+const HOME_TITLE = document.title;
+const readerEl = document.getElementById("reader");
+const rdBack = document.getElementById("rdBack");
+const rdMenu = document.getElementById("rdMenu");
+const rdCrumb = document.getElementById("rdCrumb");
+const rdRaw = document.getElementById("rdRaw");
+const rdProgress = document.getElementById("rdProgress");
+const rdSearch = document.getElementById("rdSearch");
+const rdLib = document.getElementById("rdLib");
+const rdMain = document.getElementById("rdMain");
+const rdDoc = document.getElementById("rdDoc");
+const rdTitle = document.getElementById("rdTitle");
+const rdMeta = document.getElementById("rdMeta");
+const rdContent = document.getElementById("rdContent");
+const rdPager = document.getElementById("rdPager");
+const rdToc = document.getElementById("rdToc");
+let currentDoc = null;
+let historyPushed = false;
+let tocLinks = [];
+let searchTimer = null;
+const DOC_LC = {};
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escAttr(s) {
+  return escHtml(s).replace(/"/g, "&quot;");
+}
+function stripTags(html) {
+  const d = document.createElement("div");
+  d.innerHTML = html;
+  return d.textContent || "";
+}
+function normPath(p) {
+  const parts = [];
+  p.split("/").forEach(seg => {
+    if (!seg || seg === ".") return;
+    if (seg === "..") parts.pop(); else parts.push(seg);
+  });
+  return parts.join("/");
+}
+function resolveRel(docPath, href) {
+  const clean = href.split("#")[0].split("?")[0];
+  if (!clean) return docPath;
+  const dir = docPath.indexOf("/") > -1 ? docPath.slice(0, docPath.lastIndexOf("/")) : "";
+  return normPath((dir ? dir + "/" : "") + clean);
+}
+function docHash(p) {
+  return "#/doc/" + encodeURIComponent(p);
+}
+function parseDocHash(h) {
+  if (!h || h.indexOf("#/doc/") !== 0) return null;
+  try { return decodeURIComponent(h.slice(6)); } catch (e) { return null; }
+}
+
+function emphasize(s) {
+  s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?!\*)/g, "$1<em>$2</em>");
+  s = s.replace(/(^|[^\w])_(?=\S)([^_\n]*?\S)_(?!\w)/g, "$1<em>$2</em>");
+  s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>");
+  return s;
+}
+
+function extractCodeSpans(src, hold) {
+  let out = "";
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === "`") {
+      let j = i;
+      while (j < src.length && src[j] === "`") j++;
+      const ticks = j - i;
+      let k = j, close = -1;
+      while (k < src.length) {
+        if (src[k] === "`") {
+          let m = k;
+          while (m < src.length && src[m] === "`") m++;
+          if (m - k === ticks) { close = k; break; }
+          k = m;
+        } else k++;
+      }
+      if (close > -1) {
+        let code = src.slice(j, close).replace(/\n/g, " ");
+        if (code.length > 1 && code[0] === " " && code[code.length - 1] === " " && /[^ ]/.test(code)) code = code.slice(1, -1);
+        out += hold("<code>" + escHtml(code) + "</code>");
+        i = close + ticks;
+        continue;
+      }
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+function renderLink(ctx, labelHtml, url) {
+  if (/^https?:\/\//i.test(url)) return `<a href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">${labelHtml}</a>`;
+  if (url.charAt(0) === "#") return `<a href="${escAttr(url)}">${labelHtml}</a>`;
+  if (/^(mailto:|file:)/i.test(url)) return `<a href="${escAttr(url)}">${labelHtml}</a>`;
+  const path = resolveRel(ctx.docPath, url);
+  if (Object.prototype.hasOwnProperty.call(DOCS, path)) {
+    return `<a href="${docHash(path)}" data-doc="${escAttr(path)}">${labelHtml}</a>`;
+  }
+  return `<a href="${escAttr(encodeURI(path))}" target="_blank" rel="noopener">${labelHtml}</a>`;
+}
+
+function makeInline(ctx) {
+  return function inline(src) {
+    const store = [];
+    const hold = html => { store.push(html); return "\u0000" + (store.length - 1) + "\u0000"; };
+    let s = extractCodeSpans(src, hold);
+    s = escHtml(s);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => hold(`<img src="${escAttr(encodeURI(resolveRel(ctx.docPath, url)))}" alt="${escAttr(alt)}" loading="lazy">`));
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, label, url) => hold(renderLink(ctx, emphasize(label), url.replace(/&amp;/g, "&"))));
+    s = s.replace(/&lt;((?:https?:\/\/|mailto:)[^\s&]+)&gt;/g, (m, url) => hold(renderLink(ctx, escHtml(url), url)));
+    s = s.replace(/https?:\/\/[^\s<>"'`）】，。；、]+/g, url => {
+      let tail = "";
+      const mm = url.match(/[),.;:!?]+$/);
+      if (mm) { tail = mm[0]; url = url.slice(0, -tail.length); }
+      return hold(renderLink(ctx, escHtml(url.replace(/&amp;/g, "&")), url.replace(/&amp;/g, "&"))) + tail;
+    });
+    s = emphasize(s);
+    let guard = 0;
+    while (s.indexOf("\u0000") > -1 && guard++ < 8) {
+      s = s.replace(/\u0000(\d+)\u0000/g, (m, n) => store[+n] != null ? store[+n] : "");
+    }
+    return s;
+  };
+}
+
+const LIST_RE = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+const FENCE_RE = /^\s{0,3}(```+|~~~+)\s*([^\s`]*)/;
+const HEAD_RE = /^(#{1,6})\s+(.*?)\s*#*\s*$/;
+const HR_RE = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/;
+
+function splitRow(line) {
+  let s = line.trim();
+  if (s.charAt(0) === "|") s = s.slice(1);
+  if (s.charAt(s.length - 1) === "|") s = s.slice(0, -1);
+  const cells = [];
+  let cur = "";
+  let inCode = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "\\" && s[i + 1] === "|") { cur += "|"; i++; continue; }
+    if (ch === "`") { inCode = !inCode; cur += ch; continue; }
+    if (ch === "|" && !inCode) { cells.push(cur.trim()); cur = ""; continue; }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function isTableStart(lines, i) {
+  if (i + 1 >= lines.length) return false;
+  const a = lines[i], b = lines[i + 1];
+  if (a.indexOf("|") < 0 || b.indexOf("|") < 0 || b.indexOf("-") < 0) return false;
+  const cells = splitRow(b);
+  return cells.length > 0 && cells.every(c => /^:?-{1,}:?$/.test(c));
+}
+
+function isBlockStart(lines, i) {
+  const ln = lines[i];
+  return FENCE_RE.test(ln) || HEAD_RE.test(ln) || HR_RE.test(ln) || /^\s{0,3}>/.test(ln) || /^\s*<!--/.test(ln) || LIST_RE.test(ln) || isTableStart(lines, i);
+}
+
+function parseTable(lines, start, ctx) {
+  const header = splitRow(lines[start]);
+  const align = splitRow(lines[start + 1]).map(c => c.charAt(0) === ":" && c.charAt(c.length - 1) === ":" ? "center" : c.charAt(c.length - 1) === ":" ? "right" : "");
+  let j = start + 2;
+  const rows = [];
+  while (j < lines.length) {
+    const ln = lines[j];
+    if (!ln.trim() || ln.indexOf("|") < 0) break;
+    if (/^\s{0,3}>/.test(ln) || FENCE_RE.test(ln) || HEAD_RE.test(ln) || LIST_RE.test(ln)) break;
+    rows.push(splitRow(ln));
+    j++;
+  }
+  const cols = header.length;
+  const cell = (tag, txt, k) => {
+    const st = align[k] ? ` style="text-align:${align[k]}"` : "";
+    return `<${tag}${st}>${txt === undefined ? "" : ctx.inline(txt)}</${tag}>`;
+  };
+  const thead = "<thead><tr>" + header.map((h, k) => cell("th", h, k)).join("") + "</tr></thead>";
+  const tbody = rows.map(r => "<tr>" + Array.from({ length: cols }, (_, k) => cell("td", r[k], k)).join("") + "</tr>").join("");
+  return [`<div class="table-wrap"><table>${thead}<tbody>${tbody}</tbody></table></div>`, j];
+}
+
+function parseList(lines, start, ctx) {
+  const first = lines[start].match(LIST_RE);
+  const baseIndent = first[1].length;
+  const ordered = /\d/.test(first[2]);
+  const startNum = ordered ? parseInt(first[2], 10) : 1;
+  const items = [];
+  const n = lines.length;
+  let i = start;
+  while (i < n) {
+    const m = lines[i].match(LIST_RE);
+    if (!m || m[1].length !== baseIndent || /\d/.test(m[2]) !== ordered) break;
+    const contentIndent = baseIndent + m[2].length + 1;
+    const itemLines = [m[3]];
+    i++;
+    while (i < n) {
+      const ln = lines[i];
+      if (!ln.trim()) {
+        let k = i;
+        while (k < n && !lines[k].trim()) k++;
+        if (k >= n) break;
+        const nxt = lines[k];
+        const nIndent = nxt.match(/^\s*/)[0].length;
+        if (LIST_RE.test(nxt) && nIndent === baseIndent) { i = k; break; }
+        if (nIndent > baseIndent) { itemLines.push(""); i = k; continue; }
+        break;
+      }
+      const nm = ln.match(LIST_RE);
+      const ind = ln.match(/^\s*/)[0].length;
+      if (ind <= baseIndent) break;
+      if (nm && ind <= baseIndent) break;
+      itemLines.push(ln.slice(Math.min(ind, contentIndent)));
+      i++;
+    }
+    items.push(itemLines);
+  }
+  const tag = ordered ? "ol" : "ul";
+  const attr = ordered && startNum !== 1 ? ` start="${startNum}"` : "";
+  const body = items.map(itemLines => {
+    let inner = renderBlocks(itemLines, ctx).trim();
+    const pm = inner.match(/^<p>([\s\S]*?)<\/p>(\n?)([\s\S]*)$/);
+    if (pm && !pm[1].includes("<p>")) inner = pm[1] + (pm[3] ? "\n" + pm[3] : "");
+    return `<li>${inner}</li>`;
+  }).join("");
+  return [`<${tag}${attr}>${body}</${tag}>`, i];
+}
+
+function renderBlocks(lines, ctx) {
+  const out = [];
+  const n = lines.length;
+  let i = 0;
+  while (i < n) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+
+    if (/^\s*<!--/.test(line)) {
+      const vm = line.match(/^\s*<!--\s*volatile:start\b([\s\S]*?)-->\s*$/);
+      if (vm) {
+        let j = i + 1, end = -1;
+        while (j < n) {
+          if (/^\s*<!--\s*volatile:end\s*-->\s*$/.test(lines[j])) { end = j; break; }
+          j++;
+        }
+        if (end > -1) {
+          const attrs = vm[1];
+          const id = (attrs.match(/\bid="?([^\s"]+)"?/) || [])[1] || "";
+          const checked = (attrs.match(/\bchecked="?([^\s"]+)"?/) || [])[1] || "";
+          const am = attrs.match(/\banchor=(?:"([^"]*)"|([^\s]+))/);
+          const anchor = am ? (am[1] !== undefined ? am[1] : am[2]) : "";
+          const inner = renderBlocks(lines.slice(i + 1, end), ctx);
+          const tag = ["易变", id, checked ? "核对 " + checked : "", anchor].filter(Boolean).join(" · ");
+          out.push(`<aside class="vol" data-id="${escAttr(id)}"><p class="vol-tag">${escHtml(tag)}</p>${inner}</aside>`);
+          i = end + 1;
+          continue;
+        }
+      }
+      let j = i;
+      while (j < n && lines[j].indexOf("-->") < 0) j++;
+      i = j + 1;
+      continue;
+    }
+
+    const fm = line.match(FENCE_RE);
+    if (fm) {
+      const fc = fm[1].charAt(0);
+      const fl = fm[1].length;
+      const lang = (fm[2] || "").toLowerCase();
+      const closeRe = new RegExp("^\\s{0,3}" + (fc === "`" ? "`" : "~") + "{" + fl + ",}\\s*$");
+      let j = i + 1;
+      const buf = [];
+      while (j < n && !closeRe.test(lines[j])) { buf.push(lines[j]); j++; }
+      out.push(`<div class="codeblock" data-lang="${escAttr(lang)}"><div class="code-head"><span>${escHtml(lang || "text")}</span><button type="button" class="copy-btn">复制</button></div><pre><code>${escHtml(buf.join("\n"))}</code></pre></div>`);
+      i = Math.min(j + 1, n);
+      continue;
+    }
+
+    const hm = line.match(HEAD_RE);
+    if (hm) {
+      const level = hm[1].length;
+      const id = "h" + (ctx.hCount++);
+      const inner = ctx.inline(hm[2].trim());
+      if (level >= 2 && level <= 3) ctx.toc.push({ level, id, text: stripTags(inner).replace(/\s+/g, " ").trim() });
+      out.push(`<h${level} id="${id}">${inner}</h${level}>`);
+      i++;
+      continue;
+    }
+
+    if (HR_RE.test(line)) { out.push("<hr>"); i++; continue; }
+
+    if (/^\s{0,3}>/.test(line)) {
+      let j = i;
+      const buf = [];
+      while (j < n) {
+        if (/^\s{0,3}>/.test(lines[j])) { buf.push(lines[j].replace(/^\s{0,3}>\s?/, "")); j++; }
+        else if (!lines[j].trim()) {
+          let k = j + 1;
+          while (k < n && !lines[k].trim()) k++;
+          if (k < n && /^\s{0,3}>/.test(lines[k])) { buf.push(""); j++; }
+          else break;
+        } else break;
+      }
+      while (buf.length && !buf[buf.length - 1].trim()) buf.pop();
+      out.push(`<blockquote>${renderBlocks(buf, ctx)}</blockquote>`);
+      i = j;
+      continue;
+    }
+
+    if (isTableStart(lines, i)) {
+      const res = parseTable(lines, i, ctx);
+      out.push(res[0]);
+      i = res[1];
+      continue;
+    }
+
+    if (LIST_RE.test(line)) {
+      const res = parseList(lines, i, ctx);
+      out.push(res[0]);
+      i = res[1];
+      continue;
+    }
+
+    let j = i;
+    const buf = [];
+    while (j < n) {
+      const ln = lines[j];
+      if (!ln.trim()) break;
+      if (j > i && isBlockStart(lines, j)) break;
+      buf.push(ctx.inline(ln.trim()));
+      j++;
+    }
+    out.push(`<p>${buf.join("<br>")}</p>`);
+    i = j;
+  }
+  return out.join("\n");
+}
+
+function renderLib() {
+  rdLib.innerHTML = DOC_LIB.map(g =>
+    `<div class="rd-group"><p class="rd-group-title">${escHtml(g.label)}</p>` +
+    g.items.map(it => `<button type="button" class="rd-item${it.p === currentDoc ? " active" : ""}" data-doc="${escAttr(it.p)}">${escHtml(it.l)}</button>`).join("") +
+    `</div>`
+  ).join("");
+}
+function updateActiveSide() {
+  rdLib.querySelectorAll(".rd-item").forEach(b => b.classList.toggle("active", b.dataset.doc === currentDoc));
+  const act = rdLib.querySelector(".rd-item.active");
+  if (!act) return;
+  const lr = rdLib.getBoundingClientRect(), ar = act.getBoundingClientRect();
+  if (ar.top < lr.top) rdLib.scrollTop -= (lr.top - ar.top) + 36;
+  else if (ar.bottom > lr.bottom) rdLib.scrollTop += (ar.bottom - lr.bottom) + 36;
+}
+
+function docLower(p) {
+  if (DOC_LC[p] == null) DOC_LC[p] = DOCS[p].toLowerCase();
+  return DOC_LC[p];
+}
+function markQuery(text, q) {
+  const e = escHtml(text);
+  const qe = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  try { return e.replace(new RegExp(qe, "gi"), m => `<mark>${m}</mark>`); } catch (err) { return e; }
+}
+function snippet(text, pos, len, q) {
+  const s = text.lastIndexOf("\n", pos) + 1;
+  let e = text.indexOf("\n", pos + len);
+  if (e < 0) e = text.length;
+  let line = text.slice(s, e);
+  if (line.length > 120) {
+    const rel = pos - s;
+    let a = Math.max(0, rel - 46);
+    const b = Math.min(line.length, a + 120);
+    if (b - a < 120) a = Math.max(0, b - 120);
+    line = (a > 0 ? "…" : "") + line.slice(a, b) + (b < line.length ? "…" : "");
+  }
+  return markQuery(line, q);
+}
+function runSearch() {
+  const q = rdSearch.value.trim();
+  if (!q) { renderLib(); updateActiveSide(); return; }
+  rdLib.scrollTop = 0;
+  const ql = q.toLowerCase();
+  const results = [];
+  DOC_ORDER.forEach(p => {
+    const text = DOCS[p], low = docLower(p);
+    let pos = low.indexOf(ql);
+    if (pos < 0) return;
+    const at = DOC_AT[p];
+    const titleHit = (at.l + " " + at.g + " " + p).toLowerCase().indexOf(ql) > -1;
+    const snips = [];
+    let count = 0;
+    while (pos > -1) {
+      count++;
+      if (snips.length < 2) snips.push(snippet(text, pos, ql.length, q));
+      pos = low.indexOf(ql, pos + ql.length);
+    }
+    results.push({ p, at, count, snips, score: count + (titleHit ? 1000 : 0) });
+  });
+  results.sort((a, b) => b.score - a.score);
+  if (!results.length) {
+    rdLib.innerHTML = `<div class="rd-hits"><p class="rd-hits-sum">没有匹配「${escHtml(q)}」的文档</p></div>`;
+    return;
+  }
+  const total = results.reduce((s, r) => s + r.count, 0);
+  const top = results.slice(0, 40);
+  rdLib.innerHTML = `<div class="rd-hits"><p class="rd-hits-sum">${results.length} 份文档 · ${total} 处匹配</p>` +
+    top.map(r => `<button type="button" class="rd-hit" data-doc="${escAttr(r.p)}"><b>${escHtml(r.at.l)}</b><small>${escHtml(r.at.g)} · ${escHtml(r.p)}</small>${r.snips.map(s => `<p>${s}</p>`).join("")}</button>`).join("") +
+    `</div>`;
+}
+
+function scrollToHeading(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const y = el.getBoundingClientRect().top - rdMain.getBoundingClientRect().top + rdMain.scrollTop - 26;
+  rdMain.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+}
+function updateScrollUi() {
+  const max = rdMain.scrollHeight - rdMain.clientHeight;
+  rdProgress.style.width = (max > 0 ? Math.min(100, rdMain.scrollTop / max * 100) : 100) + "%";
+  if (!tocLinks.length) return;
+  const line = rdMain.getBoundingClientRect().top + 110;
+  let act = tocLinks[0];
+  tocLinks.forEach(a => {
+    const el = document.getElementById(a.dataset.h);
+    if (el && el.getBoundingClientRect().top <= line) act = a;
+  });
+  tocLinks.forEach(a => a.classList.toggle("active", a === act));
+}
+
+function renderArticle(path) {
+  const raw = DOCS[path];
+  const at = DOC_AT[path];
+  let title = at.l;
+  let body = raw;
+  const tm = raw.match(/^#\s+(.+?)\s*#*\s*$/m);
+  if (tm) {
+    title = tm[1].trim();
+    body = raw.slice(0, tm.index) + raw.slice(tm.index + tm[0].length);
+  }
+  const ctx = { docPath: path, hCount: 0, toc: [] };
+  ctx.inline = makeInline(ctx);
+  const html = renderBlocks(body.replace(/\r\n?/g, "\n").split("\n"), ctx);
+
+  rdCrumb.innerHTML = `<b>${escHtml(at.g)}</b><i>/</i><span>${escHtml(at.l)}</span>`;
+  rdTitle.textContent = title;
+  const chars = raw.replace(/\s/g, "").length;
+  const mins = Math.max(1, Math.round(chars / 450));
+  rdMeta.innerHTML = `<code>${escHtml(path)}</code><span>${chars} 字</span><span>约 ${mins} 分钟</span>`;
+  rdContent.innerHTML = html;
+  rdRaw.href = encodeURI(path);
+
+  if (ctx.toc.length) {
+    rdDoc.classList.remove("no-toc");
+    rdToc.innerHTML = `<p class="rd-toc-title">目录</p>` + ctx.toc.map(t => `<a href="#${t.id}" data-h="${t.id}" class="${t.level === 3 ? "lv3" : "lv2"}">${escHtml(t.text)}</a>`).join("");
+  } else {
+    rdDoc.classList.add("no-toc");
+    rdToc.innerHTML = "";
+  }
+  tocLinks = Array.from(rdToc.querySelectorAll("a[data-h]"));
+
+  const idx = at.i;
+  const prev = DOC_ORDER[(idx - 1 + DOC_COUNT) % DOC_COUNT];
+  const next = DOC_ORDER[(idx + 1) % DOC_COUNT];
+  rdPager.innerHTML = `<button type="button" class="rd-page prev" data-doc="${escAttr(prev)}"><small>上一份</small><span>${escHtml(DOC_AT[prev].g)} / ${escHtml(DOC_AT[prev].l)}</span></button><button type="button" class="rd-page next" data-doc="${escAttr(next)}"><small>下一份</small><span>${escHtml(DOC_AT[next].g)} / ${escHtml(DOC_AT[next].l)}</span></button>`;
+
+  document.title = title + " · LLM Agent Big Study";
+  rdMain.scrollTop = 0;
+  updateScrollUi();
+}
+
+function showDoc(path) {
+  if (!Object.prototype.hasOwnProperty.call(DOCS, path)) return;
+  currentDoc = path;
+  document.body.classList.add("reading");
+  readerEl.classList.add("open");
+  readerEl.classList.remove("side-open");
+  renderArticle(path);
+  updateActiveSide();
+  rdMain.focus({ preventScroll: true });
+  updateScrollUi();
+}
+
+function hideReader() {
+  if (!readerEl.classList.contains("open")) return;
+  readerEl.classList.remove("open", "side-open");
+  document.body.classList.remove("reading");
+  currentDoc = null;
+  document.title = HOME_TITLE;
+  historyPushed = false;
+}
+
+function switchDoc(path) {
+  if (!Object.prototype.hasOwnProperty.call(DOCS, path)) return;
+  try { history.replaceState(null, "", docHash(path)); } catch (e) { location.replace(docHash(path)); return; }
+  if (readerEl.classList.contains("open")) showDoc(path);
+  else showDoc(path);
+}
+
+function backHome() {
+  if (historyPushed) { history.back(); return; }
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+  hideReader();
+  window.scrollTo(0, 0);
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    btn.textContent = "已复制";
+    setTimeout(() => { btn.textContent = "复制"; }, 1400);
+  };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(fallback);
+  else fallback();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target instanceof Element ? e.target : null;
+  if (!t) return;
+
+  const copyBtn = t.closest(".copy-btn");
+  if (copyBtn) {
+    const code = copyBtn.closest(".codeblock").querySelector("code");
+    copyText(code ? code.textContent : "", copyBtn);
+    return;
+  }
+  if (t.closest("#rdBack")) { backHome(); return; }
+  if (t.closest("#rdMenu")) { readerEl.classList.toggle("side-open"); return; }
+
+  const tocA = t.closest("a[data-h]");
+  if (tocA) { e.preventDefault(); scrollToHeading(tocA.dataset.h); return; }
+
+  const docEl = t.closest("[data-doc]");
+  if (docEl) {
+    e.preventDefault();
+    const p = docEl.dataset.doc;
+    if (rdSearch.value.trim()) { rdSearch.value = ""; renderLib(); }
+    switchDoc(p);
+    return;
+  }
+
+  const a = t.closest("a[href]");
+  if (!a) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  if (a.closest(".rd-bar")) return;
+  const href = a.getAttribute("href") || "";
+  if (a.closest("#rdContent")) {
+    if (href.charAt(0) === "#") { e.preventDefault(); scrollToHeading(href.slice(1)); }
+    return;
+  }
+  if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return;
+  const clean = href.split("#")[0].split("?")[0];
+  if (!/\.md$/i.test(clean)) return;
+  let path;
+  try { path = normPath(decodeURIComponent(clean)); } catch (err) { return; }
+  if (Object.prototype.hasOwnProperty.call(DOCS, path)) {
+    e.preventDefault();
+    location.hash = docHash(path);
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  const p = parseDocHash(location.hash);
+  if (p && Object.prototype.hasOwnProperty.call(DOCS, p)) {
+    if (!readerEl.classList.contains("open")) historyPushed = true;
+    showDoc(p);
+  } else {
+    hideReader();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!readerEl.classList.contains("open")) return;
+  if (e.key === "Escape") {
+    if (document.activeElement === rdSearch && rdSearch.value) { rdSearch.value = ""; runSearch(); }
+    else if (readerEl.classList.contains("side-open")) readerEl.classList.remove("side-open");
+    else backHome();
+    return;
+  }
+  if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test((document.activeElement && document.activeElement.tagName) || "")) {
+    e.preventDefault();
+    rdSearch.focus();
+  }
+});
+
+rdSearch.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runSearch, 110);
+});
+rdSearch.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    const first = rdLib.querySelector(".rd-hit");
+    if (first) first.click();
+  }
+});
+
+let scrollTick = false;
+rdMain.addEventListener("scroll", () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => { scrollTick = false; updateScrollUi(); });
+});
+
+rdSearch.placeholder = "搜索 " + DOC_COUNT + " 份文档";
+renderLib();
+(function () {
+  const p0 = parseDocHash(location.hash);
+  if (p0 && Object.prototype.hasOwnProperty.call(DOCS, p0)) {
+    historyPushed = false;
+    showDoc(p0);
+  }
+})();
 </script>
 </body>
 </html>
 '''
 
+DOC_LIB, DOCS = collect_docs()
 html = TEMPLATE.replace("__STATIONS__", json.dumps(STATIONS, ensure_ascii=False))
 html = html.replace("__NODES__", json.dumps(NODES, ensure_ascii=False))
 html = html.replace("__RELATIONS__", json.dumps(RELATIONS, ensure_ascii=False))
+html = html.replace("__DOC_LIB__", js_json(DOC_LIB))
+html = html.replace("__DOCS__", js_json(DOCS))
 (ROOT / "index.html").write_text(html, encoding="utf-8")
+print(f"index.html written: {len(html)} chars, {len(DOCS)} docs embedded, {len(DOC_LIB)} groups")
 print(len(html))
