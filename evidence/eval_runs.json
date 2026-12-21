@@ -1,6 +1,5 @@
 {
   "schema": "eval_runs/v1",
-  "captured_at": "2026-12-20",
   "pre_example": {
     "answer_sheet": "eval/answer_sheet.example.json",
     "manual_scores": "eval/manual_scores.example.json",

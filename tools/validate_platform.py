@@ -1,11 +1,12 @@
 import hashlib
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = Path(r"<local-work>\Project Library\参考项目")
+REPO = Path(os.environ["REFERENCE_REPO"]) if os.environ.get("REFERENCE_REPO") else None
 ALLOWED_REL = {"depends_on", "verifies", "produces", "governs", "repairs", "maps_to"}
 NODE_FIELDS = {"id", "title", "domain", "purpose", "trigger", "inputs", "outputs", "evidence", "status", "source"}
 STATIONS = [
@@ -94,6 +95,8 @@ def main():
             errors.append(f"misconception references unknown quiz id {ref}")
 
     for path in ROOT.rglob("*.md"):
+        if ".venv" in path.parts or ".git" in path.parts:
+            continue
         text = path.read_text(encoding="utf-8")
         if text.count(VOLATILE_START) != text.count(VOLATILE_END):
             errors.append(f"unbalanced volatile markers in {path.relative_to(ROOT)}")
@@ -101,7 +104,7 @@ def main():
             if sid not in source_ids and path.name not in ("sources.md",):
                 errors.append(f"{path.relative_to(ROOT)} references unknown source {sid}")
 
-    snapshot_path = ROOT / "evidence" / "reference-project_anchor_snapshot.json"
+    snapshot_path = ROOT / "evidence" / "anchor_snapshot.json"
     if snapshot_path.exists():
         snap = json.loads(snapshot_path.read_text(encoding="utf-8"))
         drift = []
@@ -112,14 +115,14 @@ def main():
             for r in entry.get("ranges", []):
                 if not r.get("valid"):
                     errors.append(f"snapshot invalid range {rel}:{r.get('spec')}")
-            cur = REPO / rel
-            if cur.exists():
+            cur = REPO / rel if REPO else None
+            if cur is not None and cur.exists():
                 cur_hash = hashlib.sha256(cur.read_bytes()).hexdigest()
                 if cur_hash != entry.get("sha256"):
                     drift.append(rel)
-        info["anchor_snapshot"] = {"files": len(snap.get("files", {})), "drift": drift}
+        info["anchor_snapshot"] = {"files": len(snap.get("files", {})), "drift": drift, "live_check": bool(REPO)}
         if drift:
-            warnings.append(f"参考项目 files changed since snapshot: {drift}")
+            warnings.append(f"参考项目文件在快照后有变动: {drift}")
     else:
         errors.append("missing anchor snapshot")
 
@@ -178,6 +181,33 @@ def main():
             errors.append(f"index.html missing embedded docs (rebuild tools/build_index.py): {missing_docs}")
         info["index_html_chars"] = len(html)
         info["embedded_docs"] = len(md_docs)
+        if "池鱼cy" not in html:
+            errors.append("index.html missing author signature")
+        if "让AI更会用AI" not in html:
+            errors.append("index.html missing tagline")
+
+    public_patterns = {
+        "项目专名": r"参考项目|reference-project|参考项目",
+        "本地绝对路径": r"[A-Za-z]:\\\\Users|[A-Za-z]:\\\\项目|[A-Za-z]:\\\\Python",
+        "个人语料标识": r"微信文件传输助手|豆包会话|notes_extract|conversation_id",
+        "写作时间戳": r"核对日期：20\d\d|写定日期：20\d\d|生成日期：20\d\d|\"generated_at\"|\"captured_at\"|\"reviewed_at\"",
+    }
+    lint_hits = []
+    for path in ROOT.rglob("*"):
+        if any(part in {".git", ".venv", "__pycache__", "node_modules"} for part in path.parts):
+            continue
+        if path.suffix.lower() not in {".md", ".py", ".ps1", ".json", ".txt"}:
+            continue
+        if path.resolve() == Path(__file__).resolve() or path.name in {"index.html", "github_repos_snapshot.json", "prompt_library_eval.json"}:
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for label, pattern in public_patterns.items():
+            m = re.search(pattern, text)
+            if m:
+                lint_hits.append(f"{path.relative_to(ROOT).as_posix()}: {label} ({m.group(0)[:40]})")
+    info["public_lint_hits"] = lint_hits
+    if lint_hits:
+        errors.extend(f"public release lint: {hit}" for hit in lint_hits)
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))

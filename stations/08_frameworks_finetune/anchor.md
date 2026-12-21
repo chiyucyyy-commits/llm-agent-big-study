@@ -1,6 +1,6 @@
 # 第 8 站锚点：框架固定版本与源码行号
 
-核对日期：2026-12-20｜隔离环境：`stations/08_frameworks_finetune/.venv`｜依赖锁：`repro/requirements.lock.txt`
+隔离环境：`stations/08_frameworks_finetune/.venv`｜依赖锁：`repro/requirements.lock.txt`
 
 ## 一、版本与安装事实
 
@@ -37,3 +37,7 @@
 - 未接真实 LLM，两个复现用确定性脚本模型验证控制流；因此不能据此评价框架在真实模型下的效果。
 - 未做微调训练；第 8 站只给决策顺序。
 - `langgraph==1.2.25` 的 wheel 无上游 commit 映射到行号，因此来源记录以固定版本号 + 安装件行号为准；`sources.md` S25 与 `V03` 已同步修订。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

@@ -40,7 +40,7 @@ D. 检索覆盖、来源时效、上下文与工具；知识过时优先修 RAG/
 预测后，在隔离环境中运行：
 
 ```powershell
-cd "<local-work>\Project Library\LLM Agent Big Study\stations\08_frameworks_finetune\repro"
+cd stations\08_frameworks_finetune\repro
 ..\.venv\Scripts\python.exe -X utf8 smolagents_repro.py --selftest
 ..\.venv\Scripts\python.exe -X utf8 langgraph_repro.py --selftest
 ..\.venv\Scripts\python.exe -X utf8 smolagents_repro.py
@@ -57,3 +57,7 @@ cd "<local-work>\Project Library\LLM Agent Big Study\stations\08_frameworks_fine
 - **S8-Q2：C**。框架代做控制流与状态管理，额外成本是适配与依赖；来源：`stations/08_frameworks_finetune/repro/`、S24、S25。
 - **S8-Q3：D**。知识过时先修检索与来源，不直接微调；对应误区 M18、后测 POST-17；来源：S09、S16、S17。
 - **S8-Q4 参考预测**：smolagents：`model_calls=2`，`tools_exposed_to_model=["search_policy", "final_answer"]`，`steps=3`，最终答案含“南昌”（50 字符）；LangGraph：`stream_snapshots=4`，最终 `llm_calls=2`、`tool_calls=1`、`checkpoint_threads` 1 个（`demo-thread-1`），循环图触发 `GraphRecursionError`。代做：smolagents 组装提示/工具 schema、解析 tool_calls、写 ActionStep 记忆与终止；LangGraph 提供显式状态图、checkpointer、recursion_limit。多付：适配 `ChatMessage/ToolCall/TokenUsage`、依赖与日志对象、checkpoint 序列化成本、错误仍需自己处理。来源：`stations/08_frameworks_finetune/repro/smolagents_expected.txt`、`langgraph_expected.txt`。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

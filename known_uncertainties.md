@@ -1,14 +1,14 @@
 # 已知不确定（调研原文继承）
 
-生成日期：2026-12-20｜生成器：`tools/build_known_uncertainties.py`
+整理：由 `tools/build_known_uncertainties.py` 从参考项目调研文档自动摘录
 
-规则：以下内容逐字摘自 参考项目 指定调研文档的「边界与未核实 / 诚实边界 / 未确证项 / 本卷没有解决的问题」等段落，只加引用前缀，不改写、不删减。平台讲义引用这些调研文档时，必须连同对应边界一起继承；若与一手来源冲突，以一手来源为准并在讲义标出分歧。
+规则：以下内容逐字摘自参考项目指定调研文档的「边界与未核实 / 诚实边界 / 未确证项 / 本卷没有解决的问题」等段落，只加引用前缀，不改写、不删减。平台讲义引用这些调研文档时，必须连同对应边界一起继承；若与一手来源冲突，以一手来源为准并在讲义标出分歧。
 
 > 说明：R13 没有单列边界标题，这里继承其“独立判断（与作者分歧）”与“待裁决”两节；R11 继承“作者的反思”“明确不建议吸收的内容”“验证与残留风险”三节。
 
 ## R01
 
-来源：`JC:docs/调研_阿里系58篇总纲_2026-12-09.md`（L9-53；L977-986）
+来源：`REF:docs/调研_阿里系58篇总纲.md`（L9-53；L977-986）
 
 > ## 零、方法与边界
 >
@@ -47,7 +47,7 @@
 > - `【推】`：基于前两者的推断；
 > - `【缺】`：没有确证，或者只有作者口径。
 >
-> 文章里的数字，除非特别说明，都是作者所在团队的口径，不是 参考项目 的实测结果。本文会保留这些数字，因为它们是理解大厂做法的线索；但不会把它们直接搬成项目结论。项目自己的数字，必须从代码、报告或命令里读出来。
+> 文章里的数字，除非特别说明，都是作者所在团队的口径，不是参考项目的实测结果。本文会保留这些数字，因为它们是理解大厂做法的线索；但不会把它们直接搬成项目结论。项目自己的数字，必须从代码、报告或命令里读出来。
 >
 > ### 0.4 三条阅读路线
 >
@@ -65,11 +65,11 @@
 >
 > ---
 >
-> **一句话收束：** 这 58 篇真正值得带走的是一套判断顺序——先问“它在什么环境里跑”，再问“它凭什么算做对”，最后问“它下次还能不能做对”。参考项目 已经有一半骨架，接下来补的是评测、知识、判定权这三块，无需再建一个平台。
+> **一句话收束：** 这 58 篇真正值得带走的是一套判断顺序——先问“它在什么环境里跑”，再问“它凭什么算做对”，最后问“它下次还能不能做对”。参考项目已经有一半骨架，接下来补的是评测、知识、判定权这三块，无需再建一个平台。
 
 ## R02
 
-来源：`JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md`（L390-447；L1043-1107）
+来源：`REF:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解.md`（L390-447；L1043-1107）
 
 > ### 4.5 实测读数与边界
 >
@@ -83,11 +83,11 @@
 >
 > 还有一条对项目很重要的判断：模型能力到达一定水位后，Agent 的效果发挥，Harness 会占非常大的权重。`【文】`
 >
-> ### 4.6 对 参考项目 的映射：桌面验收 Rubric 与评测四层
+> ### 4.6 对参考项目的映射：桌面验收 Rubric 与评测四层
 >
 > **P1-29 桌面验收 Rubric 四层**
 >
-> 项目已经有 `reference-project-desktop-ui-verify`：桌面 1440×960、Playwright、隔离库 `reference-project_test`、五条红线、8 步管线、逐页断言四条硬规则、假绿样本。`【验】` 它是“怎么验”的流程；它还缺“验到什么程度算好”的评分标准。`【推】`
+> 项目已经有 `desktop-ui-verify`：桌面 1440×960、Playwright、隔离库 `app_test`、五条红线、8 步管线、逐页断言四条硬规则、假绿样本。`【验】` 它是“怎么验”的流程；它还缺“验到什么程度算好”的评分标准。`【推】`
 >
 > P1-29 借 Harness 的四层 Rubric，给桌面验收加一个评分表：
 >
@@ -96,7 +96,7 @@
 > - L3 UI 呈现 0.20：无白屏、无重叠、布局完整、响应式；
 > - L4 交互体验 0.15：loading、保存/删除反馈、动画、键盘导航。
 >
-> 落点：`docs/eval/ui_rubric.md` + `docs/eval/quality_vision.md`；`reference-project-desktop-ui-verify` 在逐页断言之后，按 Rubric 打分并输出 `reports/ui_rubric_*.json`；不改变现有五条红线。`【推】`
+> 落点：`docs/eval/ui_rubric.md` + `docs/eval/quality_vision.md`；`desktop-ui-verify` 在逐页断言之后，按 Rubric 打分并输出 `reports/ui_rubric_*.json`；不改变现有五条红线。`【推】`
 >
 > 验收：选 3 个页面（首页、匹配看板含岗位详情抽屉、问答页）跑一遍；每个页面有 L1-L4 分数和证据截图；总分与人工判断的差异不超过 0.5 分（5 分制的一档）；不新增依赖。`【推】`
 >
@@ -183,22 +183,22 @@
 >
 > ### 8.10 复查命令
 >
-> 在仓库根目录 `<local-work>\Project Library\参考项目` 下运行：
+> 在参考项目仓库根目录下运行：
 >
 > ```powershell
-> <local-python>\Python310\python.exe -X utf8 scripts\claim.py scene --task AU-101
-> <local-python>\Python310\python.exe -X utf8 scripts\repo_map.py -q claim
-> <local-python>\Python310\python.exe -X utf8 scripts\skillctl.py validate --all
-> <local-python>\Python310\python.exe -X utf8 scripts\patrol.py
-> <local-python>\Python310\python.exe -X utf8 scripts\run_tests.py -p test_claim_lease_guard.py
+> python -X utf8 scripts\claim.py scene --task AU-101
+> python -X utf8 scripts\repo_map.py -q claim
+> python -X utf8 scripts\skillctl.py validate --all
+> python -X utf8 scripts\patrol.py
+> python -X utf8 scripts\run_tests.py -p test_claim_lease_guard.py
 > git log -1 --oneline
 > ```
 >
-> 代码锚点：`docs/tasks/AU-101.md`（目标/非目标/接口与边界/AC/验证计划/禁止动作/人工裁决点）、`scripts/claim.py` 的 `checkpoint`（`--plan`/`--step`/`--next`/`--forbidden`/`--evidence`）、`ai/orchestrator.py` 的 `peer_digest` / `role_status` / `detect_role_conflicts`、`ai/tool_audit.py` 的 `agent_tool_calls`、`webapp/qa_tools.py` 的 `_source` / `refs`、`matcher/evaluation.py` 的 `compare_against_baseline` / `strata`、`.qoder/skills/reference-project-desktop-ui-verify/SKILL.md` 的五条红线与 8 步管线、`frontend/package.json`（Vue ^3.5.42 / Vite ^6.3.5 / vue-router ^4.5.0 / ECharts ^5.6.0 / CodeMirror ^6.0.2）。`【验】`
+> 代码锚点：`docs/tasks/AU-101.md`（目标/非目标/接口与边界/AC/验证计划/禁止动作/人工裁决点）、`scripts/claim.py` 的 `checkpoint`（`--plan`/`--step`/`--next`/`--forbidden`/`--evidence`）、`ai/orchestrator.py` 的 `peer_digest` / `role_status` / `detect_role_conflicts`、`ai/tool_audit.py` 的 `agent_tool_calls`、`webapp/qa_tools.py` 的 `_source` / `refs`、`matcher/evaluation.py` 的 `compare_against_baseline` / `strata`、`.qoder/skills/desktop-ui-verify/SKILL.md` 的五条红线与 8 步管线、`frontend/package.json`（Vue ^3.5.42 / Vite ^6.3.5 / vue-router ^4.5.0 / ECharts ^5.6.0 / CodeMirror ^6.0.2）。`【验】`
 
 ## R03
 
-来源：`JC:docs/调研_阿里技术14篇Harness工程与验证体系拆解_2026-12-09.md`（L792-850）
+来源：`REF:docs/调研_阿里技术14篇Harness工程与验证体系拆解.md`（L792-850）
 
 > ### 9.7 本卷没有解决的问题
 >
@@ -249,12 +249,12 @@
 > ### 9.10 复查命令
 >
 > ```powershell
-> <local-python>\Python310\python.exe -X utf8 scripts\repo_map.py -q compare_against_baseline
-> <local-python>\Python310\python.exe -X utf8 scripts\repo_map.py -q skill_probe
-> <local-python>\Python310\python.exe -X utf8 scripts\skillctl.py validate --all
-> <local-python>\Python310\python.exe -X utf8 scripts\run_matchbench.py --help
-> <local-python>\Python310\python.exe -X utf8 scripts\run_tests.py -p test_matchbench.py
-> <local-python>\Python310\python.exe -X utf8 scripts\patrol.py
+> python -X utf8 scripts\repo_map.py -q compare_against_baseline
+> python -X utf8 scripts\repo_map.py -q skill_probe
+> python -X utf8 scripts\skillctl.py validate --all
+> python -X utf8 scripts\run_matchbench.py --help
+> python -X utf8 scripts\run_tests.py -p test_matchbench.py
+> python -X utf8 scripts\patrol.py
 > git log -1 --oneline
 > ```
 >
@@ -262,7 +262,7 @@
 
 ## R04
 
-来源：`JC:docs/调研_阿里技术10篇知识工程与技能评测拆解_2026-12-09.md`（L794-848）
+来源：`REF:docs/调研_阿里技术10篇知识工程与技能评测拆解.md`（L794-848）
 
 > ### 9.7 本卷没有解决的问题
 >
@@ -307,14 +307,14 @@
 >
 > ### 9.10 复查命令
 >
-> 在仓库根目录 `<local-work>\Project Library\参考项目` 下运行：
+> 在参考项目仓库根目录下运行：
 >
 > ```powershell
-> <local-python>\Python310\python.exe -X utf8 scripts\repo_map.py -q compare_against_baseline
-> <local-python>\Python310\python.exe -X utf8 scripts\repo_map.py -q skill_probe
-> <local-python>\Python310\python.exe -X utf8 scripts\skillctl.py validate --all
-> <local-python>\Python310\python.exe -X utf8 scripts\patrol.py
-> <local-python>\Python310\python.exe -X utf8 scripts\run_tests.py -p test_matchbench.py
+> python -X utf8 scripts\repo_map.py -q compare_against_baseline
+> python -X utf8 scripts\repo_map.py -q skill_probe
+> python -X utf8 scripts\skillctl.py validate --all
+> python -X utf8 scripts\patrol.py
+> python -X utf8 scripts\run_tests.py -p test_matchbench.py
 > git log -1 --oneline
 > ```
 >
@@ -322,7 +322,7 @@
 
 ## R05
 
-来源：`JC:docs/调研_阿里技术16篇AI-Native工程实践拆解与参考项目映射_2026-12-09.md`（L665-672）
+来源：`REF:docs/调研_阿里技术16篇AI-Native工程实践拆解与参考项目映射.md`（L665-672）
 
 > ### 8.3 未核实项
 >
@@ -335,7 +335,7 @@
 
 ## R06
 
-来源：`JC:docs/调研_知识库与评测基准三篇拆解_2026-12-11.md`（L173-184；L283-293；L331-340；L590-593）
+来源：`REF:docs/调研_知识库与评测基准三篇拆解.md`（L173-184；L283-293；L331-340；L590-593）
 
 > ### 2.10 边界与未证明之处
 >
@@ -380,7 +380,7 @@
 
 ## R07
 
-来源：`JC:docs/调研_四篇大厂文章拆解与参考项目映射_2026-12-11.md`（L417-430；L647-650）
+来源：`REF:docs/调研_四篇大厂文章拆解与参考项目映射.md`（L417-430；L647-650）
 
 > ### 6.4 四篇的边界与未证明之处
 >
@@ -404,7 +404,7 @@
 
 ## R08
 
-来源：`JC:docs/调研_国外大厂与GitHub热门项目及Skill生态_2026-12-12.md`（L325-333）
+来源：`REF:docs/调研_国外大厂与GitHub热门项目及Skill生态.md`（L325-333）
 
 > ## 附录 C：未确证项
 >
@@ -418,7 +418,7 @@
 
 ## R09
 
-来源：`JC:docs/调研_MiniMax_Code_Harness三阶效率拆解与参考项目映射_2026-12-13.md`（L374-381）
+来源：`REF:docs/调研_MiniMax_Code_Harness三阶效率拆解与参考项目映射.md`（L374-381）
 
 > ## 十一、边界与未核实
 >
@@ -431,7 +431,7 @@
 
 ## R10
 
-来源：`JC:docs/调研_GPT-6.3Astra_路线转向与项目落地_2026-12-13.md`（L641-648）
+来源：`REF:docs/调研_GPT-6.3Astra_路线转向与项目落地.md`（L641-648）
 
 > ## 附录 B 未核实项
 >
@@ -444,7 +444,7 @@
 
 ## R11
 
-来源：`JC:docs/微信文章调研_大模型百万上下文_对参考项目的可吸收点_2026-12-02.md`（L90-97；L170-181；L212-224）
+来源：`REF:docs/公众号文章调研_大模型百万上下文_对参考项目的可吸收点.md`（L90-97；L170-181；L212-224）
 
 > ### 2.9 作者的反思（重要边界）
 >
@@ -470,7 +470,7 @@
 >
 > ### 验证与残留风险
 >
-> 回归测试合计 34 项全绿（缓存键 10、JD 边界 5、三段式 5、原有对话上下文 14）。哨兵 `test_entry_import_contract`（5 项）与 `audit_unbound_local` 通过；`test_suite_infra_guard` 因本机 mongod 未启动未能执行，`gen_api_doc.py --check` 报 4 个既存缺失端点，均与本轮改动无关。
+> 回归测试合计 34 项全绿（缓存键 10、JD 边界 5、三段式 5、原有对话上下文 14）。哨兵 `test_entry_import_contract`（5 项）与 `audit_unbound_local` 通过；`test_suite_infra_guard` 因本地 mongod 未启动未能执行，`gen_api_doc.py --check` 报 4 个既存缺失端点，均与本轮改动无关。
 >
 > 四项需要留意的边界：
 >
@@ -484,7 +484,7 @@
 
 ## R12
 
-来源：`JC:docs/智能体技能图谱_2026-10-28.md`（L6-23）
+来源：`REF:docs/智能体技能图谱.md`（L6-23）
 
 > ## 调研依据与采用边界
 >
@@ -507,7 +507,7 @@
 
 ## R13
 
-来源：`JC:docs/主动式Agent经验层调研_2026-10-28.md`（L112-127；L143-161）
+来源：`REF:docs/主动式Agent经验层调研.md`（L112-127；L143-161）
 
 > ### 4.2 工程事故场景，「经验编译成闸门」优于「经验概率化」
 >
@@ -544,11 +544,11 @@
 > | AWM 错误 workflow 的副作用 | 【推】 | 二手技术文章转述，未见原始实验读数 |
 > | MSP 协议存在性 | 【缺】 | 检索未命中，不作为依据 |
 > | 85 条 / 32 条无防线 | 【验】 | `errors_check.py --json` 本地实跑 |
-> | 技能 16 份 | 【验】 | `docs/智能体技能图谱_2026-10-28.md` 当日盘点，命令可复跑 |
+> | 技能 16 份 | 【验】 | `docs/智能体技能图谱.md` 当日盘点，命令可复跑 |
 
 ## R14
 
-来源：`JC:docs/research/大厂文章十一篇_深度拆解与参考项目落地_2026-12-18.md`（L623-636）
+来源：`REF:docs/research/大厂文章十一篇_深度拆解与参考项目落地.md`（L623-636）
 
 > ## 九、诚实边界与未关闭问题
 >
@@ -556,9 +556,9 @@
 > 2. **FLE 的不可复算部分**：1,346 项 / 89 条门禁 / 1,344 条轨迹 / 200+ 小时等来自 38 页报告；公开任务里只复算了 canada-short 的结构（14 项检查全过），其余 4 个家族文件 schema 不同、未复算；"89 条门禁"不能从公开任务复算。`【验】【缺】`
 > 3. **A04 的数字口径**：标题"12 秒→6 秒"与正文 5.50 s 最佳样本不一致；没有 GPU，未实测；运行基线 3.92 GB 不是全部存储成本（另有 15.23 GB 权重文件）。`【文】【缺】`
 > 4. **A05/A07/A09/A08/A11 为企业自述/演讲/书单**：A05 有 InfoQ 议程确认人题场，A07 有 QCon 同主题议题与相关论文，A08 有 21 世纪经济报道微博印证两个数字，其余数字均未独立复算；A09 正文无生产成效数字（在图中）。`【文】`
-> 5. **A03 沿用上轮证据**：本轮只复核 GitHub API 元数据（3,488 stars、无 license、pushed 2026-12-11）；样例解析数据来自 12-16 轮，本轮未重新解析 SVG。`【一手（上轮）】`
+> 5. **A03 沿用上轮证据**：本轮只复核 GitHub API 元数据（3,488 stars、无 license）；样例解析数据来自上一轮，本轮未重新解析 SVG。`【一手（上轮）】`
 > 6. **A06 未复现**：只读论文文本与 arXiv 元数据；离线主表与线上 A/B 为论文自报；淘宝公开数据集数字与京东生产数字并列，报告已分别标注。`【一手】`
-> 7. **参考项目 读数为只读快照**：`bc00cf8`，`scripts/` 415 个 py、`tests/` 449 个测试文件；`probe_reference-project_details.json` 的 grep 排除了 `_tmp_research`；`kernel_usage` 12 条全为 kernel 自身 + tests；`tests.test_kernel` 19/19；未改任何产品文件，`git status` 应只有 `docs/research/大厂文章十一篇_20261218/` 与 `_tmp_research/` 新增。`【验】`
+> 7. **参考项目读数为只读快照**：`bc00cf8`，`scripts/` 415 个 py、`tests/` 449 个测试文件；`probe_reference_details.json` 的 grep 排除了 `_tmp_research`；`kernel_usage` 12 条全为 kernel 自身 + tests；`tests.test_kernel` 19/19；未改任何产品文件，`git status` 应只有 `docs/research/大厂文章十一篇/` 与 `_tmp_research/` 新增。`【验】`
 > 8. **原图未逐张视觉复核**：171 张图已落盘，但报告数字均取自正文/外部一手材料；若论文要引用图片，需再逐张确认。`【缺】`
 > 9. **自纠**：`rea_dsh.json` 的 `session_has_append=false` 是脚本误判，以 `session.ts:131` 为准；原 JSON 保留原样。`【验】`
 >
@@ -567,7 +567,7 @@
 
 ## R15
 
-来源：`JC:docs/research/美团技术团队_2026H2_13篇拆解与参考项目落地_2026-12-09.md`（L533-539）
+来源：`REF:docs/research/美团技术团队_13篇拆解与参考项目落地.md`（L533-539）
 
 > ## 八、这些文章没说的，以及我不想假装知道的
 >
@@ -579,16 +579,19 @@
 
 ## R16
 
-来源：`JC:docs/research/GitHub技能插件生态_深度拆解与参考项目落地_2026-12-18.md`（L410-419）
+来源：`REF:docs/research/GitHub技能插件生态_深度拆解与参考项目落地.md`（L410-419）
 
 > ## 7. 风险、回滚与局限
 >
-> 1. **工作树状态**：当前工作树存在大量并行未提交改动（`webapp/qa_engine.py`、`qa_tools.py`、`qa_skills.py`、`skills_hub/*` 等均有改动或未跟踪文件）。本轮**没有改产品代码**，产物全在 `docs/research/github_skill_plugin_20261218/` 与本报告。下一轮接产品前必须按用户偏好先建可回退点（tag/分支/备份），并在独立小分支上 rebase，不覆盖并行工作。
+> 1. **工作树状态**：当前工作树存在大量并行未提交改动（`webapp/qa_engine.py`、`qa_tools.py`、`qa_skills.py`、`skills_hub/*` 等均有改动或未跟踪文件）。本轮**没有改产品代码**，产物全在 `docs/research/github_skill_plugin/` 与本报告。下一轮接产品前必须按用户偏好先建可回退点（tag/分支/备份），并在独立小分支上 rebase，不覆盖并行工作。
 > 2. **许可**：原型是 clean-room 标准库实现，只借概念，不复制 ELv2/其他仓库源码；若未来引入任何外部代码，先核对仓库 LICENSE 与 NOTICE。
 > 3. **隐私**：evidence store 建议仅请求级内存；候选记忆必须用户确认、过滤敏感信息；不把用户简历送给第三方 MCP，除非显式同意。
-> 4. **评测局限**：模拟只测文本形态与可回读性，不测模型质量；`context-mode` 等 bench 为作者自报，未独立复现；star 数与活跃度为 2026-12-18 快照。
+> 4. **评测局限**：模拟只测文本形态与可回读性，不测模型质量；`context-mode` 等 bench 为作者自报，未独立复现；star 数与活跃度为快照值。
 > 5. **未决问题**：真实 QA 工具结果长度分布、模型是否会正确调用 `read_evidence/search_evidence`、`resume_rules` 的 `never_guess` 阈值对 QA 场景是否足够、`scripts/` 是否已有 QA 评测入口、当前 `.qoder/skills` 并行改动最终状态。这些需在实施轮用实测补上，不用推测替代。
 >
 > ---
 >
 
+---
+
+作者：池鱼cy · 让AI更会用AI

@@ -1,119 +1,119 @@
 # 来源清单
 
-核对日期：2026-12-20｜证据标签沿用 参考项目：`【文】`原文、`【推】`推断、`【验】`实测、`【缺】`未核实
+证据标签沿用参考项目的证据分级：`【文】`原文、`【推】`推断、`【验】`实测、`【缺】`未核实
 
-规则：每条机制至少一个一手来源 + 一个可运行复现或真实 trace；调研文档只作导航与补充，引用前回到原始出处或 `JC:` 仓库行号复核；核不到的编号不写。所有 arXiv 版本号与 BM25 DOI 于 2026-12-20 通过 arXiv 页面/API 或 Crossref API 复核，工程文档与规范 URL 于同日抓取核对。
+规则：每条机制至少一个一手来源 + 一个可运行复现或真实 trace；调研文档只作导航与补充，引用前回到原始出处或 `REF:` 仓库行号复核；核不到的编号不写。所有 arXiv 版本号与 BM25 DOI 均经 arXiv 页面/API 或 Crossref API 复核，工程文档与规范 URL 逐条核对。
 
 ## 一、一手论文
 
-| ID | 篇目 | 版本 / 标识 | 核对日 | 层 | 用途 |
-|---|---|---|---|---|---|
-| S01 | Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models* | arXiv:2210.03629v3 | 2026-12-20 | 稳定 | ReAct 交替推理与行动；第 4 站 |
-| S02 | Schick et al., *Toolformer: Language Models Can Teach Themselves to Use Tools* | arXiv:2302.04761v1 | 2026-12-20 | 稳定 | 模型学习调用 API 与何时调用；第 3 站 |
-| S03 | Shinn et al., *Reflexion: Language Agents with Verbal Reinforcement Learning* | arXiv:2303.11366v4 | 2026-12-20 | 稳定 | 语言反馈/反思记忆；第 4 站 |
-| S04 | Park et al., *Generative Agents: Interactive Simulacra of Human Behavior* | arXiv:2304.03442v2 | 2026-12-20 | 稳定 | 记忆流、反思与规划；第 5 站 |
-| S05 | Packer et al., *MemGPT: Towards LLMs as Operating Systems* | arXiv:2310.08560v2 | 2026-12-20 | 稳定 | 分层记忆与上下文管理；第 2、5 站 |
-| S06 | Wang et al., *Voyager: An Open-Ended Embodied Agent with Large Language Models* | arXiv:2305.16291v2 | 2026-12-20 | 稳定 | 技能库、迭代提示与自验证；第 4、5 站 |
-| S07 | Wu et al., *AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation* | arXiv:2308.08155v2 | 2026-12-20 | 稳定 | 可对话多 Agent；第 6 站 |
-| S08 | Hong et al., *MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework* | arXiv:2308.00352v7 | 2026-12-20 | 稳定 | 角色分工与标准作业流程；第 6 站 |
-| S09 | Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* | arXiv:2005.11401v4 | 2026-12-20 | 稳定 | RAG 参数记忆 + 非参数检索；第 2 站 |
-| S10 | Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* | DOI:10.1561/1500000019 | 2026-12-20 | 稳定 | BM25 概率相关性框架；第 2 站 |
-| S11 | Jimenez et al., *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* | arXiv:2310.06770v3 | 2026-12-20 | 稳定 | 真实工程任务、测试验证；第 7、9 站 |
-| S12 | Yao et al., *τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains* | arXiv:2406.12045v1 | 2026-12-20 | 稳定 | 多轮人机工具交互、`pass^k`；第 7 站 |
-| S13 | Mialon et al., *GAIA: a benchmark for General AI Assistants* | arXiv:2311.12983v1 | 2026-12-20 | 稳定 | 现实问题与工具使用评测；第 7 站 |
-| S14 | Liu et al., *AgentBench: Evaluating LLMs as Agents* | arXiv:2308.03688v3 | 2026-12-20 | 稳定 | 多环境 Agent 评测；第 7 站 |
-| S15 | Zhou et al., *WebArena: A Realistic Web Environment for Building Autonomous Agents* | arXiv:2307.13854v4 | 2026-12-20 | 稳定 | 可执行真实 Web 环境评测；第 7 站 |
-| S26 | Vaswani et al., *Attention Is All You Need* | arXiv:1706.03762v7 | 2026-12-20 | 稳定 | 只用于解释注意力与上下文窗口边界；第 0 站 |
-| S27 | Zhu et al., *PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts*（早期以 PromptBench 名称出现） | arXiv:2306.04528v5 | 2026-12-20 | 稳定 | 对抗提示下的鲁棒性评测；`prompt_lab/benchmarks.md`、第 1 站 |
-| S28 | Sclar et al., *Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to start Worrying about Prompt Formatting* | arXiv:2310.11324v1 | 2026-12-20 | 稳定 | 提示格式敏感性；冻结模板与格式单因子对照；`prompt_lab/`、第 1 站 |
-| S29 | Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* | arXiv:2306.05685v4 | 2026-12-20 | 稳定 | LLM 裁判、位置/长度/自我偏好偏差；`prompt_lab/rubric.md` |
-| S30 | Liu et al., *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment* | arXiv:2303.16634v3 | 2026-12-20 | 稳定 | CoT + 表单式 rubric 的评测评测方法；`prompt_lab/rubric.md` |
-| S31 | Liang et al., *Holistic Evaluation of Language Models* | arXiv:2211.09110v2 | 2026-12-20 | 稳定 | 多场景多指标评测框架；`prompt_lab/benchmarks.md` |
-| S32 | Zhou et al., *Large Language Models Are Human-Level Prompt Engineers*（APE） | arXiv:2211.01910v2 | 2026-12-20 | 稳定 | 自动生成与选择提示词；`prompt_lab/benchmarks.md` |
-| S33 | Yang et al., *Large Language Models as Optimizers*（OPRO） | arXiv:2309.03409v3 | 2026-12-20 | 稳定 | LLM 作为优化器迭代候选；`prompt_lab/benchmarks.md` |
-| S34 | Pryzant et al., *Automatic Prompt Optimization with "Gradient Descent" and Beam Search*（ProTeGi） | arXiv:2305.03495v2 | 2026-12-20 | 稳定 | 自然语言反馈 + 束搜索改提示；`prompt_lab/benchmarks.md` |
-| S35 | Khattab et al., *DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines* | arXiv:2310.03714v1 | 2026-12-20 | 稳定 | 用指标编译管线；提示词与程序契约分工；`prompt_lab/benchmarks.md` |
-| S36 | Wang et al., *PromptAgent: Strategic Planning with Language Models Enables Expert-level Prompt Optimization* | arXiv:2310.16427v2 | 2026-12-20 | 稳定 | 策略规划与树搜索做提示优化；`prompt_lab/benchmarks.md` |
+| ID | 篇目 | 版本 / 标识 | 层 | 用途 |
+|---|---|---|---|---|
+| S01 | Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models* | arXiv:2210.03629v3 | 稳定 | ReAct 交替推理与行动；第 4 站 |
+| S02 | Schick et al., *Toolformer: Language Models Can Teach Themselves to Use Tools* | arXiv:2302.04761v1 | 稳定 | 模型学习调用 API 与何时调用；第 3 站 |
+| S03 | Shinn et al., *Reflexion: Language Agents with Verbal Reinforcement Learning* | arXiv:2303.11366v4 | 稳定 | 语言反馈/反思记忆；第 4 站 |
+| S04 | Park et al., *Generative Agents: Interactive Simulacra of Human Behavior* | arXiv:2304.03442v2 | 稳定 | 记忆流、反思与规划；第 5 站 |
+| S05 | Packer et al., *MemGPT: Towards LLMs as Operating Systems* | arXiv:2310.08560v2 | 稳定 | 分层记忆与上下文管理；第 2、5 站 |
+| S06 | Wang et al., *Voyager: An Open-Ended Embodied Agent with Large Language Models* | arXiv:2305.16291v2 | 稳定 | 技能库、迭代提示与自验证；第 4、5 站 |
+| S07 | Wu et al., *AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation* | arXiv:2308.08155v2 | 稳定 | 可对话多 Agent；第 6 站 |
+| S08 | Hong et al., *MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework* | arXiv:2308.00352v7 | 稳定 | 角色分工与标准作业流程；第 6 站 |
+| S09 | Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* | arXiv:2005.11401v4 | 稳定 | RAG 参数记忆 + 非参数检索；第 2 站 |
+| S10 | Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* | DOI:10.1561/1500000019 | 稳定 | BM25 概率相关性框架；第 2 站 |
+| S11 | Jimenez et al., *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* | arXiv:2310.06770v3 | 稳定 | 真实工程任务、测试验证；第 7、9 站 |
+| S12 | Yao et al., *τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains* | arXiv:2406.12045v1 | 稳定 | 多轮人机工具交互、`pass^k`；第 7 站 |
+| S13 | Mialon et al., *GAIA: a benchmark for General AI Assistants* | arXiv:2311.12983v1 | 稳定 | 现实问题与工具使用评测；第 7 站 |
+| S14 | Liu et al., *AgentBench: Evaluating LLMs as Agents* | arXiv:2308.03688v3 | 稳定 | 多环境 Agent 评测；第 7 站 |
+| S15 | Zhou et al., *WebArena: A Realistic Web Environment for Building Autonomous Agents* | arXiv:2307.13854v4 | 稳定 | 可执行真实 Web 环境评测；第 7 站 |
+| S26 | Vaswani et al., *Attention Is All You Need* | arXiv:1706.03762v7 | 稳定 | 只用于解释注意力与上下文窗口边界；第 0 站 |
+| S27 | Zhu et al., *PromptRobust: Towards Evaluating the Robustness of Large Language Models on Adversarial Prompts*（早期以 PromptBench 名称出现） | arXiv:2306.04528v5 | 稳定 | 对抗提示下的鲁棒性评测；`prompt_lab/benchmarks.md`、第 1 站 |
+| S28 | Sclar et al., *Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to start Worrying about Prompt Formatting* | arXiv:2310.11324v1 | 稳定 | 提示格式敏感性；冻结模板与格式单因子对照；`prompt_lab/`、第 1 站 |
+| S29 | Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* | arXiv:2306.05685v4 | 稳定 | LLM 裁判、位置/长度/自我偏好偏差；`prompt_lab/rubric.md` |
+| S30 | Liu et al., *G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment* | arXiv:2303.16634v3 | 稳定 | CoT + 表单式 rubric 的评测评测方法；`prompt_lab/rubric.md` |
+| S31 | Liang et al., *Holistic Evaluation of Language Models* | arXiv:2211.09110v2 | 稳定 | 多场景多指标评测框架；`prompt_lab/benchmarks.md` |
+| S32 | Zhou et al., *Large Language Models Are Human-Level Prompt Engineers*（APE） | arXiv:2211.01910v2 | 稳定 | 自动生成与选择提示词；`prompt_lab/benchmarks.md` |
+| S33 | Yang et al., *Large Language Models as Optimizers*（OPRO） | arXiv:2309.03409v3 | 稳定 | LLM 作为优化器迭代候选；`prompt_lab/benchmarks.md` |
+| S34 | Pryzant et al., *Automatic Prompt Optimization with "Gradient Descent" and Beam Search*（ProTeGi） | arXiv:2305.03495v2 | 稳定 | 自然语言反馈 + 束搜索改提示；`prompt_lab/benchmarks.md` |
+| S35 | Khattab et al., *DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines* | arXiv:2310.03714v1 | 稳定 | 用指标编译管线；提示词与程序契约分工；`prompt_lab/benchmarks.md` |
+| S36 | Wang et al., *PromptAgent: Strategic Planning with Language Models Enables Expert-level Prompt Optimization* | arXiv:2310.16427v2 | 稳定 | 策略规划与树搜索做提示优化；`prompt_lab/benchmarks.md` |
 
 ## 二、工程文档、官方规范与框架固定版本
 
-| ID | 材料 | 版本 / 锚点 | 核对日 | 层 | 用途 |
-|---|---|---|---|---|---|
-| S16 | Anthropic, *Building effective agents* | https://www.anthropic.com/engineering/building-effective-agents | 2026-12-20 | 易变（工程文章） | workflow vs agent、工具与评估建议；0、1、3、4、6、8 站 |
-| S17 | Anthropic, *Effective context engineering for AI agents* | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | 2026-12-20 | 易变（工程文章） | 上下文预算、注意力与压缩；0、2、4、8 站 |
-| S18 | OpenAI, *A practical guide to building agents* | https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf | 2026-12-20 | 易变（PDF 无版本号） | 单/多 Agent、护栏与编排；0、4、6、8 站 |
-| S19 | OpenAI, *Function calling* 指南 | https://platform.openai.com/docs/guides/function-calling | 2026-12-20 | 易变（living doc） | 工具 schema、参数与工具结果回传；1、3 站 |
-| S20 | Model Context Protocol Specification | https://modelcontextprotocol.io/specification/2026-07-28 | 2026-12-20 | 易变（按规范日期锚定） | JSON-RPC 2.0、tools/resources/prompts、安全原则；第 3 站 |
-| S21 | Hugging Face Agents Course | https://huggingface.co/learn/agents-course/unit0/introduction | 2026-12-20 | 易变（在线课程） | 覆盖差距检查；`coverage-gap.md` |
-| S22 | LangGraph 官方文档 Overview | https://docs.langchain.com/oss/python/langgraph/overview | 2026-12-20 | 易变（living doc） | 状态图、持久化与 human-in-the-loop；第 8 站 |
-| S23 | smolagents 官方文档 | https://huggingface.co/docs/smolagents/index | 2026-12-20 | 易变（living doc） | CodeAgent / ToolCallingAgent 与工具；第 8 站 |
-| S24 | smolagents `v1.26.1` 源码 | commit `8c31c0f02d0872039df52edfb39f54badbc5a2d7`；`src/smolagents/agents.py:540-611,772-820,1276-1359` | 2026-12-20 | 易变（固定 commit） | 多步循环、工具执行与错误分支；第 8 站 |
-| S25 | LangGraph `1.2.25` 源码 | PyPI wheel `langgraph==1.2.25`；安装后 `langgraph/pregel/_loop.py:670`（`PregelLoop.tick`）、`langgraph/pregel/main.py:3083,3554`（主循环调用 `loop.tick`） | 2026-12-20 | 易变（固定版本） | Pregel `tick` 与图执行循环；第 8 站 |
-| S37 | promptfoo 官方文档 | https://www.promptfoo.dev/docs/（living doc） | 2026-12-20 | 易变（在线文档） | 提示词/模型矩阵测试、断言与 CI 的工程参考；`prompt_lab/benchmarks.md` |
-| S38 | Anthropic, *Writing effective tools for agents* | https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11） | 2026-12-20 | 易变（工程文章） | 面向模型的工具描述、参数与返回设计；`external_landscape.md`、第 3 站外部对照 |
-| S39 | Anthropic, *Effective harnesses for long-running agents* | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26） | 2026-12-20 | 易变（工程文章） | Initializer / Coding 双会话、进度文件与干净状态；`external_landscape.md`、第 4、5 站外部对照 |
-| S40 | Anthropic, *Agent Skills* | https://www.anthropic.com/news/agent-skills | 2026-12-20 | 易变（产品公告） | 技能包与按需加载；第 3 站 CLI / MCP / SKILL 三层外部佐证 |
-| S41 | OpenAI Agents SDK 文档 | https://openai.github.io/openai-agents-python/ | 2026-12-20 | 易变（living doc） | agent、handoff、guardrail、session 等原语；第 8 站框架对照 |
-| S42 | OpenAI Academy | https://academy.openai.com | 2026-12-20 | 易变（在线学习站） | AI Foundations、Agents and Workflows 等课程入口；`external_landscape.md` |
-| S43 | Google & Kaggle, *5-Day AI Agents Intensive* | https://www.kaggle.com/learn-guide/5-day-agents | 2026-12-20 | 易变（在线课程） | 5 天白皮书 + 代码实验；`external_landscape.md`、`coverage-gap.md` |
-| S44 | Google, Agent Development Kit（ADK） | https://adk.dev ；codelab：https://codelabs.developers.google.com/build-ai-agent-google-adk | 2026-12-20 | 易变（living doc） | 代码优先的 Agent 工具包；第 8 站生态坐标 |
-| S45 | Microsoft, *AI Agents for Beginners* | https://microsoft.github.io/ai-agents-for-beginners/ | 2026-12-20 | 易变（在线课程） | 18 课入门（含中文）；`external_landscape.md`、`coverage-gap.md` |
-| S46 | Microsoft Learn, Foundry Agent Service overview | https://learn.microsoft.com/azure/foundry/agents/overview | 2026-12-20 | 易变（living doc） | 托管 Agent 服务与部署；属于平台不覆盖的生产层 |
-| S47 | Microsoft Agent Framework 仓库 | https://github.com/microsoft/agent-framework | 2026-12-20 | 易变（仓库） | 微软开源 Agent 框架；第 8 站线索 |
-| S48 | 阿里云百炼 Managed Agents 文档 | https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition | 2026-12-20 | 易变（云文档） | 托管式 Agent 定义；`external_landscape.md` |
-| S49 | 阿里云 AgentLoop 文档 | https://help.aliyun.com/zh/document_detail/3033860.html | 2026-12-20 | 易变（云文档） | 平台化 Agent 循环；第 4 站外部对照 |
-| S50 | 阿里云, *From Agent Framework to Agent Harness*（AgentScope 2.0） | https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759 | 2026-12-20 | 易变（官方博客） | AgentScope 重新定位为 Agent Harness；第 4、8 站外部对照 |
-| S51 | 腾讯轻量云 LoopForge 开源（InfoQ） | https://www.infoq.cn/article/QGaIWSgd9uwx2WGw0yFv ；腾讯新闻：http://news.qq.com/rain/a/20261117A0AQ0O00 | 2026-12-20 | 易变（报道） | 自托管 coding-agent 交付工作流、人工审批门与 RSI；第 4、6、9 站外部案例 |
-| S52 | 腾讯云 ADP, *Agent Harness 工程设计实践* | https://adp.tencent.com/zh/blog/agent-harness-engineering-adp-practice | 2026-12-20 | 易变（官方博客） | 生产场景的 Harness 约束与交付设计；第 4、7 站外部案例 |
-| S53 | 腾讯 CodeBuddy Code 文档：子代理 | https://www.codebuddy.ai/docs/cli/sub-agents | 2026-12-20 | 易变（living doc） | 子代理拆分与上下文隔离；第 6 站产品化例子 |
-| S54 | 字节 Coze 文档：Vibe Coding Agent | https://docs.coze.cn/guides/vibe_coding_agent | 2026-12-20 | 易变（living doc） | 可视化搭 Agent 与岗位化工作流；第 8、9 站生态坐标 |
-| S55 | 美团技术团队, *用 Agent 评测思路管理 AI Coding* | https://tech.meituan.com/2026/05/07/Agent-AI-Coding.html | 2026-12-20 | 易变（技术博客） | 评测集、过程证据与门禁；第 7、9 站工业佐证 |
-| S56 | 美团技术团队, *LongCat 2.5* | https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html | 2026-12-20 | 易变（技术博客） | 模型侧发布；第 8 站背景 |
-| S57 | DeepSeek Harness | https://deepseek.com/en/harness ；https://github.com/deepseek-ai/deepseek-harness | 2026-12-20 | 易变（产品页 + 仓库） | 插件化 Agent Harness；第 4 站趋势参照 |
-| S58 | Kimi, Agent Harness 资源页 | https://www.kimi.ai/resources/agent-harness | 2026-12-20 | 易变（官方资源页） | Harness 开源项目盘点与选型导航；第 4、8 站二手导航 |
-| S59 | 中国信通院, *驾驭工程：赋能智能原生软件工程研究报告（2026 年）* | http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf | 2026-12-20 | 易变（研究报告） | 驾驭工程定义、六大设计原则、L1–L5 成熟度；`external_landscape.md` |
-| S60 | DAIR.AI, *Prompt Engineering Guide* | https://www.promptingguide.ai/ | 2026-12-20 | 易变（在线指南） | 提示工程、上下文工程、RAG、Agent 选读；`external_landscape.md` |
-| S61 | HumanLayer, *12-factor-agents* | https://github.com/humanlayer/12-factor-agents | 2026-12-20 | 易变（仓库，2025-09 后未更新） | 生产 Agent 的 12 条原则；`external_landscape.md` |
-| S62 | Datawhale, *LLM Universe* | https://datawhalechina.github.io/llm-universe/ | 2026-12-20 | 易变（在线教程） | 中文 LLM 应用开发教程；`external_landscape.md` |
-| S63 | 阿里云博客, 约束基础设施（Harness = 约束定义 + 输出校验 + 反馈闭环） | https://www.alibabacloud.com/blog/603305 | 2026-12-20 | 易变（官方博客） | 与平台 Harness 层、第 7 站输出校验同口径；`external_landscape.md` |
+| ID | 材料 | 版本 / 锚点 | 层 | 用途 |
+|---|---|---|---|---|
+| S16 | Anthropic, *Building effective agents* | https://www.anthropic.com/engineering/building-effective-agents | 易变（工程文章） | workflow vs agent、工具与评估建议；0、1、3、4、6、8 站 |
+| S17 | Anthropic, *Effective context engineering for AI agents* | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | 易变（工程文章） | 上下文预算、注意力与压缩；0、2、4、8 站 |
+| S18 | OpenAI, *A practical guide to building agents* | https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf | 易变（PDF 无版本号） | 单/多 Agent、护栏与编排；0、4、6、8 站 |
+| S19 | OpenAI, *Function calling* 指南 | https://platform.openai.com/docs/guides/function-calling | 易变（living doc） | 工具 schema、参数与工具结果回传；1、3 站 |
+| S20 | Model Context Protocol Specification | https://modelcontextprotocol.io/specification/2026-07-28 | 易变（按规范日期锚定） | JSON-RPC 2.0、tools/resources/prompts、安全原则；第 3 站 |
+| S21 | Hugging Face Agents Course | https://huggingface.co/learn/agents-course/unit0/introduction | 易变（在线课程） | 覆盖差距检查；`coverage-gap.md` |
+| S22 | LangGraph 官方文档 Overview | https://docs.langchain.com/oss/python/langgraph/overview | 易变（living doc） | 状态图、持久化与 human-in-the-loop；第 8 站 |
+| S23 | smolagents 官方文档 | https://huggingface.co/docs/smolagents/index | 易变（living doc） | CodeAgent / ToolCallingAgent 与工具；第 8 站 |
+| S24 | smolagents `v1.26.1` 源码 | commit `8c31c0f02d0872039df52edfb39f54badbc5a2d7`；`src/smolagents/agents.py:540-611,772-820,1276-1359` | 易变（固定 commit） | 多步循环、工具执行与错误分支；第 8 站 |
+| S25 | LangGraph `1.2.25` 源码 | PyPI wheel `langgraph==1.2.25`；安装后 `langgraph/pregel/_loop.py:670`（`PregelLoop.tick`）、`langgraph/pregel/main.py:3083,3554`（主循环调用 `loop.tick`） | 易变（固定版本） | Pregel `tick` 与图执行循环；第 8 站 |
+| S37 | promptfoo 官方文档 | https://www.promptfoo.dev/docs/（living doc） | 易变（在线文档） | 提示词/模型矩阵测试、断言与 CI 的工程参考；`prompt_lab/benchmarks.md` |
+| S38 | Anthropic, *Writing effective tools for agents* | https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11） | 易变（工程文章） | 面向模型的工具描述、参数与返回设计；`external_landscape.md`、第 3 站外部对照 |
+| S39 | Anthropic, *Effective harnesses for long-running agents* | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26） | 易变（工程文章） | Initializer / Coding 双会话、进度文件与干净状态；`external_landscape.md`、第 4、5 站外部对照 |
+| S40 | Anthropic, *Agent Skills* | https://www.anthropic.com/news/agent-skills | 易变（产品公告） | 技能包与按需加载；第 3 站 CLI / MCP / SKILL 三层外部佐证 |
+| S41 | OpenAI Agents SDK 文档 | https://openai.github.io/openai-agents-python/ | 易变（living doc） | agent、handoff、guardrail、session 等原语；第 8 站框架对照 |
+| S42 | OpenAI Academy | https://academy.openai.com | 易变（在线学习站） | AI Foundations、Agents and Workflows 等课程入口；`external_landscape.md` |
+| S43 | Google & Kaggle, *5-Day AI Agents Intensive* | https://www.kaggle.com/learn-guide/5-day-agents | 易变（在线课程） | 5 天白皮书 + 代码实验；`external_landscape.md`、`coverage-gap.md` |
+| S44 | Google, Agent Development Kit（ADK） | https://adk.dev ；codelab：https://codelabs.developers.google.com/build-ai-agent-google-adk | 易变（living doc） | 代码优先的 Agent 工具包；第 8 站生态坐标 |
+| S45 | Microsoft, *AI Agents for Beginners* | https://microsoft.github.io/ai-agents-for-beginners/ | 易变（在线课程） | 18 课入门（含中文）；`external_landscape.md`、`coverage-gap.md` |
+| S46 | Microsoft Learn, Foundry Agent Service overview | https://learn.microsoft.com/azure/foundry/agents/overview | 易变（living doc） | 托管 Agent 服务与部署；属于平台不覆盖的生产层 |
+| S47 | Microsoft Agent Framework 仓库 | https://github.com/microsoft/agent-framework | 易变（仓库） | 微软开源 Agent 框架；第 8 站线索 |
+| S48 | 阿里云百炼 Managed Agents 文档 | https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition | 易变（云文档） | 托管式 Agent 定义；`external_landscape.md` |
+| S49 | 阿里云 AgentLoop 文档 | https://help.aliyun.com/zh/document_detail/3033860.html | 易变（云文档） | 平台化 Agent 循环；第 4 站外部对照 |
+| S50 | 阿里云, *From Agent Framework to Agent Harness*（AgentScope 2.0） | https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759 | 易变（官方博客） | AgentScope 重新定位为 Agent Harness；第 4、8 站外部对照 |
+| S51 | 腾讯轻量云 LoopForge 开源（InfoQ） | https://www.infoq.cn/article/QGaIWSgd9uwx2WGw0yFv ；腾讯新闻：http://news.qq.com/rain/a/20261117A0AQ0O00 | 易变（报道） | 自托管 coding-agent 交付工作流、人工审批门与 RSI；第 4、6、9 站外部案例 |
+| S52 | 腾讯云 ADP, *Agent Harness 工程设计实践* | https://adp.tencent.com/zh/blog/agent-harness-engineering-adp-practice | 易变（官方博客） | 生产场景的 Harness 约束与交付设计；第 4、7 站外部案例 |
+| S53 | 腾讯 CodeBuddy Code 文档：子代理 | https://www.codebuddy.ai/docs/cli/sub-agents | 易变（living doc） | 子代理拆分与上下文隔离；第 6 站产品化例子 |
+| S54 | 字节 Coze 文档：Vibe Coding Agent | https://docs.coze.cn/guides/vibe_coding_agent | 易变（living doc） | 可视化搭 Agent 与岗位化工作流；第 8、9 站生态坐标 |
+| S55 | 美团技术团队, *用 Agent 评测思路管理 AI Coding* | https://tech.meituan.com/2026/05/07/Agent-AI-Coding.html | 易变（技术博客） | 评测集、过程证据与门禁；第 7、9 站工业佐证 |
+| S56 | 美团技术团队, *LongCat 2.5* | https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html | 易变（技术博客） | 模型侧发布；第 8 站背景 |
+| S57 | DeepSeek Harness | https://deepseek.com/en/harness ；https://github.com/deepseek-ai/deepseek-harness | 易变（产品页 + 仓库） | 插件化 Agent Harness；第 4 站趋势参照 |
+| S58 | Kimi, Agent Harness 资源页 | https://www.kimi.ai/resources/agent-harness | 易变（官方资源页） | Harness 开源项目盘点与选型导航；第 4、8 站二手导航 |
+| S59 | 中国信通院, *驾驭工程：赋能智能原生软件工程研究报告（2026 年）* | http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf | 易变（研究报告） | 驾驭工程定义、六大设计原则、L1–L5 成熟度；`external_landscape.md` |
+| S60 | DAIR.AI, *Prompt Engineering Guide* | https://www.promptingguide.ai/ | 易变（在线指南） | 提示工程、上下文工程、RAG、Agent 选读；`external_landscape.md` |
+| S61 | HumanLayer, *12-factor-agents* | https://github.com/humanlayer/12-factor-agents | 易变（仓库，2025-09 后未更新） | 生产 Agent 的 12 条原则；`external_landscape.md` |
+| S62 | Datawhale, *LLM Universe* | https://datawhalechina.github.io/llm-universe/ | 易变（在线教程） | 中文 LLM 应用开发教程；`external_landscape.md` |
+| S63 | 阿里云博客, 约束基础设施（Harness = 约束定义 + 输出校验 + 反馈闭环） | https://www.alibabacloud.com/blog/603305 | 易变（官方博客） | 与平台 Harness 层、第 7 站输出校验同口径；`external_landscape.md` |
 
-> 2026-12-20 外部生态调研的本地证据：`evidence/github_repos_snapshot_2026-12-20.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；`evidence/本地聊天记录提取文件（仅本地留存）`（微信文件传输助手只读提取，入库 8 条 + 补全 `CHAT-07`）。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，不替换任何站内一手来源。
+> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，不替换任何站内一手来源。
 
-## 三、参考项目 真实仓库锚点（只读）
+## 三、参考项目真实仓库锚点（只读）
 
-仓库：`<local-work>\Project Library\参考项目`，只读快照时间 2026-12-20；`HEAD=7135b9d5bf6bb62042319f2b0e7e500767a8cd79`（构建期间由 `b0eef11` 被并行提交推进，ai/client.py 行号已复核一致），工作区有 4,000+ 条未提交状态（快照时 4,249，随后并行增至 4,356，含他人并行工作），因此本平台为每个引用文件另存 `evidence/reference-project_anchor_snapshot.json`（路径、SHA-256、行号、摘录）；若行号漂移，以快照摘录为准并重新对账。平台不修改该仓库任何文件。
+参考项目是一个真实的招聘匹配 Agent 工程（原仓库不随本作品分发），本平台只读引用。为固定引用位置，本平台为每个被引文件另存只读快照 `evidence/anchor_snapshot.json`（路径、SHA-256、行号、摘录）；若原仓库后续改动导致行号漂移，以快照摘录为准并重新对账。平台不修改该仓库任何文件。
 
 - 调用与成本：`ai/client.py:244-415,1228-1299`、`ai/model_registry.py:107-123,627-656`、`ai/pricing.py:123-168,191-250`、`ai/plans.py:1-187`、`ai/llm_errors.py:52-79,103-146`、`ai/fallback.py:24-161`、`ai/budget.py:38-120`。
 - Prompt 与上下文：`ai/prompts.py:37-40,338-389`、`ai/context.py:16-78`、`ai/context_segments.py:26-162`。
 - 检索：`rag/sources.py:116-151`、`rag/preprocess.py:54-182`、`rag/bm25.py:15-68`、`rag/retriever.py:27-45,99-173`、`rag/service.py:90-163,169-206`、`rag/store.py:21-55`。
-- 工具与内核：`reference-project_mcp/tool_specs.py:1-274`、`ai/hooks.py:111-346`、`ai/tool_audit.py:61-134`、`ai/audit.py:75-114`、`kernel/bus.py:27-118`、`kernel/lifecycle.py:20-84`、`kernel/registry.py:1-94`、`kernel/presets.py:1-108`。
+- 工具与内核：`reference_mcp/tool_specs.py:1-274`、`ai/hooks.py:111-346`、`ai/tool_audit.py:61-134`、`ai/audit.py:75-114`、`kernel/bus.py:27-118`、`kernel/lifecycle.py:20-84`、`kernel/registry.py:1-94`、`kernel/presets.py:1-108`。
 - 循环与多角色：`ai/orchestrator.py:60-109,134-430`、`ai/personas.py:26-34,113-133`、`ai/routing.py:52-144`、`ai/reasoning.py:32-124`。
 - 记忆：`ai/memory.py:15-206`、`ai/memory_candidates.py:18-229`。
 - 评测：`matcher/evaluation.py:572-631`、`matcher/calibration.py:52-121`、`matcher/chance_baseline.py:38-151`、`scripts/system_probe.py:21-313,734-782`、`scripts/instruction_sop.py:39-107,534-613,752-892`。
-- 真实运行与复盘：`docs/reviews/改写返工与上下文熵增共同根因审计_2026-11-24.md:55-77,125-131`、`docs/reviews/返工回滚共同根因复盘_2026-11-25.md:45-76`、`docs/reviews/授权闸fail_closed评审_20261214.md:17-62`、`docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72`、`docs/reviews/语义相似度反向_文献与竞品调研_2026-09-21.md:30-55`、`docs/experiments/语义引擎切换对比_2026-10-05.md:43-82`、`docs/context_audit/SOP_指令面治理_20261215.md:37-65`、`docs/reviews/证据强度台账.md:1-22`。
+- 真实运行与复盘：`docs/reviews/改写返工与上下文熵增共同根因审计.md:55-77,125-131`、`docs/reviews/返工回滚共同根因复盘.md:45-76`、`docs/reviews/授权闸fail_closed评审.md:17-62`、`docs/reviews/任务级评测基线_冻结与回归对账.md:47-72`、`docs/reviews/语义相似度反向_文献与竞品调研.md:30-55`、`docs/experiments/语义引擎切换对比.md:43-82`、`docs/context_audit/SOP_指令面治理.md:37-65`、`docs/reviews/证据强度台账.md:1-22`。
 
 ## 四、二手调研文档（只作导航，不单独支撑事实）
 
-| ID | 文件（相对 参考项目） | 用途 | 边界继承 |
+| ID | 文件（相对参考项目） | 用途 | 边界继承 |
 |---|---|---|---|
-| R01 | `docs/调研_阿里系58篇总纲_2026-12-09.md` | 五层地图、五条路线转向、A0–A12 | 单轮、未回查原文、样本以阿里系为主，不外推为行业定论 |
-| R02 | `docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md` | Loop Engineering、三文件、Rubric、四层评测、pass@N/pass^N | 官方博文二次整理，口径以博文为准；图6重复，不覆盖多模态 |
-| R03 | `docs/调研_阿里技术14篇Harness工程与验证体系拆解_2026-12-09.md` | Harness 工程补充 | 单轮、原文/仓库待复核 |
-| R04 | `docs/调研_阿里技术10篇知识工程与技能评测拆解_2026-12-09.md` | 知识工程补充 | 单轮、未回查原文 |
-| R05 | `docs/调研_阿里技术16篇AI-Native工程实践拆解与参考项目映射_2026-12-09.md` | AI-Native 实践补充 | 单轮、未回查原文 |
-| R06 | `docs/调研_知识库与评测基准三篇拆解_2026-12-11.md` | 京东知识库 7 方案、AgoraEthos 可靠性检验 | 样本不超过 30、非正式基准；企业知识库细节需回原文 |
-| R07 | `docs/调研_四篇大厂文章拆解与参考项目映射_2026-12-11.md` | 百度多智能体 RSI、阿里 Verifier、Persona Vector、腾讯 AI 味清单 | 调研自述“非原文全量”，不替代一手文章 |
-| R08 | `docs/调研_国外大厂与GitHub热门项目及Skill生态_2026-12-12.md` | 国外生态补充 | 证据类型混杂，只作线索 |
-| R09 | `docs/调研_MiniMax_Code_Harness三阶效率拆解与参考项目映射_2026-12-13.md` | Token / Attention / Leverage 三层 | 定量数字多数为【缺】，不外推 |
-| R10 | `docs/调研_GPT-6.3Astra_路线转向与项目落地_2026-12-13.md` | 路线判断补充 | 未回查部分标注【缺】 |
-| R11 | `docs/微信文章调研_大模型百万上下文_对参考项目的可吸收点_2026-12-02.md` | 百万上下文与 RAG 边界 | 容易率与成本为文章口径，非本项目实测 |
-| R12 | `docs/智能体技能图谱_2026-10-28.md` | 节点 schema 与六类关系 | 图谱是盘点底稿；“文件存在不等于可调用”为设计原则 |
-| R13 | `docs/主动式Agent经验层调研_2026-10-28.md` | 六步模型、经验层与更新机制 | 对话结论未回查原文，仅作线索 |
-| R14 | `docs/research/大厂文章十一篇_深度拆解与参考项目落地_2026-12-18.md` | REA 六层、12 条经验卡 | 静态 REA 未运行；部分原文/仓库未实测，特定数字按原标注继承 |
-| R15 | `docs/research/美团技术团队_2026H2_13篇拆解与参考项目落地_2026-12-09.md` | 工程实践补充 | 平台规模差异大；哪些属“外卖场景统计推断”保留原边界 |
-| R16 | `docs/research/GitHub技能插件生态_深度拆解与参考项目落地_2026-12-18.md` | 技能插件生态补充 | star 数不是质量；兼容性未实测；只作线索 |
+| R01 | `docs/调研_阿里系58篇总纲.md` | 五层地图、五条路线转向、A0–A12 | 单轮、未回查原文、样本以阿里系为主，不外推为行业定论 |
+| R02 | `docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解.md` | Loop Engineering、三文件、Rubric、四层评测、pass@N/pass^N | 官方博文二次整理，口径以博文为准；图6重复，不覆盖多模态 |
+| R03 | `docs/调研_阿里技术14篇Harness工程与验证体系拆解.md` | Harness 工程补充 | 单轮、原文/仓库待复核 |
+| R04 | `docs/调研_阿里技术10篇知识工程与技能评测拆解.md` | 知识工程补充 | 单轮、未回查原文 |
+| R05 | `docs/调研_阿里技术16篇AI-Native工程实践拆解与参考项目映射.md` | AI-Native 实践补充 | 单轮、未回查原文 |
+| R06 | `docs/调研_知识库与评测基准三篇拆解.md` | 京东知识库 7 方案、AgoraEthos 可靠性检验 | 样本不超过 30、非正式基准；企业知识库细节需回原文 |
+| R07 | `docs/调研_四篇大厂文章拆解与参考项目映射.md` | 百度多智能体 RSI、阿里 Verifier、Persona Vector、腾讯 AI 味清单 | 调研自述“非原文全量”，不替代一手文章 |
+| R08 | `docs/调研_国外大厂与GitHub热门项目及Skill生态.md` | 国外生态补充 | 证据类型混杂，只作线索 |
+| R09 | `docs/调研_MiniMax_Code_Harness三阶效率拆解与参考项目映射.md` | Token / Attention / Leverage 三层 | 定量数字多数为【缺】，不外推 |
+| R10 | `docs/调研_GPT-6.3Astra_路线转向与项目落地.md` | 路线判断补充 | 未回查部分标注【缺】 |
+| R11 | `docs/公众号文章调研_大模型百万上下文_对参考项目的可吸收点.md` | 百万上下文与 RAG 边界 | 容易率与成本为文章口径，非本项目实测 |
+| R12 | `docs/智能体技能图谱.md` | 节点 schema 与六类关系 | 图谱是盘点底稿；“文件存在不等于可调用”为设计原则 |
+| R13 | `docs/主动式Agent经验层调研.md` | 六步模型、经验层与更新机制 | 对话结论未回查原文，仅作线索 |
+| R14 | `docs/research/大厂文章十一篇_深度拆解与参考项目落地.md` | REA 六层、12 条经验卡 | 静态 REA 未运行；部分原文/仓库未实测，特定数字按原标注继承 |
+| R15 | `docs/research/美团技术团队_13篇拆解与参考项目落地.md` | 工程实践补充 | 平台规模差异大；哪些属“外卖场景统计推断”保留原边界 |
+| R16 | `docs/research/GitHub技能插件生态_深度拆解与参考项目落地.md` | 技能插件生态补充 | star 数不是质量；兼容性未实测；只作线索 |
 
-> 注：R03–R05、R08、R10、R13、R15、R16 在平台中只作补充线索，没有单独支撑关键结论；被引用的结论均回到对应一手论文、官方文档或 `JC:` 行号。原文档的“边界与未核实/诚实边界”原文摘录见 `known_uncertainties.md`。
+> 注：R03–R05、R08、R10、R13、R15、R16 在平台中只作补充线索，没有单独支撑关键结论；被引用的结论均回到对应一手论文、官方文档或 `REF:` 行号。原文档的“边界与未核实/诚实边界”原文摘录见 `known_uncertainties.md`。
 
 ## 五、知识点 → 一手来源 → 可运行复现 / 真实 trace 对照
 
@@ -121,50 +121,50 @@
 |---|---|---|
 | 一次 LLM 调用的结构与成本 | S16、S18 | `stations/00_baseline/repro/llm_call_anatomy.py` |
 | 注意力、上下文窗口与幻觉边界 | S26、S09、S17 | 第 0 站复现输出 + `quiz.md` |
-| Prompt 契约与确定性边界 | S16、S19、S28 | `stations/01_prompt/repro/prompt_ab.py`；`prompt_lab/evaluate_prompts.py`；`JC:ai/prompts.py:330-389` |
+| Prompt 契约与确定性边界 | S16、S19、S28 | `stations/01_prompt/repro/prompt_ab.py`；`prompt_lab/evaluate_prompts.py`；`REF:ai/prompts.py:330-389` |
 | 提示词评测与优化方法 | S27–S37 | `prompt_lab/benchmarks.md`、`prompt_lab/eval_cases.json`、`prompt_lab/run_ab.py` |
-| 结构化输出校验 | S19 | 第 1 站复现的格式/语义负例；`JC:ai/orchestrator.py:147-163` |
-| 上下文预算与装配 | S17、S05 | `JC:ai/context.py:16-78`、第 2 站复现 |
-| BM25、向量与混合检索 | S09、S10 | `stations/02_context_rag/repro/mini_rag.py`；`JC:rag/bm25.py:15-68` |
-| 知识整理、来源分层与冲突 | S09、S17 | 第 2 站复现冲突样例；R06；`JC:rag/sources.py:116-151` |
-| 工具 schema 与参数校验 | S02、S19、S20 | `stations/03_tools_interfaces/repro/mini_tool_loop.py`；`JC:reference-project_mcp/tool_specs.py:1-70` |
-| 工具循环的幂等、超时、重试、审计 | S19、S16 | 第 3 站复现；`JC:ai/hooks.py:111-346`、`JC:ai/tool_audit.py:61-134` |
-| CLI / MCP / SKILL 三层 | S20、S16 | `JC:reference-project_mcp/tool_specs.py:1-274`；R12 |
+| 结构化输出校验 | S19 | 第 1 站复现的格式/语义负例；`REF:ai/orchestrator.py:147-163` |
+| 上下文预算与装配 | S17、S05 | `REF:ai/context.py:16-78`、第 2 站复现 |
+| BM25、向量与混合检索 | S09、S10 | `stations/02_context_rag/repro/mini_rag.py`；`REF:rag/bm25.py:15-68` |
+| 知识整理、来源分层与冲突 | S09、S17 | 第 2 站复现冲突样例；R06；`REF:rag/sources.py:116-151` |
+| 工具 schema 与参数校验 | S02、S19、S20 | `stations/03_tools_interfaces/repro/mini_tool_loop.py`；`REF:reference_mcp/tool_specs.py:1-70` |
+| 工具循环的幂等、超时、重试、审计 | S19、S16 | 第 3 站复现；`REF:ai/hooks.py:111-346`、`REF:ai/tool_audit.py:61-134` |
+| CLI / MCP / SKILL 三层 | S20、S16 | `REF:reference_mcp/tool_specs.py:1-274`；R12 |
 | ReAct、反思、技能迭代 | S01、S03、S06 | `stations/04_loop_harness/repro/mini_harness.py` |
-| Loop Engineering、上下文重置、状态机 | S17、S18 | 第 4 站复现；R02；`JC:ai/orchestrator.py:341-430` |
-| 记忆准入、检索、遗忘、冲突 | S04、S05、S06 | `stations/05_memory_state/repro/memory_lifecycle.py`；`JC:ai/memory.py:15-206` |
-| 三文件与人工升格 | R02（线索）、S05 | 第 5 站复现；`JC:docs/context_audit/SOP_指令面治理_20261215.md:37-65`、`JC:ai/memory_candidates.py:122-229` |
-| 多角色分工与交叉复核 | S07、S08、S18 | `stations/06_multi_agent_graph/repro/mini_graph.py`；`JC:ai/orchestrator.py:60-109,174-249` |
-| Graph 治理与防跑偏 | S18、S07 | 第 6 站治理对照；R01、R14；`JC:ai/orchestrator.py:341-430` |
+| Loop Engineering、上下文重置、状态机 | S17、S18 | 第 4 站复现；R02；`REF:ai/orchestrator.py:341-430` |
+| 记忆准入、检索、遗忘、冲突 | S04、S05、S06 | `stations/05_memory_state/repro/memory_lifecycle.py`；`REF:ai/memory.py:15-206` |
+| 三文件与人工升格 | R02（线索）、S05 | 第 5 站复现；`REF:docs/context_audit/SOP_指令面治理.md:37-65`、`REF:ai/memory_candidates.py:122-229` |
+| 多角色分工与交叉复核 | S07、S08、S18 | `stations/06_multi_agent_graph/repro/mini_graph.py`；`REF:ai/orchestrator.py:60-109,174-249` |
+| Graph 治理与防跑偏 | S18、S07 | 第 6 站治理对照；R01、R14；`REF:ai/orchestrator.py:341-430` |
 | 四层评测、Rubric、pass@N/pass^N | S11、S12、S13、S14、S15 | `stations/07_eval_evidence/repro/mini_eval.py`；R02、R06 |
-| 预注册、冻结、盲法、RCA、证据台账 | S12、S11 | 第 7 站复现；`JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72` |
+| 预注册、冻结、盲法、RCA、证据台账 | S12、S11 | 第 7 站复现；`REF:docs/reviews/任务级评测基线_冻结与回归对账.md:47-72` |
 | 框架核心循环与重写 | S22、S23、S24、S25 | `stations/08_frameworks_finetune/repro/smolagents_repro.py`、`langgraph_repro.py` |
 | 微调决策边界 | S16、S17、S18、S09 | 第 8 站决策树与 `quiz.md` |
-| 可评小项目与证据包 | S11、S12 | `stations/09_capstone/repro/capstone_evaluator.py`；`JC:docs/reviews/授权闸fail_closed评审_20261214.md:17-62` |
-| 外部生态坐标（Harness 趋势、开源项目、课程） | S38–S63 | `external_landscape.md`；`evidence/github_repos_snapshot_2026-12-20.json` |
+| 可评小项目与证据包 | S11、S12 | `stations/09_capstone/repro/capstone_evaluator.py`；`REF:docs/reviews/授权闸fail_closed评审.md:17-62` |
+| 外部生态坐标（Harness 趋势、开源项目、课程） | S38–S63 | `external_landscape.md`；`evidence/github_repos_snapshot.json` |
 
 ## 六、易变层（可单独筛出）
 
-以下内容只代表核对日状态，不能当稳定原理背：
+以下内容只代表检索时点的状态，不能当稳定原理背：
 
-<!-- volatile:start id=V01 checked=2026-12-20 anchor="OpenAI Function calling living doc" -->
-- S19 的接口名、参数示例与工具结果格式按 2026-12-20 页面核对；实现时以所用 SDK 版本为准。
+<!-- volatile:start id=V01 anchor="OpenAI Function calling living doc" -->
+- S19 的接口名、参数示例与工具结果格式按检索时页面核对；实现时以所用 SDK 版本为准。
 <!-- volatile:end -->
 
-<!-- volatile:start id=V02 checked=2026-12-20 anchor="MCP Specification 2026-07-28" -->
+<!-- volatile:start id=V02 anchor="MCP Specification 2026-07-28" -->
 - MCP 规范按 `2026-07-28` 版本核对；协议版本会演进，引用前先确认目标版本。
 <!-- volatile:end -->
 
-<!-- volatile:start id=V03 checked=2026-12-20 anchor="smolagents v1.26.1; langgraph 1.2.25 (PyPI)" -->
-- smolagents 固定 `v1.26.1@8c31c0f`（PyPI wheel 核对）；LangGraph 原计划核对 `1.3.5`，但 2026-12-20 华为镜像与官方 PyPI 均最高只有 `1.2.25`，因此实际固定并运行 `langgraph==1.2.25`；行号只对 `.venv/Lib/site-packages` 中这两个版本有效。
+<!-- volatile:start id=V03 anchor="smolagents v1.26.1; langgraph 1.2.25 (PyPI)" -->
+- smolagents 固定 `v1.26.1@8c31c0f`（PyPI wheel 核对）；LangGraph 原计划核对 `1.3.5`，但镜像与官方 PyPI 当时最高只有 `1.2.25`，因此实际固定并运行 `langgraph==1.2.25`；行号只对 `.venv/Lib/site-packages` 中这两个版本有效。
 <!-- volatile:end -->
 
-<!-- volatile:start id=V04 checked=2026-12-20 anchor="arXiv API metadata" -->
-- arXiv 版本号按 2026-12-20 API 返回记录（v1–v7 不等）；论文结论以所引版本为准。
+<!-- volatile:start id=V04 anchor="arXiv API metadata" -->
+- arXiv 版本号按 API 返回记录（v1–v7 不等）；论文结论以所引版本为准。
 <!-- volatile:end -->
 
-<!-- volatile:start id=V05 checked=2026-12-20 anchor="GitHub REST API snapshot 2026-12-20" -->
-- `external_landscape.md` 与 `evidence/github_repos_snapshot_2026-12-20.json` 里的 star、fork、push 时间、课程费用与发布日期均为 2026-12-20 快照，会随时间变化；引用前重新拉取或重新核对页面。
+<!-- volatile:start id=V05 anchor="GitHub REST API snapshot" -->
+- `external_landscape.md` 与 `evidence/github_repos_snapshot.json` 里的 star、fork、push 时间、课程费用与发布日期均为快照值，会随时间变化；引用前重新拉取或重新核对页面。
 <!-- volatile:end -->
 
 ## 七、核不到就不写
@@ -172,3 +172,7 @@
 - 未核实项不进入“一手来源”表；调研文档里标 `【缺】` 的数字，平台继续标 `【缺】`，不得在讲义里升级成 `【验】`。
 - 新增来源必须同时更新本表、对应讲义段落末尾来源、`evidence/repro_runs.json` 或对应 trace。
 - 来源冲突不强行统一：讲义在冲突处并列写出两种口径，并说明本平台采用哪一种、为什么。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

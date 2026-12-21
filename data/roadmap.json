@@ -1,7 +1,6 @@
 {
   "schema_version": "1.0",
-  "checked": "2026-12-20",
-  "schema_note": "节点字段沿用 参考项目 docs/智能体技能图谱_2026-10-28.md；关系只用 depends_on / verifies / produces / governs / repairs / maps_to。",
+  "schema_note": "节点字段沿用智能体技能图谱的 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to。",
   "nodes": [
     {
       "id": "C01",
@@ -22,7 +21,7 @@
       ],
       "evidence": "stations/00_baseline/repro/llm_call_anatomy.py + evidence/repro_runs.json",
       "status": "认知",
-      "source": "S16, S17, S18, JC:ai/client.py:244-415,1228-1299, JC:ai/model_registry.py:107-123,627-656, JC:ai/pricing.py:123-168,191-250"
+      "source": "S16, S17, S18, REF:ai/client.py:244-415,1228-1299, REF:ai/model_registry.py:107-123,627-656, REF:ai/pricing.py:123-168,191-250"
     },
     {
       "id": "C02",
@@ -61,7 +60,7 @@
       ],
       "evidence": "stations/01_prompt/repro/prompt_ab.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S16, S19, JC:ai/prompts.py:37-40,338-389"
+      "source": "S16, S19, REF:ai/prompts.py:37-40,338-389"
     },
     {
       "id": "C04",
@@ -81,7 +80,7 @@
       ],
       "evidence": "stations/01_prompt/repro/prompt_ab.py + stations/01_prompt/quiz.md",
       "status": "核心",
-      "source": "S19, S16, JC:ai/prompts.py:359-389, JC:ai/orchestrator.py:147-163"
+      "source": "S19, S16, REF:ai/prompts.py:359-389, REF:ai/orchestrator.py:147-163"
     },
     {
       "id": "C05",
@@ -100,9 +99,9 @@
         "裁剪明细",
         "上下文重置点"
       ],
-      "evidence": "stations/02_context_rag/repro/mini_rag.py + JC:ai/context.py:16-78",
+      "evidence": "stations/02_context_rag/repro/mini_rag.py + REF:ai/context.py:16-78",
       "status": "核心",
-      "source": "S17, S05, JC:ai/context.py:16-78, JC:ai/context_segments.py:26-162"
+      "source": "S17, S05, REF:ai/context.py:16-78, REF:ai/context_segments.py:26-162"
     },
     {
       "id": "C06",
@@ -123,7 +122,7 @@
       ],
       "evidence": "stations/02_context_rag/repro/mini_rag.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S09, S10, JC:rag/bm25.py:15-68, JC:rag/retriever.py:27-45,129-173"
+      "source": "S09, S10, REF:rag/bm25.py:15-68, REF:rag/retriever.py:27-45,129-173"
     },
     {
       "id": "C07",
@@ -141,9 +140,9 @@
         "冲突条目",
         "可回读的引用事实"
       ],
-      "evidence": "stations/02_context_rag/repro/mini_rag.py + JC:rag/sources.py:116-151",
+      "evidence": "stations/02_context_rag/repro/mini_rag.py + REF:rag/sources.py:116-151",
       "status": "核心",
-      "source": "S09, S17, JC:rag/sources.py:116-151, JC:rag/preprocess.py:54-182, JC:docs/调研_知识库与评测基准三篇拆解_2026-12-11.md:173-184"
+      "source": "S09, S17, REF:rag/sources.py:116-151, REF:rag/preprocess.py:54-182, REF:docs/调研_知识库与评测基准三篇拆解.md:173-184"
     },
     {
       "id": "C08",
@@ -161,9 +160,9 @@
         "参数校验结果",
         "结构化错误"
       ],
-      "evidence": "stations/03_tools_interfaces/repro/mini_tool_loop.py + JC:reference-project_mcp/tool_specs.py:1-70",
+      "evidence": "stations/03_tools_interfaces/repro/mini_tool_loop.py + REF:reference_mcp/tool_specs.py:1-70",
       "status": "核心",
-      "source": "S02, S19, S20, JC:reference-project_mcp/tool_specs.py:1-70, JC:ai/hooks.py:111-346"
+      "source": "S02, S19, S20, REF:reference_mcp/tool_specs.py:1-70, REF:ai/hooks.py:111-346"
     },
     {
       "id": "C09",
@@ -184,7 +183,7 @@
       ],
       "evidence": "stations/03_tools_interfaces/repro/mini_tool_loop.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S19, S16, JC:ai/hooks.py:111-346, JC:ai/tool_audit.py:61-134, JC:ai/fallback.py:24-161"
+      "source": "S19, S16, REF:ai/hooks.py:111-346, REF:ai/tool_audit.py:61-134, REF:ai/fallback.py:24-161"
     },
     {
       "id": "C10",
@@ -204,7 +203,7 @@
       ],
       "evidence": "stations/03_tools_interfaces/anchor.md + stations/06_multi_agent_graph/anchor.md",
       "status": "核心",
-      "source": "S20, S16, JC:reference-project_mcp/tool_specs.py:1-274, JC:docs/智能体技能图谱_2026-10-28.md:1-58"
+      "source": "S20, S16, REF:reference_mcp/tool_specs.py:1-274, REF:docs/智能体技能图谱.md:1-58"
     },
     {
       "id": "C11",
@@ -225,7 +224,7 @@
       ],
       "evidence": "stations/04_loop_harness/repro/mini_harness.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S01, S03, S06, S16, JC:ai/orchestrator.py:341-430"
+      "source": "S01, S03, S06, S16, REF:ai/orchestrator.py:341-430"
     },
     {
       "id": "C12",
@@ -246,7 +245,7 @@
       ],
       "evidence": "stations/04_loop_harness/repro/mini_harness.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S17, S18, JC:ai/orchestrator.py:341-430, JC:kernel/bus.py:27-118, JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md:166-200"
+      "source": "S17, S18, REF:ai/orchestrator.py:341-430, REF:kernel/bus.py:27-118, REF:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解.md:166-200"
     },
     {
       "id": "C13",
@@ -267,7 +266,7 @@
       ],
       "evidence": "stations/05_memory_state/repro/memory_lifecycle.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S04, S05, S06, JC:ai/memory.py:15-206, JC:ai/memory_candidates.py:18-229"
+      "source": "S04, S05, S06, REF:ai/memory.py:15-206, REF:ai/memory_candidates.py:18-229"
     },
     {
       "id": "C14",
@@ -286,9 +285,9 @@
         "人工升格记录",
         "回滚点"
       ],
-      "evidence": "stations/05_memory_state/repro/memory_lifecycle.py + JC:ai/memory_candidates.py:122-229",
+      "evidence": "stations/05_memory_state/repro/memory_lifecycle.py + REF:ai/memory_candidates.py:122-229",
       "status": "核心",
-      "source": "JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md:111-134, JC:docs/context_audit/SOP_指令面治理_20261215.md:37-65, JC:ai/memory_candidates.py:122-229"
+      "source": "REF:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解.md:111-134, REF:docs/context_audit/SOP_指令面治理.md:37-65, REF:ai/memory_candidates.py:122-229"
     },
     {
       "id": "C15",
@@ -307,9 +306,9 @@
         "交叉复核记录",
         "冲突与分歧列表"
       ],
-      "evidence": "stations/06_multi_agent_graph/repro/mini_graph.py + JC:ai/orchestrator.py:54-250",
+      "evidence": "stations/06_multi_agent_graph/repro/mini_graph.py + REF:ai/orchestrator.py:54-250",
       "status": "核心",
-      "source": "S07, S08, S18, JC:ai/orchestrator.py:60-109,174-249, JC:ai/personas.py:26-34,113-133"
+      "source": "S07, S08, S18, REF:ai/orchestrator.py:60-109,174-249, REF:ai/personas.py:26-34,113-133"
     },
     {
       "id": "C16",
@@ -330,7 +329,7 @@
       ],
       "evidence": "stations/06_multi_agent_graph/repro/mini_graph.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "JC:docs/调研_阿里系58篇总纲_2026-12-09.md:117-180, JC:docs/research/大厂文章十一篇_深度拆解与参考项目落地_2026-12-18.md:602-619, S18"
+      "source": "REF:docs/调研_阿里系58篇总纲.md:117-180, REF:docs/research/大厂文章十一篇_深度拆解与参考项目落地.md:602-619, S18"
     },
     {
       "id": "C17",
@@ -352,7 +351,7 @@
       ],
       "evidence": "stations/07_eval_evidence/repro/mini_eval.py + evidence/repro_runs.json",
       "status": "核心",
-      "source": "S11, S12, S13, S14, S15, JC:matcher/evaluation.py:572-631, JC:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解_2026-12-09.md:425-462"
+      "source": "S11, S12, S13, S14, S15, REF:matcher/evaluation.py:572-631, REF:docs/调研_阿里技术6篇Loop与Harness及Agent评测拆解.md:425-462"
     },
     {
       "id": "C18",
@@ -371,9 +370,9 @@
         "RCA 责任模块",
         "证据等级与未核实清单"
       ],
-      "evidence": "stations/07_eval_evidence/repro/mini_eval.py + JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72",
+      "evidence": "stations/07_eval_evidence/repro/mini_eval.py + REF:docs/reviews/任务级评测基线_冻结与回归对账.md:47-72",
       "status": "核心",
-      "source": "JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72, JC:docs/reviews/证据强度台账.md:1-22, JC:docs/reviews/返工回滚共同根因复盘_2026-11-25.md:45-76, S12"
+      "source": "REF:docs/reviews/任务级评测基线_冻结与回归对账.md:47-72, REF:docs/reviews/证据强度台账.md:1-22, REF:docs/reviews/返工回滚共同根因复盘.md:45-76, S12"
     },
     {
       "id": "C19",
@@ -420,10 +419,10 @@
       "id": "C21",
       "title": "结业可评小项目",
       "domain": "集成",
-      "purpose": "在 参考项目 副本上完成一个可评的小项目，用第 7 站判据评自己。",
+      "purpose": "在参考项目副本上完成一个可评的小项目，用第 7 站判据评自己。",
       "trigger": "0–8 站完成，需要把分层能力合成一次可验证的工程交付。",
       "inputs": [
-        "参考项目 副本",
+        "参考项目副本",
         "工具与 20 题评测或 50 条黄金集评测器",
         "第 7 站 rubric"
       ],
@@ -435,7 +434,7 @@
       ],
       "evidence": "stations/09_capstone/repro/capstone_evaluator.py + stations/09_capstone/repro/dry_run.ps1",
       "status": "核心",
-      "source": "JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-72, JC:docs/reviews/授权闸fail_closed评审_20261214.md:17-62, S11, S12"
+      "source": "REF:docs/reviews/任务级评测基线_冻结与回归对账.md:47-72, REF:docs/reviews/授权闸fail_closed评审.md:17-62, S11, S12"
     }
   ],
   "relations": [

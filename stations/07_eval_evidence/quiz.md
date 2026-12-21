@@ -42,8 +42,8 @@ D. 让评测分数一定变高
 写完再运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 stations/07_eval_evidence/repro/mini_eval.py
-<local-python>\Python310\python.exe -X utf8 stations/07_eval_evidence/repro/mini_eval.py --selftest
+python -X utf8 stations/07_eval_evidence/repro/mini_eval.py
+python -X utf8 stations/07_eval_evidence/repro/mini_eval.py --selftest
 ```
 
 与 `repro/expected.txt` 对照，并回答：为什么“无证据不给过程分”必须写成硬门禁，而不能只靠加权平均？
@@ -54,5 +54,9 @@ D. 让评测分数一定变高
 
 - **S7-Q1：B**。四层观测各管一段，只看 Outcome 无法定位责任。来源：R02 `:288-387`（线索）、S11、S15。
 - **S7-Q2：C**。`pass@3` 是三次至少一次成功：`1 - (1/3)^3 = 26/27 ≈ 0.96`；`pass^3` 是三次连续全部成功：`(2/3)^3 = 8/27 ≈ 0.30`。混淆二者是后测一票否决项。对应误区 M16；来源：S12。
-- **S7-Q3：B**。预注册、盲法、硬门禁与冻结用于防事后改尺子、标签偏置和平均分稀释门禁，保证可复算。来源：`JC:docs/reviews/任务级评测基线_冻结与回归对账_2026-12-13.md:47-91`；S12。
-- **S7-Q4 参考预测**：来源分布 `expert=13, expanded=13, production=12, badcase=12`；权重 `correctness 0.40, evidence 0.25, process 0.20, format 0.15`；A `naive_mean=0.8736, gated_mean=0.7786, gate_failed_items=8, trap_hits=1`，B `naive_mean=0.8635, gated_mean=0.8635, gate_failed_items=0, trap_hits=0`；`ranking_naive=[A_fluent, B_evidence]`，`ranking_gated=[B_evidence, A_fluent]` 发生翻转；`pass_at_N=0.8`、`pass_caret_N=0.4`；`repeat_scores` 均值 82.8、最好 91、极差 19，`headline_uses="mean"`；权重改动后 `drift_detected=true`（指纹 `9d101580cdc979f9` → `0439c71af70e5d66`）。硬门禁原因：加权平均允许“证据分高”补偿“无证据/踩 trap”，无证据的过程分就会变成可交易项；硬门禁把无证据与踩反例直接归零，校准后处理也必须保持 0→0。对应误区 M17；来源：`stations/07_eval_evidence/repro/mini_eval.py`、`JC:matcher/calibration.py:67-70`。
+- **S7-Q3：B**。预注册、盲法、硬门禁与冻结用于防事后改尺子、标签偏置和平均分稀释门禁，保证可复算。来源：`REF:docs/reviews/任务级评测基线_冻结与回归对账.md:47-91`；S12。
+- **S7-Q4 参考预测**：来源分布 `expert=13, expanded=13, production=12, badcase=12`；权重 `correctness 0.40, evidence 0.25, process 0.20, format 0.15`；A `naive_mean=0.8736, gated_mean=0.7786, gate_failed_items=8, trap_hits=1`，B `naive_mean=0.8635, gated_mean=0.8635, gate_failed_items=0, trap_hits=0`；`ranking_naive=[A_fluent, B_evidence]`，`ranking_gated=[B_evidence, A_fluent]` 发生翻转；`pass_at_N=0.8`、`pass_caret_N=0.4`；`repeat_scores` 均值 82.8、最好 91、极差 19，`headline_uses="mean"`；权重改动后 `drift_detected=true`（指纹 `9d101580cdc979f9` → `0439c71af70e5d66`）。硬门禁原因：加权平均允许“证据分高”补偿“无证据/踩 trap”，无证据的过程分就会变成可交易项；硬门禁把无证据与踩反例直接归零，校准后处理也必须保持 0→0。对应误区 M17；来源：`stations/07_eval_evidence/repro/mini_eval.py`、`REF:matcher/calibration.py:67-70`。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

@@ -31,14 +31,14 @@ D. 它等价于关闭上下文窗口限制
 然后运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 stations/00_baseline/repro/llm_call_anatomy.py
+python -X utf8 stations/00_baseline/repro/llm_call_anatomy.py
 ```
 
 把输出与 `repro/expected.txt` 对照，写下不一致处的原因。
 
 ## S0-Q4（单选）
 
-某供应商模型未登记在 `JC:ai/pricing.py` 的价目表中，`estimate_cost` 返回 `cost_est=0.0`、`priced=False`。下游预算检查最正确的处理是：
+某供应商模型未登记在 `REF:ai/pricing.py` 的价目表中，`estimate_cost` 返回 `cost_est=0.0`、`priced=False`。下游预算检查最正确的处理是：
 
 A. 直接当免费调用放行
 B. 用模型名去在线搜索一个价格并自动写入价目表
@@ -50,6 +50,10 @@ D. 把“未定价”与零成本区分，标记未知并拒绝静默按 0 结�
 ## 答案与解析
 
 - **S0-Q1：C**。模型权重由提供方决定；调用方控制的是消息、系统指令、采样参数与最大输出等输入侧配置。对应讲义 §1。
-- **S0-Q2：B**。`temperature=0` 只能压低采样随机性，不能冻结模型版本、服务端推理实现与上下文变化；对应误区 M01。来源：S16、S17、`JC:ai/client.py:250-267`。
+- **S0-Q2：B**。`temperature=0` 只能压低采样随机性，不能冻结模型版本、服务端推理实现与上下文变化；对应误区 M01。来源：S16、S17、`REF:ai/client.py:250-267`。
 - **S0-Q3 参考预测**：`normal` 的 `prompt_tokens=61`（其中 cached 32）、`available_for_output=31939`、`effective_max_output=500`、`fits=true`；`over` 的 `prompt_tokens=63070`、`fits=false`、`available_for_output=-31070`、`effective_max_output=0`；温度 0 输出“必须硕士”，`temperature=1.2` 在 seed=1 与 seed=2 分别走不同分支，说明采样随机性存在。解析以实跑输出为准；若预测与 `expected.txt` 不一致，回看讲义 §2–§3。
 - **S0-Q4：D**。`priced=False` 表示未知成本，必须与零成本区分；对应本站失败样本 `failure.md` 的判断规则 1。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

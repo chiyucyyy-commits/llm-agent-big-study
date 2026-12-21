@@ -9,7 +9,7 @@ def render(data):
     lines = [
         f"# {data['title']}",
         "",
-        f"版本：{data['version']}｜核对日期：{data['checked']}｜建议用时：{data['time_limit_min']} 分钟",
+        f"版本：{data['version']}｜建议用时：{data['time_limit_min']} 分钟",
         "",
         data["instructions"],
         "",
@@ -47,10 +47,14 @@ def render(data):
         "把单选答案与情景题分项自评/评审分写入 `eval/answer_sheet.example.json` 同结构的文件，然后运行：",
         "",
         "```powershell",
-        "<local-python>\\Python310\\python.exe -X utf8 tools/score_test.py eval/" + ("pre_test.json" if data["test"] == "pre" else "post_test.json") + " eval/answer_sheet.example.json --manual eval/manual_scores.example.json",
+        "python -X utf8 tools/score_test.py eval/" + ("pre_test.json" if data["test"] == "pre" else "post_test.json") + " eval/answer_sheet.example.json --manual eval/manual_scores.example.json",
         "```",
         "",
         "单选答案与解析在 `eval/answer_key.json`；做完前不要翻。",
+        "",
+        "---",
+        "",
+        "作者：池鱼cy · 让AI更会用AI",
         "",
     ])
     return "\n".join(lines)

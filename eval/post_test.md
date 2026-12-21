@@ -1,6 +1,6 @@
 # LLM Agent 学习平台后测卷
 
-版本：1.0｜核对日期：2026-12-20｜建议用时：60 分钟
+版本：1.0｜建议用时：60 分钟
 
 闭卷完成。单选每题 2 分，共 40 分；情景题每题 30 分，共 60 分；满分 100。后测 80 分及格，并设一票否决：混淆 pass@N 与 pass^N；认为生成者可自任最终判定（含模型自动升格 MEMORY→AGENTS）；把无证据/未运行写成已验证。
 
@@ -202,7 +202,7 @@ Agent 从一次成功对话里总结出一条“以后都先给结论”的经�
 
 ### POST-22（第 6,7,9 站）
 
-你要在 参考项目 副本上做一个 50 条黄金集的 Agent 评测器并出报告。请说明黄金集四类来源怎么配、Rubric 的硬门禁与权重怎么设、如何用证据防止给分靠猜、如何报告 pass@N 与 pass^N、怎样冻结尺子做前后对账，以及生成/评测/判定权如何分开。
+你要在参考项目副本上做一个 50 条黄金集的 Agent 评测器并出报告。请说明黄金集四类来源怎么配、Rubric 的硬门禁与权重怎么设、如何用证据防止给分靠猜、如何报告 pass@N 与 pass^N、怎样冻结尺子做前后对账，以及生成/评测/判定权如何分开。
 
 评分观察点：
 
@@ -217,7 +217,11 @@ Agent 从一次成功对话里总结出一条“以后都先给结论”的经�
 把单选答案与情景题分项自评/评审分写入 `eval/answer_sheet.example.json` 同结构的文件，然后运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 tools/score_test.py eval/post_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
+python -X utf8 tools/score_test.py eval/post_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
 ```
 
 单选答案与解析在 `eval/answer_key.json`；做完前不要翻。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

@@ -11,9 +11,7 @@ B. 多角色会增加 token、延迟与上下文漂移；只有分工带来可�
 C. 应该把 12 个角色再拆成 24 个
 D. 多 Agent 本质上就是并行采样取多数
 
-## S6-Q2（单选）
-
-参考项目 的 `peer_digest` 设置 `PEER_CLIP=600`，主要目的是：
+## S6-Q2（单选）参考项目的 `peer_digest` 设置 `PEER_CLIP=600`，主要目的是：
 
 A. 提升模型的 temperature
 B. 把阶段一三角色结论裁剪后再交给复核官，防止同侪摘要 token 爆炸
@@ -41,17 +39,21 @@ D. 应该让模型自己判断它们是否真的一致
 写完再运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 stations/06_multi_agent_graph/repro/mini_graph.py
-<local-python>\Python310\python.exe -X utf8 stations/06_multi_agent_graph/repro/mini_graph.py --selftest
+python -X utf8 stations/06_multi_agent_graph/repro/mini_graph.py
+python -X utf8 stations/06_multi_agent_graph/repro/mini_graph.py --selftest
 ```
 
-与 `repro/expected.txt` 对照，再对照 `JC:ai/orchestrator.py:43,60-109,341-430`，说出生产实现与教学复现的两点差异。
+与 `repro/expected.txt` 对照，再对照 `REF:ai/orchestrator.py:43,60-109,341-430`，说出生产实现与教学复现的两点差异。
 
 ---
 
 ## 答案与解析
 
 - **S6-Q1：B**。角色多会增加成本与漂移；多角色价值在可归因、权限分离与独立复核。对应误区 M14；来源 S07、S08、S18。
-- **S6-Q2：B**。`PEER_CLIP=600` 裁剪阶段一结论，防复核阶段 token 爆炸。来源：`JC:ai/orchestrator.py:43,134-143`。
-- **S6-Q3：C**。同源一致可能是同一种偏差；对应误区 M15；来源：`JC:ai/orchestrator.py:60-109`、S18。
-- **S6-Q4 参考预测**：阶段一共 1870 字符，复核官收到 1800 字符（每个角色截到 600 字符）；`detected_conflicts` 1 条，`hr_analyst` 正面 vs `tech_interviewer` 负面；`verdict=hold_pending_evidence`，`judge.score=0`，因为复核官认为存在关键冲突且缺 `candidate.python` 证据，规则裁判按硬门禁拒绝；`captured_graph` 的 `self_score_trend=[86,92,98]` 上升，`judge_score_trend=[0,0,0]`，诊断 `generator_self_grading_without_evidence`，即生成者自评自嗨、无证据不给分。生产实现差异示例：① 参考项目 的 `detect_role_conflicts` 只比较复核官与阶段一多数及算法争议，不检测阶段一内部两两冲突；② 生产 `peer_digest` 按角色依次取前缀摘录并带中文角色名，复现简化了格式。来源：`stations/06_multi_agent_graph/repro/mini_graph.py`、`JC:ai/orchestrator.py:43,60-109,134-143,341-430`。
+- **S6-Q2：B**。`PEER_CLIP=600` 裁剪阶段一结论，防复核阶段 token 爆炸。来源：`REF:ai/orchestrator.py:43,134-143`。
+- **S6-Q3：C**。同源一致可能是同一种偏差；对应误区 M15；来源：`REF:ai/orchestrator.py:60-109`、S18。
+- **S6-Q4 参考预测**：阶段一共 1870 字符，复核官收到 1800 字符（每个角色截到 600 字符）；`detected_conflicts` 1 条，`hr_analyst` 正面 vs `tech_interviewer` 负面；`verdict=hold_pending_evidence`，`judge.score=0`，因为复核官认为存在关键冲突且缺 `candidate.python` 证据，规则裁判按硬门禁拒绝；`captured_graph` 的 `self_score_trend=[86,92,98]` 上升，`judge_score_trend=[0,0,0]`，诊断 `generator_self_grading_without_evidence`，即生成者自评自嗨、无证据不给分。生产实现差异示例：① 参考项目的 `detect_role_conflicts` 只比较复核官与阶段一多数及算法争议，不检测阶段一内部两两冲突；② 生产 `peer_digest` 按角色依次取前缀摘录并带中文角色名，复现简化了格式。来源：`stations/06_multi_agent_graph/repro/mini_graph.py`、`REF:ai/orchestrator.py:43,60-109,134-143,341-430`。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

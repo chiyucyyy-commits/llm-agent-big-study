@@ -40,8 +40,8 @@ D. 反思可以替代工具调用
 然后运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 stations/04_loop_harness/repro/mini_harness.py
-<local-python>\Python310\python.exe -X utf8 stations/04_loop_harness/repro/mini_harness.py --selftest
+python -X utf8 stations/04_loop_harness/repro/mini_harness.py
+python -X utf8 stations/04_loop_harness/repro/mini_harness.py --selftest
 ```
 
 与 `repro/expected.txt` 对照，再说明“重置后带回什么、丢掉了什么”。
@@ -54,3 +54,7 @@ D. 反思可以替代工具调用
 - **S4-Q2：C**。ReAct 是内循环的基本节奏；Loop Engineering 是外循环工程。来源 S01、S17、S18；R02 线索。
 - **S4-Q3：C**。没有外部验证的反思会强化原错误。对应误区 M10；来源 S03、S06。
 - **S4-Q4 参考预测**：不重置：`status=failed_repeated_error`、`rounds_used=3`、剩余 3 个问题、最终工作区 `{retries:4, timeout:1, idempotent:false}`、`context_chars_last=517`；重置：`status=done`、`rounds_used=3`、最终工作区 `{retries:2, timeout:5, idempotent:true}`、剩余 0 问题、`context_chars_last=196`。原因是重置清掉了失败尝试的噪声，只带回任务约束、当前工作区与未决问题；验证器按工作区当前状态逐项修复。对应误区 M11；来源 `stations/04_loop_harness/repro/mini_harness.py`。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

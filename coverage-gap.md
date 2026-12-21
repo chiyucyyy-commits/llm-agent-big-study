@@ -1,6 +1,6 @@
 # 覆盖差距检查
 
-核对日期：2026-12-20｜对照对象：外部路线基线（黑马 9 站）、Hugging Face Agents Course、Anthropic / OpenAI 官方 Agent 指南、LangGraph 官方文档
+对照对象：外部路线基线（黑马 9 站）、Hugging Face Agents Course、Anthropic / OpenAI 官方 Agent 指南、LangGraph 官方文档
 
 结论先说：**没有漏掉外部 9 站中的任何一站**；有两类刻意不做，一类是外围（作品集、训练实操、框架全景），一类是当前平台形态不承载（部署、数据库、前端）。公开课程里比我们多的主要是多模态、游戏/浏览器等具体环境和托管平台集成，这些暂记为缺口，不伪装成已覆盖。
 
@@ -15,7 +15,7 @@
 | LangChain/Dify | 覆盖（认知） | 第 8 站 | 只固定版本读 `smolagents` 与 `LangGraph`；Dify 与框架全景对比不做，避免变成产品导览 |
 | AI Agent（多 Agent、记忆、自主决策） | 覆盖（核心） | 第 4、5、6 站 | 拆开教学并补治理；“自主决策”明确受停止条件、预算与权限约束 |
 | 模型微调 | 覆盖（认知） | 第 8 站 | 只做决策层，不训练；理由：训练实操不是理解 Agent 的必要条件 |
-| 企业级项目实战 | 部分覆盖（核心） | 第 9 站 | 缩成 参考项目 副本上的二选一小项目；企业权限、部署、监控不搬 |
+| 企业级项目实战 | 部分覆盖（核心） | 第 9 站 | 缩成参考项目副本上的二选一小项目；企业权限、部署、监控不搬 |
 | 作品集与岗位转型 | 不覆盖 | 边界外 | 与能力终点无关，且容易挤占工程时间；在 `README.md` 写明 |
 
 ## 二、对 Hugging Face Agents Course
@@ -26,7 +26,7 @@
 | Unit 1 Introduction to Agents | Agent 定义、LLM、工具、Thought-Action-Observation | 第 3、4 站 | 平台要求手写 tool loop 与 Harness，不满足于调用现成 Agent 类 |
 | Unit 2 Frameworks | 用框架搭 Agent、工具与消息 | 第 8 站 | 平台只固定两个 commit 读源码并重写，不做多框架教程合集 |
 | Unit 3 Agentic RAG | 用检索增强 Agent、多步检索 | 第 2、4 站 | 平台把 BM25/向量/融合拆到可复现，并补来源冲突；Agentic RAG 只作为组合应用，不单列 |
-| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台结业必须落在 参考项目 副本并过硬门禁，范围更窄但更可复核 |
+| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台结业必须落在参考项目副本并过硬门禁，范围更窄但更可复核 |
 | Bonus：function calling / agents in games / fine-tuning / observability & evaluation | 各专题入门 | 第 3、7、8 站 | 游戏环境不做；可观测只做 Trace 与证据，不接托管平台；微调只做决策 |
 
 ## 三、对 Anthropic 与 OpenAI 官方 Agent 指南
@@ -45,31 +45,35 @@
 | StateGraph / nodes / edges | 用状态图组织步骤与条件边 | 第 6、8 站 | 第 8 站用固定 `langgraph==1.2.25`（原计划 1.3.5 在 PyPI 不可得）重写带递归上限与 checkpointer 的最小循环；不铺开完整 API 教程 |
 | Persistence / checkpoint | 持久化状态、恢复与时间旅行 | 第 5、8 站 | 复现里只演示内存 checkpoint 与人工升格门；MongoDB/生产存储不做 |
 | Human-in-the-loop | 中断、审批与恢复 | 第 5 站 | 平台用“模型只能提候选，人工确认才升格”的确定性实现说明治理；不接前端审批台 |
-| Multi-agent / subgraphs | 多 Agent 编排与子图 | 第 6 站 | 平台以 参考项目 四角色两阶段为主，不展开 LangGraph 多 Agent 全家桶 |
+| Multi-agent / subgraphs | 多 Agent 编排与子图 | 第 6 站 | 平台以参考项目四角色两阶段为主，不展开 LangGraph 多 Agent 全家桶 |
 
 ## 五、缺口登记（不偷偷补成已覆盖）
 
 | 缺口 | 类型 | 说明 | 处理 |
 |---|---|---|---|
-| G1 真实在线模型横向实验 | 条件不足 | 平台复现避免依赖 API Key；多数以确定性模型验证控制流，真实模型方差只在 参考项目 失败样本出现 | 留作后续；做真实模型实验时必须预注册、冻结环境 |
+| G1 真实在线模型横向实验 | 条件不足 | 平台复现避免依赖 API Key；多数以确定性模型验证控制流，真实模型方差只在参考项目失败样本出现 | 留作后续；做真实模型实验时必须预注册、冻结环境 |
 | G2 多模态 / 浏览器 / 游戏 Agent | 刻意不做 | 超出“理解 LLM Agent 核心机制”的最小闭环，会稀释五层地图 | 不列入学时；作为选学线索 |
 | G3 生产部署、权限系统与密钥管理 | 刻意不做 | 用户要求不先搭前后端与数据库；平台先以内容与复现成立 | 只在第 3、6 站做设计层判断 |
 | G4 微调训练实操 | 边界外 | 与作品集包装同属外围；保留决策层 | 不做；需要时另开课程 |
 | G5 Dify 与其他框架全景 | 边界外 | 全览容易变成 API 导览，无法验证理解深度 | 只固定两框架读循环 |
-| G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在 参考项目 锚点说明 |
+| G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在参考项目锚点说明 |
 | G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处 |
 
 ## 六、相反方向的差距：平台比公开课程多做的部分
 
-1. **失败样本驱动**：每站都有 参考项目 真实失败或复盘，并要求提炼判断规则。
+1. **失败样本驱动**：每站都有 真实工程失败或复盘，并要求提炼判断规则。
 2. **证据与冻结**：预注册、盲评、尺子指纹、回归对账、证据台账，不是“跑一遍 demo 就算过”。
 3. **治理层**：把多 Agent 从“角色扮演”拉回权限、判定权与防讨好型评测。
-4. **可复核输出**：每个复现都有 expected 与实跑证据，每条 参考项目 陈述给 file:line 与文件哈希快照。
+4. **可复核输出**：每个复现都有 expected 与实跑证据，每条参考项目陈述给 file:line 与文件哈希快照。
 
-## 七、2026-12-20 外部生态调研补充
+## 七、外部生态调研补充
 
-本次额外做了大厂公开内容、GitHub 高热项目与现成教学网站的横向调研，完整结果在 `external_landscape.md`，仓库快照在 `evidence/github_repos_snapshot_2026-12-20.json`。对覆盖差距的影响只有三点：
+本次额外做了大厂公开内容、GitHub 高热项目与现成教学网站的横向调研，完整结果在 `external_landscape.md`，仓库快照在 `evidence/github_repos_snapshot.json`。对覆盖差距的影响只有三点：
 
 1. **新增对照对象**：OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners、Google/Kaggle 5-Day AI Agents，以及 Datawhale、李博杰开源书等中文教程。它们的共同长项是托管平台集成、多模态/浏览器环境、社区与证书；这些仍登记为 G2、G3 缺口，不补进 10 站。
-2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都把 Harness / 驾驭工程作为中心词，说明平台第 4 站与五层骨架的 Harness 层不是自造概念；但平台仍以手写最小复现和 参考项目 真实 trace 为准，不照搬任何一家。
+2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都把 Harness / 驾驭工程作为中心词，说明平台第 4 站与五层骨架的 Harness 层不是自造概念；但平台仍以手写最小复现和参考项目真实 trace 为准，不照搬任何一家。
 3. **框架与产品继续不展开**：GitHub 高热里的 n8n、dify、LangChain、CrewAI、AutoGen（已归档）等只作生态坐标，维持 G5“框架全景不做”；Coding Agent 仓库（codex、gemini-cli、opencode、OpenHands 等）只在第 3、4、9 站作选读线索，不增加依赖。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

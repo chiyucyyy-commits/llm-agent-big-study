@@ -18,7 +18,7 @@ def build_golden():
         cat = CATEGORIES[i % 4]
         layer = LAYERS[i % 4]
         item = {
-            "id": f"JC-EVAL-{n:02d}",
+            "id": f"EVAL-{n:02d}",
             "source_type": SOURCES[(i // 4) % 4],
             "layer": layer,
             "category": cat,

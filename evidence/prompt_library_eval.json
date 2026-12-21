@@ -1,7 +1,5 @@
 {
   "schema": "prompt_library_eval/v1",
-  "generated_at": "2026-12-20T23:29:21+08:00",
-  "checked": "2026-12-20",
   "method": "deterministic_contract_lint_0_2_x_10",
   "dimensions": {
     "goal": "目标与角色",
@@ -17,9 +15,9 @@
   },
   "summary": {
     "entries": 29,
-    "original_mean": 7.66,
+    "original_mean": 7.62,
     "optimized_mean": 18.48,
-    "mean_delta": 10.83,
+    "mean_delta": 10.86,
     "original_range": [
       2,
       16
@@ -71,11 +69,11 @@
       },
       "仓库审计": {
         "n": 4,
-        "orig": 25,
+        "orig": 24,
         "opt": 76,
-        "orig_mean": 6.25,
+        "orig_mean": 6.0,
         "opt_mean": 19.0,
-        "delta_mean": 12.75
+        "delta_mean": 13.0
       },
       "视觉设计": {
         "n": 1,
@@ -131,7 +129,7 @@
       "name": "keep_entries_no_regression",
       "ok": true,
       "detail": {
-        "JC-07": 10,
+        "REF-07": 10,
         "CHAT-10": 2,
         "RESEARCH-01": 3
       }
@@ -157,25 +155,25 @@
       "name": "style_fragment_gains",
       "ok": true,
       "detail": {
-        "JC-01": 5
+        "REF-01": 5
       }
     },
     {
       "name": "mean_score_improves",
       "ok": true,
       "detail": {
-        "orig_mean": 7.66,
+        "orig_mean": 7.62,
         "opt_mean": 18.48
       }
     }
   ],
   "entries": [
     {
-      "id": "JC-01",
-      "title": "参考项目 全局语言风格块",
+      "id": "REF-01",
+      "title": "参考项目全局语言风格块",
       "category": "风格约束",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 0,
@@ -226,11 +224,11 @@
       "delta": 5
     },
     {
-      "id": "JC-02",
+      "id": "REF-02",
       "title": "参考项目 HR 分析师系统提示",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 2,
@@ -274,11 +272,11 @@
       "delta": 6
     },
     {
-      "id": "JC-03",
-      "title": "参考项目 技术面试官系统提示",
+      "id": "REF-03",
+      "title": "参考项目技术面试官系统提示",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 2,
@@ -324,11 +322,11 @@
       "delta": 10
     },
     {
-      "id": "JC-04",
-      "title": "参考项目 职业规划师系统提示",
+      "id": "REF-04",
+      "title": "参考项目职业规划师系统提示",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 2,
@@ -374,11 +372,11 @@
       "delta": 10
     },
     {
-      "id": "JC-05",
-      "title": "参考项目 匹配复核官系统提示",
+      "id": "REF-05",
+      "title": "参考项目匹配复核官系统提示",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 2,
@@ -422,11 +420,11 @@
       "delta": 7
     },
     {
-      "id": "JC-06",
-      "title": "参考项目 综合报告系统提示",
+      "id": "REF-06",
+      "title": "参考项目综合报告系统提示",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 1,
@@ -471,11 +469,11 @@
       "delta": 11
     },
     {
-      "id": "JC-07",
-      "title": "参考项目 求职心理咨询师系统提示",
+      "id": "REF-07",
+      "title": "参考项目求职心理咨询师系统提示",
       "category": "系统人格",
       "action": "keep",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 1,
@@ -519,11 +517,11 @@
       "delta": 10
     },
     {
-      "id": "JC-08",
-      "title": "参考项目 问答人格组提示",
+      "id": "REF-08",
+      "title": "参考项目问答人格组提示",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 1,
@@ -569,11 +567,11 @@
       "delta": 11
     },
     {
-      "id": "JC-09",
-      "title": "参考项目 外部文本与 RAG 边界契约",
+      "id": "REF-09",
+      "title": "参考项目外部文本与 RAG 边界契约",
       "category": "系统人格",
       "action": "revise",
-      "source_type": "reference-project",
+      "source_type": "reference_project",
       "original": {
         "scores": {
           "goal": 0,
@@ -624,7 +622,7 @@
       "title": "论文写作、润色与审稿四模式提示",
       "category": "学术写作",
       "action": "revise",
-      "source_type": "local_research",
+      "source_type": "research",
       "original": {
         "scores": {
           "goal": 0,
@@ -675,7 +673,7 @@
       "title": "知网 AI 深度研究提示词 A",
       "category": "研究调研",
       "action": "revise",
-      "source_type": "local_research",
+      "source_type": "research",
       "original": {
         "scores": {
           "goal": 1,
@@ -722,7 +720,7 @@
       "title": "知网 AI 定向追问提示词 B",
       "category": "研究调研",
       "action": "revise",
-      "source_type": "local_research",
+      "source_type": "research",
       "original": {
         "scores": {
           "goal": 0,
@@ -774,7 +772,7 @@
       "title": "知网 AI 创新点论证提示词 C",
       "category": "研究调研",
       "action": "revise",
-      "source_type": "local_research",
+      "source_type": "research",
       "original": {
         "scores": {
           "goal": 0,
@@ -826,7 +824,7 @@
       "title": "提示词重写四问元模板",
       "category": "元提示词",
       "action": "revise",
-      "source_type": "doubao_chat",
+      "source_type": "chat_log",
       "original": {
         "scores": {
           "goal": 1,
@@ -876,7 +874,7 @@
       "title": "独立审查蓝图提示",
       "category": "元提示词",
       "action": "revise",
-      "source_type": "doubao_chat",
+      "source_type": "chat_log",
       "original": {
         "scores": {
           "goal": 1,
@@ -926,7 +924,7 @@
       "title": "仓库文本审计与盲法消融提示",
       "category": "仓库审计",
       "action": "revise",
-      "source_type": "doubao_chat",
+      "source_type": "chat_log",
       "original": {
         "scores": {
           "goal": 1,
@@ -938,9 +936,9 @@
           "conflict_free": 2,
           "acceptance": 0,
           "structure": 0,
-          "version": 1
+          "version": 0
         },
-        "total": 5,
+        "total": 4,
         "max": 20,
         "rule_count": 15,
         "gaps": [
@@ -949,7 +947,8 @@
           "uncertainty",
           "injection",
           "acceptance",
-          "structure"
+          "structure",
+          "version"
         ]
       },
       "optimized": {
@@ -970,14 +969,14 @@
         "rule_count": 0,
         "gaps": []
       },
-      "delta": 11
+      "delta": 12
     },
     {
       "id": "CHAT-08",
       "title": "技能库内容分类审计提示",
       "category": "仓库审计",
       "action": "revise",
-      "source_type": "doubao_chat",
+      "source_type": "chat_log",
       "original": {
         "scores": {
           "goal": 0,
@@ -1028,7 +1027,7 @@
       "title": "AI 生成 UI 五类问题审计提示",
       "category": "视觉设计",
       "action": "revise",
-      "source_type": "doubao_chat",
+      "source_type": "chat_log",
       "original": {
         "scores": {
           "goal": 0,
@@ -1082,7 +1081,7 @@
       "title": "三维导览真实性方案提示 v0.1",
       "category": "技术方案",
       "action": "keep",
-      "source_type": "doubao_chat",
+      "source_type": "chat_log",
       "original": {
         "scores": {
           "goal": 2,
@@ -1126,10 +1125,10 @@
     },
     {
       "id": "RESEARCH-01",
-      "title": "参考项目 跨领域检索提示词",
+      "title": "参考项目跨领域检索提示词",
       "category": "研究调研",
       "action": "keep",
-      "source_type": "local_research",
+      "source_type": "research",
       "original": {
         "scores": {
           "goal": 2,
@@ -1221,11 +1220,11 @@
       "delta": 11
     },
     {
-      "id": "WX-01",
+      "id": "NOTE-01",
       "title": "上下文配置（指令/技能/记忆）系统审计",
       "category": "仓库审计",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 1,
@@ -1272,11 +1271,11 @@
       "delta": 14
     },
     {
-      "id": "WX-02",
+      "id": "NOTE-02",
       "title": "深度思考与工程复盘十问",
       "category": "元提示词",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 1,
@@ -1324,11 +1323,11 @@
       "delta": 16
     },
     {
-      "id": "WX-03",
+      "id": "NOTE-03",
       "title": "论文精读十二问（主动重建 + 反例攻击）",
       "category": "研究调研",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 0,
@@ -1374,11 +1373,11 @@
       "delta": 13
     },
     {
-      "id": "WX-04",
+      "id": "NOTE-04",
       "title": "论文与项目联动复盘（自审版）",
       "category": "学术写作",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 1,
@@ -1422,11 +1421,11 @@
       "delta": 10
     },
     {
-      "id": "WX-05",
+      "id": "NOTE-05",
       "title": "阶段复盘与根因沉淀",
       "category": "仓库审计",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 1,
@@ -1472,11 +1471,11 @@
       "delta": 12
     },
     {
-      "id": "WX-06",
+      "id": "NOTE-06",
       "title": "Vibe Coding 失控项目 12 症状提示词",
       "category": "元提示词",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 0,
@@ -1526,11 +1525,11 @@
       "delta": 17
     },
     {
-      "id": "WX-07",
+      "id": "NOTE-07",
       "title": "深度调研与 Skill 逆向拆解",
       "category": "研究调研",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 0,
@@ -1578,11 +1577,11 @@
       "delta": 16
     },
     {
-      "id": "WX-08",
+      "id": "NOTE-08",
       "title": "毕业设计项目全面审查（严厉版）",
       "category": "元提示词",
       "action": "revise",
-      "source_type": "wechat_filehelper",
+      "source_type": "notes",
       "original": {
         "scores": {
           "goal": 0,
@@ -1629,6 +1628,7 @@
       "delta": 14
     }
   ],
+  "author": "池鱼cy",
   "limits": [
     "本评测只测提示词契约的静态完备度，不代表真实模型下的效果提升。",
     "模型黑盒 A/B 尚未运行：本地 qwen3:4b 在 15.8 秒内未完成最小 JSON 指令且输出思考文本；无可用外部 API Key。",
@@ -1653,44 +1653,25 @@
     "merged_duplicates": [
       {
         "entry": "CHAT-05",
-        "conversations": [
-          "0",
-          "38453985488290050",
-          "38457297565326338"
-        ],
-        "reason": "同一套四问重写模板在多轮会话重复出现，合并为一条"
+        "reason": "同一套四问重写模板在多轮对话与随手记中重复出现，合并为一条"
       },
       {
-        "entry": "CHAT-05",
-        "wechat": "微信文件传输助手 2026-11-20 06:19 口语版（195 字）",
-        "reason": "同一四问重写模板再次出现，不新增，仅登记"
+        "entry": "NOTE-04",
+        "reason": "同一论文与项目联动复盘任务的口语版与正式版，合并为一条"
       },
       {
-        "entry": "WX-04",
-        "wechat": [
-          "2026-12-02 22:46 口语版",
-          "2026-12-02 22:49 正式版"
-        ],
-        "reason": "同一论文与项目联动复盘任务的两版，合并为一条"
-      },
-      {
-        "entry": "WX-05",
-        "wechat": [
-          "2026-12-09 18:24 388 字",
-          "2026-12-09 18:24 420 字"
-        ],
+        "entry": "NOTE-05",
         "reason": "同一阶段复盘任务的两版，合并为一条"
       },
       {
         "entry": "CHAT-09",
-        "wechat": "2026-08-27 AI UI设计修复提示词整理.docx",
         "reason": "与 CHAT-09 同源（5 条 UI 提示词），不新增"
       }
     ],
     "not_processed": [
-      "其他聊天记录导出：用户未提供本地路径，未读取",
-      "微信文件传输助手：已用本机微信 4.x 数据库只读提取（2024-12-06 至 2026-12-20，1784 条），筛出提示词候选 14 条，入库 8 条（WX-01..WX-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
-      "微信其他会话：未读取，不在本次授权范围"
+      "其他聊天记录：未导出，未读取",
+      "随手记：阶段盘点得到候选 14 条，入库 8 条（NOTE-01..NOTE-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
+      "其他聊天会话：未读取"
     ],
     "local_model_probe": {
       "model": "qwen3:4b",

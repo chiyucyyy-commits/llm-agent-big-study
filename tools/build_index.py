@@ -31,7 +31,7 @@ STATIONS = [
     {
         "id": "03_tools_interfaces", "num": "03", "depth": "核心", "title": "工具与接口",
         "goal": "Function Calling 的 schema、校验、错误处理、重试、超时、幂等；MCP 协议；CLI/MCP/SKILL 三层分工；不依赖框架手写 tool loop。",
-        "anchors": "reference-project_mcp/ · ai/tool_audit.py · ai/hooks.py · kernel/",
+        "anchors": "reference_mcp/ · ai/tool_audit.py · ai/hooks.py · kernel/",
         "repro": "mini_tool_loop.py",
     },
     {
@@ -66,7 +66,7 @@ STATIONS = [
     },
     {
         "id": "09_capstone", "num": "09", "depth": "核心", "title": "结业实战",
-        "goal": "在 参考项目 副本上二选一：给现有角色加一个工具并配 20 题评测，或做 50 条黄金集的 Agent 评测器并出报告；用第 7 站判据评自己。",
+        "goal": "在参考项目副本上二选一：给现有角色加一个工具并配 20 题评测，或做 50 条黄金集的 Agent 评测器并出报告；用第 7 站判据评自己。",
         "anchors": "eval/rubric_capstone.md · capstone_evaluator.py · dry_run.ps1",
         "repro": "capstone_evaluator.py",
     },
@@ -112,10 +112,6 @@ DOC_GROUPS += [
         ("prompt_lab/benchmarks.md", "评测基准调研"),
         ("prompt_lab/rubric.md", "评测 rubric"),
     ]},
-    {"label": "门禁", "items": [
-        ("gates/gate_1_2_3_prereg.md", "预注册"),
-        ("gates/gate_1_2_3_review.md", "评审记录"),
-    ]},
 ]
 
 
@@ -150,8 +146,10 @@ TEMPLATE = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM Agent Big Study · 从会用大模型到会做 Agent</title>
-<meta name="description" content="LLM Agent Big Study：本地学习平台。五层骨架，十站路线，每站五件套：讲义、可运行复现、参考项目 真实锚点、失败样本与诊断题。">
+<title>LLM Agent Big Study · 池鱼cy 著｜让AI更会用AI</title>
+<meta name="author" content="池鱼cy">
+<meta name="copyright" content="© 池鱼cy · 让AI更会用AI">
+<meta name="description" content="LLM Agent Big Study：池鱼cy著，五层骨架，十站路线，每站五件套：讲义、可运行复现、真实项目锚点、失败样本与诊断题。让AI更会用AI。">
 <meta name="theme-color" content="#f4f1ea">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23191713'/%3E%3Ccircle cx='12' cy='9.4' r='3' fill='%237fb3a4'/%3E%3C/svg%3E">
 <style>
@@ -510,9 +508,9 @@ html{scroll-behavior:auto}
 <main id="main" tabindex="-1">
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="hero-eyebrow">本地学习平台 · 参考项目 语料</p>
+      <p class="hero-eyebrow">池鱼cy 著 · 让AI更会用AI</p>
       <h1>从会用大模型，<br>到真正会做 <em>LLM Agent</em></h1>
-      <p class="lede">五层骨架，十站路线。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、参考项目 真实锚点、失败样本与诊断题。</p>
+      <p class="lede">五层骨架，十站路线。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、真实项目锚点、失败样本与诊断题。</p>
       <div class="actions">
         <a class="btn solid" href="eval/pre_test.md">先做前测<span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#stations">从第 0 站走</a>
@@ -523,9 +521,9 @@ html{scroll-behavior:auto}
       <div class="stat"><b>10</b><span>站点，第 0–9 站</span></div>
       <div class="stat"><b>21</b><span>概念节点，六类关系 43 条</span></div>
       <div class="stat"><b>11/11</b><span>复现与预期输出一致</span></div>
-      <div class="stat"><b>29</b><span>提示词条目，8 类；静态契约 7.66 → 18.48</span></div>
+      <div class="stat"><b>29</b><span>提示词条目，8 类；静态契约 7.62 → 18.48</span></div>
       <div class="stat"><b>63</b><span>来源条目 + 19 条误区</span></div>
-      <p class="stats-foot">复现实跑 2026-12-20 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。外部生态调研核对日 2026-12-20。</p>
+      <p class="stats-foot">复现实跑 11/11 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。</p>
     </aside>
   </section>
 
@@ -541,7 +539,7 @@ html{scroll-behavior:auto}
       <span class="progress-label">学习进度</span>
       <div class="progress-track" id="progressBar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="progress-fill" id="progressFill"></span></div>
       <span class="progress-text" id="progressText">已学 0 / 10</span>
-      <span class="progress-note">只存本机浏览器</span>
+      <span class="progress-note">进度只保存在浏览器里</span>
     </div>
     <div class="stations" id="stationGrid"></div>
   </section>
@@ -552,12 +550,12 @@ html{scroll-behavior:auto}
         <p class="kicker">02 / Prompt Lab</p>
         <h2>提示词库与评测</h2>
       </div>
-      <p>29 条提示词来自 参考项目、豆包会话、微信文件传输助手与本地调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
+      <p>29 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
     </div>
     <div class="bento">
       <article class="panel feature">
         <div class="feature-num"><b>29</b><span>条 · 8 类</span></div>
-        <p>参考项目 9、本地调研 5、豆包会话 6、平台 1、微信文件传输助手 8。25 条改写、3 条保留、1 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
+        <p>参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 8。25 条改写、3 条保留、1 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
         <div class="links">
           <a href="prompt_lab/library.md">提示词库（人读版）</a>
           <a href="prompt_lab/prompts.json">机器可读 JSON</a>
@@ -571,12 +569,12 @@ html{scroll-behavior:auto}
           <div class="links">
             <a href="prompt_lab/benchmarks.md">评测基准调研</a>
             <a href="prompt_lab/rubric.md">评测 rubric</a>
-            <a href="evidence/prompt_library_eval_2026-12-20.json">静态评测报告</a>
+            <a href="evidence/prompt_library_eval.json">静态评测报告</a>
           </div>
         </article>
         <article class="panel">
           <h3>对照与边界</h3>
-          <p>静态契约 7.66 → 18.48（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
+          <p>静态契约 7.62 → 18.48（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
           <div class="links">
             <a href="prompt_lab/eval_cases.json">12 条黑盒用例</a>
             <a href="prompt_lab/run_ab.py">A/B 断言脚本</a>
@@ -585,7 +583,7 @@ html{scroll-behavior:auto}
         </article>
       </div>
     </div>
-    <div class="cmd codeblock"><code tabindex="0" aria-label="命令，可横向滚动"><span><local-python>\Python310\python.exe</span> -X utf8 prompt_lab\evaluate_prompts.py</code><button type="button" class="copy-btn" aria-label="复制命令">复制</button></div>
+    <div class="cmd codeblock"><code tabindex="0" aria-label="命令，可横向滚动">python -X utf8 prompt_lab/evaluate_prompts.py</code><button type="button" class="copy-btn" aria-label="复制命令">复制</button></div>
   </section>
 
   <section id="landscape" class="wrap">
@@ -594,7 +592,7 @@ html{scroll-behavior:auto}
         <p class="kicker">03 / Landscape</p>
         <h2>外部生态调研</h2>
       </div>
-      <p>大厂公开实践、GitHub 高热项目、现成教学网站三类材料，只做生态坐标与对照锚点，不替代站内讲义和复现。数字为 2026-12-20 快照。</p>
+      <p>大厂公开实践、GitHub 高热项目、现成教学网站三类材料，只做生态坐标与对照锚点，不替代站内讲义和复现。数字为快照值。</p>
     </div>
     <div class="rows">
       <article class="row">
@@ -612,9 +610,9 @@ html{scroll-behavior:auto}
         <span class="row-num" aria-hidden="true">02</span>
         <div class="row-body">
           <h3>GitHub 高热项目</h3>
-          <p>2026-12-20 实抓 60 个仓库与 6 个 topic 榜单：工作台与低代码、Coding Agent / Harness、Agent 框架、记忆/检索/MCP、教程与清单五簇。star 是快照值，不等于质量；archived 不选。</p>
+          <p>GitHub API 快照抓取 60 个仓库与 6 个 topic 榜单：工作台与低代码、Coding Agent / Harness、Agent 框架、记忆/检索/MCP、教程与清单五簇。star 是快照值，不等于质量；archived 不选。</p>
           <div class="links">
-            <a href="evidence/github_repos_snapshot_2026-12-20.json">GitHub 快照 JSON</a>
+            <a href="evidence/github_repos_snapshot.json">GitHub 快照 JSON</a>
             <a href="coverage-gap.md">覆盖差距（新增第七节）</a>
           </div>
         </div>
@@ -657,7 +655,7 @@ html{scroll-behavior:auto}
         <p class="kicker">05 / Map</p>
         <h2>概念依赖图</h2>
       </div>
-      <p>节点字段沿用 参考项目 智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
+      <p>节点字段沿用智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
     </div>
     <div class="graph-layout">
       <div class="graph-box">
@@ -674,7 +672,7 @@ html{scroll-behavior:auto}
         <p class="kicker">06 / Reconciliation</p>
         <h2>两条参照线对账</h2>
       </div>
-      <p>外部路线基线用来查漏与划界；参考项目 五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
+      <p>外部路线基线用来查漏与划界；参考项目五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
     </div>
     <div class="recon">
       <div>
@@ -687,12 +685,12 @@ html{scroll-behavior:auto}
           <li><b>LangChain / Dify</b><span>缩为第 8 站（认知）：只固定版本读 smolagents 与 LangGraph</span></li>
           <li><b>AI Agent（多 Agent、记忆、自主决策）</b><span>拆为第 4、5、6 站（核心），并补停止条件、预算、权限与治理</span></li>
           <li><b>模型微调</b><span>降为第 8 站决策层（认知），不做训练实操</span></li>
-          <li><b>企业级项目实战</b><span>缩为第 9 站：参考项目 副本上的二选一小项目 + rubric</span></li>
+          <li><b>企业级项目实战</b><span>缩为第 9 站：参考项目副本上的二选一小项目 + rubric</span></li>
           <li><b>作品集与岗位转型</b><span>砍掉，列为边界外</span></li>
         </ul>
       </div>
       <div>
-        <h3>参考项目 五层地图</h3>
+        <h3>参考项目五层地图</h3>
         <ul class="recon-list">
           <li><b>Prompt</b><span>“这一次怎么说” → 第 1 站；第 0 站是前提</span></li>
           <li><b>Context</b><span>“模型知道什么” → 第 2 站检索与冲突，第 5 站跨会话记忆与人工升格</span></li>
@@ -706,7 +704,7 @@ html{scroll-behavior:auto}
       <div><b>并</b><p>RAG 并入 Context；Function Calling 扩为工具与接口；多 Agent / 记忆 / 自主决策拆开各归其层。</p></div>
       <div><b>降</b><p>底层逻辑、框架、微调全部降到认知级，只保留支撑判断的部分。</p></div>
       <div><b>砍</b><p>作品集与岗位包装、框架全景对比、微调训练实操、通用编程教学、先搭后端与数据库。</p></div>
-      <div><b>补</b><p>安全与权限、可观测与证据、长程 Loop 外循环——来自 参考项目 的真实失败样本。</p></div>
+      <div><b>补</b><p>安全与权限、可观测与证据、长程 Loop 外循环——来自参考项目的真实失败样本。</p></div>
     </div>
   </section>
 
@@ -750,7 +748,7 @@ html{scroll-behavior:auto}
         </div>
       </article>
     </div>
-    <div class="cmd codeblock"><code tabindex="0" aria-label="命令，可横向滚动"><span><local-python>\Python310\python.exe</span> -X utf8 tools\score_test.py eval\pre_test.json eval\answer_sheet.example.json --manual eval\manual_scores.example.json</code><button type="button" class="copy-btn" aria-label="复制命令">复制</button></div>
+    <div class="cmd codeblock"><code tabindex="0" aria-label="命令，可横向滚动">python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json</code><button type="button" class="copy-btn" aria-label="复制命令">复制</button></div>
     <p class="outside">边界外：作品集与岗位转型包装、框架全景横向对比、微调训练实操、通用编程教学、先搭后端与数据库。</p>
   </section>
 </main>
@@ -769,10 +767,9 @@ html{scroll-behavior:auto}
       <a href="known_uncertainties.md">已知不确定</a>
       <a href="coverage-gap.md">覆盖差距</a>
       <a href="CHANGELOG.md">变更记录</a>
-      <a href="evidence/环境快照">运行环境</a>
-      <a href="gates/gate_1_2_3_review.md">门禁记录</a>
+      <a href="evidence/environment.json">运行环境</a>
     </div>
-    <div class="foot-note">本地静态页 · 无后端 · 无外链依赖<br>核对日期 2026-12-20</div>
+    <div class="foot-note">© 池鱼cy · 让AI更会用AI<br>纯静态页 · 无后端 · 无外链依赖</div>
   </div>
 </footer>
 
@@ -1258,11 +1255,10 @@ function renderBlocks(lines, ctx) {
         if (end > -1) {
           const attrs = vm[1];
           const id = (attrs.match(/\bid="?([^\s"]+)"?/) || [])[1] || "";
-          const checked = (attrs.match(/\bchecked="?([^\s"]+)"?/) || [])[1] || "";
           const am = attrs.match(/\banchor=(?:"([^"]*)"|([^\s]+))/);
           const anchor = am ? (am[1] !== undefined ? am[1] : am[2]) : "";
           const inner = renderBlocks(lines.slice(i + 1, end), ctx);
-          const tag = ["易变", id, checked ? "核对 " + checked : "", anchor].filter(Boolean).join(" · ");
+          const tag = ["易变", id, anchor].filter(Boolean).join(" · ");
           out.push(`<aside class="vol" data-id="${escAttr(id)}"><p class="vol-tag">${escHtml(tag)}</p>${inner}</aside>`);
           i = end + 1;
           continue;
@@ -1459,7 +1455,7 @@ function renderArticle(path) {
   rdTitle.textContent = title;
   const chars = raw.replace(/\s/g, "").length;
   const mins = Math.max(1, Math.round(chars / 450));
-  rdMeta.innerHTML = `<code>${escHtml(path)}</code><span>${chars} 字</span><span>约 ${mins} 分钟</span>`;
+  rdMeta.innerHTML = `<code>${escHtml(path)}</code><span>${chars} 字</span><span>约 ${mins} 分钟</span><span>作者 池鱼cy</span>`;
   rdContent.innerHTML = html;
   rdRaw.href = encodeURI(path);
 

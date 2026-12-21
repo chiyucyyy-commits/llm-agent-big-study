@@ -1,6 +1,6 @@
 # 外部生态调研：大厂公开实践、GitHub 高热项目、现成教学网站
 
-核对日期：2026-12-20｜方法：公开网页检索（官方博客 / 官方文档 / 官方仓库优先）+ GitHub REST API 快照（`evidence/github_repos_snapshot_2026-12-20.json`，60 个仓库、6 个 topic 榜单）+ 继承 参考项目 既有调研文档 R08、R14、R15、R16 的线索｜全部数字与链接只代表核对日状态
+方法：公开网页检索（官方博客 / 官方文档 / 官方仓库优先）+ GitHub REST API 快照（`evidence/github_repos_snapshot.json`，60 个仓库、6 个 topic 榜单）+ 继承参考项目既有调研文档 R08、R14、R15、R16 的线索｜全部数字与链接只代表快照时点状态
 
 ## 结论先说
 
@@ -8,13 +8,13 @@
 - **GitHub 高热分四簇**：通用工作台与低代码（n8n、dify、langchain）、Coding Agent / CLI（codex、gemini-cli、opencode、OpenHands、cline、goose、aider、SWE-agent，以及新秀 deepseek-harness、hermes-agent、LoopForge）、Agent 框架（langgraph、crewAI、agno、dspy、agentscope、openai-agents-python、smolagents、adk-python、pydantic-ai、mastra 等）、课程/书/清单（generative-ai-for-beginners、ai-agents-for-beginners、Prompt-Engineering-Guide、agents-course、ai-agent-book 等）。**star 多不等于适合入门**；archived 仓库不选。
 - **现成教学网站分三条线**：厂商官方学院（OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners / Learn、Google 的 Kaggle 5-Day 与 ADK codelab）、框架社区（Hugging Face Agents Course、LangChain Academy、DeepLearning.AI 短课）、开源中文教程（Datawhale LLM Universe / Happy-LLM、李博杰《深入理解 AI Agent》开源书、InternLM Tutorial）。它们比本平台多的主要是托管平台集成、多模态与社区答疑；少的是失败样本、预注册评测与治理。
 - **平台怎么用这些材料**：只做“生态坐标 + 对照锚点”，不新增站点、不照搬平台教程。每条材料的落点写在下面各表“对应站”一列。
-- **诚实边界**：star、发布日期、课程费用均为 2026-12-20 快照；本次没有逐个 clone 或运行外部仓库，也没有购买或完整学完任何付费课程；部分大厂动态只有二手报道（已逐条标【缺】或只列线索）。
+- **诚实边界**：star、发布日期、课程费用均为快照时点数值；本次没有逐个 clone 或运行外部仓库，也没有购买或完整学完任何付费课程；部分大厂动态只有二手报道（已逐条标【缺】或只列线索）。
 
 ## 一、大厂公开内容
 
 ### 1.1 海外
 
-| 公司 | 公开材料（核对日 2026-12-20） | 说了什么（按原文/官方摘要） | 对应站 | 平台怎么用 |
+| 公司 | 公开材料 | 说了什么（按原文/官方摘要） | 对应站 | 平台怎么用 |
 |---|---|---|---|---|
 | Anthropic | *Building effective agents*（S16） | 最简方案优先；workflow 与 agent 区分；prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer | 3、4、6、7 | 已作第 4、6 站对照；不新增框架 |
 | Anthropic | *Effective context engineering for AI agents*（S17） | 上下文是有限资源；系统提示、工具结果、压缩、子 Agent 与按需检索 | 2、4 | 已作第 2 站复现边界 |
@@ -26,12 +26,12 @@
 | OpenAI | OpenAI Academy（S42） | 官方学习站；检索结果显示 2026-06 起有 AI Foundations、Applied AI Foundations、Agents and Workflows 等课程 | 8、9 | 仅作选学入口，平台不依赖 |
 | Google | Kaggle *5-Day AI Agents Intensive*（S43） | Google 与 Kaggle 的 5 天 Agent 课程（白皮书 + 代码实验），可自定进度；2026-06 有 Vibe Coding 版本 | 3、4、8 | 与 HF Agents Course 一样只作覆盖差距对照 |
 | Google | Agent Development Kit（ADK，S44） | 代码优先的 Python 工具包：构建、评测、部署 Agent；官方 codelab 给出从零到部署的实操 | 8 | 作为“代码优先框架”的生态坐标，平台不引入第三个框架依赖 |
-| Microsoft | *AI Agents for Beginners*（S45） | 18 课入门（仓库 `microsoft/ai-agents-for-beginners`，2026-12-20 快照 83,606 star），含中文版；2026 年改为以 Microsoft Agent Framework 与 Azure Foundry 为主线 | 3–8 | 与 HF Agents Course 同级对照，不照搬 |
+| Microsoft | *AI Agents for Beginners*（S45） | 18 课入门（仓库 `microsoft/ai-agents-for-beginners`，快照 83,606 star），含中文版；2026 年改为以 Microsoft Agent Framework 与 Azure Foundry 为主线 | 3–8 | 与 HF Agents Course 同级对照，不照搬 |
 | Microsoft | Foundry Agent Service 概览（S46）与 Agent Framework 仓库（S47） | 托管 Agent 服务与开源 Agent 框架（Python / .NET 多 Agent 工作流） | 8、9 | 属于生产平台与托管层，平台明确不覆盖（`coverage-gap.md` G3） |
 
 ### 1.2 国内
 
-| 公司 | 公开材料（核对日 2026-12-20） | 说了什么（按原文/官方摘要） | 对应站 | 平台怎么用 |
+| 公司 | 公开材料 | 说了什么（按原文/官方摘要） | 对应站 | 平台怎么用 |
 |---|---|---|---|---|
 | 阿里 | 阿里云百炼 Managed Agents 文档（S48） | 托管式 Agent 定义与运行（页面摘要提到 Agent 定义托管） | 8、9 | 托管平台坐标；不接入 |
 | 阿里 | 阿里云 AgentLoop 文档（S49） | 把 Agent 的循环执行做成平台能力 | 4 | 与第 4 站手写循环对照：框架/平台替你做的是循环控制 |
@@ -44,8 +44,8 @@
 | 美团 | 美团技术团队：用 Agent 评测思路管理 AI Coding（S55，2026-05-07） | 把 AI Coding 产出当作被测对象：评测集、过程证据与门禁；文中提到 31 万行重构背景 | 7、9 | 第 7 站“评测先于生成”的工业佐证（数字为原文口径，未实测） |
 | 美团 | 美团技术团队：LongCat 2.5（S56，2026-11-02） | 模型侧发布与工程实践 | 8 | 仅作模型选型背景 |
 | 美团 | AIDE 数据研发 Agent、CatPaw、本体搜索运营 Agent（线索，【缺】） | 检索来自二手技术社区，未回美团技术团队原文核对 | 9 | 只登记，不写进讲义 |
-| 小红书 | RedRSI、AgoraEthos、Persona Vector 等（R10、R06） | 见既有 参考项目 调研文档 | 4、6、7 | 本次未重新核验，引用时仍以 R 文档标注为线索 |
-| DeepSeek | DeepSeek Harness（S57，`deepseek.com/en/harness`，仓库 `deepseek-ai/deepseek-harness`，MIT） | “Everything is a Plugin.” 用插件化方式做 Agent 运行框架；2026-12-20 快照 297,866 star；信通院报告称其 2026 年 8 月开源 | 4、8 | 作为 Harness 开源化趋势的典型；本次未安装运行 |
+| 小红书 | RedRSI、AgoraEthos、Persona Vector 等（R10、R06） | 见既有参考项目调研文档 | 4、6、7 | 本次未重新核验，引用时仍以 R 文档标注为线索 |
+| DeepSeek | DeepSeek Harness（S57，`deepseek.com/en/harness`，仓库 `deepseek-ai/deepseek-harness`，MIT） | “Everything is a Plugin.” 用插件化方式做 Agent 运行框架；快照 297,866 star；信通院报告称其 2026 年 8 月开源 | 4、8 | 作为 Harness 开源化趋势的典型；本次未安装运行 |
 | 月之暗面 Kimi | Agent Harness 资源页（S58，2026-12-14） | 给出 Agent Harness 的开源项目盘点，列出 deepseek-harness、Hermes Agent、OpenHands、SWE-agent、Aider、Inspect AI 等，并提到 Anthropic 的 meta-harness 思路 | 4、8 | 作为“怎么选 harness”的二手导航；引用具体项目仍回各自仓库 |
 | 信通院 | 《驾驭工程：赋能智能原生软件工程研究报告（2026 年）》（S59，2026-09） | 定义驾驭工程为“为智能体构建完整运行环境、约束规则与反馈闭环的系统工程方法”；梳理国内外格局、六大设计原则、L1–L5 能力成熟度模型；称 2026 年下半年进入开源基础设施爆发期（OpenAI 开源 Codex Harness、DeepSeek 发布 Harness 框架等均为报告口径） | 4、7、9 | 作为“Harness 已是行业术语”的权威出处；报告中的产业数字不搬进讲义 |
 
@@ -57,7 +57,7 @@
 
 ## 二、GitHub 高热实践项目
 
-数据来自 GitHub REST API，抓取时间 2026-12-20（UTC 15:21 首抓，23:21 补抓）；完整字段（forks、open_issues、license、created_at、pushed_at、topics）见 `evidence/github_repos_snapshot_2026-12-20.json`。star 为快照值，会变；下列“类别”是平台按用途粗分，不是 GitHub 官方分类。
+数据来自 GitHub REST API 快照；完整字段（forks、open_issues、license、created_at、pushed_at、topics）见 `evidence/github_repos_snapshot.json`。star 为快照值，会变；下列“类别”是平台按用途粗分，不是 GitHub 官方分类。
 
 ### 2.1 通用平台、工作台与低代码
 
@@ -143,7 +143,7 @@
 | `humanlayer/12-factor-agents` | 27,755 | 2025-09-21 | 生产可用 LLM 软件的 12 条原则（2025-09 后未更新） | 第 4、7 站原则对照（S61） |
 | `InternLM/Tutorial` | 1,985 | 2026-04-22 | 书生 LLM / VLM 教程 | 只登记 |
 
-### 2.6 topic 榜单里值得知道的非仓库型高热项（2026-12-20）
+### 2.6 topic 榜单里值得知道的非仓库型高热项
 
 - `ai-agents` topic 前 15 里还有：`affaan-m/ECC`（325,537，Agent harness 性能优化：技能、本能、记忆、安全）、`firecrawl/firecrawl`（222,213）、`Graphify-Labs/graphify`（163,064）、`thedotmack/claude-mem`（123,546，跨会话持久记忆）、`paperclipai/paperclip`（123,235，管理工作中 Agent 的应用）。
 - `agent-framework` topic 里：`HKUDS/nanobot`（50,888，轻量个人 Agent）、`esengine/DeepSeek-Reasonix`（35,918）、`deepset-ai/haystack`（27,287）、`strands-agents/harness-sdk`（9,539）。
@@ -188,13 +188,17 @@
 | 第 8 站 框架与微调 | ADK（S44）、Microsoft Agent Framework（S47）、OpenAI Agents SDK（S41）、HF Agents Course、DeepLearning.AI | 不改讲义；平台仍只固定 smolagents 与 LangGraph |
 | 第 9 站 结业 | OpenHands、LoopForge、agents-towards-production、SWE-agent | 不改结业要求 |
 
-结论：**外部生态调研只新增本文件与 `evidence/github_repos_snapshot_2026-12-20.json`，不改 10 站讲义、复现与判据**；`coverage-gap.md` 追加一节说明本次补充。
+结论：**外部生态调研只新增本文件与 `evidence/github_repos_snapshot.json`，不改 10 站讲义、复现与判据**；`coverage-gap.md` 追加一节说明本次补充。
 
 ## 五、核验边界与待核清单
 
-- star / fork / push 时间均为 2026-12-20 GitHub REST API 返回值；GitHub 页面显示的 star 可能因缓存与 API 略有差异。`deepseek-ai/deepseek-harness` 的 star 在 topic 榜单与仓库接口中分别为 297,866 与 296,497，本文件统一采用仓库接口值 297,866。
+- star / fork / push 时间均为 GitHub REST API 快照返回值；GitHub 页面显示的 star 可能因缓存与 API 略有差异。`deepseek-ai/deepseek-harness` 的 star 在 topic 榜单与仓库接口中分别为 297,866 与 296,497，本文件统一采用仓库接口值 297,866。
 - 本次**没有** clone、安装或运行任何外部仓库；关于仓库“做什么”的描述来自仓库 description 字段与官方文档，不代表已核对其实现质量。
 - 大厂文章中出现的内部规模数字（如 LoopForge“20+ 业务、月均 200+ 需求”、美团“31 万行重构”、信通院报告里的开源时间线）均为原文口径，标【缺】独立复核。
 - 待补一手链接：百度千帆 / 文心智能体平台官方页、美团 AIDE / CatPaw / 本体搜索运营 Agent 的美团技术团队原文、小红书 RedRSI / AgoraEthos / Persona Vector 本次未重新核验（仍以 R06、R10 为线索）。
 - 课程费用与证书规则会变，本文件只写“以页面为准”，不写死价格。
-- 微信文件传输助手的提取范围、候选与隐私边界见 `evidence/本地聊天记录提取文件（仅本地留存）` 与 `prompt_lab/corpus_cleaning.md`，不在本文件重复。
+- 提示词库随手记来源的筛选口径与隐私边界见 `prompt_lab/corpus_cleaning.md`，不在本文件重复。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

@@ -41,8 +41,8 @@ D. 写进 AGENTS 成为永久规则
 写完再运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 stations/05_memory_state/repro/memory_lifecycle.py
-<local-python>\Python310\python.exe -X utf8 stations/05_memory_state/repro/memory_lifecycle.py --selftest
+python -X utf8 stations/05_memory_state/repro/memory_lifecycle.py
+python -X utf8 stations/05_memory_state/repro/memory_lifecycle.py --selftest
 ```
 
 与 `repro/expected.txt` 对照，并解释：为什么模型不能自己把 MEMORY 升格成 AGENTS？
@@ -51,7 +51,11 @@ D. 写进 AGENTS 成为永久规则
 
 ## 答案与解析
 
-- **S5-Q1：B**。三文件分别承担主动规则、被动经验、用户判断偏好；升格必须人工并留回滚点。来源：R02 `:111-134`；`JC:ai/memory_candidates.py:122-242`。
-- **S5-Q2：B**。无限追加会导致上下文熵增、旧口径回流与隐私风险；对应误区 M12；来源：S04、S05、`JC:ai/memory.py:15-206`。
-- **S5-Q3：C**。无证据的模型推断只能留在候选或拒绝，不能直接确认或升格；来源：`JC:ai/memory_candidates.py:122-242`、`JC:ai/memory.py:15-206`。
+- **S5-Q1：B**。三文件分别承担主动规则、被动经验、用户判断偏好；升格必须人工并留回滚点。来源：R02 `:111-134`；`REF:ai/memory_candidates.py:122-242`。
+- **S5-Q2：B**。无限追加会导致上下文熵增、旧口径回流与隐私风险；对应误区 M12；来源：S04、S05、`REF:ai/memory.py:15-206`。
+- **S5-Q3：C**。无证据的模型推断只能留在候选或拒绝，不能直接确认或升格；来源：`REF:ai/memory_candidates.py:122-242`、`REF:ai/memory.py:15-206`。
 - **S5-Q4 参考预测**：`c1_model_confirm` 为 `{"ok": false, "reason": "human_only"}`，`c1_human_confirm` 为 `{"ok": true, "memory_id": "c1"}`；`c2`、`c3` 均为 `rejected`（原因 `no_evidence`、`sensitive_blocked`）；`conflicts` 为 1 条（slot `work_mode`，旧 `c1` 远程 → 新 `c4` 线下，`c1` 标 `superseded`）；第 5 天检索返回 `c4`（0.4767）与 `c5`（0.4411），`c1` 不出现；模型升格返回 `human_only` 失败，人工升格成功并生成 `rp-001`，restore 后 `rule_count=0`。模型不能自升格：升格改变未来所有会话的主动规则，影响面不可逆，必须由人确认并留回滚点。对应误区 M13；来源：`stations/05_memory_state/repro/memory_lifecycle.py`。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

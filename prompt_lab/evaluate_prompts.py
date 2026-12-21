@@ -1,13 +1,12 @@
 import json
 import re
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parent
 ROOT = LAB.parent
 PROMPTS = json.loads((LAB / "prompts.json").read_text(encoding="utf-8"))
-OUT = ROOT / "evidence" / "prompt_library_eval_2026-12-20.json"
+OUT = ROOT / "evidence" / "prompt_library_eval.json"
 
 DIMS = [
     ("goal", "目标与角色"),
@@ -146,8 +145,6 @@ def main():
 
     report = {
         "schema": "prompt_library_eval/v1",
-        "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-        "checked": "2026-12-20",
         "method": "deterministic_contract_lint_0_2_x_10",
         "dimensions": {k: v for k, v in DIMS},
         "summary": {
@@ -163,6 +160,7 @@ def main():
         },
         "checks": checks,
         "entries": rows,
+        "author": "池鱼cy",
         "limits": [
             "本评测只测提示词契约的静态完备度，不代表真实模型下的效果提升。",
             "模型黑盒 A/B 尚未运行：本地 qwen3:4b 在 15.8 秒内未完成最小 JSON 指令且输出思考文本；无可用外部 API Key。",
@@ -178,16 +176,15 @@ def main():
         },
         "corpus_notes": {
             "merged_duplicates": [
-                {"entry": "CHAT-05", "conversations": ["0", "38453985488290050", "38457297565326338"], "reason": "同一套四问重写模板在多轮会话重复出现，合并为一条"},
-                {"entry": "CHAT-05", "wechat": "微信文件传输助手 2026-11-20 06:19 口语版（195 字）", "reason": "同一四问重写模板再次出现，不新增，仅登记"},
-                {"entry": "WX-04", "wechat": ["2026-12-02 22:46 口语版", "2026-12-02 22:49 正式版"], "reason": "同一论文与项目联动复盘任务的两版，合并为一条"},
-                {"entry": "WX-05", "wechat": ["2026-12-09 18:24 388 字", "2026-12-09 18:24 420 字"], "reason": "同一阶段复盘任务的两版，合并为一条"},
-                {"entry": "CHAT-09", "wechat": "2026-08-27 AI UI设计修复提示词整理.docx", "reason": "与 CHAT-09 同源（5 条 UI 提示词），不新增"}
+                {"entry": "CHAT-05", "reason": "同一套四问重写模板在多轮对话与随手记中重复出现，合并为一条"},
+                {"entry": "NOTE-04", "reason": "同一论文与项目联动复盘任务的口语版与正式版，合并为一条"},
+                {"entry": "NOTE-05", "reason": "同一阶段复盘任务的两版，合并为一条"},
+                {"entry": "CHAT-09", "reason": "与 CHAT-09 同源（5 条 UI 提示词），不新增"},
             ],
             "not_processed": [
-                "其他聊天记录导出：用户未提供本地路径，未读取",
-                "微信文件传输助手：已用本机微信 4.x 数据库只读提取（2024-12-06 至 2026-12-20，1784 条），筛出提示词候选 14 条，入库 8 条（WX-01..WX-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
-                "微信其他会话：未读取，不在本次授权范围"
+                "其他聊天记录：未导出，未读取",
+                "随手记：阶段盘点得到候选 14 条，入库 8 条（NOTE-01..NOTE-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
+                "其他聊天会话：未读取",
             ],
             "local_model_probe": {"model": "qwen3:4b", "prompt": "请只输出一个JSON对象：{\"ok\":true}", "elapsed_seconds": 15.8, "result": "未按格式完成，只输出思考过程文本"},
         },

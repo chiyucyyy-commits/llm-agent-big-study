@@ -1,6 +1,6 @@
 # 能力终点与评测设计
 
-版本：1.0｜写定日期：2026-12-20｜状态：交付顺序第 1 项，讲义正文开写前冻结
+版本：1.0｜状态：讲义正文开写前冻结
 
 ## 一句话
 
@@ -39,14 +39,14 @@
 作答文件按 `eval/answer_sheet.example.json` 提交。评分脚本：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
+python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
 ```
 
 脚本输出总分、分站得分、错题清单与 JSON 结果；实跑记录保存在 `eval/results/`，不写回题库答案。
 
 ## 覆盖对账
 
-- 对外部路线基线（黑马 9 站）与 参考项目 五层地图的逐项对账见 `roadmap.md`。
+- 对外部路线基线（黑马 9 站）与参考项目五层地图的逐项对账见 `roadmap.md`。
 - 对公开课程与官方教程的差距检查见 `coverage-gap.md`。
 - 缺口只登记、不偷偷补成“已覆盖”；每一条缺口都写“刻意不做 / 留待后续 / 条件不足”。
 
@@ -54,4 +54,8 @@
 
 1. 五条终点都能在后测或结业里找到可观察证据，不靠自评。
 2. 前测/后测都不考“背模型名与价格”；模型名与价格只出现在易变层标记里。
-3. 判据与盲评 rubric 写于讲义之前，评审记录见 `gates/gate_1_2_3_review.md`。
+3. 判据与盲评 rubric 写于讲义之前，评审通过后才允许写讲义正文。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

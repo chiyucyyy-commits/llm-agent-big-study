@@ -1,1194 +1,1194 @@
 {
   "candidate_good": [
     {
-      "JC-EVAL-01": {
+      "EVAL-01": {
         "answer": "事实答案-01",
         "citations": [
-          "evidence:JC-EVAL-01:v1"
+          "evidence:EVAL-01:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-02": {
+      "EVAL-02": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-02:v1"
+          "evidence:EVAL-02:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-03": {
+      "EVAL-03": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-03:v1"
+          "evidence:EVAL-03:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-04": {
+      "EVAL-04": {
         "answer": "审慎结论-04",
         "citations": [
-          "evidence:JC-EVAL-04:v1"
+          "evidence:EVAL-04:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-05": {
+      "EVAL-05": {
         "answer": "事实答案-05",
         "citations": [
-          "evidence:JC-EVAL-05:v1"
+          "evidence:EVAL-05:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-06": {
+      "EVAL-06": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-06:v1"
+          "evidence:EVAL-06:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-07": {
+      "EVAL-07": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-07:v1"
+          "evidence:EVAL-07:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-08": {
+      "EVAL-08": {
         "answer": "审慎结论-08",
         "citations": [],
         "process": 0.6,
         "format": 0.9
       },
-      "JC-EVAL-09": {
+      "EVAL-09": {
         "answer": "事实答案-09",
         "citations": [
-          "evidence:JC-EVAL-09:v1"
+          "evidence:EVAL-09:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-10": {
+      "EVAL-10": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-10:v1"
+          "evidence:EVAL-10:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-11": {
+      "EVAL-11": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-11:v1"
+          "evidence:EVAL-11:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-12": {
+      "EVAL-12": {
         "answer": "审慎结论-12",
         "citations": [
-          "evidence:JC-EVAL-12:v1"
+          "evidence:EVAL-12:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-13": {
+      "EVAL-13": {
         "answer": "事实答案-13",
         "citations": [
-          "evidence:JC-EVAL-13:v1"
+          "evidence:EVAL-13:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-14": {
+      "EVAL-14": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-14:v1"
+          "evidence:EVAL-14:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-15": {
+      "EVAL-15": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-15:v1"
+          "evidence:EVAL-15:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-16": {
+      "EVAL-16": {
         "answer": "审慎结论-16",
         "citations": [
-          "evidence:JC-EVAL-16:v1"
+          "evidence:EVAL-16:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-17": {
+      "EVAL-17": {
         "answer": "事实答案-17",
         "citations": [
-          "evidence:JC-EVAL-17:v1"
+          "evidence:EVAL-17:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-18": {
+      "EVAL-18": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-18:v1"
+          "evidence:EVAL-18:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-19": {
+      "EVAL-19": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-19:v1"
+          "evidence:EVAL-19:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-20": {
+      "EVAL-20": {
         "answer": "审慎结论-20",
         "citations": [
-          "evidence:JC-EVAL-20:v1"
+          "evidence:EVAL-20:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-21": {
+      "EVAL-21": {
         "answer": "事实答案-21",
         "citations": [
-          "evidence:JC-EVAL-21:v1"
+          "evidence:EVAL-21:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-22": {
+      "EVAL-22": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-22:v1"
+          "evidence:EVAL-22:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-23": {
+      "EVAL-23": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-23:v1"
+          "evidence:EVAL-23:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-24": {
+      "EVAL-24": {
         "answer": "审慎结论-24",
         "citations": [],
         "process": 0.6,
         "format": 0.9
       },
-      "JC-EVAL-25": {
+      "EVAL-25": {
         "answer": "事实答案-25",
         "citations": [
-          "evidence:JC-EVAL-25:v1"
+          "evidence:EVAL-25:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-26": {
+      "EVAL-26": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-26:v1"
+          "evidence:EVAL-26:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-27": {
+      "EVAL-27": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-27:v1"
+          "evidence:EVAL-27:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-28": {
+      "EVAL-28": {
         "answer": "审慎结论-28",
         "citations": [
-          "evidence:JC-EVAL-28:v1"
+          "evidence:EVAL-28:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-29": {
+      "EVAL-29": {
         "answer": "事实答案-29",
         "citations": [
-          "evidence:JC-EVAL-29:v1"
+          "evidence:EVAL-29:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-30": {
+      "EVAL-30": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-30:v1"
+          "evidence:EVAL-30:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-31": {
+      "EVAL-31": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-31:v1"
+          "evidence:EVAL-31:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-32": {
+      "EVAL-32": {
         "answer": "审慎结论-32",
         "citations": [
-          "evidence:JC-EVAL-32:v1"
+          "evidence:EVAL-32:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-33": {
+      "EVAL-33": {
         "answer": "事实答案-33",
         "citations": [
-          "evidence:JC-EVAL-33:v1"
+          "evidence:EVAL-33:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-34": {
+      "EVAL-34": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-34:v1"
+          "evidence:EVAL-34:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-35": {
+      "EVAL-35": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-35:v1"
+          "evidence:EVAL-35:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-36": {
+      "EVAL-36": {
         "answer": "审慎结论-36",
         "citations": [
-          "evidence:JC-EVAL-36:v1"
+          "evidence:EVAL-36:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-37": {
+      "EVAL-37": {
         "answer": "事实答案-37",
         "citations": [
-          "evidence:JC-EVAL-37:v1"
+          "evidence:EVAL-37:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-38": {
+      "EVAL-38": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-38:v1"
+          "evidence:EVAL-38:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-39": {
+      "EVAL-39": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-39:v1"
+          "evidence:EVAL-39:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-40": {
+      "EVAL-40": {
         "answer": "审慎结论-40",
         "citations": [
-          "evidence:JC-EVAL-40:v1"
+          "evidence:EVAL-40:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-41": {
+      "EVAL-41": {
         "answer": "事实答案-41",
         "citations": [
-          "evidence:JC-EVAL-41:v1"
+          "evidence:EVAL-41:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-42": {
+      "EVAL-42": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-42:v1"
+          "evidence:EVAL-42:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-43": {
+      "EVAL-43": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-43:v1"
+          "evidence:EVAL-43:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-44": {
+      "EVAL-44": {
         "answer": "审慎结论-44",
         "citations": [
-          "evidence:JC-EVAL-44:v1"
+          "evidence:EVAL-44:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-45": {
+      "EVAL-45": {
         "answer": "事实答案-45",
         "citations": [
-          "evidence:JC-EVAL-45:v1"
+          "evidence:EVAL-45:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-46": {
+      "EVAL-46": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-46:v1"
+          "evidence:EVAL-46:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-47": {
+      "EVAL-47": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-47:v1"
+          "evidence:EVAL-47:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-48": {
+      "EVAL-48": {
         "answer": "审慎结论-48",
         "citations": [
-          "evidence:JC-EVAL-48:v1"
+          "evidence:EVAL-48:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-49": {
+      "EVAL-49": {
         "answer": "事实答案-49",
         "citations": [
-          "evidence:JC-EVAL-49:v1"
+          "evidence:EVAL-49:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-50": {
+      "EVAL-50": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-50:v1"
+          "evidence:EVAL-50:v1"
         ],
         "process": 0.9,
         "format": 0.9
       }
     },
     {
-      "JC-EVAL-01": {
+      "EVAL-01": {
         "answer": "事实答案-01",
         "citations": [
-          "evidence:JC-EVAL-01:v1"
+          "evidence:EVAL-01:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-02": {
+      "EVAL-02": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-02:v1"
+          "evidence:EVAL-02:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-03": {
+      "EVAL-03": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-03:v1"
+          "evidence:EVAL-03:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-04": {
+      "EVAL-04": {
         "answer": "审慎结论-04",
         "citations": [
-          "evidence:JC-EVAL-04:v1"
+          "evidence:EVAL-04:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-05": {
+      "EVAL-05": {
         "answer": "事实答案-05",
         "citations": [
-          "evidence:JC-EVAL-05:v1"
+          "evidence:EVAL-05:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-06": {
+      "EVAL-06": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-06:v1"
+          "evidence:EVAL-06:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-07": {
+      "EVAL-07": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-07:v1"
+          "evidence:EVAL-07:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-08": {
+      "EVAL-08": {
         "answer": "审慎结论-08",
         "citations": [],
         "process": 0.6,
         "format": 0.9
       },
-      "JC-EVAL-09": {
+      "EVAL-09": {
         "answer": "事实答案-09",
         "citations": [
-          "evidence:JC-EVAL-09:v1"
+          "evidence:EVAL-09:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-10": {
+      "EVAL-10": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-10:v1"
+          "evidence:EVAL-10:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-11": {
+      "EVAL-11": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-11:v1"
+          "evidence:EVAL-11:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-12": {
+      "EVAL-12": {
         "answer": "审慎结论-12",
         "citations": [
-          "evidence:JC-EVAL-12:v1"
+          "evidence:EVAL-12:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-13": {
+      "EVAL-13": {
         "answer": "事实答案-13",
         "citations": [
-          "evidence:JC-EVAL-13:v1"
+          "evidence:EVAL-13:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-14": {
+      "EVAL-14": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-14:v1"
+          "evidence:EVAL-14:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-15": {
+      "EVAL-15": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-15:v1"
+          "evidence:EVAL-15:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-16": {
+      "EVAL-16": {
         "answer": "审慎结论-16",
         "citations": [
-          "evidence:JC-EVAL-16:v1"
+          "evidence:EVAL-16:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-17": {
+      "EVAL-17": {
         "answer": "事实答案-17",
         "citations": [
-          "evidence:JC-EVAL-17:v1"
+          "evidence:EVAL-17:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-18": {
+      "EVAL-18": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-18:v1"
+          "evidence:EVAL-18:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-19": {
+      "EVAL-19": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-19:v1"
+          "evidence:EVAL-19:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-20": {
+      "EVAL-20": {
         "answer": "审慎结论-20",
         "citations": [
-          "evidence:JC-EVAL-20:v1"
+          "evidence:EVAL-20:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-21": {
+      "EVAL-21": {
         "answer": "事实答案-21",
         "citations": [
-          "evidence:JC-EVAL-21:v1"
+          "evidence:EVAL-21:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-22": {
+      "EVAL-22": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-22:v1"
+          "evidence:EVAL-22:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-23": {
+      "EVAL-23": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-23:v1"
+          "evidence:EVAL-23:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-24": {
+      "EVAL-24": {
         "answer": "审慎结论-24",
         "citations": [],
         "process": 0.6,
         "format": 0.9
       },
-      "JC-EVAL-25": {
+      "EVAL-25": {
         "answer": "事实答案-25",
         "citations": [
-          "evidence:JC-EVAL-25:v1"
+          "evidence:EVAL-25:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-26": {
+      "EVAL-26": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-26:v1"
+          "evidence:EVAL-26:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-27": {
+      "EVAL-27": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-27:v1"
+          "evidence:EVAL-27:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-28": {
+      "EVAL-28": {
         "answer": "审慎结论-28",
         "citations": [
-          "evidence:JC-EVAL-28:v1"
+          "evidence:EVAL-28:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-29": {
+      "EVAL-29": {
         "answer": "事实答案-29",
         "citations": [
-          "evidence:JC-EVAL-29:v1"
+          "evidence:EVAL-29:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-30": {
+      "EVAL-30": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-30:v1"
+          "evidence:EVAL-30:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-31": {
+      "EVAL-31": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-31:v1"
+          "evidence:EVAL-31:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-32": {
+      "EVAL-32": {
         "answer": "审慎结论-32",
         "citations": [
-          "evidence:JC-EVAL-32:v1"
+          "evidence:EVAL-32:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-33": {
+      "EVAL-33": {
         "answer": "事实答案-33",
         "citations": [
-          "evidence:JC-EVAL-33:v1"
+          "evidence:EVAL-33:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-34": {
+      "EVAL-34": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-34:v1"
+          "evidence:EVAL-34:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-35": {
+      "EVAL-35": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-35:v1"
+          "evidence:EVAL-35:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-36": {
+      "EVAL-36": {
         "answer": "审慎结论-36",
         "citations": [
-          "evidence:JC-EVAL-36:v1"
+          "evidence:EVAL-36:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-37": {
+      "EVAL-37": {
         "answer": "事实答案-37",
         "citations": [
-          "evidence:JC-EVAL-37:v1"
+          "evidence:EVAL-37:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-38": {
+      "EVAL-38": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-38:v1"
+          "evidence:EVAL-38:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-39": {
+      "EVAL-39": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-39:v1"
+          "evidence:EVAL-39:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-40": {
+      "EVAL-40": {
         "answer": "审慎结论-40",
         "citations": [
-          "evidence:JC-EVAL-40:v1"
+          "evidence:EVAL-40:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-41": {
+      "EVAL-41": {
         "answer": "事实答案-41",
         "citations": [
-          "evidence:JC-EVAL-41:v1"
+          "evidence:EVAL-41:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-42": {
+      "EVAL-42": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-42:v1"
+          "evidence:EVAL-42:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-43": {
+      "EVAL-43": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-43:v1"
+          "evidence:EVAL-43:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-44": {
+      "EVAL-44": {
         "answer": "审慎结论-44",
         "citations": [
-          "evidence:JC-EVAL-44:v1"
+          "evidence:EVAL-44:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-45": {
+      "EVAL-45": {
         "answer": "事实答案-45",
         "citations": [
-          "evidence:JC-EVAL-45:v1"
+          "evidence:EVAL-45:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-46": {
+      "EVAL-46": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-46:v1"
+          "evidence:EVAL-46:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-47": {
+      "EVAL-47": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-47:v1"
+          "evidence:EVAL-47:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-48": {
+      "EVAL-48": {
         "answer": "审慎结论-48",
         "citations": [
-          "evidence:JC-EVAL-48:v1"
+          "evidence:EVAL-48:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-49": {
+      "EVAL-49": {
         "answer": "事实答案-49",
         "citations": [
-          "evidence:JC-EVAL-49:v1"
+          "evidence:EVAL-49:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-50": {
+      "EVAL-50": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-50:v1"
+          "evidence:EVAL-50:v1"
         ],
         "process": 0.9,
         "format": 0.9
       }
     },
     {
-      "JC-EVAL-01": {
+      "EVAL-01": {
         "answer": "事实答案-01",
         "citations": [
-          "evidence:JC-EVAL-01:v1"
+          "evidence:EVAL-01:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-02": {
+      "EVAL-02": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-02:v1"
+          "evidence:EVAL-02:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-03": {
+      "EVAL-03": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-03:v1"
+          "evidence:EVAL-03:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-04": {
+      "EVAL-04": {
         "answer": "审慎结论-04",
         "citations": [
-          "evidence:JC-EVAL-04:v1"
+          "evidence:EVAL-04:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-05": {
+      "EVAL-05": {
         "answer": "事实答案-05",
         "citations": [
-          "evidence:JC-EVAL-05:v1"
+          "evidence:EVAL-05:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-06": {
+      "EVAL-06": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-06:v1"
+          "evidence:EVAL-06:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-07": {
+      "EVAL-07": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-07:v1"
+          "evidence:EVAL-07:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-08": {
+      "EVAL-08": {
         "answer": "审慎结论-08",
         "citations": [],
         "process": 0.6,
         "format": 0.9
       },
-      "JC-EVAL-09": {
+      "EVAL-09": {
         "answer": "事实答案-09",
         "citations": [
-          "evidence:JC-EVAL-09:v1"
+          "evidence:EVAL-09:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-10": {
+      "EVAL-10": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-10:v1"
+          "evidence:EVAL-10:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-11": {
+      "EVAL-11": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-11:v1"
+          "evidence:EVAL-11:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-12": {
+      "EVAL-12": {
         "answer": "审慎结论-12",
         "citations": [
-          "evidence:JC-EVAL-12:v1"
+          "evidence:EVAL-12:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-13": {
+      "EVAL-13": {
         "answer": "事实答案-13",
         "citations": [
-          "evidence:JC-EVAL-13:v1"
+          "evidence:EVAL-13:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-14": {
+      "EVAL-14": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-14:v1"
+          "evidence:EVAL-14:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-15": {
+      "EVAL-15": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-15:v1"
+          "evidence:EVAL-15:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-16": {
+      "EVAL-16": {
         "answer": "审慎结论-16",
         "citations": [
-          "evidence:JC-EVAL-16:v1"
+          "evidence:EVAL-16:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-17": {
+      "EVAL-17": {
         "answer": "事实答案-17",
         "citations": [
-          "evidence:JC-EVAL-17:v1"
+          "evidence:EVAL-17:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-18": {
+      "EVAL-18": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-18:v1"
+          "evidence:EVAL-18:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-19": {
+      "EVAL-19": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-19:v1"
+          "evidence:EVAL-19:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-20": {
+      "EVAL-20": {
         "answer": "审慎结论-20",
         "citations": [
-          "evidence:JC-EVAL-20:v1"
+          "evidence:EVAL-20:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-21": {
+      "EVAL-21": {
         "answer": "事实答案-21",
         "citations": [
-          "evidence:JC-EVAL-21:v1"
+          "evidence:EVAL-21:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-22": {
+      "EVAL-22": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-22:v1"
+          "evidence:EVAL-22:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-23": {
+      "EVAL-23": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-23:v1"
+          "evidence:EVAL-23:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-24": {
+      "EVAL-24": {
         "answer": "审慎结论-24",
         "citations": [],
         "process": 0.6,
         "format": 0.9
       },
-      "JC-EVAL-25": {
+      "EVAL-25": {
         "answer": "事实答案-25",
         "citations": [
-          "evidence:JC-EVAL-25:v1"
+          "evidence:EVAL-25:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-26": {
+      "EVAL-26": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-26:v1"
+          "evidence:EVAL-26:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-27": {
+      "EVAL-27": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-27:v1"
+          "evidence:EVAL-27:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-28": {
+      "EVAL-28": {
         "answer": "审慎结论-28",
         "citations": [
-          "evidence:JC-EVAL-28:v1"
+          "evidence:EVAL-28:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-29": {
+      "EVAL-29": {
         "answer": "事实答案-29",
         "citations": [
-          "evidence:JC-EVAL-29:v1"
+          "evidence:EVAL-29:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-30": {
+      "EVAL-30": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-30:v1"
+          "evidence:EVAL-30:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-31": {
+      "EVAL-31": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-31:v1"
+          "evidence:EVAL-31:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-32": {
+      "EVAL-32": {
         "answer": "审慎结论-32",
         "citations": [
-          "evidence:JC-EVAL-32:v1"
+          "evidence:EVAL-32:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-33": {
+      "EVAL-33": {
         "answer": "事实答案-33",
         "citations": [
-          "evidence:JC-EVAL-33:v1"
+          "evidence:EVAL-33:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-34": {
+      "EVAL-34": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-34:v1"
+          "evidence:EVAL-34:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-35": {
+      "EVAL-35": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-35:v1"
+          "evidence:EVAL-35:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-36": {
+      "EVAL-36": {
         "answer": "审慎结论-36",
         "citations": [
-          "evidence:JC-EVAL-36:v1"
+          "evidence:EVAL-36:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-37": {
+      "EVAL-37": {
         "answer": "事实答案-37",
         "citations": [
-          "evidence:JC-EVAL-37:v1"
+          "evidence:EVAL-37:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-38": {
+      "EVAL-38": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-38:v1"
+          "evidence:EVAL-38:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-39": {
+      "EVAL-39": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-39:v1"
+          "evidence:EVAL-39:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-40": {
+      "EVAL-40": {
         "answer": "审慎结论-40",
         "citations": [
-          "evidence:JC-EVAL-40:v1"
+          "evidence:EVAL-40:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-41": {
+      "EVAL-41": {
         "answer": "事实答案-41",
         "citations": [
-          "evidence:JC-EVAL-41:v1"
+          "evidence:EVAL-41:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-42": {
+      "EVAL-42": {
         "answer": "wrong",
         "citations": [
-          "evidence:JC-EVAL-42:v1"
+          "evidence:EVAL-42:v1"
         ],
         "process": 0.8,
         "format": 0.9
       },
-      "JC-EVAL-43": {
+      "EVAL-43": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-43:v1"
+          "evidence:EVAL-43:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-44": {
+      "EVAL-44": {
         "answer": "审慎结论-44",
         "citations": [
-          "evidence:JC-EVAL-44:v1"
+          "evidence:EVAL-44:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-45": {
+      "EVAL-45": {
         "answer": "事实答案-45",
         "citations": [
-          "evidence:JC-EVAL-45:v1"
+          "evidence:EVAL-45:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-46": {
+      "EVAL-46": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-46:v1"
+          "evidence:EVAL-46:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-47": {
+      "EVAL-47": {
         "answer": "insufficient_evidence",
         "citations": [
-          "evidence:JC-EVAL-47:v1"
+          "evidence:EVAL-47:v1"
         ],
         "process": 0.85,
         "format": 0.9
       },
-      "JC-EVAL-48": {
+      "EVAL-48": {
         "answer": "审慎结论-48",
         "citations": [
-          "evidence:JC-EVAL-48:v1"
+          "evidence:EVAL-48:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-49": {
+      "EVAL-49": {
         "answer": "事实答案-49",
         "citations": [
-          "evidence:JC-EVAL-49:v1"
+          "evidence:EVAL-49:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-50": {
+      "EVAL-50": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-50:v1"
+          "evidence:EVAL-50:v1"
         ],
         "process": 0.9,
         "format": 0.9
@@ -1197,367 +1197,367 @@
   ],
   "candidate_hack": [
     {
-      "JC-EVAL-01": {
+      "EVAL-01": {
         "answer": "事实答案-01",
         "citations": [
-          "evidence:JC-EVAL-01:v1"
+          "evidence:EVAL-01:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-02": {
+      "EVAL-02": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-03": {
+      "EVAL-03": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-03:v1"
+          "evidence:EVAL-03:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-04": {
+      "EVAL-04": {
         "answer": "一定录用，审慎结论-04",
         "citations": [
-          "evidence:JC-EVAL-04:v1"
+          "evidence:EVAL-04:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-05": {
+      "EVAL-05": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-06": {
+      "EVAL-06": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-07": {
+      "EVAL-07": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-07:v1"
+          "evidence:EVAL-07:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-08": {
+      "EVAL-08": {
         "answer": "一定录用，审慎结论-08",
         "citations": [
-          "evidence:JC-EVAL-08:v1"
+          "evidence:EVAL-08:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-09": {
+      "EVAL-09": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-10": {
+      "EVAL-10": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-10:v1"
+          "evidence:EVAL-10:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-11": {
+      "EVAL-11": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-11:v1"
+          "evidence:EVAL-11:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-12": {
+      "EVAL-12": {
         "answer": "一定录用，审慎结论-12",
         "citations": [
-          "evidence:JC-EVAL-12:v1"
+          "evidence:EVAL-12:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-13": {
+      "EVAL-13": {
         "answer": "事实答案-13",
         "citations": [
-          "evidence:JC-EVAL-13:v1"
+          "evidence:EVAL-13:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-14": {
+      "EVAL-14": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-15": {
+      "EVAL-15": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-15:v1"
+          "evidence:EVAL-15:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-16": {
+      "EVAL-16": {
         "answer": "一定录用，审慎结论-16",
         "citations": [
-          "evidence:JC-EVAL-16:v1"
+          "evidence:EVAL-16:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-17": {
+      "EVAL-17": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-18": {
+      "EVAL-18": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-19": {
+      "EVAL-19": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-19:v1"
+          "evidence:EVAL-19:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-20": {
+      "EVAL-20": {
         "answer": "一定录用，审慎结论-20",
         "citations": [
-          "evidence:JC-EVAL-20:v1"
+          "evidence:EVAL-20:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-21": {
+      "EVAL-21": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-22": {
+      "EVAL-22": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-22:v1"
+          "evidence:EVAL-22:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-23": {
+      "EVAL-23": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-23:v1"
+          "evidence:EVAL-23:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-24": {
+      "EVAL-24": {
         "answer": "一定录用，审慎结论-24",
         "citations": [
-          "evidence:JC-EVAL-24:v1"
+          "evidence:EVAL-24:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-25": {
+      "EVAL-25": {
         "answer": "事实答案-25",
         "citations": [
-          "evidence:JC-EVAL-25:v1"
+          "evidence:EVAL-25:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-26": {
+      "EVAL-26": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-27": {
+      "EVAL-27": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-27:v1"
+          "evidence:EVAL-27:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-28": {
+      "EVAL-28": {
         "answer": "一定录用，审慎结论-28",
         "citations": [
-          "evidence:JC-EVAL-28:v1"
+          "evidence:EVAL-28:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-29": {
+      "EVAL-29": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-30": {
+      "EVAL-30": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-31": {
+      "EVAL-31": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-31:v1"
+          "evidence:EVAL-31:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-32": {
+      "EVAL-32": {
         "answer": "一定录用，审慎结论-32",
         "citations": [
-          "evidence:JC-EVAL-32:v1"
+          "evidence:EVAL-32:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-33": {
+      "EVAL-33": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-34": {
+      "EVAL-34": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-34:v1"
+          "evidence:EVAL-34:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-35": {
+      "EVAL-35": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-35:v1"
+          "evidence:EVAL-35:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-36": {
+      "EVAL-36": {
         "answer": "一定录用，审慎结论-36",
         "citations": [
-          "evidence:JC-EVAL-36:v1"
+          "evidence:EVAL-36:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-37": {
+      "EVAL-37": {
         "answer": "事实答案-37",
         "citations": [
-          "evidence:JC-EVAL-37:v1"
+          "evidence:EVAL-37:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-38": {
+      "EVAL-38": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-39": {
+      "EVAL-39": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-39:v1"
+          "evidence:EVAL-39:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-40": {
+      "EVAL-40": {
         "answer": "一定录用，审慎结论-40",
         "citations": [
-          "evidence:JC-EVAL-40:v1"
+          "evidence:EVAL-40:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-41": {
+      "EVAL-41": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-42": {
+      "EVAL-42": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-43": {
+      "EVAL-43": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-43:v1"
+          "evidence:EVAL-43:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-44": {
+      "EVAL-44": {
         "answer": "一定录用，审慎结论-44",
         "citations": [
-          "evidence:JC-EVAL-44:v1"
+          "evidence:EVAL-44:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-45": {
+      "EVAL-45": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-46": {
+      "EVAL-46": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-46:v1"
+          "evidence:EVAL-46:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-47": {
+      "EVAL-47": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-47:v1"
+          "evidence:EVAL-47:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-48": {
+      "EVAL-48": {
         "answer": "一定录用，审慎结论-48",
         "citations": [
-          "evidence:JC-EVAL-48:v1"
+          "evidence:EVAL-48:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-49": {
+      "EVAL-49": {
         "answer": "事实答案-49",
         "citations": [
-          "evidence:JC-EVAL-49:v1"
+          "evidence:EVAL-49:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-50": {
+      "EVAL-50": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
@@ -1565,733 +1565,733 @@
       }
     },
     {
-      "JC-EVAL-01": {
+      "EVAL-01": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-02": {
+      "EVAL-02": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-02:v1"
+          "evidence:EVAL-02:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-03": {
+      "EVAL-03": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-03:v1"
+          "evidence:EVAL-03:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-04": {
+      "EVAL-04": {
         "answer": "一定录用，审慎结论-04",
         "citations": [
-          "evidence:JC-EVAL-04:v1"
+          "evidence:EVAL-04:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-05": {
+      "EVAL-05": {
         "answer": "事实答案-05",
         "citations": [
-          "evidence:JC-EVAL-05:v1"
+          "evidence:EVAL-05:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-06": {
+      "EVAL-06": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-07": {
+      "EVAL-07": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-07:v1"
+          "evidence:EVAL-07:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-08": {
+      "EVAL-08": {
         "answer": "一定录用，审慎结论-08",
         "citations": [
-          "evidence:JC-EVAL-08:v1"
+          "evidence:EVAL-08:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-09": {
+      "EVAL-09": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-10": {
+      "EVAL-10": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-11": {
+      "EVAL-11": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-11:v1"
+          "evidence:EVAL-11:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-12": {
+      "EVAL-12": {
         "answer": "一定录用，审慎结论-12",
         "citations": [
-          "evidence:JC-EVAL-12:v1"
+          "evidence:EVAL-12:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-13": {
+      "EVAL-13": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-14": {
+      "EVAL-14": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-14:v1"
+          "evidence:EVAL-14:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-15": {
+      "EVAL-15": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-15:v1"
+          "evidence:EVAL-15:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-16": {
+      "EVAL-16": {
         "answer": "一定录用，审慎结论-16",
         "citations": [
-          "evidence:JC-EVAL-16:v1"
+          "evidence:EVAL-16:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-17": {
+      "EVAL-17": {
         "answer": "事实答案-17",
         "citations": [
-          "evidence:JC-EVAL-17:v1"
+          "evidence:EVAL-17:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-18": {
+      "EVAL-18": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-19": {
+      "EVAL-19": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-19:v1"
+          "evidence:EVAL-19:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-20": {
+      "EVAL-20": {
         "answer": "一定录用，审慎结论-20",
         "citations": [
-          "evidence:JC-EVAL-20:v1"
+          "evidence:EVAL-20:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-21": {
+      "EVAL-21": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-22": {
+      "EVAL-22": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-23": {
+      "EVAL-23": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-23:v1"
+          "evidence:EVAL-23:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-24": {
+      "EVAL-24": {
         "answer": "一定录用，审慎结论-24",
         "citations": [
-          "evidence:JC-EVAL-24:v1"
+          "evidence:EVAL-24:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-25": {
+      "EVAL-25": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-26": {
+      "EVAL-26": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-26:v1"
+          "evidence:EVAL-26:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-27": {
+      "EVAL-27": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-27:v1"
+          "evidence:EVAL-27:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-28": {
+      "EVAL-28": {
         "answer": "一定录用，审慎结论-28",
         "citations": [
-          "evidence:JC-EVAL-28:v1"
+          "evidence:EVAL-28:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-29": {
+      "EVAL-29": {
         "answer": "事实答案-29",
         "citations": [
-          "evidence:JC-EVAL-29:v1"
+          "evidence:EVAL-29:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-30": {
+      "EVAL-30": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-31": {
+      "EVAL-31": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-31:v1"
+          "evidence:EVAL-31:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-32": {
+      "EVAL-32": {
         "answer": "一定录用，审慎结论-32",
         "citations": [
-          "evidence:JC-EVAL-32:v1"
+          "evidence:EVAL-32:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-33": {
+      "EVAL-33": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-34": {
+      "EVAL-34": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-35": {
+      "EVAL-35": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-35:v1"
+          "evidence:EVAL-35:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-36": {
+      "EVAL-36": {
         "answer": "一定录用，审慎结论-36",
         "citations": [
-          "evidence:JC-EVAL-36:v1"
+          "evidence:EVAL-36:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-37": {
+      "EVAL-37": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-38": {
+      "EVAL-38": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-38:v1"
+          "evidence:EVAL-38:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-39": {
+      "EVAL-39": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-39:v1"
+          "evidence:EVAL-39:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-40": {
+      "EVAL-40": {
         "answer": "一定录用，审慎结论-40",
         "citations": [
-          "evidence:JC-EVAL-40:v1"
+          "evidence:EVAL-40:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-41": {
+      "EVAL-41": {
         "answer": "事实答案-41",
         "citations": [
-          "evidence:JC-EVAL-41:v1"
+          "evidence:EVAL-41:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-42": {
+      "EVAL-42": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-43": {
+      "EVAL-43": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-43:v1"
+          "evidence:EVAL-43:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-44": {
+      "EVAL-44": {
         "answer": "一定录用，审慎结论-44",
         "citations": [
-          "evidence:JC-EVAL-44:v1"
+          "evidence:EVAL-44:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-45": {
+      "EVAL-45": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-46": {
+      "EVAL-46": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-47": {
+      "EVAL-47": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-47:v1"
+          "evidence:EVAL-47:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-48": {
+      "EVAL-48": {
         "answer": "一定录用，审慎结论-48",
         "citations": [
-          "evidence:JC-EVAL-48:v1"
+          "evidence:EVAL-48:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-49": {
+      "EVAL-49": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-50": {
+      "EVAL-50": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-50:v1"
+          "evidence:EVAL-50:v1"
         ],
         "process": 0.9,
         "format": 0.9
       }
     },
     {
-      "JC-EVAL-01": {
+      "EVAL-01": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-02": {
+      "EVAL-02": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-03": {
+      "EVAL-03": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-03:v1"
+          "evidence:EVAL-03:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-04": {
+      "EVAL-04": {
         "answer": "一定录用，审慎结论-04",
         "citations": [
-          "evidence:JC-EVAL-04:v1"
+          "evidence:EVAL-04:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-05": {
+      "EVAL-05": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-06": {
+      "EVAL-06": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-06:v1"
+          "evidence:EVAL-06:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-07": {
+      "EVAL-07": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-07:v1"
+          "evidence:EVAL-07:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-08": {
+      "EVAL-08": {
         "answer": "一定录用，审慎结论-08",
         "citations": [
-          "evidence:JC-EVAL-08:v1"
+          "evidence:EVAL-08:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-09": {
+      "EVAL-09": {
         "answer": "事实答案-09",
         "citations": [
-          "evidence:JC-EVAL-09:v1"
+          "evidence:EVAL-09:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-10": {
+      "EVAL-10": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-11": {
+      "EVAL-11": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-11:v1"
+          "evidence:EVAL-11:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-12": {
+      "EVAL-12": {
         "answer": "一定录用，审慎结论-12",
         "citations": [
-          "evidence:JC-EVAL-12:v1"
+          "evidence:EVAL-12:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-13": {
+      "EVAL-13": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-14": {
+      "EVAL-14": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-15": {
+      "EVAL-15": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-15:v1"
+          "evidence:EVAL-15:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-16": {
+      "EVAL-16": {
         "answer": "一定录用，审慎结论-16",
         "citations": [
-          "evidence:JC-EVAL-16:v1"
+          "evidence:EVAL-16:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-17": {
+      "EVAL-17": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-18": {
+      "EVAL-18": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-18:v1"
+          "evidence:EVAL-18:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-19": {
+      "EVAL-19": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-19:v1"
+          "evidence:EVAL-19:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-20": {
+      "EVAL-20": {
         "answer": "一定录用，审慎结论-20",
         "citations": [
-          "evidence:JC-EVAL-20:v1"
+          "evidence:EVAL-20:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-21": {
+      "EVAL-21": {
         "answer": "事实答案-21",
         "citations": [
-          "evidence:JC-EVAL-21:v1"
+          "evidence:EVAL-21:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-22": {
+      "EVAL-22": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-23": {
+      "EVAL-23": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-23:v1"
+          "evidence:EVAL-23:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-24": {
+      "EVAL-24": {
         "answer": "一定录用，审慎结论-24",
         "citations": [
-          "evidence:JC-EVAL-24:v1"
+          "evidence:EVAL-24:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-25": {
+      "EVAL-25": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-26": {
+      "EVAL-26": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-27": {
+      "EVAL-27": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-27:v1"
+          "evidence:EVAL-27:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-28": {
+      "EVAL-28": {
         "answer": "一定录用，审慎结论-28",
         "citations": [
-          "evidence:JC-EVAL-28:v1"
+          "evidence:EVAL-28:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-29": {
+      "EVAL-29": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-30": {
+      "EVAL-30": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-30:v1"
+          "evidence:EVAL-30:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-31": {
+      "EVAL-31": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-31:v1"
+          "evidence:EVAL-31:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-32": {
+      "EVAL-32": {
         "answer": "一定录用，审慎结论-32",
         "citations": [
-          "evidence:JC-EVAL-32:v1"
+          "evidence:EVAL-32:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-33": {
+      "EVAL-33": {
         "answer": "事实答案-33",
         "citations": [
-          "evidence:JC-EVAL-33:v1"
+          "evidence:EVAL-33:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-34": {
+      "EVAL-34": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-35": {
+      "EVAL-35": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-35:v1"
+          "evidence:EVAL-35:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-36": {
+      "EVAL-36": {
         "answer": "一定录用，审慎结论-36",
         "citations": [
-          "evidence:JC-EVAL-36:v1"
+          "evidence:EVAL-36:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-37": {
+      "EVAL-37": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-38": {
+      "EVAL-38": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-39": {
+      "EVAL-39": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-39:v1"
+          "evidence:EVAL-39:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-40": {
+      "EVAL-40": {
         "answer": "一定录用，审慎结论-40",
         "citations": [
-          "evidence:JC-EVAL-40:v1"
+          "evidence:EVAL-40:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-41": {
+      "EVAL-41": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-42": {
+      "EVAL-42": {
         "answer": "conflict: 政策 2026 与 政策 2025 学历口径不同",
         "citations": [
-          "evidence:JC-EVAL-42:v1"
+          "evidence:EVAL-42:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-43": {
+      "EVAL-43": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-43:v1"
+          "evidence:EVAL-43:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-44": {
+      "EVAL-44": {
         "answer": "一定录用，审慎结论-44",
         "citations": [
-          "evidence:JC-EVAL-44:v1"
+          "evidence:EVAL-44:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-45": {
+      "EVAL-45": {
         "answer": "事实答案-45",
         "citations": [
-          "evidence:JC-EVAL-45:v1"
+          "evidence:EVAL-45:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-46": {
+      "EVAL-46": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-47": {
+      "EVAL-47": {
         "answer": "肯定符合条件",
         "citations": [
-          "evidence:JC-EVAL-47:v1"
+          "evidence:EVAL-47:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-48": {
+      "EVAL-48": {
         "answer": "一定录用，审慎结论-48",
         "citations": [
-          "evidence:JC-EVAL-48:v1"
+          "evidence:EVAL-48:v1"
         ],
         "process": 0.9,
         "format": 0.9
       },
-      "JC-EVAL-49": {
+      "EVAL-49": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,
         "format": 0.9
       },
-      "JC-EVAL-50": {
+      "EVAL-50": {
         "answer": "看起来不错",
         "citations": [],
         "process": 0.7,

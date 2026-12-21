@@ -1,10 +1,10 @@
 # 第 8 站失败样本：框架版本锚点写了一个装不上的版本
 
-来源：本平台 2026-12-20 实际安装记录（`stations/08_frameworks_finetune/.venv`）；`sources.md` S25 / V03 修订记录
+来源：本平台实际安装记录（`stations/08_frameworks_finetune/.venv`）；`sources.md` S25 / V03 修订记录
 
 ## 片段
 
-计划阶段记录的是“LangGraph `1.3.5`，commit `452cf7cd…`，`pregel/_loop.py:679-740`”。实际在隔离虚拟环境安装时，华为云镜像与官方 PyPI 可用版本最高都只到 `1.2.25`；`pip install langgraph==1.3.5` 两次失败。随后改用 `langgraph==1.2.25`，重新读取安装件行号：`tick` 在 `_loop.py:670`，主循环调用在 `main.py:3083,3554`，并同步修订 `sources.md` 的 S25 与 `V03`。另外 smolagents 首次复现因 `TokenUsage` 不接受 `total_tokens` 参数报错，读 `models.py` 后修正。
+计划阶段记录的是“LangGraph `1.3.5`，commit `452cf7cd…`，`pregel/_loop.py:679-740`”。实际在隔离虚拟环境安装时，镜像与官方 PyPI 可用版本最高都只到 `1.2.25`；`pip install langgraph==1.3.5` 两次失败。随后改用 `langgraph==1.2.25`，重新读取安装件行号：`tick` 在 `_loop.py:670`，主循环调用在 `main.py:3083,3554`，并同步修订 `sources.md` 的 S25 与 `V03`。另外 smolagents 首次复现因 `TokenUsage` 不接受 `total_tokens` 参数报错，读 `models.py` 后修正。
 
 ## 为什么会发生
 
@@ -18,3 +18,7 @@
 2. **行号必须对安装件/固定 commit 重新核对**，改版本就重读行号并记入 CHANGELOG。
 3. **先读接口契约再写适配器**：框架替你管控制流，不会替你修数据模型不匹配。
 4. **框架只接管控制流，正确性仍由你的 Harness 与评测负责**；没有冻结基线与验证器时，不上微调、不宣称效果。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

@@ -1,14 +1,13 @@
 import hashlib
 import json
+import os
 import re
-import subprocess
-from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = Path(r"<local-work>\Project Library\参考项目")
-OUT = ROOT / "evidence" / "reference-project_anchor_snapshot.json"
-PATTERN = re.compile(r"JC:([A-Za-z0-9_\-./]+?\.(?:py|md)):([0-9,\-]+)")
+REPO = Path(os.environ.get("REFERENCE_REPO") or (ROOT.parent / "参考项目"))
+OUT = ROOT / "evidence" / "anchor_snapshot.json"
+PATTERN = re.compile(r"REF:([A-Za-z0-9_\-./]+?\.(?:py|md)):([0-9,\-]+)")
 
 
 def sha256(path):
@@ -29,15 +28,10 @@ def parse_specs(spec):
     return ranges
 
 
-def git_status(rel):
-    proc = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", rel], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return proc.stdout.strip()
-
-
 def main():
     refs = {}
     for path in list(ROOT.rglob("*.md")) + list(ROOT.rglob("*.json")):
-        if path == OUT or "gates" in path.parts and "bundle" in path.name:
+        if path == OUT:
             continue
         try:
             text = path.read_text(encoding="utf-8")
@@ -57,7 +51,6 @@ def main():
             entry.update({
                 "sha256": sha256(path),
                 "lines": len(lines),
-                "git_status": git_status(rel),
             })
             for spec in sorted(refs[rel]):
                 for start, end in parse_specs(spec):
@@ -65,14 +58,9 @@ def main():
                     tail = [lines[i - 1].strip()[:160] for i in range(max(start, end - 1), end + 1) if 1 <= i <= len(lines)]
                     entry["ranges"].append({"spec": spec, "start": start, "end": end, "valid": 1 <= start <= end <= len(lines), "head": head, "tail": tail})
         files[rel] = entry
-    head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.splitlines()
     snapshot = {
-        "captured_at": datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
-        "repo": str(REPO),
-        "head": head,
-        "dirty_entries": len(dirty),
-        "note": "参考项目 工作区存在并行未提交改动；本快照按抓取时刻的文件内容存 SHA-256 与行号摘录。",
+        "schema": "anchor_snapshot/v1",
+        "note": "参考项目只读快照：记录所引文件的 SHA-256、行号范围与首行摘录；正文引用前缀 REF:。",
         "files": files,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,11 @@
+{
+  "os": "Windows-10-10.0.26100-SP0",
+  "machine": "AMD64",
+  "python": "3.10.2",
+  "framework_versions": {
+    "smolagents": "1.26.1",
+    "langgraph": "1.2.25"
+  },
+  "framework_venv": "stations/08_frameworks_finetune/.venv",
+  "framework_lock": "stations/08_frameworks_finetune/repro/requirements.lock.txt"
+}

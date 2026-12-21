@@ -1,6 +1,6 @@
 # 第 0 站失败样本：成本 0 不等于免费
 
-来源：`JC:ai/pricing.py:191-227`（代码级失败模式，静态可核；本平台复现见 `repro/llm_call_anatomy.py` 与 `quiz.md`）
+来源：`REF:ai/pricing.py:191-227`（代码级失败模式，静态可核；本平台复现见 `repro/llm_call_anatomy.py` 与 `quiz.md`）
 
 ## 片段
 
@@ -31,3 +31,7 @@ if price is None:
 ## 复盘用法
 
 回答本站在线诊断题 S0-Q4 时，必须指出“未定价 ≠ 免费”这一条；只算出数字不检查字段完整性，按未通过处理。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

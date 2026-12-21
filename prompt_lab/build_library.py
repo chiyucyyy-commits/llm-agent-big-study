@@ -1,15 +1,14 @@
 import json
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
 
-from entries_reference-project import ENTRIES as JC_ENTRIES
+from entries_reference import ENTRIES as REF_ENTRIES
 from entries_external import ENTRIES as EXT_ENTRIES
-from entries_wechat import ENTRIES as WX_ENTRIES
+from entries_notes import ENTRIES as NOTE_ENTRIES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
-ENTRIES = JC_ENTRIES + EXT_ENTRIES + WX_ENTRIES
+ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES
 
 CATEGORY_ORDER = ["系统人格", "风格约束", "学术写作", "研究调研", "仓库审计", "视觉设计", "技术方案", "元提示词"]
 CATEGORY_DEF = {
@@ -22,6 +21,14 @@ CATEGORY_DEF = {
     "技术方案": "三维/GIS 等技术方案评审与结构化交付",
     "元提示词": "提示词重写、独立审查与通用契约模板",
 }
+SOURCE_LABEL = {
+    "reference_project": "参考项目",
+    "research": "独立调研",
+    "chat_log": "对话记录",
+    "platform": "平台原创",
+    "notes": "随手记",
+}
+SOURCE_ORDER = ["reference_project", "research", "chat_log", "platform", "notes"]
 KIND_DEF = {
     "system": "长期系统提示",
     "style": "可拼接风格块",
@@ -36,7 +43,7 @@ def validate(entries):
     ids = [e["id"] for e in entries]
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate ids")
-    required = {"id", "title", "source_type", "source", "source_date", "category", "kind", "task", "scope", "variables", "risk", "action", "original_text", "issues", "optimized_version", "optimized_text", "changes", "tags"}
+    required = {"id", "title", "source_type", "source", "category", "kind", "task", "scope", "variables", "risk", "action", "original_text", "issues", "optimized_version", "optimized_text", "changes", "tags"}
     for e in entries:
         missing = required - set(e)
         if missing:
@@ -53,11 +60,9 @@ def validate(entries):
 
 def main():
     validate(ENTRIES)
-    now = datetime.now().astimezone().isoformat(timespec="seconds")
     payload = {
         "schema": "prompt_library/v1",
-        "generated_at": now,
-        "checked": "2026-12-20",
+        "author": "池鱼cy",
         "taxonomy": {"categories": CATEGORY_DEF, "kinds": KIND_DEF},
         "stats": {
             "total": len(ENTRIES),
@@ -72,9 +77,11 @@ def main():
     lines = []
     lines.append("# 提示词库")
     lines.append("")
-    lines.append(f"版本：v1｜生成日期：2026-12-20｜条目：{len(ENTRIES)} 条（参考项目 {len(JC_ENTRIES)} 条、本地调研/豆包会话/平台 {len(EXT_ENTRIES)} 条、微信文件传输助手 {len(WX_ENTRIES)} 条）")
+    by_source = Counter(e["source_type"] for e in ENTRIES)
+    source_summary = "、".join(f"{SOURCE_LABEL[k]} {by_source[k]}" for k in SOURCE_ORDER if by_source.get(k))
+    lines.append(f"版本：v1｜条目：{len(ENTRIES)} 条（{source_summary}）")
     lines.append("")
-    lines.append("机器可读原文、逐条评分与来源在 `prompt_lab/prompts.json`；评测报告在 `evidence/prompt_library_eval_2026-12-20.json`。本页只放分类索引与建议使用的 `optimized_text`，原始文本不在这里重复。")
+    lines.append("机器可读原文、逐条评分与来源在 `prompt_lab/prompts.json`；评测报告在 `evidence/prompt_library_eval.json`。本页只放分类索引与建议使用的 `optimized_text`，原始文本不在这里重复。")
     lines.append("")
     lines.append("## 分类")
     lines.append("")
@@ -89,7 +96,7 @@ def main():
     lines.append("| ID | 标题 | 分类 | 形态 | 来源 | 处置 |")
     lines.append("|---|---|---|---|---|---|")
     for e in ENTRIES:
-        lines.append(f"| {e['id']} | {e['title']} | {e['category']} | {e['kind']} | {e['source_type']} | {e['action']} |")
+        lines.append(f"| {e['id']} | {e['title']} | {e['category']} | {e['kind']} | {SOURCE_LABEL[e['source_type']]} | {e['action']} |")
     lines.append("")
     for c in CATEGORY_ORDER:
         group = [e for e in ENTRIES if e["category"] == c]
@@ -100,7 +107,7 @@ def main():
         for e in group:
             lines.append(f"### {e['id']} · {e['title']}")
             lines.append("")
-            lines.append(f"- 来源：`{e['source']}`（{e['source_date']}）")
+            lines.append(f"- 来源：`{e['source']}`")
             lines.append(f"- 用途：{e['task']}")
             lines.append(f"- 适用：{e['scope']}")
             lines.append(f"- 处置：{e['action']} · 风险：{e['risk']} · 版本：{e['optimized_version']}")
@@ -111,6 +118,7 @@ def main():
             lines.append(e["optimized_text"])
             lines.append("```")
             lines.append("")
+    lines += ["---", "", "作者：池鱼cy · 让AI更会用AI", ""]
     (OUT / "library.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(payload["stats"], ensure_ascii=False))
 

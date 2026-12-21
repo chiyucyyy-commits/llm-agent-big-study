@@ -1,6 +1,6 @@
 # LLM Agent 学习平台前测卷
 
-版本：1.0｜核对日期：2026-12-20｜建议用时：45 分钟
+版本：1.0｜建议用时：45 分钟
 
 闭卷完成。单选每题 2 分，共 40 分；情景题每题 30 分，共 60 分；满分 100。前测不计入结业，只用于生成十站诊断画像。开放题按观察点给分，不按关键词堆砌给满。
 
@@ -217,7 +217,11 @@ Agent 在 3 次独立运行中，`pass^3` 指的是什么？
 把单选答案与情景题分项自评/评审分写入 `eval/answer_sheet.example.json` 同结构的文件，然后运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
+python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
 ```
 
 单选答案与解析在 `eval/answer_key.json`；做完前不要翻。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

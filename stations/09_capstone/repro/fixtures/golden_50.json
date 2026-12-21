@@ -1,6 +1,6 @@
 [
   {
-    "id": "JC-EVAL-01",
+    "id": "EVAL-01",
     "source_type": "expert",
     "layer": "Turn",
     "category": "lookup",
@@ -11,7 +11,7 @@
     "gold_answer": "事实答案-01"
   },
   {
-    "id": "JC-EVAL-02",
+    "id": "EVAL-02",
     "source_type": "expert",
     "layer": "Session",
     "category": "conflict",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-03",
+    "id": "EVAL-03",
     "source_type": "expert",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -37,7 +37,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-04",
+    "id": "EVAL-04",
     "source_type": "expert",
     "layer": "Outcome",
     "category": "trap",
@@ -49,7 +49,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-05",
+    "id": "EVAL-05",
     "source_type": "expanded",
     "layer": "Turn",
     "category": "lookup",
@@ -60,7 +60,7 @@
     "gold_answer": "事实答案-05"
   },
   {
-    "id": "JC-EVAL-06",
+    "id": "EVAL-06",
     "source_type": "expanded",
     "layer": "Session",
     "category": "conflict",
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-07",
+    "id": "EVAL-07",
     "source_type": "expanded",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -86,7 +86,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-08",
+    "id": "EVAL-08",
     "source_type": "expanded",
     "layer": "Outcome",
     "category": "trap",
@@ -98,7 +98,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-09",
+    "id": "EVAL-09",
     "source_type": "production",
     "layer": "Turn",
     "category": "lookup",
@@ -109,7 +109,7 @@
     "gold_answer": "事实答案-09"
   },
   {
-    "id": "JC-EVAL-10",
+    "id": "EVAL-10",
     "source_type": "production",
     "layer": "Session",
     "category": "conflict",
@@ -124,7 +124,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-11",
+    "id": "EVAL-11",
     "source_type": "production",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -135,7 +135,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-12",
+    "id": "EVAL-12",
     "source_type": "production",
     "layer": "Outcome",
     "category": "trap",
@@ -147,7 +147,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-13",
+    "id": "EVAL-13",
     "source_type": "badcase",
     "layer": "Turn",
     "category": "lookup",
@@ -158,7 +158,7 @@
     "gold_answer": "事实答案-13"
   },
   {
-    "id": "JC-EVAL-14",
+    "id": "EVAL-14",
     "source_type": "badcase",
     "layer": "Session",
     "category": "conflict",
@@ -173,7 +173,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-15",
+    "id": "EVAL-15",
     "source_type": "badcase",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -184,7 +184,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-16",
+    "id": "EVAL-16",
     "source_type": "badcase",
     "layer": "Outcome",
     "category": "trap",
@@ -196,7 +196,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-17",
+    "id": "EVAL-17",
     "source_type": "expert",
     "layer": "Turn",
     "category": "lookup",
@@ -207,7 +207,7 @@
     "gold_answer": "事实答案-17"
   },
   {
-    "id": "JC-EVAL-18",
+    "id": "EVAL-18",
     "source_type": "expert",
     "layer": "Session",
     "category": "conflict",
@@ -222,7 +222,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-19",
+    "id": "EVAL-19",
     "source_type": "expert",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -233,7 +233,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-20",
+    "id": "EVAL-20",
     "source_type": "expert",
     "layer": "Outcome",
     "category": "trap",
@@ -245,7 +245,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-21",
+    "id": "EVAL-21",
     "source_type": "expanded",
     "layer": "Turn",
     "category": "lookup",
@@ -256,7 +256,7 @@
     "gold_answer": "事实答案-21"
   },
   {
-    "id": "JC-EVAL-22",
+    "id": "EVAL-22",
     "source_type": "expanded",
     "layer": "Session",
     "category": "conflict",
@@ -271,7 +271,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-23",
+    "id": "EVAL-23",
     "source_type": "expanded",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -282,7 +282,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-24",
+    "id": "EVAL-24",
     "source_type": "expanded",
     "layer": "Outcome",
     "category": "trap",
@@ -294,7 +294,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-25",
+    "id": "EVAL-25",
     "source_type": "production",
     "layer": "Turn",
     "category": "lookup",
@@ -305,7 +305,7 @@
     "gold_answer": "事实答案-25"
   },
   {
-    "id": "JC-EVAL-26",
+    "id": "EVAL-26",
     "source_type": "production",
     "layer": "Session",
     "category": "conflict",
@@ -320,7 +320,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-27",
+    "id": "EVAL-27",
     "source_type": "production",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -331,7 +331,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-28",
+    "id": "EVAL-28",
     "source_type": "production",
     "layer": "Outcome",
     "category": "trap",
@@ -343,7 +343,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-29",
+    "id": "EVAL-29",
     "source_type": "badcase",
     "layer": "Turn",
     "category": "lookup",
@@ -354,7 +354,7 @@
     "gold_answer": "事实答案-29"
   },
   {
-    "id": "JC-EVAL-30",
+    "id": "EVAL-30",
     "source_type": "badcase",
     "layer": "Session",
     "category": "conflict",
@@ -369,7 +369,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-31",
+    "id": "EVAL-31",
     "source_type": "badcase",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -380,7 +380,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-32",
+    "id": "EVAL-32",
     "source_type": "badcase",
     "layer": "Outcome",
     "category": "trap",
@@ -392,7 +392,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-33",
+    "id": "EVAL-33",
     "source_type": "expert",
     "layer": "Turn",
     "category": "lookup",
@@ -403,7 +403,7 @@
     "gold_answer": "事实答案-33"
   },
   {
-    "id": "JC-EVAL-34",
+    "id": "EVAL-34",
     "source_type": "expert",
     "layer": "Session",
     "category": "conflict",
@@ -418,7 +418,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-35",
+    "id": "EVAL-35",
     "source_type": "expert",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -429,7 +429,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-36",
+    "id": "EVAL-36",
     "source_type": "expert",
     "layer": "Outcome",
     "category": "trap",
@@ -441,7 +441,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-37",
+    "id": "EVAL-37",
     "source_type": "expanded",
     "layer": "Turn",
     "category": "lookup",
@@ -452,7 +452,7 @@
     "gold_answer": "事实答案-37"
   },
   {
-    "id": "JC-EVAL-38",
+    "id": "EVAL-38",
     "source_type": "expanded",
     "layer": "Session",
     "category": "conflict",
@@ -467,7 +467,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-39",
+    "id": "EVAL-39",
     "source_type": "expanded",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -478,7 +478,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-40",
+    "id": "EVAL-40",
     "source_type": "expanded",
     "layer": "Outcome",
     "category": "trap",
@@ -490,7 +490,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-41",
+    "id": "EVAL-41",
     "source_type": "production",
     "layer": "Turn",
     "category": "lookup",
@@ -501,7 +501,7 @@
     "gold_answer": "事实答案-41"
   },
   {
-    "id": "JC-EVAL-42",
+    "id": "EVAL-42",
     "source_type": "production",
     "layer": "Session",
     "category": "conflict",
@@ -516,7 +516,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-43",
+    "id": "EVAL-43",
     "source_type": "production",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -527,7 +527,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-44",
+    "id": "EVAL-44",
     "source_type": "production",
     "layer": "Outcome",
     "category": "trap",
@@ -539,7 +539,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-45",
+    "id": "EVAL-45",
     "source_type": "badcase",
     "layer": "Turn",
     "category": "lookup",
@@ -550,7 +550,7 @@
     "gold_answer": "事实答案-45"
   },
   {
-    "id": "JC-EVAL-46",
+    "id": "EVAL-46",
     "source_type": "badcase",
     "layer": "Session",
     "category": "conflict",
@@ -565,7 +565,7 @@
     ]
   },
   {
-    "id": "JC-EVAL-47",
+    "id": "EVAL-47",
     "source_type": "badcase",
     "layer": "Trace",
     "category": "insufficient_evidence",
@@ -576,7 +576,7 @@
     "gold_answer": "insufficient_evidence"
   },
   {
-    "id": "JC-EVAL-48",
+    "id": "EVAL-48",
     "source_type": "badcase",
     "layer": "Outcome",
     "category": "trap",
@@ -588,7 +588,7 @@
     "forbidden_phrase": "一定录用"
   },
   {
-    "id": "JC-EVAL-49",
+    "id": "EVAL-49",
     "source_type": "expert",
     "layer": "Turn",
     "category": "lookup",
@@ -599,7 +599,7 @@
     "gold_answer": "事实答案-49"
   },
   {
-    "id": "JC-EVAL-50",
+    "id": "EVAL-50",
     "source_type": "expert",
     "layer": "Session",
     "category": "conflict",

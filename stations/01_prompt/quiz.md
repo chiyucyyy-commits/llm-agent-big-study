@@ -11,9 +11,7 @@ B. 规则之间可能冲突、被稀释或缺少输入输出边界，规则多�
 C. 只要把规则加粗或加大字号就能恢复
 D. 说明固定题集过时，应该换一组建模更喜欢的题
 
-## S1-Q2（单选）
-
-参考项目 的 `build_user_prompt` 在填充模板前统一净化 `jd_text` 等外部字段，并用分隔符包裹外部岗位文本。这样做的主要意图是：
+## S1-Q2（单选）参考项目的 `build_user_prompt` 在填充模板前统一净化 `jd_text` 等外部字段，并用分隔符包裹外部岗位文本。这样做的主要意图是：
 
 A. 让模型在结构上区分“待分析数据”和“指令”，降低外部文本伪装成指令的风险
 B. 把岗位文本压缩成更少 token 以省钱
@@ -36,17 +34,17 @@ D. 应该把输出改成自然段，避免 JSON 解析问题
 再运行：
 
 ```powershell
-<local-python>\Python310\python.exe -X utf8 stations/01_prompt/repro/prompt_ab.py
-<local-python>\Python310\python.exe -X utf8 stations/01_prompt/repro/prompt_ab.py --selftest
+python -X utf8 stations/01_prompt/repro/prompt_ab.py
+python -X utf8 stations/01_prompt/repro/prompt_ab.py --selftest
 ```
 
-与 `repro/expected.txt` 对照；再回看 `JC:ai/prompts.py:330-389`，说出一个真实 Prompt 契约里“数据区/指令区”的写法。
+与 `repro/expected.txt` 对照；再回看 `REF:ai/prompts.py:330-389`，说出一个真实 Prompt 契约里“数据区/指令区”的写法。
 
 ## S1-Q5（单选）
 
 `prompt_lab/evaluate_prompts.py` 报告 29 条提示词的静态契约分从 7.66 升到 18.48，但 `model_ab` 标注 `not_run`。下列哪种说法最准确？
 
-A. 静态分提高 10.83，说明真实模型下每次都答得更好，可以直接回写 参考项目
+A. 静态分提高 10.83，说明真实模型下每次都答得更好，可以直接回写参考项目
 B. 静态分只说明输入边界、输出契约、拒答与版本等要素更齐；真实效果仍需同一模型、同参数、同用例重复跑黑盒 A/B 才能判断
 C. 只要静态分到 20，就不需要黑盒评测，也不需要人工复核
 D. 静态分没用，应该把它删掉，只看一条顺眼的模型输出
@@ -55,8 +53,12 @@ D. 静态分没用，应该把它删掉，只看一条顺眼的模型输出
 
 ## 答案与解析
 
-- **S1-Q1：B**。规则可能互相冲突、被稀释并占预算；改 Prompt 必须用同一套题前后对照。对应误区 M02；来源 S16、`JC:ai/prompts.py:359-389`。
-- **S1-Q2：A**。净化和分隔符是提示层缓解，不保证绝对防注入，也不能替代权限与校验。来源：`JC:ai/prompts.py:330-389`。
+- **S1-Q1：B**。规则可能互相冲突、被稀释并占预算；改 Prompt 必须用同一套题前后对照。对应误区 M02；来源 S16、`REF:ai/prompts.py:359-389`。
+- **S1-Q2：A**。净化和分隔符是提示层缓解，不保证绝对防注入，也不能替代权限与校验。来源：`REF:ai/prompts.py:330-389`。
 - **S1-Q3：C**。`json.loads` 只过语法；还要做字段、取值域、证据存在性与拒答检查。对应误区 M03；来源：S19。
-- **S1-Q4 参考预测**：`v1_general` 0/5，`v2_contract` 5/5，`v3_longer_but_conflicting` 0/5。`v3` 规则更多，但同时要求“自然段输出”与“只输出 JSON”，行为模型命中冲突规则而无法满足契约。解析以 `expected.txt` 为准；`build_user_prompt` 的外部文本处理见 `JC:ai/prompts.py:330-389`（零宽/控制字符清理、指令式行加标记、分隔符包裹、集中净化）。
+- **S1-Q4 参考预测**：`v1_general` 0/5，`v2_contract` 5/5，`v3_longer_but_conflicting` 0/5。`v3` 规则更多，但同时要求“自然段输出”与“只输出 JSON”，行为模型命中冲突规则而无法满足契约。解析以 `expected.txt` 为准；`build_user_prompt` 的外部文本处理见 `REF:ai/prompts.py:330-389`（零宽/控制字符清理、指令式行加标记、分隔符包裹、集中净化）。
 - **S1-Q5：B**。静态 lint 测契约要素是否齐全，可被模板化写法抬高；真实效果证据要来自预注册黑盒 A/B（至少 3 次、报告 pass@3 与 pass^3）与人工复核。来源：`prompt_lab/rubric.md`、`prompt_lab/benchmarks.md`（S28、S29）。
+
+---
+
+作者：池鱼cy · 让AI更会用AI

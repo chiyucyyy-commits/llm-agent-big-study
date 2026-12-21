@@ -19,7 +19,6 @@ def collect(paths):
                 "file": str(path.relative_to(ROOT)).replace("\\", "/"),
                 "line": start_line,
                 "id": attrs.get("id", ""),
-                "checked": attrs.get("checked", ""),
                 "anchor": attrs.get("anchor", ""),
                 "text": m.group(2).strip(),
             })
@@ -31,13 +30,15 @@ def main():
     parser.add_argument("--json", action="store_true")
     parser.add_argument("paths", nargs="*")
     args = parser.parse_args()
-    targets = [Path(p) for p in args.paths] if args.paths else sorted(ROOT.rglob("*.md"))
+    targets = [Path(p) for p in args.paths] if args.paths else sorted(
+        p for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".git" not in p.parts
+    )
     items = collect(targets)
     if args.json:
         print(json.dumps(items, ensure_ascii=False, indent=2))
         return
     for item in items:
-        print(f"[{item['id']}] {item['file']}:{item['line']} | 核对日 {item['checked']} | {item['anchor']}")
+        print(f"[{item['id']}] {item['file']}:{item['line']} | {item['anchor']}")
         print(item["text"])
         print()
 
