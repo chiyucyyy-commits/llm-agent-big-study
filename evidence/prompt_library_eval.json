@@ -14,10 +14,10 @@
     "version": "版本可追溯"
   },
   "summary": {
-    "entries": 29,
-    "original_mean": 7.62,
-    "optimized_mean": 18.48,
-    "mean_delta": 10.86,
+    "entries": 40,
+    "original_mean": 6.8,
+    "optimized_mean": 18.68,
+    "mean_delta": 11.88,
     "original_range": [
       2,
       16
@@ -28,12 +28,12 @@
     ],
     "by_category": {
       "风格约束": {
-        "n": 1,
-        "orig": 6,
-        "opt": 11,
-        "orig_mean": 6.0,
-        "opt_mean": 11.0,
-        "delta_mean": 5.0
+        "n": 2,
+        "orig": 9,
+        "opt": 23,
+        "orig_mean": 4.5,
+        "opt_mean": 11.5,
+        "delta_mean": 7.0
       },
       "系统人格": {
         "n": 8,
@@ -44,20 +44,20 @@
         "delta_mean": 9.62
       },
       "学术写作": {
-        "n": 2,
-        "orig": 16,
-        "opt": 38,
-        "orig_mean": 8.0,
-        "opt_mean": 19.0,
-        "delta_mean": 11.0
+        "n": 4,
+        "orig": 29,
+        "opt": 78,
+        "orig_mean": 7.25,
+        "opt_mean": 19.5,
+        "delta_mean": 12.25
       },
       "研究调研": {
-        "n": 6,
-        "orig": 47,
-        "opt": 112,
-        "orig_mean": 7.83,
-        "opt_mean": 18.67,
-        "delta_mean": 10.83
+        "n": 9,
+        "orig": 56,
+        "opt": 172,
+        "orig_mean": 6.22,
+        "opt_mean": 19.11,
+        "delta_mean": 12.89
       },
       "元提示词": {
         "n": 6,
@@ -76,20 +76,20 @@
         "delta_mean": 13.0
       },
       "视觉设计": {
-        "n": 1,
-        "orig": 2,
-        "opt": 17,
-        "orig_mean": 2.0,
-        "opt_mean": 17.0,
-        "delta_mean": 15.0
+        "n": 3,
+        "orig": 15,
+        "opt": 57,
+        "orig_mean": 5.0,
+        "opt_mean": 19.0,
+        "delta_mean": 14.0
       },
       "技术方案": {
-        "n": 1,
-        "orig": 16,
-        "opt": 18,
-        "orig_mean": 16.0,
-        "opt_mean": 18.0,
-        "delta_mean": 2.0
+        "n": 4,
+        "orig": 29,
+        "opt": 77,
+        "orig_mean": 7.25,
+        "opt_mean": 19.25,
+        "delta_mean": 12.0
       }
     },
     "checks_passed": 10,
@@ -99,7 +99,7 @@
     {
       "name": "entries_count",
       "ok": true,
-      "detail": 29
+      "detail": 40
     },
     {
       "name": "category_coverage",
@@ -118,7 +118,7 @@
     {
       "name": "unique_ids",
       "ok": true,
-      "detail": 29
+      "detail": 40
     },
     {
       "name": "revise_entries_improve",
@@ -138,7 +138,8 @@
       "name": "new_entry_improves",
       "ok": true,
       "detail": {
-        "PLAT-01": 11
+        "PLAT-01": 11,
+        "NOTE-16": 16
       }
     },
     {
@@ -155,15 +156,16 @@
       "name": "style_fragment_gains",
       "ok": true,
       "detail": {
-        "REF-01": 5
+        "REF-01": 5,
+        "NOTE-15": 9
       }
     },
     {
       "name": "mean_score_improves",
       "ok": true,
       "detail": {
-        "orig_mean": 7.62,
-        "opt_mean": 18.48
+        "orig_mean": 6.8,
+        "opt_mean": 18.68
       }
     }
   ],
@@ -1626,6 +1628,581 @@
         "gaps": []
       },
       "delta": 14
+    },
+    {
+      "id": "NOTE-09",
+      "title": "网页复刻提示词（Recreation Prompt）",
+      "category": "视觉设计",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 1,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-10",
+      "title": "现代 SaaS 分析工作台构建提示词",
+      "category": "视觉设计",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 1,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 10,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": []
+      },
+      "delta": 10
+    },
+    {
+      "id": "NOTE-11",
+      "title": "第一性原理 100 倍性能优化方案",
+      "category": "技术方案",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-12",
+      "title": "多模块工作台应用规格（一站式构建长提示词）",
+      "category": "技术方案",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 1,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 8,
+        "max": 20,
+        "rule_count": 6,
+        "gaps": [
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 12
+    },
+    {
+      "id": "NOTE-13",
+      "title": "评分权重体系设计审查",
+      "category": "技术方案",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-14",
+      "title": "学术论文润色与去 AI 味规则合集",
+      "category": "学术写作",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 1,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 2,
+          "version": 0
+        },
+        "total": 9,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "injection",
+          "acceptance",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 11
+    },
+    {
+      "id": "NOTE-15",
+      "title": "中文正文逐句改稿风格块",
+      "category": "风格约束",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 0,
+          "output": 2,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 12,
+        "max": 20,
+        "rule_count": 6,
+        "gaps": [
+          "input",
+          "uncertainty",
+          "injection"
+        ]
+      },
+      "delta": 9
+    },
+    {
+      "id": "NOTE-16",
+      "title": "论文复现最小信息表",
+      "category": "研究调研",
+      "action": "new",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 1,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 3,
+        "gaps": []
+      },
+      "delta": 16
+    },
+    {
+      "id": "NOTE-17",
+      "title": "论文组会汇报 PPT 一次成稿",
+      "category": "学术写作",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 1,
+          "uncertainty": 1,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 5,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": []
+      },
+      "delta": 16
+    },
+    {
+      "id": "NOTE-18",
+      "title": "招聘信息检索与统计核验",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 1,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 3,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 13,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "NOTE-19",
+      "title": "从项目池挑选毕设方向",
+      "category": "研究调研",
+      "action": "revise",
+      "source_type": "notes",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 12,
+        "gaps": []
+      },
+      "delta": 18
     }
   ],
   "author": "池鱼cy",
@@ -1666,12 +2243,32 @@
       {
         "entry": "CHAT-09",
         "reason": "与 CHAT-09 同源（5 条 UI 提示词），不新增"
+      },
+      {
+        "entry": "NOTE-09",
+        "reason": "整页复刻 Recreation Prompt 与 Hero 区复刻 Prompt 同类，合并为一条"
+      },
+      {
+        "entry": "NOTE-12",
+        "reason": "同一工作台一键同款提示词的长版、模块版与短版合并为一条"
+      },
+      {
+        "entry": "CHAT-06",
+        "reason": "随手记里的独立审查蓝图 6 条指令与 CHAT-06 同源，不新增"
+      },
+      {
+        "entry": "NOTE-07",
+        "reason": "深度调研早期版本与 NOTE-07 同源，只登记不新增"
+      },
+      {
+        "entry": "NOTE-08",
+        "reason": "毕设审查的加长版与 NOTE-08 同源，只登记不新增"
       }
     ],
     "not_processed": [
-      "其他聊天记录：未导出，未读取",
-      "随手记：阶段盘点得到候选 14 条，入库 8 条（NOTE-01..NOTE-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
-      "其他聊天会话：未读取"
+      "随手记：两轮复筛 409 条文本（其中 100 字以上 144 条），入库 19 条（NOTE-01..NOTE-19）、补全 1 条（CHAT-07）；未入 prompt 库的思路与术语汇总见 prompt_lab/notes_ideas.md",
+      "其他聊天会话：仅检索本人发出的 80 字以上长文本，未发现新增提示词；未收录他人消息",
+      "随手记图片、语音、视频：未做 OCR 或转写，可能漏掉图片形式的提示词；卡片文章正文未抓取"
     ],
     "local_model_probe": {
       "model": "qwen3:4b",

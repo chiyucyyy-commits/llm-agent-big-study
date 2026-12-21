@@ -5,10 +5,11 @@ from pathlib import Path
 from entries_reference import ENTRIES as REF_ENTRIES
 from entries_external import ENTRIES as EXT_ENTRIES
 from entries_notes import ENTRIES as NOTE_ENTRIES
+from entries_notes_extra import ENTRIES as NOTE_EXTRA_ENTRIES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
-ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES
+ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES + NOTE_EXTRA_ENTRIES
 
 CATEGORY_ORDER = ["系统人格", "风格约束", "学术写作", "研究调研", "仓库审计", "视觉设计", "技术方案", "元提示词"]
 CATEGORY_DEF = {
@@ -37,6 +38,21 @@ KIND_DEF = {
     "judge": "评审/质疑型提示",
     "workflow": "多阶段流程契约",
 }
+PUBLIC_SOURCE = {
+    "CHAT-01": "独立调研 · 写作规范与对话记录",
+    "CHAT-02": "独立调研 · 知网 AI 文献调研提示词",
+    "CHAT-03": "独立调研 · 知网 AI 文献调研提示词",
+    "CHAT-04": "独立调研 · 知网 AI 文献调研提示词",
+    "RESEARCH-01": "独立调研 · LLM 检索提示词",
+}
+
+
+def public_source(entry):
+    if entry["source_type"] == "reference_project":
+        return SOURCE_LABEL["reference_project"]
+    if entry["id"] in PUBLIC_SOURCE:
+        return PUBLIC_SOURCE[entry["id"]]
+    return entry["source"]
 
 
 def validate(entries):
@@ -81,8 +97,6 @@ def main():
     source_summary = "、".join(f"{SOURCE_LABEL[k]} {by_source[k]}" for k in SOURCE_ORDER if by_source.get(k))
     lines.append(f"版本：v1｜条目：{len(ENTRIES)} 条（{source_summary}）")
     lines.append("")
-    lines.append("机器可读原文、逐条评分与来源在 `prompt_lab/prompts.json`；评测报告在 `evidence/prompt_library_eval.json`。本页只放分类索引与建议使用的 `optimized_text`，原始文本不在这里重复。")
-    lines.append("")
     lines.append("## 分类")
     lines.append("")
     lines.append("| 分类 | 定义 | 条目数 |")
@@ -107,7 +121,7 @@ def main():
         for e in group:
             lines.append(f"### {e['id']} · {e['title']}")
             lines.append("")
-            lines.append(f"- 来源：`{e['source']}`")
+            lines.append(f"- 来源：{public_source(e)}")
             lines.append(f"- 用途：{e['task']}")
             lines.append(f"- 适用：{e['scope']}")
             lines.append(f"- 处置：{e['action']} · 风险：{e['risk']} · 版本：{e['optimized_version']}")

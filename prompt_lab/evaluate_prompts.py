@@ -125,7 +125,7 @@ def main():
     def rec(name, ok, detail):
         checks.append({"name": name, "ok": bool(ok), "detail": detail})
 
-    rec("entries_count", len(rows) == 29, len(rows))
+    rec("entries_count", len(rows) == 40, len(rows))
     rec("category_coverage", len(by_cat) >= 8, sorted(by_cat))
     rec("unique_ids", len({r["id"] for r in rows}) == len(rows), len(rows))
     rec("revise_entries_improve", all(r["delta"] >= 2 for r in rows if r["action"] == "revise"), {r["id"]: r["delta"] for r in rows if r["action"] == "revise" and r["delta"] < 2})
@@ -180,11 +180,16 @@ def main():
                 {"entry": "NOTE-04", "reason": "同一论文与项目联动复盘任务的口语版与正式版，合并为一条"},
                 {"entry": "NOTE-05", "reason": "同一阶段复盘任务的两版，合并为一条"},
                 {"entry": "CHAT-09", "reason": "与 CHAT-09 同源（5 条 UI 提示词），不新增"},
+                {"entry": "NOTE-09", "reason": "整页复刻 Recreation Prompt 与 Hero 区复刻 Prompt 同类，合并为一条"},
+                {"entry": "NOTE-12", "reason": "同一工作台一键同款提示词的长版、模块版与短版合并为一条"},
+                {"entry": "CHAT-06", "reason": "随手记里的独立审查蓝图 6 条指令与 CHAT-06 同源，不新增"},
+                {"entry": "NOTE-07", "reason": "深度调研早期版本与 NOTE-07 同源，只登记不新增"},
+                {"entry": "NOTE-08", "reason": "毕设审查的加长版与 NOTE-08 同源，只登记不新增"},
             ],
             "not_processed": [
-                "其他聊天记录：未导出，未读取",
-                "随手记：阶段盘点得到候选 14 条，入库 8 条（NOTE-01..NOTE-08）、补全 1 条（CHAT-07）；未入库 5 条为重复、过短或求职主题；图片与语音未做 OCR 或转写",
-                "其他聊天会话：未读取",
+                "随手记：两轮复筛 409 条文本（其中 100 字以上 144 条），入库 19 条（NOTE-01..NOTE-19）、补全 1 条（CHAT-07）；未入 prompt 库的思路与术语汇总见 prompt_lab/notes_ideas.md",
+                "其他聊天会话：仅检索本人发出的 80 字以上长文本，未发现新增提示词；未收录他人消息",
+                "随手记图片、语音、视频：未做 OCR 或转写，可能漏掉图片形式的提示词；卡片文章正文未抓取",
             ],
             "local_model_probe": {"model": "qwen3:4b", "prompt": "请只输出一个JSON对象：{\"ok\":true}", "elapsed_seconds": 15.8, "result": "未按格式完成，只输出思考过程文本"},
         },

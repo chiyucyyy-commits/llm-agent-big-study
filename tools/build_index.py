@@ -109,8 +109,15 @@ DOC_GROUPS += [
         ("prompt_lab/library.md", "提示词库"),
         ("prompt_lab/README.md", "说明"),
         ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
+        ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
         ("prompt_lab/benchmarks.md", "评测基准调研"),
         ("prompt_lab/rubric.md", "评测 rubric"),
+    ]},
+    {"label": "调研", "items": [
+        ("research/agent_surface_and_rea/README.md", "指令面治理调研说明"),
+        ("research/agent_surface_and_rea/调研报告_指令面治理.md", "指令面治理调研报告"),
+        ("research/agent_surface_and_rea/REA_skill_逆向拆解.md", "REA skill 逆向拆解"),
+        ("research/agent_surface_and_rea/85个界面交互术语.md", "85 个界面交互术语"),
     ]},
 ]
 
@@ -183,7 +190,7 @@ section{padding:92px 0;border-top:1px solid var(--line)}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;font-size:12px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
 .hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.14;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 em{font-style:normal;color:var(--accent);white-space:nowrap}
 .lede{margin-top:24px;max-width:34em;font-size:clamp(15.5px,1.25vw,17px);line-height:1.86;color:var(--muted);text-wrap:pretty}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--line-strong);border-radius:10px;font-size:14px;font-weight:500;color:var(--ink);background:var(--surface);transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .15s var(--ease)}
@@ -196,11 +203,11 @@ section{padding:92px 0;border-top:1px solid var(--line)}
 .stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .stat b{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat span{font-size:12.5px;color:var(--muted);text-align:right}
-.stats-foot{margin-top:14px;font-size:12px;color:var(--faint);line-height:1.85;text-wrap:pretty}
+.stats-foot{margin-top:14px;font-size:13px;color:var(--faint);line-height:1.85;text-wrap:pretty}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,520px);gap:12px 48px;align-items:end;margin-bottom:34px}
 .sec-head h2{font-size:clamp(28px,3.2vw,38px);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .sec-head > p{justify-self:end;max-width:30em;text-align:start;font-size:13.5px;line-height:1.85;color:var(--muted);text-wrap:pretty}
-.kicker{margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.kicker{margin-bottom:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent)}
 .progress-row{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .progress-label{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .progress-track{flex:1;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden}
@@ -218,7 +225,7 @@ section{padding:92px 0;border-top:1px solid var(--line)}
 .station-depth.is-cog{color:var(--warm);background:var(--warm-soft)}
 .station h3{font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.01em;margin-bottom:8px;text-wrap:balance}
 .station .goal{margin:0;flex:1;color:var(--muted);font-size:13.5px;line-height:1.82;text-wrap:pretty}
-.station .anchors{margin-top:16px;font-family:var(--mono);font-size:11px;line-height:1.75;color:var(--faint);overflow-wrap:anywhere}
+.station .anchors{margin-top:16px;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--faint);overflow-wrap:anywhere}
 .station-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
 .files{display:flex;flex-wrap:wrap;gap:0 2px;margin-inline-start:-8px;font-size:12.5px}
 .files a{color:var(--accent);padding:6px 8px;border-radius:8px;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease)}
@@ -241,7 +248,7 @@ section{padding:92px 0;border-top:1px solid var(--line)}
 .row-num{padding-top:5px;font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--faint);font-variant-numeric:tabular-nums}
 .row-body{display:grid;grid-template-columns:minmax(170px,.34fr) minmax(0,1fr);gap:4px 36px;align-items:start}
 .row-body h3{font-size:20px;line-height:1.4}
-.row-body p{grid-column:2;font-size:13.5px;line-height:1.85;color:var(--muted);max-width:62em;text-wrap:pretty}
+.row-body p{grid-column:2;font-size:13.5px;line-height:1.85;color:var(--muted);max-width:44em;text-wrap:pretty}
 .row-body .links{grid-column:2}
 .layers{display:flex;flex-direction:column;gap:10px;align-items:center}
 .layer{display:grid;grid-template-columns:minmax(120px,.85fr) minmax(0,1.55fr) auto;align-items:center;gap:6px 28px;padding:20px 26px;border:1px solid rgba(31,79,70,.14);border-radius:14px;transition:transform .2s var(--ease),background-color .2s var(--ease)}
@@ -364,6 +371,8 @@ body.reading{overflow:hidden}
 .rd-content a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(31,79,70,.35);text-decoration-thickness:1px;text-underline-offset:3px}
 .rd-content strong{font-weight:600;color:var(--ink)}
 .rd-content hr{margin:38px 0;border:0;border-top:1px solid var(--line)}
+.rd-content img{display:block;max-width:100%;height:auto;margin:22px 0 24px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.rd-content td img{margin:0;border-radius:8px}
 .rd-content .codeblock{margin:18px 0 22px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);overflow:hidden}
 .rd-content .code-head{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--code-faint)}
 .rd-content .copy-btn{margin-inline-end:-4px;padding:3px 8px;border-radius:6px;font-size:11px;color:var(--code-faint)}
@@ -521,7 +530,7 @@ html{scroll-behavior:auto}
       <div class="stat"><b>10</b><span>站点，第 0–9 站</span></div>
       <div class="stat"><b>21</b><span>概念节点，六类关系 43 条</span></div>
       <div class="stat"><b>11/11</b><span>复现与预期输出一致</span></div>
-      <div class="stat"><b>29</b><span>提示词条目，8 类；静态契约 7.62 → 18.48</span></div>
+      <div class="stat"><b>40</b><span>提示词条目，8 类；静态契约 6.80 → 18.68</span></div>
       <div class="stat"><b>63</b><span>来源条目 + 19 条误区</span></div>
       <p class="stats-foot">复现实跑 11/11 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。提示词黑盒 A/B 已备好未跑，不把静态分写成实测效果。</p>
     </aside>
@@ -530,7 +539,7 @@ html{scroll-behavior:auto}
   <section id="stations" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">01 / Route</p>
+        <p class="kicker">01 / 路线</p>
         <h2>十站路线</h2>
       </div>
       <p>核心 = 学完能独立做并能评别人做的；认知 = 能读懂、能判断何时用，不要求动手精通。</p>
@@ -547,19 +556,20 @@ html{scroll-behavior:auto}
   <section id="promptlab" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">02 / Prompt Lab</p>
+        <p class="kicker">02 / 提示词</p>
         <h2>提示词库与评测</h2>
       </div>
-      <p>29 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
+      <p>40 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。静态契约分只查要素齐不齐；真实模型黑盒对照已备好未跑。</p>
     </div>
     <div class="bento">
       <article class="panel feature">
-        <div class="feature-num"><b>29</b><span>条 · 8 类</span></div>
-        <p>参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 8。25 条改写、3 条保留、1 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
+        <div class="feature-num"><b>40</b><span>条 · 8 类</span></div>
+        <p>参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19。35 条改写、3 条保留、2 条新增；每条保留来源、原版、问题、优化版与改动理由。</p>
         <div class="links">
           <a href="prompt_lab/library.md">提示词库（人读版）</a>
           <a href="prompt_lab/prompts.json">机器可读 JSON</a>
           <a href="prompt_lab/corpus_cleaning.md">语料清洗记录</a>
+          <a href="prompt_lab/notes_ideas.md">随手记思路汇总</a>
         </div>
       </article>
       <div class="stack">
@@ -574,7 +584,7 @@ html{scroll-behavior:auto}
         </article>
         <article class="panel">
           <h3>对照与边界</h3>
-          <p>静态契约 7.62 → 18.48（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
+          <p>静态契约 6.80 → 18.68（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
           <div class="links">
             <a href="prompt_lab/eval_cases.json">12 条黑盒用例</a>
             <a href="prompt_lab/run_ab.py">A/B 断言脚本</a>
@@ -589,7 +599,7 @@ html{scroll-behavior:auto}
   <section id="landscape" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">03 / Landscape</p>
+        <p class="kicker">03 / 调研</p>
         <h2>外部生态调研</h2>
       </div>
       <p>大厂公开实践、GitHub 高热项目、现成教学网站三类材料，只做生态坐标与对照锚点，不替代站内讲义和复现。数字为快照值。</p>
@@ -634,7 +644,7 @@ html{scroll-behavior:auto}
   <section id="layers" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">04 / Depth</p>
+        <p class="kicker">04 / 深度</p>
         <h2>五层骨架</h2>
       </div>
       <p>Prompt → Context → Harness → Loop → Graph 是嵌套关系，外层不替代内层：没有好的 Context，Harness 只是空壳；没有好的 Harness，Loop 只会放大错误；没有 Graph，Loop 会只讨好评测集。</p>
@@ -652,7 +662,7 @@ html{scroll-behavior:auto}
   <section id="concepts" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">05 / Map</p>
+        <p class="kicker">05 / 概念</p>
         <h2>概念依赖图</h2>
       </div>
       <p>节点字段沿用智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
@@ -669,7 +679,7 @@ html{scroll-behavior:auto}
   <section id="recon" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">06 / Reconciliation</p>
+        <p class="kicker">06 / 对账</p>
         <h2>两条参照线对账</h2>
       </div>
       <p>外部路线基线用来查漏与划界；参考项目五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
@@ -711,7 +721,7 @@ html{scroll-behavior:auto}
   <section id="testing" class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker">07 / Assessment</p>
+        <p class="kicker">07 / 评测</p>
         <h2>怎么测自己</h2>
       </div>
       <p>评测先于内容：每站先写通过判据，再写讲义。判据与盲评 rubric 在产出前写定，完成后另找未参与者或另一个模型盲评。</p>

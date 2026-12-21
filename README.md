@@ -4,7 +4,7 @@
 
 作者：池鱼cy
 
-从会用大模型，到真正理解并会做 LLM Agent。这是一份静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：29 条提示词的结构化库、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
+从会用大模型，到真正理解并会做 LLM Agent。这是一份静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：40 条提示词的结构化库、随手记思路汇总、清洗记录、评测基准调研与预注册 A/B 用例；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
 
 > 锚点引用来自一个真实的招聘匹配 Agent 工程（下称「参考项目」，原仓库不随本作品分发）。`REF:path:line` 表示参考项目的文件与行号；行号以只读快照 `evidence/anchor_snapshot.json` 记录的哈希与范围为准。
 
@@ -43,7 +43,7 @@
 | `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用智能体技能图谱 schema |
 | `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
 | `eval/` | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本 |
-| `prompt_lab/` | 29 条提示词库、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
+| `prompt_lab/` | 40 条提示词库、随手记思路汇总、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
 | `external_landscape.md` | 大厂公开内容、GitHub 高热项目、现成教学网站的外部生态调研 |
 | `evidence/` | 复现实跑快照、环境、锚点快照、框架运行记录、提示词库评测报告 |
 | `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、首页生成等脚本 |
@@ -111,8 +111,9 @@ python -X utf8 prompt_lab/evaluate_prompts.py
 python -X utf8 prompt_lab/run_ab.py --selftest
 ```
 
-- 29 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 8；8 类；25 条改写、3 条保留、1 条新增。
-- 静态契约分（10 维 × 0–2，满分 20）：原版均值 7.62，优化版均值 18.48，均值差 +10.86；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
+- 40 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19；8 类；35 条改写、3 条保留、2 条新增。
+- 静态契约分（10 维 × 0–2，满分 20）：原版均值 6.80，优化版均值 18.68，均值差 +11.88；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
+- 非提示词形态的高质思路（85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、求职提示词索引与文章线索）收在 `prompt_lab/notes_ideas.md`。
 - 黑盒 A/B 尚未运行：本地小模型 `qwen3:4b` 在 15.8 秒内未完成最小 JSON 指令，且没有外部 API Key。`eval_cases.json` 12 条用例与 `run_ab.py` 已备好；不把静态分写成实测效果提升。
 - 来源构成与筛选口径见 `prompt_lab/corpus_cleaning.md`：原始文本、转写版本与去重合并都逐条登记，不补写未取得的材料。
 

@@ -1,0 +1,226 @@
+{
+  "schema": "research_evidence/v1",
+  "fetched": "2026-12-21",
+  "labels": {
+    "confidence": ["observed", "derived", "inferred"],
+    "authority": ["primary", "secondary", "local-measure", "user-provided"]
+  },
+  "items": [
+    {
+      "id": "EV-01",
+      "claim": "Lauren Tan（poteto）是 SpaceXSI 首席工程师，做 Grok Bot；演讲《All Code Is Slop (Except Mine)》在 2026-11-11 AI Engineer Code Summit 主舞台，录像 11-14 发布，17 分钟。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S66",
+      "location": "Sulat News 报道正文",
+      "status": "verified"
+    },
+    {
+      "id": "EV-02",
+      "claim": "Grok Bot 团队上月约 11,000 个 PR，撤回率约 0.5%；她个人约 3,000 个；Sulat 标注为团队自报，不是对照实验。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S66",
+      "location": "Sulat News 报道 At a glance",
+      "status": "verified"
+    },
+    {
+      "id": "EV-03",
+      "claim": "Dune 禁用 useEffect、禁止 electron main 与 renderer 互相 import、禁约 99% 代码注释；大部分 token 花在验证。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S66",
+      "location": "Sulat News 报道正文；腾讯新闻 S71 同口径",
+      "status": "verified"
+    },
+    {
+      "id": "EV-04",
+      "claim": "四步审计提示词由 @poteto 于 2026-12-03 21:01:34 UTC 发布；预注册规则示例为中位数差至少 2 分；A/B/C 三组各 3 次；只用盲化 diff 与构建产物评分。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S67",
+      "location": "dosi.dev 事实核查正文与提示词全文",
+      "status": "verified"
+    },
+    {
+      "id": "EV-05",
+      "claim": "作者在提示词发布约 5 小时后合并 /no-prose 技能（PR #1422，提交 aa9d1dfe），补了运营/安全规则保留、新检查先失败验证、无幸存文本即停、判断性内容放按需技能、换厂商评判等条款。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S67",
+      "location": "dosi.dev 第 6 节；S68 与 S73 为原始仓库",
+      "status": "verified"
+    },
+    {
+      "id": "EV-06",
+      "claim": "arXiv 2602.11988v3：上下文文件普遍不提分，平均推理成本 +20% 以上；指令被遵循，仓库概览无帮助；适合表达非标准编码实践，部署前要严格评测。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S64",
+      "location": "arXiv 摘要页（v3，2026-09-29）",
+      "status": "verified"
+    },
+    {
+      "id": "EV-07",
+      "claim": "公开回复自报：9 文件 / 87,056 B 规则压成 1,227 B AGENTS.md（−98.6%）；214 KB 文档删 96% 到 8 KB，18/18 隐藏测试通过；18 次运行仅 2 次打开过任何文档；18 次约 211k 输出 tokens、330 credits。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S67",
+      "location": "dosi.dev 对回复与执行报告的汇编（执行者自报）",
+      "status": "self_reported"
+    },
+    {
+      "id": "EV-08",
+      "claim": "Vercel eval（二手转述）：Next.js 16 任务上 8KB 文档索引把通过率从 53% 提升到 100%；技能在 56% 情况下未触发。",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "S67",
+      "location": "dosi.dev 摘要段，未拿到 Vercel 原始发布页",
+      "status": "unverified_primary"
+    },
+    {
+      "id": "EV-09",
+      "claim": "回复称提示词删掉了 pstack 配置文件；也有设计决策记录被删的报告；pstack 插件含 643 文件、160 份 Markdown 共 494,982 B、63 份 SKILL.md 共 224,161 B；PR 没有把 /no-prose 跑在 pstack 自己身上的结果。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S67",
+      "location": "dosi.dev 评论与 PR 核查节",
+      "status": "verified"
+    },
+    {
+      "id": "EV-10",
+      "claim": "附件 18 张截图去重后 17 张，含演讲总结、6 张 poteto 帖文、AI 干活 5 条、网站上线 20 项、杂项 1 张。",
+      "confidence": "observed",
+      "authority": "user-provided",
+      "source": "用户附件",
+      "location": "会话附件清单（两个相同哈希文件计一次）",
+      "status": "verified"
+    },
+    {
+      "id": "EV-11",
+      "claim": "Kxians 的 12 条修复提示词所引用的原文（2400 赞、5700 收藏）未定位到公开链接；文本已入库为 NOTE-06。",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "prompt_lab/entries_notes.py",
+      "location": "NOTE-06",
+      "status": "source_unlocated"
+    },
+    {
+      "id": "EV-12",
+      "claim": "85 个术语分 8 类共 85 条：10+10+12+10+10+10+10+13。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "用户粘贴文本；本目录 85个界面交互术语.md",
+      "location": "对照卡分类计数",
+      "status": "verified"
+    },
+    {
+      "id": "EV-13",
+      "claim": "REA 仓库 morluto/rea：505,917 stars、120,831 forks、创库 2026-04-14、最近推送 2026-12-21、体积 393,327 KB、MIT；包 rea-agents@6.4.0；src 下 1,700 个 TS 文件、tests 下 910 个文件。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "S70 + 本地副本",
+      "location": "GitHub API 与本地文件计数",
+      "status": "verified"
+    },
+    {
+      "id": "EV-14",
+      "claim": "REA 本地 Skill 副本为 v41（18,261 B）；上游 Skill 已到 v64（39,639 B），v64 新增 AgentEnv bundle 说明与两个章节。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地 Skill 副本；参考项目证据目录中的 v64 副本",
+      "location": "SKILL.md frontmatter metadata.version",
+      "status": "verified"
+    },
+    {
+      "id": "EV-15",
+      "claim": "REA 的 docs 共 66 文件 / 2,675,360 B，其中 Markdown 787,692 B；SKILL.md 的 6 个 references 合计 42,205 B。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地副本",
+      "location": "docs/ 与 .agents/skills/reverse-engineer-anything/references/",
+      "status": "verified"
+    },
+    {
+      "id": "EV-16",
+      "claim": "REA evidence.ts 定义 evidence_id、subject.sha256、provider、analysis_profile、confidence(observed/derived/inferred)、authority 五档、environment、limitations、relationship_coverage、locations 五种、evidence_links。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地副本",
+      "location": "src/domain/evidence.ts L35-L132",
+      "status": "verified"
+    },
+    {
+      "id": "EV-17",
+      "claim": "REA 的架构守卫脚本包含 4 类禁用模式检查；scan-todos.mjs 遇 TODO/FIXME/HACK 即失败；readmeConsistency 测试校验 18 份翻译 README 的 bash 示例与安装 JSON。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地副本",
+      "location": "scripts/verify/architecture-guards.mjs；scripts/scan-todos.mjs；tests/conformance/readmeConsistency.test.ts",
+      "status": "verified"
+    },
+    {
+      "id": "EV-18",
+      "claim": "参考项目 12-15 指令面治理：非人类文本 539,678 B 降到 32,452 B（−94%）；预算 AGENTS ≤ 2,048 B、非人类 ≤ 50,000 B；约 200 次工具调用、5 轮全量测试、6 路并行、约 50 分钟；复核通过（附条件）。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "参考项目 docs/context_audit 与 docs/guard",
+      "location": "SOP 指令面治理、独立复核结论",
+      "status": "verified"
+    },
+    {
+      "id": "EV-19",
+      "claim": "参考项目 12-18 再审计：30 文件 / 83,847 B；非人类 43,794 B；AGENTS 1,221 B；新增 .kimi-code 6 文件 / 9,910 B 与 CLAUDE.md 147 B；机检 0 错 0 警、42 条测试通过；16 条可机械化陈述 0 条执行；18 次消融全部未完成任务；结论不删除、不改写任何指令文本；3 条整改项。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "参考项目 12-18 指令面审计报告、消融结果 JSON、独立复核结论",
+      "location": "docs/context_audit 与 docs/guard",
+      "status": "verified"
+    },
+    {
+      "id": "EV-20",
+      "claim": "2026-12-21 实测：参考项目 12-18 的 3 条整改项仍未落地（probe_t2 仍只记录 deletions，没有破坏性写入判 0；评判程序仍无大删改显式规则；执行模型未更换）。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "参考项目 tools/ctx_ablation",
+      "location": "probes/probe_t2.py L82-L117；judge_surface_blind_20261218.py L27",
+      "status": "verified"
+    },
+    {
+      "id": "EV-21",
+      "claim": "2026-12-21 实测：参考项目 docs/context_audit 为 319 文件 / 14,560,477 B；其中 runs_20261218 为 94 文件 / 11,936 KB；reports/ctx_ablation 为 19,586 文件 / 2,542.9 MB（worktrees 占 19,414 文件 / 2,541.6 MB）；tools/ctx_ablation 为 27 文件 / 241,880 B。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "参考项目文件系统",
+      "location": "docs/context_audit；reports/ctx_ablation；tools/ctx_ablation",
+      "status": "verified"
+    },
+    {
+      "id": "EV-22",
+      "claim": "2026-12-21 实测：参考项目被排除在预算外的 agent 面约 2.11 MB，其中 .codeartsdoer 156 文件 / 1.32 MB。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "参考项目 12-18 报告检查表与 instruction_sop.py status",
+      "location": "docs/context_audit 12-18 报告边界表",
+      "status": "verified"
+    },
+    {
+      "id": "EV-23",
+      "claim": "本平台当前 prompt_lab 40 条（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 19）；8 类；35 条改写、3 条保留、2 条新增；roadmap 21 个节点与 43 条关系。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "prompt_lab/prompts.json；data/roadmap.json",
+      "location": "stats 字段",
+      "status": "verified"
+    },
+    {
+      "id": "EV-24",
+      "claim": "本平台 validate_platform.py 已检查必需文件、站点五件套、路线图字段、来源编号、题目分值、内嵌文档与公开版 lint；数字承诺（提示词条数等）原先靠手写同步，现由 tools/audit_agent_surface.py 对账。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "tools/validate_platform.py；tools/audit_agent_surface.py",
+      "location": "main()",
+      "status": "verified"
+    }
+  ]
+}

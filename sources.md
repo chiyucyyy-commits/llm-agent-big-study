@@ -76,8 +76,18 @@
 | S61 | HumanLayer, *12-factor-agents* | https://github.com/humanlayer/12-factor-agents | 易变（仓库，2025-09 后未更新） | 生产 Agent 的 12 条原则；`external_landscape.md` |
 | S62 | Datawhale, *LLM Universe* | https://datawhalechina.github.io/llm-universe/ | 易变（在线教程） | 中文 LLM 应用开发教程；`external_landscape.md` |
 | S63 | 阿里云博客, 约束基础设施（Harness = 约束定义 + 输出校验 + 反馈闭环） | https://www.alibabacloud.com/blog/603305 | 易变（官方博客） | 与平台 Harness 层、第 7 站输出校验同口径；`external_landscape.md` |
+| S64 | Gloaguen 等, *Evaluating AGENTS.md*（arXiv 2602.11988v3） | https://arxiv.org/abs/2602.11988 | 预印本（2026-09-29 v3） | 上下文文件无普遍提分、推理成本 +20% 的对照研究；`research/agent_surface_and_rea/` |
+| S65 | AI Engineer, *All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI* 演讲页 | https://ai.engineer/code/2026/talks/lauren-tan | 易变（会议演讲页） | 信任倒金字塔、把纠错落进 lint 与测试；`research/agent_surface_and_rea/` |
+| S66 | Sulat News, *Grok Bot team shipped 11,000 pull requests in a month, Lauren Tan says* | https://news.sulat.com/2026/11/16/lauren-tan-ai-engineer-talk/ | 易变（新闻报道） | 11,000 PR / 0.5% 回退率，团队自报；`research/agent_surface_and_rea/` |
+| S67 | dosi.dev, *poteto 智能体文本负债与消融提示词*（原文与回复整理） | https://dosi.dev/poteto-agent-text-liability-ablation-prompt/ | 易变（个人整理） | 四步审计提示词原文、执行结果与误伤案例；`research/agent_surface_and_rea/` |
+| S68 | cursor/plugins, pstack `no-prose` SKILL.md | https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md | 易变（仓库文件） | `/no-prose` 四条护栏与 `disable-model-invocation`；`research/agent_surface_and_rea/` |
+| S69 | poteto.fyi, Lauren Tan Agent 工程与提示词资料站 | https://poteto.fyi/ | 易变（个人资料站） | 提示词、访谈与 pstack 索引；`research/agent_surface_and_rea/` |
+| S70 | morluto/rea（Reverse Engineer Anything） | https://github.com/morluto/rea | 易变（开源仓库） | REA 逆向拆解工具的对象与方法；`research/agent_surface_and_rea/` |
+| S71 | 腾讯新闻, *全网疯传！Grok 一姐教你如何月提交 3000 个 PR* | https://news.qq.com/rain/a/20261121A0CEZ400 | 易变（中文报道） | 演讲内容的中文整理与信任倒金字塔同口径；`research/agent_surface_and_rea/` |
+| S72 | Bilibili, *【中英双语】poteto：别再加规则了，把 Agent 的错误堵进代码里* | https://www.bilibili.com/video/BV1qtWC6jE2e/ | 易变（转载视频） | 演讲录像与章节时间戳；`research/agent_surface_and_rea/` |
+| S73 | cursor/plugins PR #1422（pstack `/no-prose`） | https://github.com/cursor/plugins/pull/1422 | 易变（Pull Request） | `/no-prose` 技能的提交记录；`research/agent_surface_and_rea/` |
 
-> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，不替换任何站内一手来源。
+> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，不替换任何站内一手来源。
 
 ## 三、参考项目真实仓库锚点（只读）
 
