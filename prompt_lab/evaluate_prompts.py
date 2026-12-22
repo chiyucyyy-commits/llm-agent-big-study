@@ -10,7 +10,7 @@ GATES = PROMPTS["quality_gates"]
 OUT = ROOT / "evidence" / "prompt_library_eval.json"
 
 DIMS = [
-    ("goal", "目标与角色"),
+    ("goal", "目标与任务"),
     ("input", "输入边界"),
     ("output", "输出契约"),
     ("evidence", "证据规则"),
@@ -35,9 +35,9 @@ def score_prompt(text):
     t = text.strip()
     s = {}
 
-    role = has_any(t, ["你是", "# 角色", "角色与任务", "你是一位", "你是一名"])
-    goal = has_any(t, ["任务", "目标", "请按以下", "你的判断标准", "角色与任务"])
-    s["goal"] = 2 if (role and goal) else (1 if (role or goal) else 0)
+    goal = has_any(t, ["任务", "目标", "请按以下", "判断标准"])
+    goal_head = bool(re.search(r"(?m)^\s*#{1,3}\s*(任务|任务与目标|任务目标|目标)", t))
+    s["goal"] = 2 if (goal and goal_head) else (1 if goal else 0)
 
     inp_a = has_any(t, ["{{", "输入", "依据", "材料", "项目简报", "用户提供"])
     inp_b = has_any(t, ["边界", "字段", "范围", "提供", "缺失", "材料", "参数", "输入"])

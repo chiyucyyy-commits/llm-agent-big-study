@@ -26,7 +26,7 @@
 | Unit 1 Introduction to Agents | Agent 定义、LLM、工具、Thought-Action-Observation | 第 3、4 站 | 平台要求手写 tool loop 与 Harness，不满足于调用现成 Agent 类 |
 | Unit 2 Frameworks | 用框架搭 Agent、工具与消息 | 第 8 站 | 平台只固定两个 commit 读源码并重写，不做多框架教程合集 |
 | Unit 3 Agentic RAG | 用检索增强 Agent、多步检索 | 第 2、4 站 | 平台把 BM25/向量/融合拆到可复现，并补来源冲突；Agentic RAG 只作为组合应用，不单列 |
-| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台结业必须落在参考项目副本并过硬门禁，范围更窄但更可复核 |
+| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台综合实战必须落在参考项目副本并过硬门禁，范围更窄但更可复核 |
 | Bonus：function calling / agents in games / fine-tuning / observability & evaluation | 各专题入门 | 第 3、7、8 站 | 游戏环境不做；可观测只做 Trace 与证据，不接托管平台；微调只做决策 |
 
 ## 三、对 Anthropic 与 OpenAI 官方 Agent 指南
@@ -90,7 +90,7 @@
 | 第 10 章 MCP/A2A/ANP、第 2 章心智社会 | 第 6 站 §6 | 吸收为协议与治理的区分；本地实跑 MCP 内存/stdio、ANP 注册与择优、任务分发、负载均衡 01/11/12/13/14_test 通过，14_weather_agent 工具注册但最终未有效调用，其余依赖社区 MCP 或常驻 A2A 服务未跑 |
 | 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL 单轮七类共 1390 条离线实跑（simple_python 366/400、simple_java 50/100、simple_javascript 38/50、multiple 183/200、parallel 147/200、parallel_multiple 160/200、irrelevance 169/240），不宣称全量榜单；GAIA 未跑；第 12 章仅 01 本地示例跑通，RL 脚本依赖 TRL/torch 未跑 |
 | Extra10 自进化四类闭环 | 第 4 站 §6 | 外部参照，强调可评估、可回滚 |
-| 第 7 章自研框架、第 11 章 Agentic RL、第 13–16 章综合项目 | 第 8 站 §5、第 9 站 §6 | 选读线索；不替换固定框架读码，不并入结业 |
+| 第 7 章自研框架、第 11 章 Agentic RL、第 13–16 章综合项目 | 第 8 站 §5、第 9 站 §6 | 选读线索；不替换固定框架读码，不并入综合实战 |
 | 第 5 章低代码、第 6 章多框架、TerminalTool | 无 | 明确不做，理由见拆解报告第五节 |
 
 ## 六、相反方向的差距：平台比公开课程多做的部分

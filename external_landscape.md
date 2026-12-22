@@ -154,7 +154,7 @@
 
 | 名称 | 提供方 | 链接 | 形式 / 费用（以页面为准） | 主要内容 | 与本平台的关系 |
 |---|---|---|---|---|---|
-| Hugging Face Agents Course（S21） | Hugging Face | https://huggingface.co/learn/agents-course | 免费在线，单元 + 结业项目 + 证书 | Agent 基础、框架（smolagents / LangGraph / LlamaIndex）、Agentic RAG、结业项目 | 已作 `coverage-gap.md` 主对照；比平台多社区、多框架、多游戏环境；少失败样本与治理 |
+| Hugging Face Agents Course（S21） | Hugging Face | https://huggingface.co/learn/agents-course | 免费在线，单元 + 综合实战项目 + 证书 | Agent 基础、框架（smolagents / LangGraph / LlamaIndex）、Agentic RAG、综合实战项目 | 已作 `coverage-gap.md` 主对照；比平台多社区、多框架、多游戏环境；少失败样本与治理 |
 | DeepLearning.AI 短课 | DeepLearning.AI | https://www.deeplearning.ai/short-courses/ | 短课，多为免费旁听，证书/部分课程收费 | Agentic AI、AI Agents in LangGraph、Multi AI Agent Systems with crewAI 等 | 选学；平台不依赖 |
 | LangChain Academy | LangChain | https://academy.langchain.com | 免费课程 | Introduction to LangChain / LangGraph 等 | 第 8 站 LangGraph 选学 |
 | Anthropic Academy | Anthropic | https://www.anthropic.com/learn （入口；课程含 Claude Code 101 等，带徽章） | 免费 | Claude / Claude Code / Agent 技能 | 第 3、4 站选学；旧仓库 `anthropics/courses` 已归档 |
@@ -186,7 +186,7 @@
 | 第 6 站 Multi-Agent / Graph | CrewAI、MetaGPT（S08 工程实现）、openai-agents-python、CodeBuddy 子代理（S53） | 不改讲义 |
 | 第 7 站 评测与证据 | 美团 AI Coding 评测文章（S55）、SWE-agent、信通院报告 | 不改讲义 |
 | 第 8 站 框架与微调 | ADK（S44）、Microsoft Agent Framework（S47）、OpenAI Agents SDK（S41）、HF Agents Course、DeepLearning.AI | 不改讲义；平台仍只固定 smolagents 与 LangGraph |
-| 第 9 站 结业 | OpenHands、LoopForge、agents-towards-production、SWE-agent | 不改结业要求 |
+| 第 9 站 综合实战 | OpenHands、LoopForge、agents-towards-production、SWE-agent | 不改综合实战要求 |
 
 结论：**外部生态调研只新增本文件与 `evidence/github_repos_snapshot.json`，不改 10 站讲义、复现与判据**；`coverage-gap.md` 追加一节说明本次补充。
 

@@ -7,8 +7,8 @@
 ORIG_NOTE_09 = 'RECREATION PROMPT\n\nBuild a single-page landing site using React + TypeScript + Vite + Tailwind CSS + framer-motion + lucide-react. The entire page has a bg-black background. The font loaded via Google Fonts is Instrument Serif (italic and regular). Import it in index.css:\n\n@import url(\'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap\');\nLIQUID GLASS CSS (in index.css, inside @layer components)\nCreate a reusable .liquid-glass class used on every glass element:\n\n.liquid-glass {\nbackground: rgba(255, 255, 255, 0.01);\nbackground-blend-mode: luminosity;\nbackdrop-filter: blur(4px);\n-webkit-backdrop-filter: blur(4px);\nborder: none;\nbox-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);\nposition: relative;\noverflow: hidden;\n}\n\n.liquid-glass::before {\ncontent: \'\';\nposition: absolute;\ninset: 0;\nborder-radius: inherit;\npadding: 1.4px;\nbackground: linear-gradient(\n180deg,\nrgba(255, 255, 255, 0.45) 0%,\nrgba(255, 255, 255, 0.15) 20%,\nrgba(255, 255, 255, 0) 40%,\nrgba(255, 255, 255, 0) 60%,\nrgba(255, 255, 255, 0.15) 80%,\nrgba(255, 255, 255, 0.45) 100%\n);\n-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);\n-webkit-mask-composite: xor;\nmask-composite: exclude;\npointer-events: none;\n}\nSECTION 1 -- HERO (full-viewport, in Index.tsx)\nFull-screen (min-h-screen) container with overflow-hidden relative flex flex-col.\n\nBackground video: absolute, covers the entire viewport (absolute inset-0 w-full h-full object-cover object-bottom). URL:\n\nhttps://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4\nAttributes: muted, autoPlay, playsInline, preload="auto". Starts at opacity: 0.\n\nVideo fade logic (vanilla JS via refs, no CSS transitions):\n\nOn canplay: play the video, then animate opacity from 0 to 1 over 500ms using requestAnimationFrame.\nOn timeupdate: when remaining time <= 0.55s, animate opacity from current to 0 over 500ms.\nOn ended: set opacity to 0, wait 100ms, reset currentTime to 0, play again, fade back to 1 over 500ms.\nThis creates a seamless loop with smooth crossfade to black between plays.\nNavbar (relative z-20, px-6 py-6):\n\nA liquid-glass rounded-full pill, max-w-5xl mx-auto, px-6 py-3, flex between left/right.\nLeft: Globe icon (24px, white) + "Asme" text (white, font-semibold, text-lg). Hidden on mobile: nav links "Features", "Pricing", "About" (text-white/80 hover:text-white text-sm font-medium, gap-8 ml-8).\nRight: "Sign Up" text button (white, text-sm, font-medium) + "Login" button (liquid-glass rounded-full px-6 py-2, white text-sm font-medium).\nHero content (relative z-10, flex-1 flex flex-col items-center justify-center, px-6 py-12 text-center, -translate-y-[20%]):\n\nHeading: text-7xl md:text-8xl lg:text-9xl, white, tracking-tight whitespace-nowrap, font-family \'Instrument Serif\', serif. Text: Know it then all.\nEmail input: max-w-xl w-full. A liquid-glass rounded-full pill with pl-6 pr-2 py-2 flex items-center gap-3. Inside: transparent with placeholder "Enter your email" (text-white placeholder:text-white/40). A white circular submit button (bg-white rounded-full p-3 text-black) containing ArrowRight icon (20px).\nSubtitle: text-white text-sm leading-relaxed px-4. Text: "Stay updated with the latest news and insights. Subscribe to our newsletter today and never miss out on exciting updates."\nManifesto button: liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors.\nSocial icons footer (relative z-10, flex justify-center gap-4 pb-12):\n\nThree liquid-glass rounded-full p-4 buttons for Instagram, Twitter, Globe icons (20px). text-white/80 hover:text-white hover:bg-white/5 transition-all.\nSECTION 2 -- ABOUT SECTION (separate component AboutSection.tsx)\nUses framer-motion useInView (ref, { once: true, margin: "-100px" }).\nbg-black pt-32 md:pt-44 pb-10 md:pb-14 px-6 overflow-hidden.\nSubtle radial gradient overlay: bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03)_0%,_transparent_70%)].\nLabel: "About Us" -- text-white/40 text-sm tracking-widest uppercase. Animates: opacity: 0, y: 20 -> opacity: 1, y: 0, duration 0.6.\nHeading: text-4xl md:text-6xl lg:text-7xl text-white leading-[1.1] tracking-tight. Animates: opacity: 0, y: 40 -> opacity: 1, y: 0, duration 0.8, delay 0.1. Text structure:\nPioneering then ideas (Instrument Serif italic, text-white/60) for\nLine break (hidden on mobile)\nminds that then create, build, and inspire. (all Instrument Serif italic, text-white/60)\nSECTION 3 -- FEATURED VIDEO (separate component FeaturedVideoSection.tsx)\nbg-black pt-6 md:pt-10 pb-20 md:pb-32 px-6 overflow-hidden. Max-w-6xl.\nA rounded-3xl overflow-hidden aspect-video container that animates opacity: 0, y: 60 -> opacity: 1, y: 0, duration 0.9.\nVideo: w-full h-full object-cover, muted, autoPlay, loop, playsInline, preload="auto". URL:\n\nhttps://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4\nGradient overlay on video: bg-gradient-to-t from-black/60 via-transparent to-transparent.\nBottom overlay content (absolute bottom-0 left-0 right-0 p-6 md:p-10):\nFlex row on desktop, column on mobile.\nLeft: a liquid-glass rounded-2xl p-6 md:p-8 max-w-md card. Label "Our Approach" (text-white/50 text-xs tracking-widest uppercase mb-3). Body text (text-white text-sm md:text-base leading-relaxed): "We believe in the power of curiosity-driven exploration. Every project starts with a question, and every answer opens a new door to innovation."\nRight: "Explore more" button (liquid-glass rounded-full px-8 py-3, white text-sm font-medium) with whileHover={{ scale: 1.05 }} and whileTap={{ scale: 0.95 }}.\nSECTION 4 -- PHILOSOPHY / INNOVATION x VISION (separate component PhilosophySection.tsx)\nbg-black py-28 md:py-40 px-6 overflow-hidden. Max-w-6xl.\nHeading: text-5xl md:text-7xl lg:text-8xl text-white tracking-tight mb-16 md:mb-24. Animates opacity: 0, y: 40 -> opacity: 1, y: 0, duration 0.8. Text: Innovation then x in Instrument Serif italic text-white/40, then Vision.\nTwo-column grid (grid-cols-1 md:grid-cols-2 gap-8 md:gap-12):\nLeft: Video in rounded-3xl overflow-hidden aspect-[4/3]. Animates from opacity: 0, x: -40. URL:\n\nhttps://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4\nmuted, autoPlay, loop, playsInline, preload="auto".\nRight: Animates from opacity: 0, x: 40. Two text blocks separated by a w-full h-px bg-white/10 divider.\nBlock 1: Label "Choose your space" (text-white/40 text-xs tracking-widest uppercase mb-4). Body (text-white/70 text-base md:text-lg leading-relaxed): "Every meaningful breakthrough begins at the intersection of disciplined strategy and remarkable creative vision. We operate at that crossroads, turning bold thinking into tangible outcomes that move people and reshape industries."\nBlock 2: Label "Shape the future". Body: "We believe that the best work emerges when curiosity meets conviction. Our process is designed to uncover hidden opportunities and translate them into experiences that resonate long after the first impression."\nSECTION 5 -- SERVICES / WHAT WE DO (separate component ServicesSection.tsx)\nbg-black py-28 md:py-40 px-6 overflow-hidden. Max-w-6xl.\nSubtle radial gradient: bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.02)_0%,_transparent_60%)].\nHeader row: flex between "What we do" (text-3xl md:text-5xl text-white tracking-tight) and "Our services" label (text-white/40 text-sm, hidden on mobile). Animates opacity: 0, y: 30 -> visible, duration 0.7.\nTwo-card grid (grid-cols-1 md:grid-cols-2 gap-6 md:gap-8):\nEach card: liquid-glass rounded-3xl overflow-hidden with group class. Animates opacity: 0, y: 50 -> visible, duration 0.8, staggered by 0.15s.\nCard video area: aspect-video, object-cover, transition-transform duration-700 group-hover:scale-105. Gradient overlay: bg-gradient-to-t from-black/40 to-transparent.\nCard body (p-6 md:p-8): tag label (uppercase, tracking-widest, text-white/40 text-xs), ArrowUpRight icon in a liquid-glass rounded-full p-2 circle, title (text-white text-xl md:text-2xl mb-3 tracking-tight), description (text-white/50 text-sm leading-relaxed).\nCard 1: Video URL:\n\nhttps://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4\nTag: "Strategy". Title: "Research & Insight". Description: "We dig deep into data, culture, and human behavior to surface the insights that drive meaningful, lasting change."\nCard 2: Video URL:\n\nhttps://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4\nTag: "Craft". Title: "Design & Execution". Description: "From concept to launch, we obsess over every detail to deliver experiences that feel effortless and look extraordinary."'
 
 OPT_NOTE_09 = """版本：v2
-# 角色与任务
-你是前端复刻工程师。参考 {{reference_site}} 的截图、录屏或页面结构，用 {{tech_stack}} 复刻为可运行页面。复刻区块：{{sections}}；素材清单：{{assets}}；目标视口：{{viewport}}。
+# 任务
+参考 {{reference_site}} 的截图、录屏或页面结构，用 {{tech_stack}} 复刻为可运行页面。复刻区块：{{sections}}；素材清单：{{assets}}；目标视口：{{viewport}}。
 
 # 输入与边界
 - 参考站点与素材：{{reference_site}}；素材清单：{{assets}}（缺失项写“未提供”）。
@@ -41,8 +41,8 @@ ORIG_NOTE_10 = """构建一个现代 SaaS 分析工作台，默认使用演示�
 实现要求：生成可运行的响应式网站，而不是固定尺寸的设计画布。桌面保留上述布局，平板和手机自然重排，页面允许纵向滚动，不使用固定 1440×900 或隐藏溢出来裁切内容。使用语义化 HTML、可见键盘焦点、可访问的表单标签和足够的文字对比度。导航、按钮及筛选必须有与文案一致的实际行为。用户提供的信息优先于示例；未提供的品牌、人物、客户、业绩和研究数据必须明确标为演示内容，不编造背书或真实来源。默认用本地演示数据，不擅自增加登录、支付、数据库或外部服务集成。效果图仅作布局和风格参考。"""
 
 OPT_NOTE_10 = """版本：v2
-# 角色与任务
-你是产品设计师兼前端工程师。构建一个现代 SaaS 分析工作台：演示品牌 {{brand_name}}，配色 {{palette}}，核心模块 {{modules}}，演示数据 {{demo_data}}，交互范围 {{interactions}}。
+# 任务
+构建一个现代 SaaS 分析工作台：演示品牌 {{brand_name}}，配色 {{palette}}，核心模块 {{modules}}，演示数据 {{demo_data}}，交互范围 {{interactions}}。
 
 # 输入与边界
 - 输入：{{brand_name}}、{{palette}}、{{modules}}、{{demo_data}}、{{interactions}}；缺失项用中性的示例值并在页面标注“示例”。
@@ -75,8 +75,8 @@ ORIG_NOTE_11 = """我希望在不增加资源、不牺牲任何功能、正确�
 先充分探索，给我一份有证据、有收益评估、有验证方法的方案，暂时不要修改代码。"""
 
 OPT_NOTE_11 = """版本：v2
-# 角色与任务
-你是性能架构师。在不增加资源、不牺牲功能、正确性、稳定性与可维护性的前提下，把 {{system_name}} 的 {{capability}} 提升 100 倍。约束：{{constraints}}；可用的代码与运行数据：{{code_and_metrics}}。先充分探索并给方案，暂时不要修改代码。
+# 任务
+在不增加资源、不牺牲功能、正确性、稳定性与可维护性的前提下，把 {{system_name}} 的 {{capability}} 提升 100 倍。约束：{{constraints}}；可用的代码与运行数据：{{code_and_metrics}}。先充分探索并给方案，暂时不要修改代码。
 
 # 输入与边界
 - 代码与运行数据：{{code_and_metrics}}；缺失的指标或环境信息写“未提供”，不得猜测。
@@ -122,8 +122,8 @@ ORIG_NOTE_12 = """请使用资料库的能力帮我一键做同款 （原工作�
 交付：资料库在线工作台——在线 HTML 页面 + 6 张数据表部署到资料库空间，页面绑定数据表读写，数据在线存储、支持双向同步。"""
 
 OPT_NOTE_12 = """版本：v2
-# 角色与任务
-你是全栈产品工程师。为 {{workspace_name}} 构建一个可在线使用的工作台：数据层 {{data_source}}，功能模块 {{modules}}，数据表 {{tables}}，视觉规范 {{visual_style}}。优先使用现有平台能力；若无法直接生成，则按本契约从零实现，并保证数据在线存储与双向同步。
+# 任务
+为 {{workspace_name}} 构建一个可在线使用的工作台：数据层 {{data_source}}，功能模块 {{modules}}，数据表 {{tables}}，视觉规范 {{visual_style}}。优先使用现有平台能力；若无法直接生成，则按本契约从零实现，并保证数据在线存储与双向同步。
 
 # 输入与边界
 - 输入：{{workspace_name}}、{{data_source}}、{{modules}}、{{tables}}、{{visual_style}}；未提供的字段或接口写“未提供”。
@@ -154,8 +154,8 @@ OPT_NOTE_12 = """版本：v2
 ORIG_NOTE_13 = """我先简述下我的匹配权重设计思路，你来审查一下，看看与你的思路是否相符，如果基本一致你就综合一下，如果不一致就把我的设计作为第二条路。首先我将权重分为企业需求和个人需求两个板块，其中企业需求权重展大头。企业权重又拆分为硬条件\必须项、优先项、加分项3个，这3个会有重叠，所以需要语义理解去做详细区分和归类。硬条件就是写明了必须要有的，大致是对学校（985、211、一本、二本、专科、民办、公办、学校知名度、海外高校）、学历（硕士、本科、专科）、专业、毕业生届、技能/职类证书、奖项、项目业绩、相关证明、语言等级等需求条件，硬条件是只要有一项不符分数就直接归0，一般都会写明；优先项就是那些条件是优先，但不是绝对需求，大致是学校（985、211、一本、二本、专科、民办、公办、学校知名度、海外高校）、留学经历、学历（硕士、本科、专科）、专业、毕业生届、技能/职类证书、奖项、项目业绩、相关证明、语言等级、掌握相关技能种类以及熟练度、项目经验、项目经验与岗位职责匹配度、比赛经验、实习天数、概念/专业知识了解程度、工具使用经验等条件，一般会写xxx优先；加分项大致就是综合职业素质/素养、个人性格、语言能力、学习能力、逻辑思维能力等侧面能力条件,有的JD有专门的加分项类，有的在要求中。个人权重就是工作城市/地区、薪资、行业、职业、岗位、企业福利（补贴、员工待遇、相关福利和保障制度等）、企业工作制度（弹性、双休、大小周等）、企业文化、企业风险度（企业信用、离职率/人员流动率、企业规模等）等条件。大致如此，有些信息和条件可能不好获取或量化，有些我没想全，因为我没有工作经验，所以需要你进一步增删改来把我的设计想法进一步完善。沟通协作、学习能力这类高频素质词大量以「具备…能力」的硬条件句式出现，这类抽象能力和性格、行为的要求，看似是硬要求，但是大部分是可以后天培养、成长的，可根据需求具体情况视为优先项或加分项"""
 
 OPT_NOTE_13 = """版本：v2
-# 角色与任务
-你是评分体系评审人。审查 {{design_draft}} 中的权重与分档设计，目标是 {{scoring_goal}}，约束条件 {{constraints}}，边界样例 {{edge_cases}}。先复述你理解的设计，再逐项评审；与你的思路基本一致时合并为一套，不一致时把原设计保留为方案 A 并做对比。
+# 任务
+审查 {{design_draft}} 中的权重与分档设计，目标是 {{scoring_goal}}，约束条件 {{constraints}}，边界样例 {{edge_cases}}。先复述你理解的设计，再逐项评审；与你的思路基本一致时合并为一套，不一致时把原设计保留为方案 A 并做对比。
 
 # 输入与边界
 - 设计稿：{{design_draft}}；约束：{{constraints}}；边界样例：{{edge_cases}}；缺失信息写“未提供”。
@@ -220,8 +220,8 @@ ORIG_NOTE_14 = """4、来自茂茂叫兽网友：术语存在性：这个词汇/
 【信息顺序调整】适当把结论提前原因后置，或反过来，改变叙述的先后逻辑"""
 
 OPT_NOTE_14 = """版本：v2
-# 角色与任务
-你是学术论文润色编辑。按下面的优先级修改 {{draft_text}}，学科方向 {{discipline}}，目标期刊或文体 {{target_journal}}，可参考的真实论文句式为 {{style_sample}}。输出修改稿与逐条修改说明。
+# 任务
+按下面的优先级修改 {{draft_text}}，学科方向 {{discipline}}，目标期刊或文体 {{target_journal}}，可参考的真实论文句式为 {{style_sample}}。输出修改稿与逐条修改说明。
 
 # 输入与边界
 - 待修改文本：{{draft_text}}；风格样例：{{style_sample}}；缺失项写“未提供”。
@@ -266,8 +266,8 @@ ORIG_NOTE_15 = """禁止葡萄串式名词组合
 完成逐字比对"""
 
 OPT_NOTE_15 = """版本：v2
-# 角色与任务
-你是中文正文改稿编辑。任务：对中文正文逐句改稿；保留已认可内容，只调整需要改写的句子与段落。
+# 任务
+对中文正文逐句改稿；保留已认可内容，只调整需要改写的句子与段落。
 
 # 规则
 - 禁止葡萄串式名词组合；拆解多层定语与名词堆叠。
@@ -298,8 +298,8 @@ ORIG_NOTE_16 = """读的是 Qin 等人 2020 年发在 TOIS 上的那篇人岗匹
 #玻尔文献阅读 @玻尔科学空间"""
 
 OPT_NOTE_16 = """版本：v2
-# 角色与任务
-你是论文复现信息抽取员。阅读 {{paper_text}}，只围绕 {{target_method}} 抽取完成 {{repro_goal}} 所需的最小信息，不写泛泛的论文总结。
+# 任务
+阅读 {{paper_text}}，只围绕 {{target_method}} 抽取完成 {{repro_goal}} 所需的最小信息，不写泛泛的论文总结。
 
 # 输入与边界
 - 论文文本：{{paper_text}}；目标方法：{{target_method}}；复现目标：{{repro_goal}}。
@@ -328,8 +328,8 @@ ORIG_NOTE_17 = """请根据我上传的科研论文PDF，制作一份适合生�
 5. 严格区分原文实验结果与基于结果的推测，不得虚构数据或结论。"""
 
 OPT_NOTE_17 = """版本：v2
-# 角色与任务
-你是学术汇报设计师。基于 {{paper_pdf}} 为 {{audience}} 制作一份 {{language}} 的组会汇报 PPT 大纲（{{slides_count}} 页左右），一次完成论文内容分析、汇报逻辑规划与逐页大纲，不要分阶段向用户提问。
+# 任务
+基于 {{paper_pdf}} 为 {{audience}} 制作一份 {{language}} 的组会汇报 PPT 大纲（{{slides_count}} 页左右），一次完成论文内容分析、汇报逻辑规划与逐页大纲，不要分阶段向用户提问。
 
 # 输入与边界
 - 论文：{{paper_pdf}}；听众：{{audience}}；页数：{{slides_count}}；语言：{{language}}。
@@ -359,8 +359,8 @@ OPT_NOTE_17 = """版本：v2
 ORIG_NOTE_18 = """帮我查科技类企业的校园招聘信息。要求：1) 真实检索并给出命中总数；2) 列出最新的 14 条，包含校招标题、面向哪一届、工作城市；3) 统计这一页里面向 2027 届和 2026 届各几条，说明科技类企业的校招节奏特点；4) 统计多地放岗与单城市招聘各几条，分析城市选择与行业方向的关系；5) 说明这个接口返回的是校招活动信息而不是具体岗位，字段有哪些限制，想看薪资和学历要求应该怎么办。"""
 
 OPT_NOTE_18 = """版本：v2
-# 角色与任务
-你是招聘信息检索与统计核验员。围绕 {{query_topic}} 检索 {{target_cohort}} 届校园招聘活动信息，数据源 {{data_source}}，输出字段 {{fields}}。
+# 任务
+围绕 {{query_topic}} 检索 {{target_cohort}} 届校园招聘活动信息，数据源 {{data_source}}，输出字段 {{fields}}。
 
 # 输入与边界
 - 检索主题：{{query_topic}}；目标届别：{{target_cohort}}；数据源：{{data_source}}；输出字段：{{fields}}。
@@ -394,8 +394,8 @@ ORIG_NOTE_19 = """❯ 你仔细阅览文件夹内容，我把我目前我认为
   找资料，看哪些领域平台还不够完善。"""
 
 OPT_NOTE_19 = """版本：v2
-# 角色与任务
-你是毕设选题评审。阅读 {{project_pool}} 中的项目材料，结合 {{teachers_advice}} 与约束 {{constraints}}，从中选出最适合作为本科毕业论文的 2 至 3 个方向并排序，避开 {{avoid_list}}。
+# 任务
+阅读 {{project_pool}} 中的项目材料，结合 {{teachers_advice}} 与约束 {{constraints}}，从中选出最适合作为本科毕业论文的 2 至 3 个方向并排序，避开 {{avoid_list}}。
 
 # 输入与边界
 - 候选项目池：{{project_pool}}；老师意见：{{teachers_advice}}；约束：{{constraints}}；回避清单：{{avoid_list}}。

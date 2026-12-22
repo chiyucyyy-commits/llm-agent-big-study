@@ -7,6 +7,16 @@ as 【岗位描述】 / [Job description] via this table.
 """
 
 SLOT_LABELS = {
+    "raw_request": ("原始需求", "Raw request"),
+    "tool_list": ("工具清单", "Tool list"),
+    "data_scope": ("数据范围", "Data scope"),
+    "dataset_path": ("数据文件", "Data file"),
+    "data_dictionary": ("字段说明", "Data dictionary"),
+    "diff_text": ("改动差异", "Change diff"),
+    "metric_defs": ("指标口径", "Metric definitions"),
+    "metric_readings": ("现有数字", "Reported numbers"),
+    "symptom_log": ("故障现象与日志", "Failure symptom and logs"),
+    "target_code": ("目标代码", "Target code"),
     "ablation_groups": ("消融分组", "Ablation groups"),
     "acceptance_checks": ("验收标准", "Acceptance criteria"),
     "agent_count": ("成员数量", "Number of agents"),

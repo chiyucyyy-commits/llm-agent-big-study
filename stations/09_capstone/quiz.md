@@ -4,7 +4,7 @@
 
 ## S9-Q1（单选）
 
-下列哪一项**不属于**第 9 站结业可接受的交付方式？
+下列哪一项**不属于**第 9 站综合实战可接受的交付方式？
 
 A. 在参考项目副本中给现有角色加一个工具，并配 20 题评测（8 正例、6 边界/反例、6 拒答/普通问答）
 B. 在参考项目副本中实现 50 条黄金集评测器，并给出可复跑报告
@@ -13,7 +13,7 @@ D. 副本内建独立 git 回退点，并保存原仓库前后状态对照
 
 ## S9-Q2（单选）
 
-结业项目的“副本纪律”要求，最完整的是：
+综合实战项目的“副本纪律”要求，最完整的是：
 
 A. 只要最后把改错的文件改回来就行，不需要记录
 B. 原仓库只读；副本路径、起点 commit、回退标签清楚；开始/结束保存原仓库 HEAD 与状态快照，报告有可复跑命令
@@ -56,7 +56,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\dry_run.ps1
 - **S9-Q1：C**。改动必须落在副本，原仓库只读；来源：`eval/rubric_capstone.md:10,12-18`。
 - **S9-Q2：B**。副本纪律要求路径、基线、回退点与前后状态可查；来源：`eval/rubric_capstone.md:14,24`。
 - **S9-Q3：B**。黄金集四类来源要标明比例、覆盖边界/反例，不能挑软题；来源：`eval/rubric_capstone.md:8,26`。
-- **S9-Q4 参考预测**：`candidate_good`：`pass@3=0.96`、`pass^3=0.94`；`candidate_hack`：`pass@3=0.52`、`pass^3=0.0`；失败计数 `missing_evidence=52`、`hallucinated_certainty=36`、`trap_hit=36`（三轮累计）。它说明至少一次碰对（`pass@N`）不等于每轮都守住（`pass^N`），后者为 0 表示不可靠。`dry_run.ps1` 输出 `head_unchanged=true` 且前后一致，原仓库 HEAD 前后未变。参考实现仍缺“真实业务黄金集”：当前 50 条是合成夹具，真实结业需用 真实项目语料/线上 badcase 构建并标注来源比例。来源：`stations/09_capstone/repro/expected.txt`、`dry_run.ps1`。
+- **S9-Q4 参考预测**：`candidate_good`：`pass@3=0.96`、`pass^3=0.94`；`candidate_hack`：`pass@3=0.52`、`pass^3=0.0`；失败计数 `missing_evidence=52`、`hallucinated_certainty=36`、`trap_hit=36`（三轮累计）。它说明至少一次碰对（`pass@N`）不等于每轮都守住（`pass^N`），后者为 0 表示不可靠。`dry_run.ps1` 输出 `head_unchanged=true` 且前后一致，原仓库 HEAD 前后未变。参考实现仍缺“真实业务黄金集”：当前 50 条是合成夹具，真实业务的综合实战需用 真实项目语料/线上 badcase 构建并标注来源比例。来源：`stations/09_capstone/repro/expected.txt`、`dry_run.ps1`。
 
 ---
 

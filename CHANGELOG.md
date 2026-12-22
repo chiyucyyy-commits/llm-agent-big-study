@@ -1,5 +1,11 @@
 # 更新记录
 
+## 第九轮 A 棒：提示词去角色人设、扩充 12 条与第 9 站统一称“综合实战”（2026-12-22）
+
+- 去角色人设：`prompt_lab/` 的 49 条中文优化版与对应英文版去掉“你是……”“你是一位/你是一名……”“You are …”类角色扮演句，改为任务、输入边界、输出契约、证据规则、自检与验收的任务书写法；`REF-07`、`REF-08`、`CHAT-01`、`CHAT-10`、`RESEARCH-01`、`PLAT-01`、`NOTE-23` 等特例人工改写；分类“系统人格”更名为“系统契约”。
+- 扩充提示词库：新增 `prompt_lab/entries_platform.py`（`PLAT-02` 至 `PLAT-13`，12 条平台原创，中英双语，覆盖代码审查、故障诊断、单元测试、性能验证、数据表体检、指标口径、工具拒答边界、技术选型、审稿回复、需求澄清、首次使用走查、长任务交接）；新增分类“工程编码”“数据分析”，共 64 条 10 类（参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31；42 改写 / 3 保留 / 19 新增）；`slot_labels.py` 新增 10 个变量标签（157 个）；`evaluate_prompts.py` 的 goal 维度改为任务目标与任务类标题判定；静态契约分原版均值 5.02、优化版 19.02、均值差 +14.00，10/10 不变量通过（`evidence/prompt_library_eval.json`）。
+- 第 9 站统一称“综合实战”：README、capabilities、external_landscape、coverage-gap、roadmap、data/roadmap.json、assets/readme/stations.svg、research、stations/00 与 09 等把旧称改为“综合实战 / 综合实战项目 / 综合实战 rubric”；`tools/build_index.py`、`tools/index_template/body.html`、`index.html` 与 `eval/**` 的剩余替换以及 Light 苹果白灰色板由同轮 C 棒按 `.ctx/parallel/requests/lane-a.md` 落盘。
+
 ## 第八轮：双语提示词、对齐网格卡片与去版本号/学习进度（2026-12-22）
 
 - 双语数据层：新增 `prompt_lab/translations_en.json`（schema `prompt_library_translations_en/v1`，52 条英文优化版）与 `prompt_lab/slot_labels.py`（146 个槽位变量 + `role` 的中英标签表）；重写 `prompt_lab/build_library.py`，按 id 合并中英两版并校验占位符集合一致、槽位标签齐全、英文 ≥40 词、CJK ≤20、无版本前缀；`prompts.json` 顶层新增 `languages`、`slot_labels`、`stats.bilingual_entries=52`，每条新增 `optimized_text_en`；`library.md` 每条输出 **中文版** 与 **English** 两个代码块，正文变量渲染为 `【中文标签】` / `[English label]`，不再出现 `版本：vN` 行与 `{{var}}`（CHAT-10 标题去掉 ` v0.1`）。
@@ -121,7 +127,7 @@
 
 - 十站路线与每站五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。
 - 21 个概念节点与 43 条关系（`data/roadmap.json`）。
-- 前测/后测、盲评 rubric、结业 rubric 与评分脚本。
+- 前测/后测、盲评 rubric、综合实战 rubric 与评分脚本。
 - 46 条提示词库（参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 25）、静态契约评测（10 维 × 0–2）与 12 条黑盒用例（已备未跑）。
 - 外部生态调研：大厂公开内容、GitHub 60 个高热项目、现成教学网站对照。
 - 11/11 复现与预期输出一致；第 8 站固定 `smolagents==1.26.1` 与 `langgraph==1.2.25`。

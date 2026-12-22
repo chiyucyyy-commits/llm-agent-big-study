@@ -2,7 +2,7 @@
   "schema": "prompt_library_eval/v1",
   "method": "deterministic_contract_lint_0_2_x_10",
   "dimensions": {
-    "goal": "目标与角色",
+    "goal": "目标与任务",
     "input": "输入边界",
     "output": "输出契约",
     "evidence": "证据规则",
@@ -14,10 +14,10 @@
     "version": "版本可追溯"
   },
   "summary": {
-    "entries": 52,
-    "original_mean": 5.83,
-    "optimized_mean": 18.92,
-    "mean_delta": 13.1,
+    "entries": 64,
+    "original_mean": 5.02,
+    "optimized_mean": 19.02,
+    "mean_delta": 14.0,
     "original_range": [
       2,
       16
@@ -35,53 +35,53 @@
         "opt_mean": 14.33,
         "delta_mean": 10.67
       },
-      "系统人格": {
-        "n": 9,
-        "orig": 76,
-        "opt": 170,
-        "orig_mean": 8.44,
-        "opt_mean": 18.89,
-        "delta_mean": 10.44
+      "系统契约": {
+        "n": 10,
+        "orig": 71,
+        "opt": 189,
+        "orig_mean": 7.1,
+        "opt_mean": 18.9,
+        "delta_mean": 11.8
       },
       "学术写作": {
-        "n": 5,
-        "orig": 34,
-        "opt": 98,
-        "orig_mean": 6.8,
-        "opt_mean": 19.6,
-        "delta_mean": 12.8
+        "n": 6,
+        "orig": 35,
+        "opt": 117,
+        "orig_mean": 5.83,
+        "opt_mean": 19.5,
+        "delta_mean": 13.67
       },
       "研究调研": {
-        "n": 10,
-        "orig": 59,
-        "opt": 192,
-        "orig_mean": 5.9,
-        "opt_mean": 19.2,
-        "delta_mean": 13.3
+        "n": 11,
+        "orig": 60,
+        "opt": 213,
+        "orig_mean": 5.45,
+        "opt_mean": 19.36,
+        "delta_mean": 13.91
       },
       "元提示词": {
-        "n": 10,
-        "orig": 46,
-        "opt": 191,
-        "orig_mean": 4.6,
-        "opt_mean": 19.1,
-        "delta_mean": 14.5
+        "n": 12,
+        "orig": 50,
+        "opt": 231,
+        "orig_mean": 4.17,
+        "opt_mean": 19.25,
+        "delta_mean": 15.08
       },
       "仓库审计": {
         "n": 5,
-        "orig": 26,
-        "opt": 96,
-        "orig_mean": 5.2,
-        "opt_mean": 19.2,
+        "orig": 27,
+        "opt": 97,
+        "orig_mean": 5.4,
+        "opt_mean": 19.4,
         "delta_mean": 14.0
       },
       "视觉设计": {
-        "n": 5,
-        "orig": 19,
-        "opt": 97,
-        "orig_mean": 3.8,
-        "opt_mean": 19.4,
-        "delta_mean": 15.6
+        "n": 6,
+        "orig": 21,
+        "opt": 116,
+        "orig_mean": 3.5,
+        "opt_mean": 19.33,
+        "delta_mean": 15.83
       },
       "技术方案": {
         "n": 5,
@@ -90,6 +90,22 @@
         "orig_mean": 6.4,
         "opt_mean": 19.4,
         "delta_mean": 13.0
+      },
+      "工程编码": {
+        "n": 4,
+        "orig": 8,
+        "opt": 76,
+        "orig_mean": 2.0,
+        "opt_mean": 19.0,
+        "delta_mean": 17.0
+      },
+      "数据分析": {
+        "n": 2,
+        "orig": 6,
+        "opt": 38,
+        "orig_mean": 3.0,
+        "opt_mean": 19.0,
+        "delta_mean": 16.0
       }
     },
     "checks_passed": 10,
@@ -100,23 +116,23 @@
       "name": "entries_count",
       "ok": true,
       "detail": {
-        "rows": 52,
-        "stats_total": 52,
-        "gate": 52
+        "rows": 64,
+        "stats_total": 64,
+        "gate": 64
       }
     },
     {
       "name": "category_coverage",
       "ok": true,
       "detail": {
-        "categories": 8,
-        "gate": 8
+        "categories": 10,
+        "gate": 10
       }
     },
     {
       "name": "unique_ids",
       "ok": true,
-      "detail": 52
+      "detail": 64
     },
     {
       "name": "revise_entries_improve",
@@ -152,8 +168,8 @@
       "name": "mean_score_improves",
       "ok": true,
       "detail": {
-        "orig_mean": 5.83,
-        "opt_mean": 18.92
+        "orig_mean": 5.02,
+        "opt_mean": 19.02
       }
     }
   ],
@@ -216,12 +232,12 @@
     {
       "id": "REF-02",
       "title": "参考项目 HR 分析师系统提示",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 2,
+          "goal": 1,
           "input": 2,
           "output": 1,
           "evidence": 2,
@@ -232,7 +248,7 @@
           "structure": 2,
           "version": 0
         },
-        "total": 13,
+        "total": 12,
         "max": 20,
         "rule_count": 11,
         "gaps": [
@@ -259,17 +275,17 @@
         "rule_count": 0,
         "gaps": []
       },
-      "delta": 6
+      "delta": 7
     },
     {
       "id": "REF-03",
       "title": "参考项目技术面试官系统提示",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 2,
+          "goal": 1,
           "input": 2,
           "output": 1,
           "evidence": 0,
@@ -280,7 +296,7 @@
           "structure": 2,
           "version": 0
         },
-        "total": 9,
+        "total": 8,
         "max": 20,
         "rule_count": 12,
         "gaps": [
@@ -309,17 +325,17 @@
         "rule_count": 0,
         "gaps": []
       },
-      "delta": 10
+      "delta": 11
     },
     {
       "id": "REF-04",
       "title": "参考项目职业规划师系统提示",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 2,
+          "goal": 1,
           "input": 2,
           "output": 1,
           "evidence": 0,
@@ -330,7 +346,7 @@
           "structure": 2,
           "version": 0
         },
-        "total": 9,
+        "total": 8,
         "max": 20,
         "rule_count": 13,
         "gaps": [
@@ -359,17 +375,17 @@
         "rule_count": 0,
         "gaps": []
       },
-      "delta": 10
+      "delta": 11
     },
     {
       "id": "REF-05",
       "title": "参考项目匹配复核官系统提示",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 2,
+          "goal": 1,
           "input": 2,
           "output": 1,
           "evidence": 1,
@@ -380,7 +396,7 @@
           "structure": 2,
           "version": 0
         },
-        "total": 12,
+        "total": 11,
         "max": 20,
         "rule_count": 12,
         "gaps": [
@@ -407,17 +423,17 @@
         "rule_count": 2,
         "gaps": []
       },
-      "delta": 7
+      "delta": 8
     },
     {
       "id": "REF-06",
       "title": "参考项目综合报告系统提示",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 1,
+          "goal": 0,
           "input": 1,
           "output": 1,
           "evidence": 1,
@@ -428,10 +444,11 @@
           "structure": 2,
           "version": 0
         },
-        "total": 8,
+        "total": 7,
         "max": 20,
         "rule_count": 7,
         "gaps": [
+          "goal",
           "uncertainty",
           "injection",
           "acceptance",
@@ -456,17 +473,17 @@
         "rule_count": 0,
         "gaps": []
       },
-      "delta": 11
+      "delta": 12
     },
     {
       "id": "REF-07",
       "title": "参考项目求职心理咨询师系统提示",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "keep",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 1,
+          "goal": 0,
           "input": 2,
           "output": 1,
           "evidence": 1,
@@ -477,10 +494,11 @@
           "structure": 1,
           "version": 0
         },
-        "total": 9,
+        "total": 8,
         "max": 20,
         "rule_count": 10,
         "gaps": [
+          "goal",
           "injection",
           "acceptance",
           "version"
@@ -504,17 +522,17 @@
         "rule_count": 10,
         "gaps": []
       },
-      "delta": 10
+      "delta": 11
     },
     {
       "id": "REF-08",
-      "title": "参考项目问答人格组提示",
-      "category": "系统人格",
+      "title": "参考项目问答视角组提示",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
         "scores": {
-          "goal": 1,
+          "goal": 0,
           "input": 2,
           "output": 0,
           "evidence": 2,
@@ -525,10 +543,11 @@
           "structure": 0,
           "version": 0
         },
-        "total": 8,
+        "total": 7,
         "max": 20,
         "rule_count": 0,
         "gaps": [
+          "goal",
           "output",
           "injection",
           "acceptance",
@@ -554,12 +573,12 @@
         "rule_count": 10,
         "gaps": []
       },
-      "delta": 11
+      "delta": 12
     },
     {
       "id": "REF-09",
       "title": "参考项目外部文本与 RAG 边界契约",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "revise",
       "source_type": "reference_project",
       "original": {
@@ -739,7 +758,7 @@
       },
       "optimized": {
         "scores": {
-          "goal": 1,
+          "goal": 2,
           "input": 2,
           "output": 2,
           "evidence": 2,
@@ -750,12 +769,12 @@
           "structure": 2,
           "version": 2
         },
-        "total": 17,
+        "total": 18,
         "max": 20,
         "rule_count": 7,
         "gaps": []
       },
-      "delta": 13
+      "delta": 14
     },
     {
       "id": "CHAT-04",
@@ -943,7 +962,7 @@
       },
       "optimized": {
         "scores": {
-          "goal": 1,
+          "goal": 2,
           "input": 2,
           "output": 2,
           "evidence": 1,
@@ -954,12 +973,12 @@
           "structure": 2,
           "version": 2
         },
-        "total": 16,
+        "total": 17,
         "max": 20,
         "rule_count": 0,
         "gaps": []
       },
-      "delta": 12
+      "delta": 13
     },
     {
       "id": "CHAT-08",
@@ -969,7 +988,7 @@
       "source_type": "chat_log",
       "original": {
         "scores": {
-          "goal": 0,
+          "goal": 1,
           "input": 2,
           "output": 1,
           "evidence": 1,
@@ -980,11 +999,10 @@
           "structure": 0,
           "version": 0
         },
-        "total": 6,
+        "total": 7,
         "max": 20,
         "rule_count": 0,
         "gaps": [
-          "goal",
           "uncertainty",
           "injection",
           "acceptance",
@@ -1010,7 +1028,7 @@
         "rule_count": 4,
         "gaps": []
       },
-      "delta": 14
+      "delta": 13
     },
     {
       "id": "CHAT-09",
@@ -1121,7 +1139,7 @@
       "source_type": "research",
       "original": {
         "scores": {
-          "goal": 2,
+          "goal": 1,
           "input": 2,
           "output": 2,
           "evidence": 2,
@@ -1132,7 +1150,7 @@
           "structure": 2,
           "version": 0
         },
-        "total": 15,
+        "total": 14,
         "max": 20,
         "rule_count": 0,
         "gaps": [
@@ -1142,7 +1160,7 @@
       },
       "optimized": {
         "scores": {
-          "goal": 1,
+          "goal": 2,
           "input": 2,
           "output": 2,
           "evidence": 2,
@@ -1153,12 +1171,12 @@
           "structure": 2,
           "version": 2
         },
-        "total": 18,
+        "total": 19,
         "max": 20,
         "rule_count": 5,
         "gaps": []
       },
-      "delta": 3
+      "delta": 5
     },
     {
       "id": "PLAT-01",
@@ -1370,7 +1388,7 @@
       "source_type": "notes",
       "original": {
         "scores": {
-          "goal": 1,
+          "goal": 0,
           "input": 2,
           "output": 2,
           "evidence": 1,
@@ -1381,10 +1399,11 @@
           "structure": 1,
           "version": 0
         },
-        "total": 10,
+        "total": 9,
         "max": 20,
         "rule_count": 14,
         "gaps": [
+          "goal",
           "injection",
           "acceptance",
           "version"
@@ -1408,7 +1427,7 @@
         "rule_count": 23,
         "gaps": []
       },
-      "delta": 10
+      "delta": 11
     },
     {
       "id": "NOTE-05",
@@ -2567,7 +2586,7 @@
     {
       "id": "NOTE-27",
       "title": "最近发展区每日认知拓展文章",
-      "category": "系统人格",
+      "category": "系统契约",
       "action": "new",
       "source_type": "notes",
       "original": {
@@ -2832,6 +2851,653 @@
         "gaps": []
       },
       "delta": 16
+    },
+    {
+      "id": "PLAT-02",
+      "title": "代码审查：从改动差异里找可触发缺陷",
+      "category": "工程编码",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-03",
+      "title": "故障诊断：假设验证到最小修复",
+      "category": "工程编码",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-04",
+      "title": "单元测试设计：边界、异常与回归",
+      "category": "工程编码",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-05",
+      "title": "性能优化：基线、单变量与复测",
+      "category": "工程编码",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-06",
+      "title": "数据表体检：质量、指标与发现",
+      "category": "数据分析",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-07",
+      "title": "指标口径与数字对账",
+      "category": "数据分析",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 2,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 4,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 9,
+        "gaps": []
+      },
+      "delta": 15
+    },
+    {
+      "id": "PLAT-08",
+      "title": "工具调用与拒答边界系统契约",
+      "category": "系统契约",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-09",
+      "title": "技术选型调研：证据、成本与可迁移性",
+      "category": "研究调研",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 8,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-10",
+      "title": "审稿意见回复信（逐条回应与证据定位）",
+      "category": "学术写作",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 1,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-11",
+      "title": "模糊需求澄清与验收标准草拟",
+      "category": "元提示词",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 9,
+        "gaps": []
+      },
+      "delta": 18
+    },
+    {
+      "id": "PLAT-12",
+      "title": "界面首次使用走查（首次用户视角）",
+      "category": "视觉设计",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 1,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 19,
+        "max": 20,
+        "rule_count": 10,
+        "gaps": []
+      },
+      "delta": 17
+    },
+    {
+      "id": "PLAT-13",
+      "title": "长任务上下文交接摘要",
+      "category": "元提示词",
+      "action": "new",
+      "source_type": "platform",
+      "original": {
+        "scores": {
+          "goal": 0,
+          "input": 0,
+          "output": 0,
+          "evidence": 0,
+          "uncertainty": 0,
+          "injection": 0,
+          "conflict_free": 2,
+          "acceptance": 0,
+          "structure": 0,
+          "version": 0
+        },
+        "total": 2,
+        "max": 20,
+        "rule_count": 0,
+        "gaps": [
+          "goal",
+          "input",
+          "output",
+          "evidence",
+          "uncertainty",
+          "injection",
+          "acceptance",
+          "structure",
+          "version"
+        ]
+      },
+      "optimized": {
+        "scores": {
+          "goal": 2,
+          "input": 2,
+          "output": 2,
+          "evidence": 2,
+          "uncertainty": 2,
+          "injection": 2,
+          "conflict_free": 2,
+          "acceptance": 2,
+          "structure": 2,
+          "version": 2
+        },
+        "total": 20,
+        "max": 20,
+        "rule_count": 11,
+        "gaps": []
+      },
+      "delta": 18
     }
   ],
   "author": "池鱼cy",

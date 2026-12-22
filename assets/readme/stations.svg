@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="stations-title stations-desc">
   <title id="stations-title">十站路线：第 0–9 站的站名与深度</title>
-  <desc id="stations-desc">00 基线（认知）、01 Prompt（核心）、02 Context（核心）、03 工具（核心）、04 Loop（核心）、05 记忆（核心）、06 多智能体（核心）、07 评测（核心）、08 框架（认知）、09 结业（核心）。核心 8 站，认知 2 站。核心 = 学完能独立做并能评别人做的；认知 = 能读懂、能判断何时用，不要求动手精通。</desc>
+  <desc id="stations-desc">00 基线（认知）、01 Prompt（核心）、02 Context（核心）、03 工具（核心）、04 Loop（核心）、05 记忆（核心）、06 多智能体（核心）、07 评测（核心）、08 框架（认知）、09 综合实战（核心）。核心 8 站，认知 2 站。核心 = 学完能独立做并能评别人做的；认知 = 能读懂、能判断何时用，不要求动手精通。</desc>
 
   <rect x="1" y="1" width="1198" height="278" rx="4" fill="#fcfcfa" stroke="#e4e3dd" stroke-width="1.5"/>
 
@@ -64,7 +64,7 @@
   <g id="station-09">
     <line x1="1028.8" y1="88" x2="1028.8" y2="98" stroke="#c8c6bd" stroke-width="1.2"/>
     <text x="1028.8" y="136" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#1f3d99">09</text>
-    <text x="1028.8" y="168" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#161616">结业</text>
+    <text x="1028.8" y="168" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#161616">综合实战</text>
     <text x="1028.8" y="196" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5" fill="#1f3d99">核心</text>
   </g>
   <line x1="64" y1="222" x2="1136" y2="222" stroke="#e4e3dd" stroke-width="1"/>

@@ -9,18 +9,21 @@ from entries_notes import ENTRIES as NOTE_ENTRIES
 from entries_notes_extra import ENTRIES as NOTE_EXTRA_ENTRIES
 from entries_notes_batch3 import ENTRIES as NOTE_BATCH3_ENTRIES
 from entries_notes_batch4 import ENTRIES as NOTE_BATCH4_ENTRIES
+from entries_platform import ENTRIES as PLAT_ENTRIES
 from slot_labels import SLOT_LABELS, slot_labels_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
-ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES + NOTE_EXTRA_ENTRIES + NOTE_BATCH3_ENTRIES + NOTE_BATCH4_ENTRIES
+ENTRIES = REF_ENTRIES + EXT_ENTRIES + NOTE_ENTRIES + NOTE_EXTRA_ENTRIES + NOTE_BATCH3_ENTRIES + NOTE_BATCH4_ENTRIES + PLAT_ENTRIES
 
-CATEGORY_ORDER = ["系统人格", "风格约束", "学术写作", "研究调研", "仓库审计", "视觉设计", "技术方案", "元提示词"]
+CATEGORY_ORDER = ["系统契约", "风格约束", "学术写作", "研究调研", "工程编码", "数据分析", "仓库审计", "视觉设计", "技术方案", "元提示词"]
 CATEGORY_DEF = {
-    "系统人格": "长期运行的角色系统提示：视角、边界、输出结构与安全条款",
+    "系统契约": "长期运行的系统提示：边界、输出结构与安全条款",
     "风格约束": "跨任务复用的语言风格与禁用写法",
     "学术写作": "论文写作、润色、审稿与可读性改写",
     "研究调研": "文献检索、综述、创新点论证与跨领域调研",
+    "工程编码": "代码审查、故障诊断、测试设计与性能优化",
+    "数据分析": "数据质量、指标口径与结论核验",
     "仓库审计": "规则、技能、提示词与仓库文本的分类治理",
     "视觉设计": "UI 审计、改版与可访问性检查",
     "技术方案": "三维/GIS 等技术方案评审与结构化交付",
