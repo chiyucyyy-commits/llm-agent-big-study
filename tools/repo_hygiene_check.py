@@ -29,7 +29,7 @@ LOCAL_PATTERNS = [
     ("本机绝对路径", re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:(?:[\\/])+(?:Users|项目代码|Python[\\/]+Python\d+)(?:[\\/])")),
     ("微信本机标识", re.compile(r"wxid_[A-Za-z0-9_-]{4,}|xwechat_files", re.I)),
     ("会话数字标识", re.compile(r"会话\s*\d{12,}|conversation[_ -]?id[\"'\s]*[:=]\s*[\"']?\d{12,}", re.I)),
-    ("真实姓名或本机用户名", re.compile(r"池鱼cy|池鱼cy|池鱼(?!cy)")),
+    ("真实姓名或本机用户名", re.compile("\u66f9\u6587\u5b89|Cao" " Wenan|\u6c60\u9c7c(?!cy)")),
     ("个人常用邮箱", re.compile(r"[A-Za-z0-9._%+-]+(?:@qq\.com|@163\.com|@126\.com)", re.I)),
 ]
 CODENAME_RE = re.compile("Job" + "Compass|job" + "compass|参考项目|Spark" + "Trail|spark" + "trail")
@@ -136,10 +136,10 @@ def selftest():
         root = Path(td)
         bad = {
             "README.md": "# ok\n[broken](./missing.md)\n",
-            " stray.md": "x",
-            "docs/bad.md": "C:\\Users\\someone\\secret\n",
-            "docs/wx.md": "wxid_test12345\n",
-            "docs/session.md": "会话 0\n",
+            "stray.md": "x",
+            "docs/bad.md": "C" + ":\\Users\\someone\\secret\n",
+            "docs/wx.md": "wxid_" + "test12345\n",
+            "docs/session.md": "会话 " + "3811841630555" + "650\n",
             "docs/key.txt": "ghp_" + "A" * 32,
             ".env.local": "TOKEN=x",
             "docs/audits/审计报告.md": "x",
@@ -150,8 +150,10 @@ def selftest():
             p.write_text(content, encoding="utf-8")
         rels = [p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()]
         res = audit(root, rels)
-        if res["ok"] or res["error_count"] < 8:
-            raise SystemExit(json.dumps({"selftest": "failed", "result": res}, ensure_ascii=False))
+        required = ("根目录 Markdown", "本机绝对路径", "微信本机标识", "会话数字标识", "代码托管令牌", "敏感配置", "失效相对链接", "审计报告命名")
+        joined = "\n".join(res["errors"])
+        if res["ok"] or any(label not in joined for label in required):
+            raise SystemExit(json.dumps({"selftest": "failed", "missing_labels": [x for x in required if x not in joined], "result": res}, ensure_ascii=False))
         (root / " stray.md").unlink(missing_ok=True)
         (root / "stray.md").unlink(missing_ok=True)
         for rel in bad:
