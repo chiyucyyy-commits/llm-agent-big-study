@@ -67,7 +67,7 @@ STATIONS = [
         "repro": "smolagents_repro.py + langgraph_repro.py",
     },
     {
-        "id": "09_capstone", "num": "09", "depth": "核心", "title": "结业实战",
+        "id": "09_capstone", "num": "09", "depth": "核心", "title": "综合实战",
         "goal": "在参考项目副本上二选一：给现有角色加一个工具并配 20 题评测，或做 50 条黄金集的 Agent 评测器并出报告；用第 7 站判据评自己。",
         "anchors": "eval/rubric_capstone.md · capstone_evaluator.py · dry_run.ps1",
         "repro": "capstone_evaluator.py",
@@ -98,7 +98,7 @@ DOC_GROUPS = [
         ("eval/post_test.md", "后测卷"),
         ("eval/criteria.md", "判据与观察点"),
         ("eval/rubric_blind.md", "盲评 rubric"),
-        ("eval/rubric_capstone.md", "结业 rubric"),
+        ("eval/rubric_capstone.md", "综合实战 rubric"),
         ("eval/personal_paths.md", "三条实证路径"),
     ]},
     {"label": "实证路径产物", "items": [
@@ -143,12 +143,39 @@ DOC_GROUPS += [
 
 # 提示词库数字承诺（tools/audit_agent_surface.py 会核对本文件与 index.html 里的条数）
 PROMPT_COUNTS = (
-    '<p class="sec-lead pl-lead">52 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。'
+    '<p class="sec-lead pl-lead">64 条提示词来自参考项目、对话记录、随手记与独立调研，按 10 类整理，先清洗再评测。'
     "每条优化版都有中文与 English 两版，卡片里【】与 [] 中是可直接替换的待填字段，切换右上角语言即可对照；"
-    "静态契约分只查要素齐不齐，真实模型黑盒 A/B 由助手在本地 Ollama 上代跑，结果见 eval/personal_paths.md。</p>\n"
-    '          <p class="pl-counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>1</b> · 随手记 <b>31</b>，'
-    "合计 <b>52</b> 条；42 条改写、3 条保留、7 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>"
+    "静态契约分只查要素齐不齐，评测 rubric、12 条黑盒用例与静态评测报告都是给 AI 用的判据和数据；"
+    "真实模型黑盒 A/B 由助手在本地 Ollama 上代跑，结果见 eval/personal_paths.md。</p>\n"
+    '          <p class="pl-counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>13</b> · 随手记 <b>31</b>，'
+    "合计 <b>64</b> 条；42 条改写、3 条保留、19 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>"
 )
+
+
+def check_prompt_counts(data):
+    stats = data.get("stats", {})
+    src = stats.get("by_source_type", {})
+    act = stats.get("by_action", {})
+    cat_n = len((data.get("taxonomy") or {}).get("categories", {}))
+    want = {
+        "total": stats.get("total", len(data.get("entries", []))),
+        "cats": cat_n,
+        "src": [src.get("reference_project", 0), src.get("research", 0), src.get("chat_log", 0), src.get("platform", 0), src.get("notes", 0)],
+        "act": [act.get("revise", 0), act.get("keep", 0), act.get("new", 0)],
+    }
+    m_total = re.search(r"<p[^>]*>(\d+) 条提示词来自", PROMPT_COUNTS)
+    m_sum = re.search(r"合计 <b>(\d+)</b> 条", PROMPT_COUNTS)
+    m_cats = re.search(r"按 (\d+) 类整理", PROMPT_COUNTS)
+    m_src = re.search(r"参考项目 <b>(\d+)</b> · 独立调研 <b>(\d+)</b> · 对话记录 <b>(\d+)</b> · 平台原创 <b>(\d+)</b> · 随手记 <b>(\d+)</b>", PROMPT_COUNTS)
+    m_act = re.search(r"(\d+) 条改写、(\d+) 条保留、(\d+) 条新增", PROMPT_COUNTS)
+    got = {
+        "total": [int(m_total.group(1)) if m_total else None, int(m_sum.group(1)) if m_sum else None],
+        "cats": int(m_cats.group(1)) if m_cats else None,
+        "src": [int(x) for x in m_src.groups()] if m_src else None,
+        "act": [int(x) for x in m_act.groups()] if m_act else None,
+    }
+    if got["total"] != [want["total"], want["total"]] or got["cats"] != want["cats"] or got["src"] != want["src"] or got["act"] != want["act"]:
+        raise SystemExit(f"build_index: PROMPT_COUNTS 与 prompts.json stats 不一致: 文案={got} 数据={want}，请同步 PROMPT_COUNTS")
 
 SLOT_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
 VERSION_LINE_RE = re.compile(r"^版本[：:]\s*v\d+(?:\.\d+)?[ \t]*\r?\n+")
@@ -200,6 +227,7 @@ def collect_docs():
 def collect_prompts():
     path = ROOT / "prompt_lab" / "prompts.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    check_prompt_counts(data)
     labels = data.get("slot_labels", {})
     if not labels:
         raise SystemExit("build_index: prompts.json 缺少 slot_labels，请先运行 prompt_lab/build_library.py")
@@ -245,6 +273,13 @@ def build_html():
     script = (TPL / "app.js").read_text(encoding="utf-8")
     doc_lib, docs = collect_docs()
     prompts, taxonomy = collect_prompts()
+    m = re.search(r"<dt>(\d+)</dt><dd>条提示词 · 中英双语</dd>", body)
+    if not m or int(m.group(1)) != len(prompts):
+        raise SystemExit(f"build_index: body.html 首页数字“条提示词”与 prompts.json 不一致: 模板={m.group(1) if m else None} 数据={len(prompts)}")
+    ev = json.loads((ROOT / "evidence" / "prompt_library_eval.json").read_text(encoding="utf-8"))["summary"]
+    claim = f"静态契约 {ev['original_mean']:.2f} → {ev['optimized_mean']:.2f}（{ev['entries']} 条，满分 20，{ev['checks_passed']}/{ev['checks_total']} 条不变量通过）"
+    if claim not in body:
+        raise SystemExit(f"build_index: body.html 静态契约数字与 evidence/prompt_library_eval.json 不一致，应为: {claim}")
 
     html = body.replace("/*__STYLE__*/", style).replace("/*__SCRIPT__*/", script)
     html = html.replace("<!--PROMPT_COUNTS-->", PROMPT_COUNTS)

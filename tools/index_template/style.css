@@ -1,19 +1,20 @@
 /* ============================================================
    LLM Agent Big Study · 首页样式
-   两套皮肤：Light（暖纸朱砂）/ Night（墨夜暖灯）
+   两套皮肤：Light（苹果白灰）/ Night（墨夜暖灯）
    结构靠线，留白是内容，彩色只做标点
    ============================================================ */
 :root{
-  --paper:#f1ede2;--paper-2:#e9e4d6;--surface:#fbf9f2;--tint:#e9e5d8;
-  --ink:#191a16;--ink-2:#2f312b;--muted:#56594e;--faint:#63665a;
-  --line:#dcd5c4;--line-strong:#b3aa93;
-  --accent:#a63618;--accent-2:#872a10;--accent-soft:#f3e0d4;
-  --warn:#7d5010;--warn-soft:#f6ecd5;
-  --code-bg:#1b1c18;--code-ink:#ece8da;--code-faint:#b3ae9e;
-  --shadow:0 1px 2px rgba(25,26,22,.05),0 14px 34px -22px rgba(25,26,22,.32);
-  --shadow-lg:0 2px 4px rgba(25,26,22,.05),0 28px 64px -30px rgba(25,26,22,.42);
-  --g-surface:#fbf9f2;--g-ink:#191a16;--g-accent:#a63618;--g-soft:#f3e0d4;--g-muted:#5f6257;--g-line:#b9b09a;
-  --c-depends_on:#2f4f9e;--c-verifies:#94621a;--c-produces:#2e6a45;--c-governs:#7d3a55;--c-repairs:#a63618;--c-maps_to:#5b4b8a;
+  --paper:#ffffff;--paper-2:#f5f5f7;--surface:#ffffff;--tint:#f5f5f7;
+  --ink:#1d1d1f;--ink-2:#333336;--muted:#424245;--faint:#6e6e73;
+  --line:#d2d2d7;--line-strong:#b4b4bb;
+  --accent:#0066cc;--accent-2:#004499;--accent-soft:#e8f1fb;
+  --warn:#6e6e73;--warn-soft:#f5f5f7;
+  --code-bg:#f5f5f7;--code-ink:#1d1d1f;--code-faint:#6e6e73;
+  --code-scroll:rgba(0,0,0,.18);--code-border:rgba(0,0,0,.18);--code-head-line:rgba(0,0,0,.08);--code-hover-bg:rgba(0,0,0,.08);--code-hover-border:rgba(0,0,0,.28);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(0,0,0,.18);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.04),0 24px 60px -28px rgba(0,0,0,.22);
+  --g-surface:#ffffff;--g-ink:#1d1d1f;--g-accent:#0066cc;--g-soft:#f5f5f7;--g-muted:#6e6e73;--g-line:#d2d2d7;
+  --c-depends_on:#0066cc;--c-verifies:#8a6a1a;--c-produces:#24794a;--c-governs:#7a3e6b;--c-repairs:#c0362c;--c-maps_to:#5b4bb0;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,"Times New Roman",serif;
   --sans:"MiSans","Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
   --display:"Sitka Display","Palatino Linotype","Noto Serif SC","Songti SC",Georgia,serif;
@@ -28,6 +29,7 @@ html[data-theme="night"]{
   --accent:#ea8a5f;--accent-2:#f4a983;--accent-soft:#2c1c14;
   --warn:#d9a95e;--warn-soft:#2a2114;
   --code-bg:#070a0e;--code-ink:#e7e2d4;--code-faint:#9d998c;
+  --code-scroll:rgba(255,255,255,.22);--code-border:rgba(255,255,255,.2);--code-head-line:rgba(255,255,255,.08);--code-hover-bg:rgba(255,255,255,.08);--code-hover-border:rgba(255,255,255,.45);
   --shadow:0 1px 2px rgba(0,0,0,.45),0 18px 40px -24px rgba(0,0,0,.75);
   --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 30px 72px -30px rgba(0,0,0,.9);
   --g-surface:#151b24;--g-ink:#ece6d7;--g-accent:#ea8a5f;--g-soft:#3a241a;--g-muted:#9b978a;--g-line:#3b4758;
@@ -210,9 +212,10 @@ html[data-theme="night"] .pl-select{background-image:url("data:image/svg+xml,%3C
 .pl-countrow{display:flex;align-items:center;gap:10px;margin-inline-start:auto;font-size:12.5px;color:var(--muted)}
 .pl-count{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pl-clear{font-size:12.5px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:16px;align-items:stretch}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:16px;align-items:stretch;position:relative;align-content:start}
 .pcard{display:flex;flex-direction:column;gap:9px;min-width:0;padding:18px 18px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .15s ease}
 .pcard.is-open{grid-column:1/-1;border-color:var(--line-strong)}
+.pcard[hidden],.pl-empty[hidden]{display:none}
 .pcard-top{display:flex;align-items:center;gap:8px}
 .pc-id{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--accent)}
 .pc-cat{margin-inline-start:auto;padding:1px 9px;border-radius:999px;background:var(--tint);font-size:11px;color:var(--muted);white-space:nowrap}
@@ -237,8 +240,8 @@ html[data-theme="night"] .pl-select{background-image:url("data:image/svg+xml,%3C
 .link-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
 .link-list a{color:var(--accent)}
 .cmd{display:flex;align-items:center;gap:14px;margin-top:22px;padding:8px 10px 8px 18px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);font-size:12.5px;line-height:1.9}
-.cmd code{flex:1;min-width:0;overflow-x:auto;padding-block:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent;font-family:inherit;white-space:nowrap;color:inherit}
-.cmd .copy-btn{flex-shrink:0;padding:3px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-family:var(--sans);font-size:12px;color:var(--code-faint)}
+.cmd code{flex:1;min-width:0;overflow-x:auto;padding-block:2px;scrollbar-width:thin;scrollbar-color:var(--code-scroll) transparent;font-family:inherit;white-space:nowrap;color:inherit}
+.cmd .copy-btn{flex-shrink:0;padding:3px 12px;border:1px solid var(--code-border);border-radius:999px;font-family:var(--sans);font-size:12px;color:var(--code-faint)}
 
 /* ---------- 05 外部调研 ---------- */
 .entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -262,7 +265,7 @@ html[data-theme="night"] .pl-select{background-image:url("data:image/svg+xml,%3C
 .recon-summary b{display:block;margin-bottom:6px;font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.2;color:var(--accent)}
 .recon-summary p{margin:0;font-size:13px;line-height:1.8;color:var(--muted);text-wrap:pretty}
 
-/* ---------- 07 怎么测自己 ---------- */
+/* ---------- 07 评测：为 AI 准备 ---------- */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .step{display:flex;flex-direction:column;padding:22px 22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .step-num{display:block;margin-bottom:10px;font-family:var(--display);font-style:italic;font-size:13px;color:var(--accent);letter-spacing:.02em}
@@ -345,7 +348,7 @@ body.reading{overflow:hidden}
 .rd-content img{display:block;max-width:100%;height:auto;margin:20px 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .rd-content td img{margin:0}
 .rd-content .codeblock{margin:16px 0 20px;border-radius:12px;background:var(--code-bg);color:var(--code-ink);overflow:hidden}
-.rd-content .code-head{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:11px;color:var(--code-faint)}
+.rd-content .code-head{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;border-bottom:1px solid var(--code-head-line);font-family:var(--mono);font-size:11px;color:var(--code-faint)}
 .rd-content .copy-btn{margin-inline-end:-4px;padding:2px 8px;border-radius:999px;font-size:11px;color:var(--code-faint)}
 .rd-content .codeblock pre{margin:0;padding:12px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.75;tab-size:2}
 .rd-content .codeblock code{padding:0;background:none;color:inherit;font-size:inherit;white-space:pre;overflow-wrap:normal}
@@ -377,7 +380,7 @@ body.reading{overflow:hidden}
 /* ---------- 悬停态 ---------- */
 @media (hover:hover){
   .btn:hover{border-color:var(--accent);color:var(--accent)}
-  .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
   .text-link:hover,.rd-raw:hover,.pc-link:hover{text-decoration:underline;text-underline-offset:3px}
   .top-docs:hover{background:var(--accent)}
   .search-btn:hover{border-color:var(--ink);color:var(--ink)}
@@ -394,13 +397,13 @@ body.reading{overflow:hidden}
   .pcard:hover{border-color:var(--line-strong)}
   .pc-btn:hover{border-color:var(--accent);color:var(--accent)}
   .link-list a:hover,.entry-links a:hover,.step-links a:hover{text-decoration:underline;text-underline-offset:3px}
-  .cmd .copy-btn:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+  .cmd .copy-btn:hover{color:var(--ink);border-color:var(--code-hover-border)}
   .doc-group button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
   .foot-links a:hover{color:var(--accent)}
   .rd-back:hover,.rd-menu:hover{border-color:var(--ink);color:var(--accent)}
   .rd-item:not(.active):hover,.rd-hit:hover{color:var(--ink);background:var(--tint)}
   .rd-content a:hover{text-decoration-color:var(--accent)}
-  .rd-content .copy-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .rd-content .copy-btn:hover{color:var(--ink);background:var(--code-hover-bg)}
   .rd-page:hover{border-color:var(--ink)}
   .rd-toc a:hover{color:var(--ink)}
   .rd-toc a.active:hover{color:var(--accent)}

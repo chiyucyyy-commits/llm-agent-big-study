@@ -3,27 +3,27 @@
   "run_on": "2026-12-22",
   "summary": {
     "markdown_files": 80,
-    "markdown_bytes": 958898,
+    "markdown_bytes": 1011577,
     "by_category": {
       "提示词库": {
         "files": 12,
-        "bytes": 419351
+        "bytes": 467530
       },
       "根导航文档": {
         "files": 8,
-        "bytes": 173242
+        "bytes": 173129
       },
       "十站讲义与题库": {
         "files": 40,
-        "bytes": 171945
+        "bytes": 172059
       },
       "调研": {
         "files": 5,
-        "bytes": 64895
+        "bytes": 64901
       },
       "评测": {
         "files": 6,
-        "bytes": 59417
+        "bytes": 59202
       },
       "其他": {
         "files": 8,
@@ -31,7 +31,7 @@
       },
       "更新记录": {
         "files": 1,
-        "bytes": 30528
+        "bytes": 35236
       }
     },
     "agent_rules": {},
@@ -43,106 +43,106 @@
       {
         "where": "README.md",
         "claim": "README 提示词条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "README.md",
         "claim": "README 提示词条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "README.md",
         "claim": "README 提示词条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "README.md",
         "claim": "README 来源分布条目数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "prompt_lab/README.md",
         "claim": "prompt_lab 说明条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "prompt_lab/README.md",
         "claim": "prompt_lab 结果条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "prompt_lab/README.md",
         "claim": "prompt_lab 最低分条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "prompt_lab/README.md",
         "claim": "prompt_lab 黑盒引用条目数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "prompt_lab/library.md",
         "claim": "library.md 条目数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "tools/build_index.py",
         "claim": "首页模板提示词段条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "tools/build_index.py",
         "claim": "首页模板来源分布合计",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "index.html",
         "claim": "首页内嵌提示词段条数",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "index.html",
         "claim": "首页内嵌来源分布合计",
-        "expected": 52,
-        "actual": "52",
+        "expected": 64,
+        "actual": "64",
         "ok": true
       },
       {
         "where": "prompt_lab/library.md",
         "claim": "library.md 标题条目数",
-        "expected": 52,
-        "actual": 52,
+        "expected": 64,
+        "actual": 64,
         "ok": true
       },
       {
         "where": "prompt_lab/library.md",
         "claim": "library.md 英文版条数",
-        "expected": 52,
-        "actual": 52,
+        "expected": 64,
+        "actual": 64,
         "ok": true
       },
       {
@@ -190,7 +190,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 16376,
+        "bytes": 16201,
         "limit": 16384,
         "ok": true
       },
@@ -202,7 +202,7 @@
       },
       {
         "label": "external_landscape.md",
-        "bytes": 34184,
+        "bytes": 34208,
         "limit": 40960,
         "ok": true
       },
@@ -214,7 +214,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 958898,
+        "bytes": 1011577,
         "limit": 1200000,
         "ok": true
       },
@@ -244,7 +244,7 @@
       },
       {
         "label": "research research/hello_agents/拆解报告.md",
-        "bytes": 12482,
+        "bytes": 12488,
         "limit": 65536,
         "ok": true
       }
@@ -253,17 +253,17 @@
   "files": [
     {
       "path": "capabilities.md",
-      "bytes": 4328,
+      "bytes": 4346,
       "category": "根导航文档"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 30528,
+      "bytes": 35236,
       "category": "更新记录"
     },
     {
       "path": "coverage-gap.md",
-      "bytes": 20390,
+      "bytes": 20402,
       "category": "根导航文档"
     },
     {
@@ -283,12 +283,12 @@
     },
     {
       "path": "eval/pre_test.md",
-      "bytes": 7865,
+      "bytes": 7644,
       "category": "评测"
     },
     {
       "path": "eval/rubric_blind.md",
-      "bytes": 4209,
+      "bytes": 4215,
       "category": "评测"
     },
     {
@@ -338,7 +338,7 @@
     },
     {
       "path": "external_landscape.md",
-      "bytes": 34184,
+      "bytes": 34208,
       "category": "根导航文档"
     },
     {
@@ -363,7 +363,7 @@
     },
     {
       "path": "prompt_lab/corpus_cleaning.md",
-      "bytes": 11674,
+      "bytes": 11628,
       "category": "提示词库"
     },
     {
@@ -373,12 +373,12 @@
     },
     {
       "path": "prompt_lab/library.md",
-      "bytes": 298745,
+      "bytes": 346585,
       "category": "提示词库"
     },
     {
       "path": "prompt_lab/notes_batch3.md",
-      "bytes": 7147,
+      "bytes": 7212,
       "category": "提示词库"
     },
     {
@@ -398,7 +398,7 @@
     },
     {
       "path": "prompt_lab/README.md",
-      "bytes": 8355,
+      "bytes": 8675,
       "category": "提示词库"
     },
     {
@@ -413,7 +413,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 16376,
+      "bytes": 16201,
       "category": "根导航文档"
     },
     {
@@ -438,12 +438,12 @@
     },
     {
       "path": "research/hello_agents/拆解报告.md",
-      "bytes": 12482,
+      "bytes": 12488,
       "category": "调研"
     },
     {
       "path": "roadmap.md",
-      "bytes": 9872,
+      "bytes": 9880,
       "category": "根导航文档"
     },
     {
@@ -468,7 +468,7 @@
     },
     {
       "path": "stations/00_baseline/讲义.md",
-      "bytes": 5382,
+      "bytes": 5388,
       "category": "十站讲义与题库"
     },
     {
@@ -633,22 +633,22 @@
     },
     {
       "path": "stations/09_capstone/anchor.md",
-      "bytes": 3260,
+      "bytes": 3299,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/09_capstone/failure.md",
-      "bytes": 2237,
+      "bytes": 2255,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/09_capstone/quiz.md",
-      "bytes": 3403,
+      "bytes": 3430,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/09_capstone/讲义.md",
-      "bytes": 7250,
+      "bytes": 7274,
       "category": "十站讲义与题库"
     }
   ],

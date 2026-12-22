@@ -1,5 +1,12 @@
 # 更新记录
 
+## 第九轮 C 棒：评测面改为给 AI 的判据、卡片自动重排动画与 Light 苹果白灰皮肤（2026-12-22）
+
+- 评测内容为 AI 准备：`tools/index_template/body.html` 第 07 节标题改“评测 · 为 AI 准备”，lead 与三步文案改成“题库、判据、rubric 都是交给 AI 的输入，由 AI 出题、判分、挑错并给出诊断，人只负责作答与决定下一步”；侧栏改 `07 评测 · 给 AI`、`09 综合实战`；`tools/build_index.py` 的 `PROMPT_COUNTS` 同步 64 条 / 10 类，并写明“评测 rubric、12 条黑盒用例与静态评测报告都是给 AI 用的判据和数据”；`eval/**` 5 处旧称替换（`criteria.md`、`pre_test.json`、`pre_test.md`、`rubric_blind.md`、`rubric_capstone.md`）；`body.html` 首页数字改 64 条、静态契约改 5.02 → 19.02（64 条，满分 20，10/10 条不变量通过）。构建期校验：`check_prompt_counts()` 对账 `prompts.json` stats ↔ `PROMPT_COUNTS`，`build_html()` 对账首页“条提示词”和 `evidence/prompt_library_eval.json`，不一致直接报错退出。
+- 卡片自动重排动画：提示词库改为持久 DOM 卡片池（节点只建一次、复用），筛选/搜索/清空/语言切换走 FLIP 位移（WAAPI 三帧弧线 + 中点 scale 1.018 抬升）；离场卡片转绝对定位浮层淡出缩小，进入卡片自下浮起回弹，`#plGrid` 高度用 WAAPI 缓动并清理残留动画；按触发点距离空间错峰（位移、进入、离场三档系数）；快速连点时先抓当前视觉 rect 再取消旧动画，从视觉位置续接（实测连点位移 jump=0）；展开/收起用 width/height + translate 形变（其余卡片 FLIP）；`prefers-reduced-motion` 下零动画、离场卡片直接隐藏；`#plCount` 计数轻脉冲、语言切换正文淡入。
+- Light 皮肤改苹果白灰：`style.css` 的 `:root` 换为白 `#ffffff`、浅灰 `#f5f5f7`、墨 `#1d1d1f`、次文 `#424245` / `#6e6e73`、线 `#d2d2d7`、链接蓝 `#0066cc`、浅蓝底 `#e8f1fb`，代码块换浅灰底深字（`#f5f5f7 / #1d1d1f / #6e6e73`），新增 `--code-*` 半透明变量并在 Night 块覆盖，Night 墨夜暖灯保持不变；`body.html` 的 `theme-color` 与 favicon、`app.js` 的 `theme-color` 同步 `#ffffff`；实测对比度 4.66–16.83:1，均达 AA。
+- 文档与校验：重建 `index.html`（内嵌 80 篇文档、15 组、64 条提示词）；`validate_platform.py`、`audit_agent_surface.py --check`（20/20 声明、errors 与 warnings 均空）、`intake_check.py --check`、`personal_paths_check.py --check` 全部 exit 0；自建 Playwright 动画回归 51 项全过（筛选/搜索/空态/连点续接/展开/筛选时展开卡退场/语言切换/离开重排/移动端 390/reduced-motion/控制台零报错，帧间隔 p95 5.5ms、最大 10.8ms）；协调脚本 `eval_c_ui.py` 13/13 通过，`eval_c_light_ui.py` 13/14（`nav_09_text` 仅因 flex 下 `innerText` 含换行，`textContent` 为“09综合实战”）。
+
 ## 第九轮 A 棒：提示词去角色人设、扩充 12 条与第 9 站统一称“综合实战”（2026-12-22）
 
 - 去角色人设：`prompt_lab/` 的 49 条中文优化版与对应英文版去掉“你是……”“你是一位/你是一名……”“You are …”类角色扮演句，改为任务、输入边界、输出契约、证据规则、自检与验收的任务书写法；`REF-07`、`REF-08`、`CHAT-01`、`CHAT-10`、`RESEARCH-01`、`PLAT-01`、`NOTE-23` 等特例人工改写；分类“系统人格”更名为“系统契约”。

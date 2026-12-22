@@ -7,8 +7,8 @@
 <meta name="author" content="池鱼cy">
 <meta name="copyright" content="© 池鱼cy · 让AI更会用AI">
 <meta name="description" content="LLM Agent Big Study：池鱼cy著，五层骨架，十站路线，每站五件套：讲义、可运行复现、真实项目锚点、失败样本与诊断题。让AI更会用AI。">
-<meta name="theme-color" content="#f1ede2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191a16'/%3E%3Cpath d='M9 8v16h14' fill='none' stroke='%23f1ede2' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='18' y='8' width='6' height='6' rx='1.4' fill='%23b23c1c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M9 8v16h14' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='18' y='8' width='6' height='6' rx='1.4' fill='%230066cc'/%3E%3C/svg%3E">
 <script>
 (function(){try{var t=localStorage.getItem("llm-agent-big-study-theme");if(t!=="light"&&t!=="night"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();
 </script>
@@ -39,7 +39,7 @@
           <li><a href="#promptlab" data-t="提示词库"><i>04</i>提示词库</a></li>
           <li><a href="#landscape" data-t="外部调研"><i>05</i>外部调研</a></li>
           <li><a href="#recon" data-t="路线对账"><i>06</i>路线对账</a></li>
-          <li><a href="#testing" data-t="怎么测自己"><i>07</i>怎么测自己</a></li>
+          <li><a href="#testing" data-t="评测 · 为 AI 准备"><i>07</i>评测 · 给 AI</a></li>
           <li><a href="#docs" data-t="文档索引"><i>08</i>文档索引</a></li>
         </ol>
       </div>
@@ -55,7 +55,7 @@
           <li><a href="#s-06"><i>06</i>多智能体</a></li>
           <li><a href="#s-07"><i>07</i>评测</a></li>
           <li><a href="#s-08"><i>08</i>框架</a></li>
-          <li><a href="#s-09"><i>09</i>结业</a></li>
+          <li><a href="#s-09"><i>09</i>综合实战</a></li>
         </ol>
       </div>
     </nav>
@@ -116,7 +116,7 @@
           <div><dt>10</dt><dd>站路线</dd></div>
           <div><dt>21</dt><dd>概念节点 · 43 条关系</dd></div>
           <div><dt>13/13</dt><dd>复现与预期输出一致</dd></div>
-          <div><dt>52</dt><dd>条提示词 · 中英双语</dd></div>
+          <div><dt>64</dt><dd>条提示词 · 中英双语</dd></div>
           <div><dt>100</dt><dd>条来源 · 19 条误区</dd></div>
         </dl>
         <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见 eval/personal_paths.md。</p>
@@ -218,7 +218,7 @@
             <div>
               <h3>基准、rubric 与对照</h3>
               <p>一手调研 PromptRobust、FormatSpread、MT-Bench / G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent 与 promptfoo；落地为 10 维静态 lint 与 12 条预注册黑盒用例。</p>
-              <p>静态契约 5.83 → 18.92（满分 20，10/10 条不变量通过）；黑盒 A/B 由助手在本机 Ollama 上代跑（operator=assistant，待用户审阅），属小样本规则断言，不外推为通用质量结论。</p>
+              <p>静态契约 5.02 → 19.02（64 条，满分 20，10/10 条不变量通过）；黑盒 A/B 由助手在本机 Ollama 上代跑（operator=assistant，待用户审阅），属小样本规则断言，不外推为通用质量结论。</p>
               <ul class="link-list">
                 <li><a href="prompt_lab/benchmarks.md">评测基准调研</a></li>
                 <li><a href="prompt_lab/rubric.md">评测 rubric</a></li>
@@ -306,14 +306,14 @@
 
         <section id="testing" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">07</span>怎么测自己</h2>
-            <p class="sec-lead">评测先于内容：每站先写通过判据，再写讲义。判据与盲评 rubric 在产出前写定，完成后另找未参与者或另一个模型盲评。</p>
+            <h2><span class="ch">07</span>评测 · 为 AI 准备</h2>
+            <p class="sec-lead">这一节所有评测内容都是为 AI 准备的：题库、判据、rubric 都是交给 AI 的输入，由 AI 出题、判分、挑错并给出诊断，人只负责作答与决定下一步。评测先于内容：每站先写通过判据，再写讲义；判据与盲评 rubric 在产出前写定。</p>
           </div>
           <ol class="steps">
             <li class="step">
               <span class="step-num">第一步</span>
               <h3>前测 · 找起点</h3>
-              <p>20 道单选（每题 2 分）+ 2 道开放情景题（每题 30 分），按站汇总正确率与失分点，决定从哪一站开始补。</p>
+              <p>把前测卷与结构化题库交给 AI：按 20 道单选（每题 2 分）+ 2 道开放情景题（每题 30 分）作答后，让 AI 对照判据按站汇总正确率与失分点，决定从哪一站开始补。</p>
               <div class="step-links">
                 <a href="eval/pre_test.md">前测卷</a>
                 <a href="eval/pre_test.json">结构化题库</a>
@@ -323,7 +323,7 @@
             <li class="step">
               <span class="step-num">第二步</span>
               <h3>站内 · 边学边验</h3>
-              <p>每站 4–5 道诊断题，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，记录到 evidence/。</p>
+              <p>每站 4–5 道诊断题同样交给 AI 出题与判分，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，记录到 evidence/。</p>
               <div class="step-links">
                 <a href="evidence/repro_runs.json">复现实跑汇总</a>
                 <a href="misconceptions.md">19 条误区清单</a>
@@ -332,12 +332,12 @@
             </li>
             <li class="step">
               <span class="step-num">第三步</span>
-              <h3>后测与结业</h3>
-              <p>后测 80 分及格，三条一票否决：混淆 pass@N/pass^N、生成者自任判定或模型自动升格、把未运行写成已验证。结业按六维 100 分、80 分通过且五条硬门禁全过。</p>
+              <h3>后测与综合实战</h3>
+              <p>后测 80 分及格，三条一票否决：混淆 pass@N/pass^N、生成者自任判定或模型自动升格、把未运行写成已验证。综合实战按六维 100 分、80 分通过且五条硬门禁全过；判分交给未参与编写的评审者或另一个模型。</p>
               <div class="step-links">
                 <a href="eval/post_test.md">后测卷</a>
                 <a href="eval/rubric_blind.md">盲评 rubric</a>
-                <a href="eval/rubric_capstone.md">结业 rubric</a>
+                <a href="eval/rubric_capstone.md">综合实战 rubric</a>
               </div>
             </li>
           </ol>

@@ -18,7 +18,7 @@ function setSkin(name, save) {
   const skin = name === "night" ? "night" : "light";
   document.documentElement.dataset.theme = skin;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", skin === "night" ? "#0d1117" : "#f1ede2");
+  if (meta) meta.setAttribute("content", skin === "night" ? "#0d1117" : "#ffffff");
   document.querySelectorAll(".skin button").forEach(b => {
     b.setAttribute("aria-pressed", b.dataset.skin === skin ? "true" : "false");
   });
@@ -274,17 +274,15 @@ function withSlots(escaped, tokens) {
   return out;
 }
 
-function promptCard(p) {
+function cardInner(p, open) {
   const en = plState.lang === "en";
   const text = en ? p.text_en : p.text;
   const tokens = en ? p.slots_en : p.slots_zh;
-  const open = plState.openId === p.id;
   const tags = (p.tags || []).map(t => `<span>#${escHtml(t)}</span>`).join("");
   const body = open
     ? `<p class="pc-full">${withSlots(escHtml(text), tokens)}</p>`
     : `<p class="pc-excerpt">${withSlots(escHtml(cleanExcerpt(text)), tokens)}</p>`;
-  return `<article class="pcard${open ? " is-open" : ""}" data-id="${escAttr(p.id)}">
-    <div class="pcard-top"><span class="pc-id">${escHtml(p.id)}</span><span class="pc-cat">${escHtml(p.category)}</span></div>
+  return `<div class="pcard-top"><span class="pc-id">${escHtml(p.id)}</span><span class="pc-cat">${escHtml(p.category)}</span></div>
     <h3 class="pc-title">${escHtml(p.title)}</h3>
     <p class="pc-meta"><span>${escHtml(SRC_LABEL[p.source_type] || p.source_type)}</span><span>${escHtml(ACT_LABEL[p.action] || p.action)}</span><span>${escHtml(KIND_LABEL[p.kind] || p.kind)}</span></p>
     <p class="pc-task">${escHtml(p.task)}</p>
@@ -294,23 +292,296 @@ function promptCard(p) {
       <button type="button" class="pc-btn js-pc-toggle" aria-expanded="${open ? "true" : "false"}">${open ? "收起" : "展开全文"}</button>
       <button type="button" class="pc-btn js-copy-prompt">${en ? "复制英文" : "复制中文"}</button>
       <button type="button" class="pc-link" data-doc="prompt_lab/library.md">文档 ↗</button>
-    </div>
-  </article>`;
+    </div>`;
 }
 
-function renderPrompts() {
-  const list = PROMPTS.filter(promptMatches);
-  if (plState.openId && !list.some(p => p.id === plState.openId)) plState.openId = null;
+/* ---------- 04a 卡片自动重排：持久 DOM + FLIP + 可中断续接 ---------- */
+const PL_PROMPT = new Map(PROMPTS.map(p => [p.id, p]));
+const plPool = new Map();
+const plGhosts = new Map();
+const plTouched = new Set();
+let plEmptyEl = null;
+let plMounted = false;
+let plAnims = [];
+const PL_EASE = "cubic-bezier(.2,.8,.22,1)";
+
+function plReduceMotion() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function plCenterOf(node) {
+  if (!node) return null;
+  const r = node.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+function plGridOrigin(grid) {
+  const r = grid.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + Math.min(140, r.height / 2) };
+}
+function plClearInline(el) {
+  el.style.position = ""; el.style.left = ""; el.style.top = ""; el.style.width = ""; el.style.height = "";
+  el.style.margin = ""; el.style.pointerEvents = ""; el.style.zIndex = ""; el.style.willChange = "";
+  el.style.opacity = ""; el.style.overflow = "";
+}
+function plStopAnims() {
+  plAnims.forEach(a => { try { a.cancel(); } catch (e) {} });
+  plAnims = [];
+  plTouched.forEach(el => plClearInline(el));
+  plTouched.clear();
+  plGhosts.forEach(g => plClearInline(g.el));
+  plGhosts.clear();
   const grid = document.getElementById("plGrid");
-  grid.innerHTML = list.length
-    ? list.map(promptCard).join("")
-    : `<div class="pl-empty"><p>没有匹配的提示词。</p><button type="button" class="pl-clear" id="plReset">清空筛选</button></div>`;
-  document.getElementById("plCount").textContent = `显示 ${list.length} / ${PROMPTS.length} 条`;
+  if (grid) grid.style.height = "";
+}
+function plTrack(a) {
+  plAnims.push(a);
+  const drop = () => { const i = plAnims.indexOf(a); if (i > -1) plAnims.splice(i, 1); };
+  a.addEventListener("finish", drop);
+  a.addEventListener("cancel", drop);
+  return a;
+}
+function plPlay(el, frames, opts, onDone) {
+  if (typeof el.animate !== "function") { if (onDone) onDone(); return null; }
+  let a;
+  try { a = el.animate(frames, opts); } catch (e) { if (onDone) onDone(); return null; }
+  plTrack(a);
+  if (onDone) {
+    a.addEventListener("finish", onDone);
+  } else {
+    plTouched.add(el);
+    a.addEventListener("finish", () => { plTouched.delete(el); plClearInline(el); });
+  }
+  return a;
+}
+function plSoft(el, frames, opts) {
+  if (!el || typeof el.animate !== "function") return;
+  try { plTrack(el.animate(frames, opts)); } catch (e) {}
+}
+
+function mountPromptPool(grid) {
+  if (plMounted) return;
+  PROMPTS.forEach(p => {
+    const el = document.createElement("article");
+    el.className = "pcard";
+    el.dataset.id = p.id;
+    el.hidden = true;
+    el._plKey = "";
+    plPool.set(p.id, el);
+    grid.appendChild(el);
+  });
+  plEmptyEl = document.createElement("div");
+  plEmptyEl.className = "pl-empty";
+  plEmptyEl.id = "plEmpty";
+  plEmptyEl.hidden = true;
+  plEmptyEl.innerHTML = `<p>没有匹配的提示词。</p><button type="button" class="pl-clear" id="plReset">清空筛选</button>`;
+  grid.appendChild(plEmptyEl);
+  plMounted = true;
+}
+
+function syncPromptCard(el, p) {
+  const open = plState.openId === p.id;
+  const key = plState.lang + (open ? "|o" : "|c");
+  if (el._plKey === key) return false;
+  el.classList.toggle("is-open", open);
+  el.innerHTML = cardInner(p, open);
+  el._plKey = key;
+  return true;
+}
+
+function renderPrompts(opts) {
+  opts = opts || {};
+  const mode = opts.mode || "filter";
+  const grid = document.getElementById("plGrid");
+  mountPromptPool(grid);
+
+  const list = PROMPTS.filter(promptMatches);
+  const nextSet = new Set(list.map(p => p.id));
+  if (plState.openId && !nextSet.has(plState.openId)) plState.openId = null;
+
+  const reduce = plReduceMotion();
+  const first = new Map();
+  const firstOpacity = new Map();
+  const ghostBack = new Map();
+  const gridRect = grid.getBoundingClientRect();
+  const oldH = gridRect.height;
+  const origin = opts.origin || plGridOrigin(grid);
+
+  // 1) 记录当前视觉位置（含正在位移或淡出的卡片），用于中断续接
+  plPool.forEach((el, id) => {
+    if (el.hidden || el.style.position === "absolute") return;
+    first.set(id, el.getBoundingClientRect());
+    let op = 1;
+    try { op = parseFloat(getComputedStyle(el).opacity); } catch (e) {}
+    if (!isNaN(op) && op < 0.999) firstOpacity.set(id, op);
+  });
+  plGhosts.forEach((g, id) => {
+    let op = 1;
+    try { op = parseFloat(getComputedStyle(g.el).opacity); } catch (e) {}
+    ghostBack.set(id, { rect: g.el.getBoundingClientRect(), opacity: isNaN(op) ? 1 : op });
+  });
+
+  // 2) 停掉上一轮动画与浮层，清掉内联样式
+  plStopAnims();
+
+  // 3) 同步卡片内容（语言 / 展开态）与空态
+  let contentChanged = false;
+  PROMPTS.forEach(p => { if (syncPromptCard(plPool.get(p.id), p)) contentChanged = true; });
+  plEmptyEl.hidden = list.length > 0;
+
+  // 4) 应用可见性：离场卡片先退出文档流，再量新位置
+  const exits = [];
+  PROMPTS.forEach(p => {
+    const id = p.id, el = plPool.get(id);
+    if (nextSet.has(id)) {
+      if (el.hidden) el.hidden = false;
+    } else if (first.has(id)) {
+      exits.push({ id, el, f: first.get(id) });
+    } else {
+      el.hidden = true;
+    }
+  });
+
+  const last = new Map();
+  nextSet.forEach(id => { last.set(id, plPool.get(id).getBoundingClientRect()); });
+  const newH = grid.getBoundingClientRect().height;
+
+  // 5) 分成三类：留在场内的位移/变形、新进场、离场
+  const moving = [];
+  const entering = [];
+  PROMPTS.forEach(p => {
+    const id = p.id;
+    if (!nextSet.has(id)) return;
+    const el = plPool.get(id);
+    const l = last.get(id);
+    const f = first.get(id) || null;
+    const g = ghostBack.get(id) || null;
+    if (f) {
+      const dx = f.left - l.left, dy = f.top - l.top;
+      const resized = Math.abs(f.width - l.width) > 2 || Math.abs(f.height - l.height) > 2;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || resized) {
+        moving.push({ id, el, f, l, dx, dy, resized, opacity: firstOpacity.has(id) ? firstOpacity.get(id) : undefined });
+      }
+    } else if (g) {
+      const fr = g.rect;
+      const dx = fr.left - l.left, dy = fr.top - l.top;
+      const resized = Math.abs(fr.width - l.width) > 2 || Math.abs(fr.height - l.height) > 2;
+      moving.push({ id, el, f: fr, l, dx, dy, resized, opacity: g.opacity });
+    } else {
+      entering.push({ id, el, l });
+    }
+  });
+
+  const countEl = document.getElementById("plCount");
+  const countTxt = `显示 ${list.length} / ${PROMPTS.length} 条`;
+  if (countEl.textContent !== countTxt) countEl.textContent = countTxt;
   const dirty = !!(plState.q || plState.category !== "all" || plState.source !== "all" || plState.action !== "all");
   document.getElementById("plClear").hidden = !dirty;
+
+  if (reduce || mode === "init") {
+    if (reduce) exits.forEach(x => { x.el.hidden = true; });
+    return;
+  }
+
+  // 6) 空间错峰：离触发点越近越先动
+  const setDist = (arr, useLast) => {
+    let max = 1;
+    arr.forEach(o => {
+      const r = useLast ? o.l : o.f;
+      o.dist = Math.hypot(r.left + r.width / 2 - origin.x, r.top + r.height / 2 - origin.y);
+      if (o.dist > max) max = o.dist;
+    });
+    arr.forEach(o => { o.t = o.dist / max; });
+  };
+  setDist(moving, false);
+  setDist(entering, true);
+  setDist(exits, false);
+
+  // 7) 位移 / 变形：FLIP，中途轻微抬升形成弧线
+  moving.forEach(m => {
+    const { el, f, l, dx, dy } = m;
+    const dist = Math.hypot(dx, dy);
+    const delay = Math.round(m.t * 100);
+    const dur = 460 + Math.min(150, Math.round(dist * 0.12));
+    el.style.zIndex = m.resized ? "4" : "1";
+    el.style.willChange = "transform";
+    const frames = m.resized
+      ? [
+          { width: f.width + "px", height: f.height + "px", transform: `translate3d(${dx}px,${dy}px,0)` },
+          { width: l.width + "px", height: l.height + "px", transform: "translate3d(0,0,0)" }
+        ]
+      : [
+          { transform: `translate3d(${dx}px,${dy}px,0) scale(1)` },
+          { transform: `translate3d(${dx * 0.5}px,${dy * 0.5 - Math.min(10, dist * 0.035)}px,0) scale(1.018)`, offset: 0.5 },
+          { transform: "translate3d(0,0,0) scale(1)" }
+        ];
+    if (m.opacity !== undefined && m.opacity < 0.999) {
+      frames[0].opacity = m.opacity;
+      frames[frames.length - 1].opacity = 1;
+    }
+    if (m.resized) el.style.overflow = "hidden";
+    plPlay(el, frames, { duration: dur, delay, easing: PL_EASE, fill: "backwards" });
+  });
+
+  // 8) 进入：自下浮起 + 轻微回弹
+  entering.forEach(e => {
+    const { el, l } = e;
+    const delay = Math.round(e.t * 120);
+    const dur = 430 + Math.min(90, Math.round(e.dist * 0.08));
+    el.style.willChange = "transform, opacity";
+    plPlay(el, [
+      { opacity: 0, transform: "translate3d(0,18px,0) scale(.94)" },
+      { opacity: 1, transform: "translate3d(0,-2px,0) scale(1.008)", offset: 0.62 },
+      { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
+    ], { duration: dur, delay, easing: PL_EASE, fill: "backwards" });
+  });
+
+  // 9) 离场：转成绝对定位浮层，在原位缩小淡出，后续卡片滑入新位
+  exits.forEach(x => {
+    const { id, el, f } = x;
+    el.style.position = "absolute";
+    el.style.left = (f.left - gridRect.left) + "px";
+    el.style.top = (f.top - gridRect.top) + "px";
+    el.style.width = f.width + "px";
+    el.style.height = f.height + "px";
+    el.style.margin = "0";
+    el.style.pointerEvents = "none";
+    el.style.zIndex = "0";
+    el.style.willChange = "transform, opacity";
+    plTouched.add(el);
+    plGhosts.set(id, { el });
+    const delay = Math.round(x.t * 60);
+    const op0 = firstOpacity.has(id) ? firstOpacity.get(id) : 1;
+    plPlay(el, [
+      { opacity: op0, transform: "translate3d(0,0,0) scale(1)" },
+      { opacity: 0, transform: "translate3d(0,10px,0) scale(.86)" }
+    ], { duration: 270, delay, easing: "cubic-bezier(.45,0,.9,.6)", fill: "backwards" }, () => {
+      plGhosts.delete(id);
+      plTouched.delete(el);
+      el.hidden = true;
+      plClearInline(el);
+    });
+  });
+
+  // 10) 容器高度缓动：下方内容平滑跟进，不瞬移
+  if (Math.abs(newH - oldH) > 1) {
+    const a = grid.animate([{ height: oldH + "px" }, { height: newH + "px" }], { duration: 520, easing: PL_EASE });
+    plTrack(a);
+    grid.style.height = newH + "px";
+    a.addEventListener("finish", () => { grid.style.height = ""; try { a.cancel(); } catch (e) {} });
+  }
+
+  // 11) 语言切换：正文轻微润墨；计数变化：轻脉冲
+  if (mode === "lang" && contentChanged) {
+    nextSet.forEach(id => {
+      const t = plPool.get(id).querySelector(".pc-text");
+      if (t) plSoft(t, [{ opacity: 0.25 }, { opacity: 1 }], { duration: 240, easing: PL_EASE });
+    });
+  }
+  if (mode !== "toggle") {
+    plSoft(countEl, [{ opacity: 0.35, transform: "translateY(2px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 220, easing: PL_EASE });
+  }
 }
 
-function resetPlFilters() {
+function resetPlFilters(origin) {
   plState.q = "";
   plState.category = "all";
   plState.source = "all";
@@ -322,15 +593,15 @@ function resetPlFilters() {
   document.querySelectorAll(".pl-filter .chip").forEach(c => {
     c.setAttribute("aria-pressed", c.dataset.v === "all" ? "true" : "false");
   });
-  renderPrompts();
+  renderPrompts({ origin: origin || null, mode: "filter" });
 }
 
-function applyPromptLang(lang) {
+function applyPromptLang(lang, origin) {
   plState.lang = lang === "en" ? "en" : "zh";
   document.querySelectorAll("[data-pllang]").forEach(b => {
     b.setAttribute("aria-pressed", b.dataset.pllang === plState.lang ? "true" : "false");
   });
-  renderPrompts();
+  renderPrompts({ origin: origin || null, mode: "lang" });
 }
 
 document.querySelector(".pl-tools").addEventListener("click", e => {
@@ -340,7 +611,7 @@ document.querySelector(".pl-tools").addEventListener("click", e => {
   if (langBtn) {
     if (langBtn.dataset.pllang === plState.lang) return;
     try { localStorage.setItem(PL_LANG_KEY, langBtn.dataset.pllang === "en" ? "en" : "zh"); } catch (err) {}
-    applyPromptLang(langBtn.dataset.pllang);
+    applyPromptLang(langBtn.dataset.pllang, plCenterOf(langBtn));
     return;
   }
   const chip = t.closest(".chip");
@@ -350,7 +621,7 @@ document.querySelector(".pl-tools").addEventListener("click", e => {
   else if (g === "source") plState.source = v;
   else if (g === "action") plState.action = v;
   chip.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip ? "true" : "false"));
-  renderPrompts();
+  renderPrompts({ origin: plCenterOf(chip), mode: "filter" });
 });
 document.querySelector(".pl-tools").addEventListener("change", e => {
   const t = e.target;
@@ -358,24 +629,28 @@ document.querySelector(".pl-tools").addEventListener("change", e => {
   if (t.id === "plSource") plState.source = t.value;
   else if (t.id === "plAction") plState.action = t.value;
   else return;
-  renderPrompts();
+  renderPrompts({ origin: plCenterOf(t), mode: "filter" });
 });
 document.getElementById("plSearch").addEventListener("input", e => {
   plState.q = e.target.value.trim();
-  renderPrompts();
+  renderPrompts({ origin: plCenterOf(document.querySelector(".pl-search")), mode: "search" });
 });
-document.getElementById("plClear").addEventListener("click", resetPlFilters);
+document.getElementById("plClear").addEventListener("click", e => {
+  resetPlFilters(plCenterOf(e.currentTarget));
+});
 document.getElementById("plGrid").addEventListener("click", e => {
   const t = e.target instanceof Element ? e.target : null;
   if (!t) return;
-  if (t.closest("#plReset")) { resetPlFilters(); return; }
+  const reset = t.closest("#plReset");
+  if (reset) { resetPlFilters(plCenterOf(reset)); return; }
   const toggle = t.closest(".js-pc-toggle");
   if (toggle) {
     const card = toggle.closest(".pcard");
     if (!card) return;
     const id = card.dataset.id;
+    const origin = plCenterOf(toggle);
     plState.openId = plState.openId === id ? null : id;
-    renderPrompts();
+    renderPrompts({ origin, mode: "toggle" });
     const again = document.querySelector(`.pcard[data-id="${escAttr(id)}"] .js-pc-toggle`);
     if (again) { try { again.focus({ preventScroll: true }); } catch (err) { again.focus(); } }
     return;
@@ -383,7 +658,7 @@ document.getElementById("plGrid").addEventListener("click", e => {
   const cp = t.closest(".js-copy-prompt");
   if (cp) {
     const card = cp.closest(".pcard");
-    const p = PROMPTS.find(x => x.id === card.dataset.id);
+    const p = PL_PROMPT.get(card.dataset.id);
     if (p) copyText(plState.lang === "en" ? p.text_en : p.text, cp);
   }
 });
@@ -1129,9 +1404,13 @@ showNode(null);
 setSkin(document.documentElement.dataset.theme || "light", false);
 buildPromptFilters();
 try {
-  const savedLang = localStorage.getItem(PL_LANG_KEY);
-  if (savedLang === "en") applyPromptLang("en");
+  if (localStorage.getItem(PL_LANG_KEY) === "en") {
+    plState.lang = "en";
+    document.querySelectorAll("[data-pllang]").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.pllang === "en" ? "true" : "false");
+    });
+  }
 } catch (e) {}
-renderPrompts();
+renderPrompts({ mode: "init" });
 renderDocIndex();
 setupScrollSpy();
