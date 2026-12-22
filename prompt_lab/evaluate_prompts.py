@@ -155,10 +155,11 @@ def main():
     rec("revise_entries_improve", all(r["delta"] >= GATES["revise_min_delta"] for r in rows if r["action"] == "revise"), {r["id"]: r["delta"] for r in rows if r["action"] == "revise" and r["delta"] < GATES["revise_min_delta"]})
     rec("keep_entries_no_regression", all(r["delta"] >= GATES["keep_min_delta"] for r in rows if r["action"] == "keep"), {r["id"]: r["delta"] for r in rows if r["action"] == "keep" and r["delta"] < GATES["keep_min_delta"]})
     rec("new_entry_improves", all(r["delta"] >= GATES["new_min_delta"] for r in rows if r["action"] == "new"), {r["id"]: r["delta"] for r in rows if r["action"] == "new" and r["delta"] < GATES["new_min_delta"]})
-    non_style = [r for r in rows if PROMPTS["entries"][[e["id"] for e in PROMPTS["entries"]].index(r["id"])]["kind"] != "style"]
+    style_ids = {e["id"] for e in PROMPTS["entries"] if e["kind"] == "style"}
+    non_style = [r for r in rows if r["id"] not in style_ids]
     rec("optimized_score_floor", all(r["optimized"]["total"] >= GATES["optimized_score_floor"] for r in non_style), {r["id"]: r["optimized"]["total"] for r in non_style if r["optimized"]["total"] < GATES["optimized_score_floor"]})
     rec("optimized_has_no_zero_dim", all(not r["optimized"]["gaps"] for r in non_style), {r["id"]: r["optimized"]["gaps"] for r in non_style if r["optimized"]["gaps"]})
-    style_rows = [r for r in rows if r not in non_style]
+    style_rows = [r for r in rows if r["id"] in style_ids]
     rec("style_fragment_gains", all(r["delta"] >= GATES["style_min_delta"] for r in style_rows), {r["id"]: r["delta"] for r in style_rows if r["delta"] < GATES["style_min_delta"]})
     rec("mean_score_improves", sum(opt_totals) / len(opt_totals) > sum(orig_totals) / len(orig_totals) if GATES.get("mean_score_improves") else True, {"orig_mean": round(sum(orig_totals) / len(orig_totals), 2), "opt_mean": round(sum(opt_totals) / len(opt_totals), 2)})
 

@@ -5,7 +5,7 @@
 - 校验：id 唯一且带批次前缀；字段与枚举合法；URL 去重（含解析后地址）；落点（文件、提示词 id、来源编号）真实存在；批次报告覆盖每个条目 id。
 - 用法：
   python -X utf8 tools/intake_check.py --check
-  python -X utf8 tools/intake_check.py --report
+  python -X utf8 tools/intake_check.py
 """
 import argparse
 import json
@@ -75,9 +75,8 @@ def check_placement(token, prompts, source_ids, errors, item_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
-    ap.add_argument("--report", action="store_true")
-    args = ap.parse_args()
+    ap.add_argument("--check", action="store_true", help="兼容参数；有错误时始终以退出码 1 结束")
+    ap.parse_args()
 
     errors, warnings = [], []
     if not LEDGER.exists():
@@ -174,11 +173,8 @@ def main():
         "note_prompts_not_in_ledger": len(missing_prompts),
     }
     out = {"ok": not errors, "info": check_info, "errors": errors, "warnings": warnings}
-    if args.report or not args.check:
-        print(json.dumps(out, ensure_ascii=False, indent=2))
-    else:
-        print(json.dumps(out, ensure_ascii=False, indent=2))
-    if args.check and errors:
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    if errors:
         raise SystemExit(1)
 
 

@@ -74,7 +74,7 @@
       "title": "口述成文共创要求（关于思考 / 写作 / 合作）",
       "disposition": "prompt_entry",
       "placement": [
-        "prompt_lab/entries_notes_batch4.py#NOTE-26"
+        "prompt_lab/prompts.json#NOTE-26"
       ],
       "dedupe_of": null,
       "verify": "not_applicable",
@@ -87,7 +87,7 @@
       "title": "认知上限与主体性 + 维果茨基最近发展区每日文章要求",
       "disposition": "prompt_entry",
       "placement": [
-        "prompt_lab/entries_notes_batch4.py#NOTE-27"
+        "prompt_lab/prompts.json#NOTE-27"
       ],
       "dedupe_of": null,
       "verify": "not_applicable",
@@ -100,7 +100,7 @@
       "title": "狂想式工程指令四则（提速、删减、属性测试、不变量）",
       "disposition": "prompt_entry",
       "placement": [
-        "prompt_lab/entries_notes_batch4.py#NOTE-28"
+        "prompt_lab/prompts.json#NOTE-28"
       ],
       "dedupe_of": null,
       "verify": "not_applicable",

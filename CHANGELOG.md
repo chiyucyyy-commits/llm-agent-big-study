@@ -1,5 +1,13 @@
 # 更新记录
 
+## 审计与根因精简（2026-12-22）
+
+- 单一真源：`prompt_lab/prompts.json` 成为 64 条提示词与双语、槽位标签的唯一手改源；删除 `entries_*.py` 7 个、`translations_en.json`、`slot_labels.py`，重写 `build_library.py` 只做校验与生成，输出 `library.md` 与基线逐字节一致；入库台账/分片落点迁移到 `prompts.json#NOTE-*`。
+- 构建去硬编码：`tools/build_index.py` 从数据动态注入侧栏十站、首页统计、概念图 aria、来源范围、提示词分布与评测契约，删除 `PROMPT_COUNTS` 手写副本；`validate_platform.py` 导入 `STATIONS` 去重；`audit_agent_surface.py --check` 改为只读并删除 monkeypatch 绕路；`intake_check.py` 去死分支。
+- 前端根因修复：统一动效偏好查询并删除三套旧变量；删除面板焦点三重重试，根因修为 reduced-motion 过渡时长与延迟归零后同步聚焦；Esc 叠层由 document 单点按“面板→灯箱→阅读器”消费；打开全文搜索改同步跳转；删除搜索 110 ms 防抖；删除皮肤切换禁过渡守卫及 body/topbar 颜色过渡；reveal 只保留 IntersectionObserver；合并重复 CSS 与媒体查询；标签常量改由 `prompts.json` taxonomy 注入；命令面板增加全文搜索兜底并统一顶栏搜索语义。
+- 死代码清理：删除 `build_anchor_snapshot.py`、`build_known_uncertainties.py`、`local_blind_review.py`、`render_tests.py`，同步更新静态快照说明与 README/prompt_lab 说明中的过时流程。
+- 验证与报告：新增 `审计与精简报告_20261222.md` 并登记到文档索引；非教学程序源码 10,648→6,485 行（−39.1%）、651,437→320,730 B（−50.8%）；平台校验、审计、入库校验、个人路径校验与 13/13 教学复现通过，7 套 UI 回归与 35 项首次用户 E2E 复测通过。
+
 ## 侧栏目录高亮与正文一致性修复（2026-12-22）
 
 - 目录高亮：`setupScrollSpy` 改按文档坐标与整行判定十站两列卡片（不再按浮点 top 逐一比较）；同一行记住被点击的站点（点击意图），点击 18 个侧栏项（8 章节 + 10 站）时仅高亮对应项，顶栏面包屑同步显示当前站全称；滚轮、触摸、键盘滚动及滚离目标 160px 后解除点击意图并交还滚动定位。

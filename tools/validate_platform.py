@@ -8,13 +8,12 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_index import STATIONS as STATION_DEFS
 REPO = Path(os.environ["REFERENCE_REPO"]) if os.environ.get("REFERENCE_REPO") else None
 ALLOWED_REL = {"depends_on", "verifies", "produces", "governs", "repairs", "maps_to"}
 NODE_FIELDS = {"id", "title", "domain", "purpose", "trigger", "inputs", "outputs", "evidence", "status", "source"}
-STATIONS = [
-    "00_baseline", "01_prompt", "02_context_rag", "03_tools_interfaces", "04_loop_harness",
-    "05_memory_state", "06_multi_agent_graph", "07_eval_evidence", "08_frameworks_finetune", "09_capstone",
-]
+STATIONS = [s["id"] for s in STATION_DEFS]
 REQUIRED = ["README.md", "index.html", "capabilities.md", "roadmap.md", "sources.md", "misconceptions.md", "known_uncertainties.md", "coverage-gap.md", "CHANGELOG.md", "eval/criteria.md", "eval/rubric_blind.md", "eval/rubric_capstone.md", "eval/pre_test.json", "eval/post_test.json", "eval/answer_key.json", "eval/personal_paths.md", "evidence/personal_runs/track_a_blackbox_ab.json", "evidence/personal_runs/track_b_agent_team.json", "evidence/personal_runs/track_c_hello_agents.json", "tools/score_test.py", "tools/personal_paths_check.py", "tools/personal_ab_tally.py"]
 VOLATILE_START = "<!-- volatile:start"
 VOLATILE_END = "<!-- volatile:end -->"
@@ -211,41 +210,22 @@ def main():
     if lint_hits:
         errors.extend(f"public release lint: {hit}" for hit in lint_hits)
 
-    audit = subprocess.run(
-        [sys.executable, "-X", "utf8", str(ROOT / "tools" / "audit_agent_surface.py"), "--check"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    info["agent_surface_audit_exit"] = audit.returncode
-    if audit.returncode != 0:
-        tail = (audit.stdout or audit.stderr or "").strip().splitlines()[-12:]
-        errors.append("agent surface audit failed: " + " | ".join(tail))
+    def run_tool(script, info_key, label):
+        res = subprocess.run(
+            [sys.executable, "-X", "utf8", str(ROOT / "tools" / script), "--check"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        info[info_key] = res.returncode
+        if res.returncode != 0:
+            tail = (res.stdout or res.stderr or "").strip().splitlines()[-12:]
+            errors.append(f"{label} failed: " + " | ".join(tail))
 
-    intake = subprocess.run(
-        [sys.executable, "-X", "utf8", str(ROOT / "tools" / "intake_check.py"), "--check"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    info["intake_check_exit"] = intake.returncode
-    if intake.returncode != 0:
-        tail = (intake.stdout or intake.stderr or "").strip().splitlines()[-12:]
-        errors.append("intake check failed: " + " | ".join(tail))
-
-    personal = subprocess.run(
-        [sys.executable, "-X", "utf8", str(ROOT / "tools" / "personal_paths_check.py"), "--check"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    info["personal_paths_check_exit"] = personal.returncode
-    if personal.returncode != 0:
-        tail = (personal.stdout or personal.stderr or "").strip().splitlines()[-12:]
-        errors.append("personal paths check failed: " + " | ".join(tail))
+    run_tool("audit_agent_surface.py", "agent_surface_audit_exit", "agent surface audit")
+    run_tool("intake_check.py", "intake_check_exit", "intake check")
+    run_tool("personal_paths_check.py", "personal_paths_check_exit", "personal paths check")
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))

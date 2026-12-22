@@ -8,11 +8,9 @@
 
 | 文件 | 作用 |
 |---|---|
-| `prompts.json` | 机器可读提示词库：64 条，含来源、分类、原版、问题、优化版（中文 `optimized_text` + 英文 `optimized_text_en`）、变更、变量、风险；顶层带 `languages`、`slot_labels` |
-| `library.md` | 人读版：按 10 类分组，列出每条的问题、改动与可直接复制的优化版；每条含 **中文版** 与 **English** 两个代码块，不写版本号，变量渲染成 `【中文标签】` / `[English label]` |
-| `translations_en.json` | 64 条英文优化版底稿（schema `prompt_library_translations_en/v1`），构建时与中文条目按 id 合并 |
-| `slot_labels.py` | 157 个变量（156 个槽位 + `role`）的中英标签表；`build_library.py` 用它把 `{{var}}` 渲染成可读待填字段并校验覆盖齐全 |
-| `build_library.py` | 从 `entries_reference.py`、`entries_external.py`、`entries_notes.py`、`entries_notes_extra.py`、`entries_notes_batch3.py`、`entries_notes_batch4.py`、`entries_platform.py` 与 `translations_en.json` 重新生成 `prompts.json` 与 `library.md`，并校验双语占位符集合一致、槽位标签齐全、英文 ≥40 词且 CJK ≤20、无版本前缀 |
+| `prompts.json` | 唯一源文件：机器可读提示词库：64 条，含来源、分类、原版、问题、优化版（中文 `optimized_text` + 英文 `optimized_text_en`）、变更、变量、风险；顶层带 `languages`、`taxonomy`（分类、形态、来源、处置的定义与标签）、`slot_labels`、`stats`、`quality_gates` |
+| `library.md` | 人读版（由 `build_library.py` 从 `prompts.json` 生成）：按 10 类分组，列出每条的问题、改动与可直接复制的优化版；每条含 **中文版** 与 **English** 两个代码块，不写版本号，变量渲染成 `【中文标签】` / `[English label]` |
+| `build_library.py` | 读取 `prompts.json` 的唯一入口：校验 schema、双语占位符集合一致、槽位标签齐全、英文 ≥40 词且 CJK ≤20、无版本前缀；重算 `stats` 并生成 `library.md` |
 | `notes_ideas.md` | 随手记里不入 prompt 库的高质思路：85 个设计交互词汇、术语对照、SCI 七步流程、项目评审 rubric、游戏科学十条、许愿式编程（Wish Coding）与最小模板、求职提示词索引、文章线索，第三批的论文语言检查、UI 设计方法、语域错配代号表、后端词汇与元提示词，第四批的外部资源索引与协作笔记，以及第五批（2026-12-22）的输出长度/格式约束与精准名词两条 |
 | `notes_batch3.md` | 第三批（2026-12-21）23 张截图与粘贴文本的盘点、去重结论、未读全清单与落点 |
 | `notes_batch4.md` | 第四批（2026-12-21）链接、X 帖、短链、截图与口述共 48 项的盘点、核验结论与落点 |
@@ -42,9 +40,9 @@
 
 1. 找现成提示词：打开 `library.md`，按分类找到条目，按需复制 **中文版** 或 **English** 代码块；首页提示词库卡片可直接切换语言、展开全文、复制当前语言版本。
 2. 查原版与差异：在 `prompts.json` 里按 `id` 搜索，看 `original_text`、`issues`、`changes` 与 `optimized_text_en`。
-3. 改完提示词后回归：把 `entry["optimized_text"]` 改写为新的 `original_text`（如涉及英文版同步改 `translations_en.json`），运行 `build_library.py` 与 `evaluate_prompts.py`，检查 10 条不变量与分数变化。
+3. 改完提示词后回归：在 `prompts.json` 中把 `optimized_text` 改写为新的 `original_text`，并同步该条的 `optimized_text_en`；运行 `build_library.py` 与 `evaluate_prompts.py`，检查 10 条不变量与分数变化。
 4. 接真实模型做黑盒：用 `run_ab.py --request E01 --variant optimized` 生成请求，跑 3 次后用 `--check E01 --response-file ...` 校验；不要只跑一次就宣布提升。
-5. 新增条目：在 `entries_external.py`、`entries_notes.py`、`entries_notes_extra.py`、`entries_notes_batch3.py` 或 `entries_notes_batch4.py`、`entries_platform.py` 按同 schema 添加，并在 `build_library.py` 的 `ENTRIES` 里登记，同时在 `translations_en.json` 补英文版；非提示词的思路与术语放 `notes_ideas.md`；新批次按 `intake_playbook.md` 先写台账 `data/intake_ledger.json` 并用 `tools/intake_check.py --check` 校验；`variables` 里每个 `{{var}}` 必须出现在 `optimized_text`，变量须在 `slot_labels.py` 有中英标签，`build_library.py` 会校验。
+5. 新增条目：在 `prompts.json` 的 `entries` 按同 schema 添加（含 `optimized_text_en`）；非提示词的思路与术语放 `notes_ideas.md`；新批次按 `intake_playbook.md` 先写台账 `data/intake_ledger.json` 并用 `tools/intake_check.py --check` 校验；`variables` 里每个 `{{var}}` 必须出现在 `optimized_text`，新变量须先写入 `prompts.json` 的 `slot_labels`（中英标签），`build_library.py` 会校验并重算 `stats`。
 
 ## 三条边界
 

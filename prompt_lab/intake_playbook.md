@@ -30,22 +30,22 @@
 
 - 输入：核验后条目与归档规则（沿用 `synthesis.md` 判断口径、`notes_batch3.md` 处置样例）。
 - 执行者：主 Agent 分流，草稿可交条目草稿子 Agent。
-- 输出：成条的进 `entries_*.py`；思路术语进 `notes_ideas.md`；外部链接登记 `sources.md`（S 编号）与 `external_landscape.md`；同源变体只登记；个案与平台绑定内容只留索引。
+- 输出：成条的写入 `prompts.json` 的 `entries`（含 `optimized_text_en`）；思路术语进 `notes_ideas.md`；外部链接登记 `sources.md`（S 编号）与 `external_landscape.md`；同源变体只登记；个案与平台绑定内容只留索引。
 - 失败处理：落点文件或锚点不存在，先补落点再回填 placement；无法归类标 lead_only 或 deferred，不硬塞进提示词库。
 
 ### 4. 条目改写与评审
 
 - 输入：prompt_entry 条目原文。
 - 执行者：草稿子 Agent 写分区草稿，主 Agent 裁决、去重、合并、定稿。
-- 输出：条目字段沿用 `entries_*.py` 现有 schema，每个 `{{var}}` 必须出现在 optimized_text；新批次条目可另建 `entries_notes_batch4.py` 并在 `build_library.py` 登记。
-- 失败处理：变量缺失、枚举越界、原文与优化版区分不清，退回草稿；草稿子 Agent 不得直接合并到主条目文件。
+- 输出：条目字段沿用 `prompts.json` 现有 entry schema（`optimized_text` 与 `optimized_text_en` 成对），每个 `{{var}}` 必须出现在两版正文并在 `slot_labels` 有中英标签；定稿由主 Agent 合并进 `prompts.json`。
+- 失败处理：变量缺失、枚举越界、原文与优化版区分不清，退回草稿；草稿子 Agent 不得直接合并到 `prompts.json`。
 
 ### 5. 派生数字同步与全量校验
 
 - 输入：定稿条目、台账、批次报告。
 - 执行者：主 Agent。
-- 输出：依次跑 `build_library.py`、`evaluate_prompts.py`、`tools/build_index.py`、`tools/audit_agent_surface.py`、`tools/validate_platform.py`，产物由脚本重新生成。
-- 失败处理：任一报错先修错误项再重跑后续；数字承诺以 prompts.json 为唯一来源回改 README、说明文档与首页模板，不改产物凑数。
+- 输出：依次跑 `build_library.py`、`evaluate_prompts.py`、`tools/build_index.py`、`tools/audit_agent_surface.py --report`、`tools/validate_platform.py`，产物由脚本重新生成。
+- 失败处理：任一报错先修错误项再重跑后续；首页统计数字、文档数、提示词条数与静态契约文案由 `build_index.py` 从数据文件生成，不手改模板；仍需手写的 README 数字以 `prompts.json` 为唯一来源同步。
 
 ## 三、Agent 团队角色与边界
 

@@ -62,7 +62,7 @@
           "title": "口述成文共创要求（关于思考 / 写作 / 合作）",
           "disposition": "prompt_entry",
           "placement": [
-            "prompt_lab/entries_notes_batch4.py#NOTE-26"
+            "prompt_lab/prompts.json#NOTE-26"
           ],
           "dedupe_of": null,
           "verify": "not_applicable",
@@ -75,7 +75,7 @@
           "title": "认知上限与主体性 + 维果茨基最近发展区每日文章要求",
           "disposition": "prompt_entry",
           "placement": [
-            "prompt_lab/entries_notes_batch4.py#NOTE-27"
+            "prompt_lab/prompts.json#NOTE-27"
           ],
           "dedupe_of": null,
           "verify": "not_applicable",
@@ -88,7 +88,7 @@
           "title": "狂想式工程指令四则（提速、删减、属性测试、不变量）",
           "disposition": "prompt_entry",
           "placement": [
-            "prompt_lab/entries_notes_batch4.py#NOTE-28"
+            "prompt_lab/prompts.json#NOTE-28"
           ],
           "dedupe_of": null,
           "verify": "not_applicable",
@@ -357,7 +357,7 @@
           "title": "本地小模型委派规则（主控保留决策权）",
           "disposition": "prompt_entry",
           "placement": [
-            "prompt_lab/entries_notes_batch4.py#NOTE-29"
+            "prompt_lab/prompts.json#NOTE-29"
           ],
           "dedupe_of": null,
           "verify": "not_applicable",
@@ -477,7 +477,7 @@
           "title": "德语去 AI 味个人写作 Skill 构建需求",
           "disposition": "prompt_entry",
           "placement": [
-            "prompt_lab/entries_notes_batch4.py#NOTE-30"
+            "prompt_lab/prompts.json#NOTE-30"
           ],
           "dedupe_of": null,
           "verify": "not_applicable",
@@ -699,7 +699,7 @@
           "title": "AI 团队架构蓝图提示词截图（<role>/<goal>/…/<start>）",
           "disposition": "prompt_entry",
           "placement": [
-            "prompt_lab/entries_notes_batch4.py#NOTE-31",
+            "prompt_lab/prompts.json#NOTE-31",
             "eval/personal_paths.md",
             "evidence/personal_runs/track_b_agent_team.json",
             "tools/personal_paths_check.py"

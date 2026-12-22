@@ -137,7 +137,7 @@ python -X utf8 prompt_lab/evaluate_prompts.py
 python -X utf8 prompt_lab/run_ab.py --selftest
 ```
 
-- 64 条：参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31；10 类；42 条改写、3 条保留、19 条新增。每条含中英两版，英文版见 `prompt_lab/translations_en.json`。
+- 64 条：参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31；10 类；42 条改写、3 条保留、19 条新增。中英双语唯一源 `prompt_lab/prompts.json`，`library.md` 由 `build_library.py` 生成。
 - 静态契约分（10 维 × 0–2，满分 20）：原版均值 5.02，优化版均值 19.02，均值差 +14.00；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
 - 非提示词形态的思路与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`、`notes_batch5.md`。
 - 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条见 `prompt_lab/notes_batch4.md`。
@@ -162,7 +162,7 @@ python -X utf8 tools/intake_check.py --check
 python -X utf8 tools/personal_paths_check.py --check
 ```
 
-重建 `index.html`（新增、改名或删除 md 后必须重跑；`tools/build_index.py` 会重新内嵌全部文档，并在有 md 未登记到 `STATION_DOCS` / `DOC_GROUPS` 时报错）：
+重建 `index.html`（新增、改名或删除 md 后必须重跑；`tools/build_index.py` 会重新内嵌全部文档，并在有 md 未登记到 `DOC_GROUPS` 时报错）：
 
 ```powershell
 python -X utf8 tools/build_index.py

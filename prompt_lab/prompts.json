@@ -25,6 +25,26 @@
       "meta": "改写或审查提示词的元提示",
       "judge": "评审/质疑型提示",
       "workflow": "多阶段流程契约"
+    },
+    "source_labels": {
+      "reference_project": "参考项目",
+      "research": "独立调研",
+      "chat_log": "对话记录",
+      "platform": "平台原创",
+      "notes": "随手记"
+    },
+    "action_labels": {
+      "revise": "改写",
+      "keep": "保留",
+      "new": "新增"
+    },
+    "kind_labels": {
+      "system": "系统提示",
+      "style": "风格块",
+      "task": "单次任务",
+      "meta": "元提示",
+      "judge": "评审质疑",
+      "workflow": "流程契约"
     }
   },
   "slot_labels": {

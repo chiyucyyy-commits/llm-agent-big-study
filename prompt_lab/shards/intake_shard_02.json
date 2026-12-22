@@ -185,7 +185,7 @@
       "title": "本地小模型委派规则（主控保留决策权）",
       "disposition": "prompt_entry",
       "placement": [
-        "prompt_lab/entries_notes_batch4.py#NOTE-29"
+        "prompt_lab/prompts.json#NOTE-29"
       ],
       "dedupe_of": null,
       "verify": "not_applicable",

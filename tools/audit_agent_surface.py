@@ -13,9 +13,9 @@
 """
 import argparse
 import datetime as _dt
-import importlib.util
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -37,14 +37,14 @@ UNBUDGETED_AGENT_DIRS = [
     ".kimi-code", ".codeartsdoer", ".workbuddy-ai", ".superpowers", ".loomy", ".dsh", ".gitnexus",
 ]
 BUDGETS = {
-    "常驻 Agent 规则文件合计": ("agent_rules", 2048),
-    "单份 SKILL.md": ("skill", 32768),
-    "README.md": ("file:README.md", 16384),
-    "sources.md": ("file:sources.md", 40960),
-    "external_landscape.md": ("file:external_landscape.md", 40960),
-    "known_uncertainties.md": ("file:known_uncertainties.md", 65536),
-    "research 单篇文档": ("research_each", 65536),
-    "全部 Markdown 合计": ("md_total", 1200000),
+    "常驻 Agent 规则文件合计": 2048,
+    "单份 SKILL.md": 32768,
+    "README.md": 16384,
+    "sources.md": 40960,
+    "external_landscape.md": 40960,
+    "known_uncertainties.md": 65536,
+    "research 单篇文档": 65536,
+    "全部 Markdown 合计": 1200000,
 }
 PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/")
 CONFIDENCE = {"observed", "derived", "inferred"}
@@ -165,8 +165,6 @@ def check_claims(errors):
         scan("prompt_lab/README.md", r"(\d+) 条中优化版最低", "prompt_lab 最低分条数")
         scan("prompt_lab/README.md", r"12 用例 × (\d+) 条目", "prompt_lab 黑盒引用条目数")
         scan("prompt_lab/library.md", r"条目：(\d+) 条（", "library.md 条目数")
-        scan("tools/build_index.py", r"<p[^>]*>(\d+) 条提示词来自", "首页模板提示词段条数")
-        scan("tools/build_index.py", r"合计 <b>(\d+)</b> 条", "首页模板来源分布合计")
         scan("index.html", r"<p[^>]*>(\d+) 条提示词来自", "首页内嵌提示词段条数")
         scan("index.html", r"合计 <b>(\d+)</b> 条", "首页内嵌来源分布合计")
 
@@ -242,33 +240,13 @@ def check_paths(errors, warnings):
 
 
 def check_unregistered_md(errors):
-    bi = ROOT / "tools" / "build_index.py"
-    if not bi.exists():
-        return 0
-    import contextlib
-    import io
-    from pathlib import Path
-
-    index_html = (ROOT / "index.html").resolve()
-    orig_write_text = Path.write_text
-
-    def _skip_index_write(self, data, *args, **kwargs):
-        if self.resolve() == index_html:
-            return len(data)
-        return orig_write_text(self, data, *args, **kwargs)
-
-    spec = importlib.util.spec_from_file_location("_build_index_for_audit", bi)
-    mod = importlib.util.module_from_spec(spec)
-    Path.write_text = _skip_index_write
+    sys.path.insert(0, str(ROOT / "tools"))
     try:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            spec.loader.exec_module(mod)
+        import build_index
     except SystemExit as exc:
         errors.append(f"build_index.py 导入即退出: {exc}")
         return 0
-    finally:
-        Path.write_text = orig_write_text
-    listed = {r for g in mod.DOC_GROUPS for r, _ in g["items"]}
+    listed = {r for g in build_index.DOC_GROUPS for r, _ in g["items"]}
     on_disk = {rel(p) for p in markdown_files()}
     extra = sorted(on_disk - listed)
     missing = sorted(listed - on_disk)
@@ -326,29 +304,28 @@ def main():
         if not ok:
             errors.append(f"预算超限 {label}: {actual} B > {limit} B")
 
-    check_budget("常驻 Agent 规则文件合计", sum(agent_rules.values()), BUDGETS["常驻 Agent 规则文件合计"][1])
+    check_budget("常驻 Agent 规则文件合计", sum(agent_rules.values()), BUDGETS["常驻 Agent 规则文件合计"])
     for path, size in agent_rules.items():
         if path.endswith("SKILL.md"):
-            budget_rows.append({
-                "label": f"SKILL {path}", "bytes": size,
-                "limit": BUDGETS["单份 SKILL.md"][1], "ok": size <= BUDGETS["单份 SKILL.md"][1],
-            })
-            if size > BUDGETS["单份 SKILL.md"][1]:
-                errors.append(f"预算超限 SKILL.md [{path}]: {size} B > {BUDGETS['单份 SKILL.md'][1]} B")
-    for name, (_, limit) in BUDGETS.items():
+            limit = BUDGETS["单份 SKILL.md"]
+            budget_rows.append({"label": f"SKILL {path}", "bytes": size, "limit": limit, "ok": size <= limit})
+            if size > limit:
+                errors.append(f"预算超限 SKILL.md [{path}]: {size} B > {limit} B")
+    for name, limit in BUDGETS.items():
         if name in ("常驻 Agent 规则文件合计", "单份 SKILL.md", "全部 Markdown 合计", "research 单篇文档"):
             continue
-        p = ROOT / ("README.md" if name == "README.md" else name)
+        p = ROOT / name
         if p.exists():
             check_budget(name, p.stat().st_size, limit)
-    check_budget("全部 Markdown 合计", sum(r["bytes"] for r in rows), BUDGETS["全部 Markdown 合计"][1])
+    check_budget("全部 Markdown 合计", sum(r["bytes"] for r in rows), BUDGETS["全部 Markdown 合计"])
+    research_limit = BUDGETS["research 单篇文档"]
     for r in rows:
         if r["category"] == "调研":
             budget_rows.append({
                 "label": f"research {r['path']}", "bytes": r["bytes"],
-                "limit": BUDGETS["research 单篇文档"][1], "ok": r["bytes"] <= BUDGETS["research 单篇文档"][1],
+                "limit": research_limit, "ok": r["bytes"] <= research_limit,
             })
-            if r["bytes"] > BUDGETS["research 单篇文档"][1]:
+            if r["bytes"] > research_limit:
                 errors.append(f"预算超限 research 单篇 [{r['path']}]: {r['bytes']} B")
 
     if unbudgeted:
@@ -380,11 +357,10 @@ def main():
         "errors": errors,
         "warnings": warnings,
     }
-    out = ROOT / "evidence" / "agent_surface_report.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
     if args.report:
+        out = ROOT / "evidence" / "agent_surface_report.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
     else:
         print(json.dumps({

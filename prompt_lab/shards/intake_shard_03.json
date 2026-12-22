@@ -134,7 +134,7 @@
       "title": "德语去 AI 味个人写作 Skill 构建需求",
       "disposition": "prompt_entry",
       "placement": [
-        "prompt_lab/entries_notes_batch4.py#NOTE-30"
+        "prompt_lab/prompts.json#NOTE-30"
       ],
       "dedupe_of": null,
       "verify": "not_applicable",

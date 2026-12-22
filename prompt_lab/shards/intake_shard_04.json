@@ -177,7 +177,7 @@
       "title": "AI 团队架构蓝图提示词截图（<role>/<goal>/…/<start>）",
       "disposition": "prompt_entry",
       "placement": [
-        "prompt_lab/entries_notes_batch4.py#NOTE-31",
+        "prompt_lab/prompts.json#NOTE-31",
         "eval/personal_paths.md",
         "evidence/personal_runs/track_b_agent_team.json",
         "tools/personal_paths_check.py"
