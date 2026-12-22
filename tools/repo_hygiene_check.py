@@ -41,13 +41,17 @@ TOKEN_EXTS = (".md", ".py", ".json", ".ps1", ".yml", ".yaml", ".txt")
 
 
 def candidate_files(root):
-    proc = subprocess.run(
-        ["git", "-c", "core.quotepath=false", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
-        cwd=root, capture_output=True, check=False,
-    )
-    if proc.returncode == 0:
-        rels = [x.decode("utf-8") for x in proc.stdout.split(b"\0") if x]
-        return sorted({r for r in rels if (root / r).is_file()})
+    root = Path(root)
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, check=False)
+    top_ok = top.returncode == 0 and Path(top.stdout.decode("utf-8").strip()).resolve() == root.resolve()
+    if top_ok:
+        proc = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=root, capture_output=True, check=False,
+        )
+        if proc.returncode == 0:
+            rels = [x.decode("utf-8") for x in proc.stdout.split(b"\0") if x]
+            return sorted({r for r in rels if (root / r).is_file()})
     out = []
     for p in root.rglob("*"):
         if p.is_file() and not (SKIP_PARTS & set(p.relative_to(root).parts)):
@@ -166,6 +170,16 @@ def selftest():
         good = audit(root, rels)
         if not good["ok"]:
             raise SystemExit(json.dumps({"selftest": "failed_clean_fixture", "result": good}, ensure_ascii=False))
+        outer = root / "outer_git"
+        inner = outer / "nested"
+        (inner / "tools").mkdir(parents=True)
+        (outer / ".gitignore").write_text("nested/\n", encoding="utf-8")
+        (inner / "README.md").write_text("# nested\n", encoding="utf-8")
+        (inner / "tools" / "a.py").write_text("print(1)\n", encoding="utf-8")
+        init = subprocess.run(["git", "init", "-q"], cwd=outer, capture_output=True, check=False)
+        nested_rels = candidate_files(inner)
+        if init.returncode != 0 or "README.md" not in nested_rels or "tools/a.py" not in nested_rels:
+            raise SystemExit(json.dumps({"selftest": "failed_nested_git_fallback", "rels": nested_rels}, ensure_ascii=False))
     print(json.dumps({"selftest": "ok", "caught_error_count_min": 8}, ensure_ascii=False))
 
 
