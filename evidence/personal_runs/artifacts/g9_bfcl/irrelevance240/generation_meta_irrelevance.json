@@ -1,0 +1,14 @@
+{
+  "served_model": "qwen2.5-coder-local:7b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "registered_alias_for_eval": "google/gemma-3-4b-it",
+  "category": "irrelevance",
+  "count": 240,
+  "inference_errors": 0,
+  "temperature": 0.001,
+  "max_tokens": 512,
+  "wall_time_seconds": 502.87,
+  "source": "official BFCL bundled data BFCL_v4_irrelevance.json",
+  "evaluator": "official bfcl_eval eval_runner (AST checker)",
+  "note": "partial-eval subset; score not comparable to full leaderboard"
+}

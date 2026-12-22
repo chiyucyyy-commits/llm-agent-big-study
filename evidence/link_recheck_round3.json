@@ -1,0 +1,143 @@
+{
+  "schema": "link_recheck_round3/v1",
+  "checked_on": "2026-12-22",
+  "operator": "assistant",
+  "note": "对第二轮仍超时的 15 个 URL 做第三次复测，并复核 S40 的 404 旧路径与替代路径 /news/skills；只增记录，不改写 link_reachability.json / link_recheck.json / link_recheck_round2.json",
+  "target_count": 15,
+  "counts": {
+    "恢复可达": 0,
+    "仍超时/握手失败": 15
+  },
+  "results": [
+    {
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /learn/agents-course/unit0/introduc",
+      "elapsed_seconds": 12.04,
+      "prev_category": "网络超时/区域不可达"
+    },
+    {
+      "url": "https://huggingface.co/docs/smolagents/index",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /docs/smolagents/index (Caused by C",
+      "elapsed_seconds": 12.04,
+      "prev_category": "网络超时/区域不可达"
+    },
+    {
+      "url": "https://codelabs.developers.google.com/build-ai-agent-google-adk",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='codelabs.developers.google.com', port=443): Max retries exceeded with url: /build-ai-agent-goo",
+      "elapsed_seconds": 72.25,
+      "prev_category": "网络超时/区域不可达"
+    },
+    {
+      "url": "https://thecuriousmak.substack.com/p/my-ai-handbooks",
+      "status": null,
+      "ok": false,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='thecuriousmak.substack.com', port=443): Max retries exceeded with url: /p/my-ai-handbooks (Cau",
+      "elapsed_seconds": 12.03,
+      "prev_category": "网络超时/区域不可达"
+    },
+    {
+      "url": "https://x.com/0xCodez/status/2132190934905622563",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.26,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://x.com/jasonbuildai/status/2129495172031647916",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.26,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://x.com/chengyongru/status/2133118826011357482",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.23,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://x.com/ErwinWu000/status/2127418399672463751",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.2,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://x.com/iykshani/status/2132494929977065958",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.21,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://t.co/DfRzqG5DB3",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.18,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://t.co/KTkEfzK5uL",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.17,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://t.co/4HYGfNbrB0",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.18,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://x.com/mentalium_/status/2134727931536494821",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='x.com', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.23,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://t.co/93cFXGcCBr",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.17,
+      "prev_category": "X/Twitter 域名握手超时"
+    },
+    {
+      "url": "https://t.co/e6wd5z8QK0",
+      "status": null,
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='t.co', port=443): Read timed out. (read timeout=12)",
+      "elapsed_seconds": 12.16,
+      "prev_category": "X/Twitter 域名握手超时"
+    }
+  ],
+  "s40_fix": {
+    "old_url": "https://www.anthropic.com/news/agent-skills",
+    "old_status": 404,
+    "new_url": "https://www.anthropic.com/news/skills",
+    "new_status": 200,
+    "new_final_url": "https://claude.com/resources/articles/skills",
+    "new_title": "Introducing Agent Skills",
+    "new_date": "2025-10-16（页面注明 2025-12-18 更新）",
+    "fixed_in": "sources.md S40"
+  }
+}

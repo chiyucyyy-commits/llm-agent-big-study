@@ -1,0 +1,681 @@
+{
+  "category": "multiple",
+  "correct_count": 183,
+  "total_count": 200,
+  "accuracy": 0.915,
+  "valid_entries": 183,
+  "invalid_entries": 17,
+  "failure_type_distribution": {
+    "multiple_function_checker:wrong_count": 3,
+    "value_error:string": 3,
+    "value_error:others": 3,
+    "simple_function_checker:missing_optional": 2,
+    "value_error:list/tuple": 2,
+    "simple_function_checker:unexpected_param": 1,
+    "simple_function_checker:missing_required": 1,
+    "value_error:dict_value": 1,
+    "type_error:simple": 1
+  },
+  "latency_seconds": {
+    "count": 200,
+    "total_seconds": 228.046,
+    "mean_seconds": 1.14,
+    "median_seconds": 1.056,
+    "p95_seconds": 1.625,
+    "min_seconds": 0.587,
+    "max_seconds": 7.91
+  },
+  "failure_examples": {
+    "multiple_function_checker:wrong_count": [
+      {
+        "id": "multiple_7",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "wildlife_population.assess_growth": {
+              "species": [
+                "deer",
+                "Deer"
+              ],
+              "location": [
+                "Washington state",
+                "WA",
+                "Washington"
+              ],
+              "duration": [
+                10
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "wildlife_population.assess_growth(species=\"deer\", location=\"Washington state\", duration=10), ecological_impact.analyze(species=\"deer\", ecosystem=\"woodland\", location=\"Washington state\")",
+        "model_result_decoded": [
+          {
+            "wildlife_population.assess_growth": {
+              "species": "deer",
+              "location": "Washington state",
+              "duration": 10
+            }
+          },
+          {
+            "ecological_impact.analyze": {
+              "species": "deer",
+              "ecosystem": "woodland",
+              "location": "Washington state"
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_10",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "database.modify_columns": {
+              "db_name": [
+                "employees"
+              ],
+              "table": [
+                "personal_data"
+              ],
+              "operation": [
+                "delete"
+              ],
+              "columns": [
+                [
+                  "email",
+                  "ssn"
+                ],
+                [
+                  "ssn",
+                  "email"
+                ],
+                [
+                  "email",
+                  "social_security_number"
+                ],
+                [
+                  "social_security_number",
+                  "email"
+                ],
+                [
+                  "email",
+                  "social security number"
+                ],
+                [
+                  "social security number",
+                  "email"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[database.create_backup(db_name=\"employees\", backup_location=\"/path/to/backup\"), database.modify_columns(db_name=\"employees\", table=\"personal_data\", operation=\"delete\", columns=[\"email\", \"social_security_number\"])]",
+        "model_result_decoded": [
+          {
+            "database.create_backup": {
+              "db_name": "employees",
+              "backup_location": "/path/to/backup"
+            }
+          },
+          {
+            "database.modify_columns": {
+              "db_name": "employees",
+              "table": "personal_data",
+              "operation": "delete",
+              "columns": [
+                "email",
+                "social_security_number"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_26",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "game_rewards.get": {
+              "game": [
+                "Fortnite"
+              ],
+              "platform": [
+                "Playstation",
+                "PS"
+              ],
+              "mission": [
+                ""
+              ],
+              "trophy": [
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[game_rewards.get(game=\"Fortnite\", platform=\"Playstation\", mission=\"Mission1\"), game_rewards.get(game=\"Fortnite\", platform=\"Playstation\", trophy=\"Trophy1\")]",
+        "model_result_decoded": [
+          {
+            "game_rewards.get": {
+              "game": "Fortnite",
+              "platform": "Playstation",
+              "mission": "Mission1"
+            }
+          },
+          {
+            "game_rewards.get": {
+              "game": "Fortnite",
+              "platform": "Playstation",
+              "trophy": "Trophy1"
+            }
+          }
+        ]
+      }
+    ],
+    "simple_function_checker:missing_optional": [
+      {
+        "id": "multiple_51",
+        "error": [
+          "Optional parameter 'n_rolls' not provided and not marked as optional."
+        ],
+        "possible_answer": [
+          {
+            "dice_roll_probability": {
+              "desired_sum": [
+                7
+              ],
+              "sides_per_die": [
+                6
+              ],
+              "n_rolls": [
+                2
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[dice_roll_probability(desired_sum=7, sides_per_die=6)]",
+        "model_result_decoded": [
+          {
+            "dice_roll_probability": {
+              "desired_sum": 7,
+              "sides_per_die": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_134",
+        "error": [
+          "Optional parameter 'details' not provided and not marked as optional."
+        ],
+        "possible_answer": [
+          {
+            "crime_record.get_record": {
+              "case_number": [
+                "CA123456"
+              ],
+              "county": [
+                "San Diego",
+                "San Diego County"
+              ],
+              "details": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[crime_record.get_record(case_number=\"CA123456\", county=\"San Diego\")]",
+        "model_result_decoded": [
+          {
+            "crime_record.get_record": {
+              "case_number": "CA123456",
+              "county": "San Diego"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:string": [
+      {
+        "id": "multiple_53",
+        "error": [
+          "Invalid value for parameter 'dependent_var': 'house_prices'. Expected one of ['house_price', 'house price']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "linear_regression": {
+              "independent_var": [
+                [
+                  "interest rates",
+                  "unemployment rates"
+                ],
+                [
+                  "interest_rate",
+                  "unemployment_rate"
+                ],
+                [
+                  "interest rate",
+                  "unemployment rate"
+                ]
+              ],
+              "dependent_var": [
+                "house_price",
+                "house price"
+              ],
+              "forecast_period": [
+                5
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[linear_regression(independent_var=[\"interest_rates\", \"unemployment_rates\"], dependent_var=\"house_prices\", forecast_period=5)]",
+        "model_result_decoded": [
+          {
+            "linear_regression": {
+              "independent_var": [
+                "interest_rates",
+                "unemployment_rates"
+              ],
+              "dependent_var": "house_prices",
+              "forecast_period": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_164",
+        "error": [
+          "Invalid value for parameter 'model': 'American Professional II'. Expected one of ['American Professional II Stratocaster']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "instrument_price.get": {
+              "brand": [
+                "Fender"
+              ],
+              "model": [
+                "American Professional II Stratocaster"
+              ],
+              "finish": [
+                "Rosewood"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[instrument_price.get(brand=\"Fender\", model=\"American Professional II\", finish=\"Rosewood\")]",
+        "model_result_decoded": [
+          {
+            "instrument_price.get": {
+              "brand": "Fender",
+              "model": "American Professional II",
+              "finish": "Rosewood"
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_193",
+        "error": [
+          "Invalid value for parameter 'start_location': 'Eiffel Tower, Paris'. Expected one of ['Eiffel Tower']. Case insensitive."
+        ],
+        "possible_answer": [
+          {
+            "maps.get_distance_duration": {
+              "start_location": [
+                "Eiffel Tower"
+              ],
+              "end_location": [
+                "Louvre Museum"
+              ],
+              "traffic": [
+                "",
+                false
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[maps.get_distance_duration(start_location=\"Eiffel Tower, Paris\", end_location=\"Louvre Museum, Paris\")]",
+        "model_result_decoded": [
+          {
+            "maps.get_distance_duration": {
+              "start_location": "Eiffel Tower, Paris",
+              "end_location": "Louvre Museum, Paris"
+            }
+          }
+        ]
+      }
+    ],
+    "simple_function_checker:unexpected_param": [
+      {
+        "id": "multiple_79",
+        "error": [
+          "Unexpected parameter: 'location'."
+        ],
+        "possible_answer": [
+          {
+            "exhibition_info": {
+              "museum_name": [
+                "Museum of Modern Art",
+                "MOMA",
+                "Museum of Modern Art, New York"
+              ],
+              "month": [
+                "",
+                1
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[exhibition_info(museum_name=\"Museum of Modern Art\", location=\"New York\")]",
+        "model_result_decoded": [
+          {
+            "exhibition_info": {
+              "museum_name": "Museum of Modern Art",
+              "location": "New York"
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:list/tuple": [
+      {
+        "id": "multiple_80",
+        "error": [
+          "Invalid value for parameter 'services': ['Guitar Lessons', 'Violin Lessons']. Expected one of [['Violin Lessons']]."
+        ],
+        "possible_answer": [
+          {
+            "music_shop.find_nearby": {
+              "location": [
+                "Nashville, TN",
+                "Nashville"
+              ],
+              "services": [
+                [
+                  "Violin Lessons"
+                ]
+              ],
+              "instruments": [
+                [
+                  "Guitars"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "music_shop.find_nearby(location=\"Nashville, TN\", services=[\"Guitar Lessons\", \"Violin Lessons\"])",
+        "model_result_decoded": [
+          {
+            "music_shop.find_nearby": {
+              "location": "Nashville, TN",
+              "services": [
+                "Guitar Lessons",
+                "Violin Lessons"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_92",
+        "error": [
+          "Invalid value for parameter 'categories': ['vegetarian', 'gluten-free']. Expected one of [['vegan', 'gluten-free'], ['gluten-free', 'vegan']]."
+        ],
+        "possible_answer": [
+          {
+            "walmart.vegan_products": {
+              "location": [
+                "Denver, CO",
+                "Denver"
+              ],
+              "categories": [
+                [
+                  "vegan",
+                  "gluten-free"
+                ],
+                [
+                  "gluten-free",
+                  "vegan"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "walmart.vegan_products(location=\"Denver, CO\", categories=[\"vegetarian\", \"gluten-free\"])",
+        "model_result_decoded": [
+          {
+            "walmart.vegan_products": {
+              "location": "Denver, CO",
+              "categories": [
+                "vegetarian",
+                "gluten-free"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "simple_function_checker:missing_required": [
+      {
+        "id": "multiple_82",
+        "error": [
+          "Missing required parameter: 'key'."
+        ],
+        "possible_answer": [
+          {
+            "music.generate": {
+              "key": [
+                "C Major"
+              ],
+              "tempo": [
+                120
+              ],
+              "time_signature": [
+                "",
+                "4/4"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[music.generate(type={\"key\": \"C Major\", \"tempo\": 120})]",
+        "model_result_decoded": [
+          {
+            "music.generate": {
+              "type": {
+                "key": "C Major",
+                "tempo": 120
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:others": [
+      {
+        "id": "multiple_91",
+        "error": [
+          "Invalid value for parameter 'ingredientLimit': 5. Expected one of [4]."
+        ],
+        "possible_answer": [
+          {
+            "recipe.find": {
+              "mainIngredient": [
+                "apple pie",
+                "apple"
+              ],
+              "ingredientLimit": [
+                4
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[recipe.find(mainIngredient=\"apple\", ingredientLimit=5)]",
+        "model_result_decoded": [
+          {
+            "recipe.find": {
+              "mainIngredient": "apple",
+              "ingredientLimit": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_127",
+        "error": [
+          "Invalid value for parameter 'total_payout': 50. Expected one of [50000000]."
+        ],
+        "possible_answer": [
+          {
+            "finance.calculate_quarterly_dividend_per_share": {
+              "total_payout": [
+                50000000
+              ],
+              "outstanding_shares": [
+                100000000
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[finance.calculate_quarterly_dividend_per_share(total_payout=50, outstanding_shares=100)]",
+        "model_result_decoded": [
+          {
+            "finance.calculate_quarterly_dividend_per_share": {
+              "total_payout": 50,
+              "outstanding_shares": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple_186",
+        "error": [
+          "Invalid value for parameter 'time': 25. Expected one of [30]."
+        ],
+        "possible_answer": [
+          {
+            "find_recipe": {
+              "dietary_restrictions": [
+                "vegan"
+              ],
+              "recipe_type": [
+                "dessert"
+              ],
+              "time": [
+                30
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[find_recipe(dietary_restrictions=\"vegan\", recipe_type=\"dessert\", time=25)]",
+        "model_result_decoded": [
+          {
+            "find_recipe": {
+              "dietary_restrictions": "vegan",
+              "recipe_type": "dessert",
+              "time": 25
+            }
+          }
+        ]
+      }
+    ],
+    "value_error:dict_value": [
+      {
+        "id": "multiple_119",
+        "error": [
+          "Invalid value for parameter 'value': \"'engineer'\". Expected one of ['engineer']."
+        ],
+        "possible_answer": [
+          {
+            "database.query": {
+              "table": [
+                "user"
+              ],
+              "conditions": [
+                [
+                  {
+                    "field": [
+                      "age"
+                    ],
+                    "operation": [
+                      ">"
+                    ],
+                    "value": [
+                      "25"
+                    ]
+                  },
+                  {
+                    "field": [
+                      "job"
+                    ],
+                    "operation": [
+                      "="
+                    ],
+                    "value": [
+                      "engineer"
+                    ]
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[database.query(table=\"user\", conditions=[{\"field\":\"age\",\"operation\":\">\",\"value\":\"25\"},{\"field\":\"job\",\"operation\":\"=\",\"value\":\"'engineer'\"}])]",
+        "model_result_decoded": [
+          {
+            "database.query": {
+              "table": "user",
+              "conditions": [
+                {
+                  "field": "age",
+                  "operation": ">",
+                  "value": "25"
+                },
+                {
+                  "field": "job",
+                  "operation": "=",
+                  "value": "'engineer'"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "type_error:simple": [
+      {
+        "id": "multiple_158",
+        "error": [
+          "Incorrect type for parameter 'include_contributions'. Expected type boolean, got str. Parameter value: 'true'."
+        ],
+        "possible_answer": [
+          {
+            "religious_history.get_papal_biography": {
+              "papal_name": [
+                "Innocent III",
+                "Pope Innocent III"
+              ],
+              "include_contributions": [
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[religious_history.get_papal_biography(papal_name=\"Innocent III\", include_contributions=true)]",
+        "model_result_decoded": [
+          {
+            "religious_history.get_papal_biography": {
+              "papal_name": "Innocent III",
+              "include_contributions": "true"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

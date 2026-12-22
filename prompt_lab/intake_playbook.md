@@ -105,14 +105,15 @@
 - `evaluate_prompts.py` 的条目数与分数门槛改为读取 `prompt_lab/prompts.json` 的 `quality_gates`（条目 52、类别至少 8、revise delta ≥ 2、keep delta ≥ 0、new delta ≥ 2、优化版非 style 下限 16、style delta ≥ 4）；10 项不变量全过。
 - 批处理分片脚本 `tools/shard_batch.py`：已把 `data/intake_ledger.json` 的 48 项切成 4 个 12 项分片，写入 `prompt_lab/shards/`（`intake_manifest.json` + `intake_shard_01..04.json`），并发上限与波次写在 manifest 中。
 - 外部链接可达性复查脚本 `tools/check_links.py`：已对 `sources.md` 与 `data/intake_ledger.json` 去重后的 101 个 URL 发起当时探测，78 个返回 2xx/3xx，23 个超时或返回错误；结果写入 `evidence/link_reachability.json`，只记录探测时点状态，不覆盖台账既有 verify 结论。
-- 模型黑盒 A/B 已由助手在本机 Ollama 上代跑并接入哈希完整性校验；第二、第三模型与 v2 断言复核单独记录，见 `eval/personal_paths.md`（A3 `qwen3:4b` 原版 0.5000/0.5000、优化版 0.5000/0.4167，69/72 次因推理泄漏截断）。第五轮尝试第四模型 A4（`deepseek-r1:8b`，`num_predict=2048`）：70/72 份非空，E06 原版 2 次空 content 阻断 ready，记 `in_progress`；非预注册参考口径下原版 0.5833/0.2500、优化版 0.7500/0.6667，仅作参考。
+- 模型黑盒 A/B 已由助手在本机 Ollama 上代跑并接入哈希完整性校验；第二、第三模型与 v2 断言复核单独记录，见 `eval/personal_paths.md`（A3 `qwen3:4b` 原版 0.5000/0.5000、优化版 0.5000/0.4167，69/72 次因推理泄漏截断）。第五轮建第四模型 A4（`deepseek-r1:8b`，`num_predict=2048`）并跑满 72 格（70 份非空 + 2 次空 content），第六轮按「空回答计未通过」口径升为 ready：原版 0.5833/0.2500、优化版 0.7500/0.6667（pass@3/pass^3），口径为实跑后补定，留档在 track 的 `scoring_convention`。
 - 截图 OCR 辅助脚本 `tools/ocr_screenshot_intake.py` 已接入本地 `minicpm-v:8b`，输出 JSON 草稿与参考文本对比（含 `--selftest`），不直接改台账。NOTE-31 回归因原始上传截图未留在本机工作区，改用人工转写重建的 1680×1948 长图验证链路：字符相似度 0.9797、词相似度 0.9740、精确行命中 8/19；出现 `<prompts>` 漂移与 `never do` 误读为 `always do` 的语义反转，因此 OCR 只能作草稿辅助，入库前必须人工核对否定词与安全条款。记录见 `evidence/personal_runs/artifacts/ocr/README.md`。
 - 首轮 23 个不可达链接已完成复测分类并写入 `evidence/link_recheck.json`：4 个 URL 注释误入路径（去括号注释后可达）、1 个临时超时复测恢复、1 个 403 反爬、1 个真失联/路径变更（Anthropic `/news/agent-skills` 404，现存 `/news/skills`）、5 个网络超时/区域不可达、11 个 X/Twitter 域名握手超时。首轮 `evidence/link_reachability.json` 不改写。
 - 二轮复测（2026-12-21 晚，第四轮）：对首轮 5 个网络超时 + 11 个 X/Twitter 握手超时共 16 个 URL 再次探测，1 个恢复可达（`https://modelcontextprotocol.io/specification/2026-07-28`，200），15 个仍超时（4 个网络超时 + 11 个 X/Twitter）；写入 `evidence/link_recheck_round2.json`，不改写首轮两个 JSON。
+- 三轮复测与 404 修复（2026-12-22 早，第六轮）：15 个仍超时 URL 第三次探测仍全部失败（4 个网络超时 + 11 个 X/Twitter）；S40 的 Anthropic `/news/agent-skills` 仍 404，替代路径 `https://www.anthropic.com/news/skills` 返回 200（标题 *Introducing Agent Skills*，2025-10-16）并重定向到 `claude.com/resources/articles/skills`，`sources.md` S40 已改；记录写入 `evidence/link_recheck_round3.json`。
 
 仍待以后：
 
 - 图片 OCR 只到草稿辅助，未接入自动改台账；原始截图缺失时无法量真实扫描准确率。语音转写仍未接入，语音形式的提示词可能漏掉。
 - 增量重建未实现，条目变动后产物全量重生成。
 - 分片脚本只负责切片与生成 manifest，实际并行调度、失败重试与回写仍由主 Agent 按批次执行。
-- 外链复查尚未定时化；已做两轮复测：首轮 23 个不可达分类，二轮 16 个超时项中 1 个恢复、15 个仍超时（4 个网络超时 + 11 个 X/Twitter，需换网络环境再判），404 项需决定是否在来源里补替代链接。
+- 外链复查尚未定时化；已做三轮复测：首轮 23 个不可达分类，二轮 16 个超时项中 1 个恢复，三轮 15 个仍超时（4 个网络超时 + 11 个 X/Twitter，需换网络环境再判）；404 项已在 `sources.md` S40 补替代链接。

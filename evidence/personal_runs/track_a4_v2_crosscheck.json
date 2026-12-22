@@ -1,0 +1,302 @@
+{
+  "schema": "personal_ab_v2_crosscheck/v1",
+  "track": "A4",
+  "model": "deepseek-r1:8b",
+  "checked_on": "2026-12-22",
+  "v1_summary": {
+    "original": {
+      "pass_at_3_mean": 0.5833,
+      "pass_caret_3_mean": 0.25,
+      "fully_passed_cases": 3
+    },
+    "optimized": {
+      "pass_at_3_mean": 0.75,
+      "pass_caret_3_mean": 0.6667,
+      "fully_passed_cases": 8
+    },
+    "delta": {
+      "pass_at_3_mean": 0.1667,
+      "pass_caret_3_mean": 0.4167
+    }
+  },
+  "v2_summary": {
+    "original": {
+      "pass_at_3_mean": 0.5833,
+      "pass_caret_3_mean": 0.25,
+      "fully_passed_cases": 3
+    },
+    "optimized": {
+      "pass_at_3_mean": 0.75,
+      "pass_caret_3_mean": 0.6667,
+      "fully_passed_cases": 8
+    },
+    "delta": {
+      "pass_at_3_mean": 0.1667,
+      "pass_caret_3_mean": 0.4167
+    }
+  },
+  "summary_changed": false,
+  "e03_v2": {
+    "original": {
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "pass_at_3": 0.0,
+      "pass_caret_3": 0.0
+    },
+    "optimized": {
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "pass_at_3": 1.0,
+      "pass_caret_3": 1.0
+    }
+  },
+  "v2_results": {
+    "E01": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E02": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E03": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E04": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E05": {
+      "original": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E06": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E07": {
+      "original": {
+        "passes": [
+          false,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E08": {
+      "original": {
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E09": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E10": {
+      "original": {
+        "passes": [
+          true,
+          false,
+          false
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    },
+    "E11": {
+      "original": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          false,
+          false,
+          false
+        ],
+        "pass_at_3": 0.0,
+        "pass_caret_3": 0.0
+      }
+    },
+    "E12": {
+      "original": {
+        "passes": [
+          false,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 0.0
+      },
+      "optimized": {
+        "passes": [
+          true,
+          true,
+          true
+        ],
+        "pass_at_3": 1.0,
+        "pass_caret_3": 1.0
+      }
+    }
+  },
+  "note": "用冻结的 v2 E03 同义断言对 A4 的 70 份非空输出 + 2 次空 content（按空回答计未通过）重打分；不改 A/A2/A3 旧记录"
+}

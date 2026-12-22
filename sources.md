@@ -52,7 +52,7 @@
 | S37 | promptfoo 官方文档 | https://www.promptfoo.dev/docs/（living doc） | 易变（在线文档） | 提示词/模型矩阵测试、断言与 CI 的工程参考；`prompt_lab/benchmarks.md` |
 | S38 | Anthropic, *Writing effective tools for agents* | https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11） | 易变（工程文章） | 面向模型的工具描述、参数与返回设计；`external_landscape.md`、第 3 站外部对照 |
 | S39 | Anthropic, *Effective harnesses for long-running agents* | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26） | 易变（工程文章） | Initializer / Coding 双会话、进度文件与干净状态；`external_landscape.md`、第 4、5 站外部对照 |
-| S40 | Anthropic, *Agent Skills* | https://www.anthropic.com/news/agent-skills | 易变（产品公告） | 技能包与按需加载；第 3 站 CLI / MCP / SKILL 三层外部佐证 |
+| S40 | Anthropic, *Agent Skills*（原路径 `/news/agent-skills` 已 404，2026-12-22 改为 `/news/skills`） | https://www.anthropic.com/news/skills（2025-10-16，页面注明 2025-12-18 更新） | 易变（产品公告） | 技能包与按需加载；第 3 站 CLI / MCP / SKILL 三层外部佐证 |
 | S41 | OpenAI Agents SDK 文档 | https://openai.github.io/openai-agents-python/ | 易变（living doc） | agent、handoff、guardrail、session 等原语；第 8 站框架对照 |
 | S42 | OpenAI Academy | https://academy.openai.com | 易变（在线学习站） | AI Foundations、Agents and Workflows 等课程入口；`external_landscape.md` |
 | S43 | Google & Kaggle, *5-Day AI Agents Intensive* | https://www.kaggle.com/learn-guide/5-day-agents | 易变（在线课程） | 5 天白皮书 + 代码实验；`external_landscape.md`、`coverage-gap.md` |

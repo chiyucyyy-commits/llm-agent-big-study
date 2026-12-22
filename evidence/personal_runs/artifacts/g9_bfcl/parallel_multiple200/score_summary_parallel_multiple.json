@@ -1,0 +1,1147 @@
+{
+  "category": "parallel_multiple",
+  "correct_count": 160,
+  "total_count": 200,
+  "accuracy": 0.8,
+  "valid_entries": 160,
+  "invalid_entries": 40,
+  "failure_type_distribution": {
+    "parallel_function_checker_no_order:cannot_find_match": 31,
+    "parallel_function_checker_no_order:wrong_count": 5,
+    "ast_decoder:decoder_failed": 4
+  },
+  "latency_seconds": {
+    "count": 200,
+    "total_seconds": 509.089,
+    "mean_seconds": 2.545,
+    "median_seconds": 2.478,
+    "p95_seconds": 4.153,
+    "min_seconds": 0.935,
+    "max_seconds": 14.976
+  },
+  "failure_examples": {
+    "parallel_function_checker_no_order:wrong_count": [
+      {
+        "id": "parallel_multiple_2",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "circle.calculate_area": {
+              "radius": [
+                5
+              ]
+            }
+          },
+          {
+            "circle.calculate_circumference": {
+              "diameter": [
+                10
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[rectangle.calculate_perimeter(length=5, breadth=5), circle.calculate_area(radius=5), circle.calculate_circumference(diameter=10)]",
+        "model_result_decoded": [
+          {
+            "rectangle.calculate_perimeter": {
+              "length": 5,
+              "breadth": 5
+            }
+          },
+          {
+            "circle.calculate_area": {
+              "radius": 5
+            }
+          },
+          {
+            "circle.calculate_circumference": {
+              "diameter": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_84",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "math.lcm": {
+              "num1": [
+                36
+              ],
+              "num2": [
+                48
+              ]
+            }
+          },
+          {
+            "math.gcd": {
+              "num1": [
+                36
+              ],
+              "num2": [
+                48
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[math.lcm(num1=36, num2=48), math.gcd(num1=36, num2=48), math.sqrt(num=math.lcm(num1=36, num2=48), accuracy=3.0), math.sqrt(num=math.gcd(num1=36, num2=48), accuracy=3.0)]",
+        "model_result_decoded": [
+          {
+            "math.lcm": {
+              "num1": 36,
+              "num2": 48
+            }
+          },
+          {
+            "math.gcd": {
+              "num1": 36,
+              "num2": 48
+            }
+          },
+          {
+            "math.sqrt": {
+              "num": {
+                "math.lcm": {
+                  "num1": 36,
+                  "num2": 48
+                }
+              },
+              "accuracy": 3.0
+            }
+          },
+          {
+            "math.sqrt": {
+              "num": {
+                "math.gcd": {
+                  "num1": 36,
+                  "num2": 48
+                }
+              },
+              "accuracy": 3.0
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_97",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "calc_Simple_Interest": {
+              "principle_amount": [
+                5000.0
+              ],
+              "duration": [
+                5.0
+              ],
+              "annual_rate": [
+                0.04
+              ]
+            }
+          },
+          {
+            "calc_Compound_Interest": {
+              "principle_amount": [
+                5000.0
+              ],
+              "duration": [
+                5.0
+              ],
+              "annual_rate": [
+                0.035
+              ],
+              "compound_freq": [
+                1,
+                ""
+              ]
+            }
+          },
+          {
+            "future_value": {
+              "initial_investment": [
+                3000.0
+              ],
+              "interest_rate": [
+                0.05
+              ],
+              "time": [
+                6
+              ],
+              "num_compoundings": [
+                2
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calc_Simple_Interest(principle_amount=5000, duration=5, annual_rate=4), calc_Compound_Interest(principle_amount=3000, duration=6, annual_rate=5, compound_freq=2)]",
+        "model_result_decoded": [
+          {
+            "calc_Simple_Interest": {
+              "principle_amount": 5000,
+              "duration": 5,
+              "annual_rate": 4
+            }
+          },
+          {
+            "calc_Compound_Interest": {
+              "principle_amount": 3000,
+              "duration": 6,
+              "annual_rate": 5,
+              "compound_freq": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_101",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "avg_closing_price": {
+              "company": [
+                "Microsoft",
+                "MSFT"
+              ],
+              "days": [
+                30
+              ],
+              "data_source": [
+                "yahoo finance",
+                "Yahoo Finance",
+                ""
+              ]
+            }
+          },
+          {
+            "total_revenue": {
+              "company": [
+                "Apple",
+                "AAPL"
+              ],
+              "days": [
+                30
+              ],
+              "data_source": [
+                "google finance",
+                "Google Finance",
+                ""
+              ]
+            }
+          },
+          {
+            "volume_traded": {
+              "company": [
+                "Microsoft",
+                "MSFT"
+              ],
+              "days": [
+                30
+              ],
+              "data_source": [
+                "yahoo finance",
+                "Yahoo Finance",
+                ""
+              ]
+            }
+          },
+          {
+            "volume_traded": {
+              "company": [
+                "Apple",
+                "AAPL"
+              ],
+              "days": [
+                30
+              ],
+              "data_source": [
+                "yahoo finance",
+                "Yahoo Finance",
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[avg_closing_price(company=\"Microsoft\", days=30, data_source=\"yahoo finance\"), total_revenue(company=\"Apple\", days=30, data_source=\"google finance\"), volume_traded(type={\"company\": [\"Microsoft\", \"Apple\"], \"days\": 30}, data_source=\"yahoo finance\")]",
+        "model_result_decoded": [
+          {
+            "avg_closing_price": {
+              "company": "Microsoft",
+              "days": 30,
+              "data_source": "yahoo finance"
+            }
+          },
+          {
+            "total_revenue": {
+              "company": "Apple",
+              "days": 30,
+              "data_source": "google finance"
+            }
+          },
+          {
+            "volume_traded": {
+              "type": {
+                "company": [
+                  "Microsoft",
+                  "Apple"
+                ],
+                "days": 30
+              },
+              "data_source": "yahoo finance"
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_116",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "exhibition_info": {
+              "museum_name": [
+                "Louvre",
+                "Louvre museum"
+              ],
+              "month": [
+                3
+              ]
+            }
+          },
+          {
+            "restaurant_info": {
+              "location": [
+                "Paris",
+                "Paris area"
+              ],
+              "food_type": [
+                "Italian"
+              ]
+            }
+          },
+          {
+            "restaurant_info": {
+              "location": [
+                "Paris",
+                "Paris area"
+              ],
+              "food_type": [
+                "Chinese"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[exhibition_info(museum_name=\"Louvre\", month=3), restaurant_info(location=\"Paris\", food_type=[\"Italian\", \"Chinese\"])]",
+        "model_result_decoded": [
+          {
+            "exhibition_info": {
+              "museum_name": "Louvre",
+              "month": 3
+            }
+          },
+          {
+            "restaurant_info": {
+              "location": "Paris",
+              "food_type": [
+                "Italian",
+                "Chinese"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "ast_decoder:decoder_failed": [
+      {
+        "id": "parallel_multiple_9",
+        "error": [
+          "Invalid syntax. Failed to decode AST. unterminated string literal (detected at line 1) (<unknown>, line 1)"
+        ],
+        "possible_answer": [
+          {
+            "flight_book": {
+              "_from": [
+                "Seattle"
+              ],
+              "to": [
+                "Boston"
+              ],
+              "airlines": [
+                "American Airlines"
+              ]
+            }
+          },
+          {
+            "hotel_book": {
+              "location": [
+                "Boston",
+                "Boston, Massachusetts",
+                "Boston, MA",
+                "Boston,MA"
+              ],
+              "nights": [
+                4
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[flight_book(_from=\"Seattle\", to=\"Boston\", airlines=\"American Airlines), hotel_book(location=\"Boston\", nights=4)]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "parallel_multiple_29",
+        "error": [
+          "Invalid syntax. Failed to decode AST. Unsupported AST type: <class 'ast.ListComp'>"
+        ],
+        "possible_answer": [
+          {
+            "court_records.search_cases": {
+              "location": [
+                "New York"
+              ],
+              "query": [
+                "Theft"
+              ],
+              "year": [
+                2021
+              ],
+              "limit": [
+                5,
+                ""
+              ]
+            }
+          },
+          {
+            "court_records.search_cases": {
+              "location": [
+                "San Francisco"
+              ],
+              "query": [
+                "Theft"
+              ],
+              "year": [
+                2021
+              ],
+              "limit": [
+                5,
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[court_records.search_cases(location=\"New York\", query=\"Theft\", year=2021), court_records.search_cases(location=\"San Francisco\", query=\"Theft\", year=2021), briefs.display_cases(case_id=[result['case_id'] for result in [new_york_result, san_francisco_result]])]",
+        "model_result_decoded": null
+      },
+      {
+        "id": "parallel_multiple_31",
+        "error": [
+          "Invalid syntax. Failed to decode AST. unmatched ']' (<unknown>, line 1)"
+        ],
+        "possible_answer": [
+          {
+            "lawsuit.fetch_details": {
+              "company_name": [
+                "Pacific Gas and Electric",
+                "PG&E"
+              ]
+            }
+          },
+          {
+            "lawsuit.judge": {
+              "company_name": [
+                "Pacific Gas and Electric",
+                "PG&E"
+              ],
+              "lawsuit_id": [
+                123,
+                ""
+              ]
+            }
+          },
+          {
+            "lawsuit.fetch_details": {
+              "company_name": [
+                "Tesla Inc.",
+                "Tesla"
+              ]
+            }
+          },
+          {
+            "lawsuit.judge": {
+              "company_name": [
+                "Tesla Inc.",
+                "Tesla"
+              ],
+              "lawsuit_id": [
+                123,
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[lawsuit.fetch_details(company_name=\"Pacific Gas and Electric\"), lawsuit.judge(company_name=\"Tesla Inc.\")], lawsuit.judge(company_name=\"Pacific Gas and Electric\")",
+        "model_result_decoded": null
+      },
+      {
+        "id": "parallel_multiple_91",
+        "error": [
+          "Invalid syntax. Failed to decode AST. invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1)"
+        ],
+        "possible_answer": [
+          {
+            "biological.calc_energy": {
+              "mols": [
+                5.0
+              ],
+              "substance": [
+                "C6H12O6",
+                "glucose"
+              ],
+              "joules_per_mol": [
+                2800.0,
+                ""
+              ]
+            }
+          },
+          {
+            "biological.calc_biomass": {
+              "energy": [
+                14000.0
+              ],
+              "efficiency": [
+                0.1,
+                ""
+              ]
+            }
+          },
+          {
+            "physical.calc_work": {
+              "energy": [
+                1400.0
+              ],
+              "distance": [
+                2.0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[biological.calc_energy(mols=5, substance=\"C6H12O6\", joules_per_mol=2800.0), biological.calc_biomass(energy=[func_name1(params_name1=params_value1, params_name2=params_value2...)], efficiency=0.1), physical.calc_work(energy=[func_name1(params_name1=params_value1, params_name2=params_value2...)], distance=2)]",
+        "model_result_decoded": null
+      }
+    ],
+    "parallel_function_checker_no_order:cannot_find_match": [
+      {
+        "id": "parallel_multiple_15",
+        "error": [
+          "Could not find a matching function among index [0, 1, 2] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'rating': 4.0. Expected one of [1.0, '']."
+              ],
+              "sub_error_type": "value_error:others",
+              "model_output_item": {
+                "restaurant.search": {
+                  "location": "New York, NY",
+                  "cuisine": "Chinese",
+                  "rating": 4.0
+                }
+              },
+              "possible_answer_item": {
+                "restaurant.search": {
+                  "location": [
+                    "New York, NY"
+                  ],
+                  "cuisine": [
+                    "Chinese"
+                  ],
+                  "rating": [
+                    1.0,
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'location': 'Los Angeles, CA'. Expected one of ['New York, NY']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "restaurant.search": {
+                  "location": "Los Angeles, CA",
+                  "cuisine": "Italian",
+                  "rating": 4.0
+                }
+              },
+              "possible_answer_item": {
+                "restaurant.search": {
+                  "location": [
+                    "New York, NY"
+                  ],
+                  "cuisine": [
+                    "Chinese"
+                  ],
+                  "rating": [
+                    1.0,
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 2": {
+              "sub_error": [
+                "Function name 'restaurant.search' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "flight.search": {
+                  "_from": "New York, NY",
+                  "to": "Los Angeles, CA",
+                  "type": "round-trip"
+                }
+              },
+              "possible_answer_item": {
+                "restaurant.search": {
+                  "location": [
+                    "New York, NY"
+                  ],
+                  "cuisine": [
+                    "Chinese"
+                  ],
+                  "rating": [
+                    1.0,
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "restaurant.search": {
+              "location": [
+                "New York, NY"
+              ],
+              "cuisine": [
+                "Chinese"
+              ],
+              "rating": [
+                1.0,
+                ""
+              ]
+            }
+          },
+          {
+            "restaurant.search": {
+              "location": [
+                "Los Angeles, CA"
+              ],
+              "cuisine": [
+                "Italian"
+              ],
+              "rating": [
+                4.0
+              ]
+            }
+          },
+          {
+            "flight.search": {
+              "_from": [
+                "New York",
+                "New York, NY"
+              ],
+              "to": [
+                "Los Angeles",
+                "Los Angeles, CA"
+              ],
+              "type": [
+                "round-trip",
+                "round trip"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[restaurant.search(location=\"New York, NY\", cuisine=\"Chinese\", rating=4.0), restaurant.search(location=\"Los Angeles, CA\", cuisine=\"Italian\", rating=4.0), flight.search(_from=\"New York, NY\", to=\"Los Angeles, CA\", type=\"round-trip\")]",
+        "model_result_decoded": [
+          {
+            "restaurant.search": {
+              "location": "New York, NY",
+              "cuisine": "Chinese",
+              "rating": 4.0
+            }
+          },
+          {
+            "restaurant.search": {
+              "location": "Los Angeles, CA",
+              "cuisine": "Italian",
+              "rating": 4.0
+            }
+          },
+          {
+            "flight.search": {
+              "_from": "New York, NY",
+              "to": "Los Angeles, CA",
+              "type": "round-trip"
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_19",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Missing required parameter: 'function'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "math.gaussian_integral": {
+                  "type": {
+                    "function": "exp(-x^2)",
+                    "lower_limit": -2,
+                    "upper_limit": 2
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "math.gaussian_integral": {
+                  "function": [
+                    "exp(-x**2)",
+                    "lambda x: exp(-x**2)"
+                  ],
+                  "lower_limit": [
+                    -2.0
+                  ],
+                  "upper_limit": [
+                    2.0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'math.gaussian_integral' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "math.definite_integral": {
+                  "type": {
+                    "function": "sin(x)",
+                    "lower_limit": 0,
+                    "upper_limit": 3.1416
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "math.gaussian_integral": {
+                  "function": [
+                    "exp(-x**2)",
+                    "lambda x: exp(-x**2)"
+                  ],
+                  "lower_limit": [
+                    -2.0
+                  ],
+                  "upper_limit": [
+                    2.0
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "math.gaussian_integral": {
+              "function": [
+                "exp(-x**2)",
+                "lambda x: exp(-x**2)"
+              ],
+              "lower_limit": [
+                -2.0
+              ],
+              "upper_limit": [
+                2.0
+              ]
+            }
+          },
+          {
+            "math.definite_integral": {
+              "function": [
+                "sin(x)",
+                "lambda x: sin(x)"
+              ],
+              "lower_limit": [
+                0.0
+              ],
+              "upper_limit": [
+                3.1416
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[math.gaussian_integral(type={\"function\": \"exp(-x^2)\", \"lower_limit\": -2, \"upper_limit\": 2}), math.definite_integral(type={\"function\": \"sin(x)\", \"lower_limit\": 0, \"upper_limit\": 3.1416})]",
+        "model_result_decoded": [
+          {
+            "math.gaussian_integral": {
+              "type": {
+                "function": "exp(-x^2)",
+                "lower_limit": -2,
+                "upper_limit": 2
+              }
+            }
+          },
+          {
+            "math.definite_integral": {
+              "type": {
+                "function": "sin(x)",
+                "lower_limit": 0,
+                "upper_limit": 3.1416
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_32",
+        "error": [
+          "Could not find a matching function among index [0, 1, 2] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'location': 'Boston'. Expected one of ['Boston, USA']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "weather_forecast_temperature": {
+                  "location": "Boston",
+                  "days": 10
+                }
+              },
+              "possible_answer_item": {
+                "weather_forecast_temperature": {
+                  "location": [
+                    "Boston, USA"
+                  ],
+                  "days": [
+                    10
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'weather_forecast_temperature' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "weather_forecast_humidity": {
+                  "location": "Boston",
+                  "days": 10
+                }
+              },
+              "possible_answer_item": {
+                "weather_forecast_temperature": {
+                  "location": [
+                    "Boston, USA"
+                  ],
+                  "days": [
+                    10
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 2": {
+              "sub_error": [
+                "Function name 'weather_forecast_temperature' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "weather_forecast_precipitation": {
+                  "location": "Rome",
+                  "days": 10
+                }
+              },
+              "possible_answer_item": {
+                "weather_forecast_temperature": {
+                  "location": [
+                    "Boston, USA"
+                  ],
+                  "days": [
+                    10
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "weather_forecast_temperature": {
+              "location": [
+                "Boston, USA"
+              ],
+              "days": [
+                10
+              ]
+            }
+          },
+          {
+            "weather_forecast_humidity": {
+              "location": [
+                "Boston, USA"
+              ],
+              "days": [
+                10
+              ]
+            }
+          },
+          {
+            "weather_forecast_precipitation": {
+              "location": [
+                "Rome, Italy"
+              ],
+              "days": [
+                10
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[weather_forecast_temperature(location=\"Boston\", days=10), weather_forecast_humidity(location=\"Boston\", days=10), weather_forecast_precipitation(location=\"Rome\", days=10)]",
+        "model_result_decoded": [
+          {
+            "weather_forecast_temperature": {
+              "location": "Boston",
+              "days": 10
+            }
+          },
+          {
+            "weather_forecast_humidity": {
+              "location": "Boston",
+              "days": 10
+            }
+          },
+          {
+            "weather_forecast_precipitation": {
+              "location": "Rome",
+              "days": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_33",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Invalid value for parameter 'state': ''. Expected one of ['California', 'CA']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "supermarket.find_in_city": {
+                  "city": "Los Angeles",
+                  "state": "",
+                  "openNow": true
+                }
+              },
+              "possible_answer_item": {
+                "supermarket.find_in_city": {
+                  "city": [
+                    "Los Angeles",
+                    "LA"
+                  ],
+                  "state": [
+                    "California",
+                    "CA"
+                  ],
+                  "openNow": [
+                    "",
+                    true
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'supermarket.find_in_city' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "sightseeing.popular_in_city": {
+                  "city": "Miami",
+                  "state": ""
+                }
+              },
+              "possible_answer_item": {
+                "supermarket.find_in_city": {
+                  "city": [
+                    "Los Angeles",
+                    "LA"
+                  ],
+                  "state": [
+                    "California",
+                    "CA"
+                  ],
+                  "openNow": [
+                    "",
+                    true
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "supermarket.find_in_city": {
+              "city": [
+                "Los Angeles",
+                "LA"
+              ],
+              "state": [
+                "California",
+                "CA"
+              ],
+              "openNow": [
+                "",
+                true
+              ]
+            }
+          },
+          {
+            "sightseeing.popular_in_city": {
+              "city": [
+                "Miami"
+              ],
+              "state": [
+                "Florida",
+                "FL"
+              ],
+              "kidsFriendly": [
+                "",
+                true
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[supermarket.find_in_city(city=\"Los Angeles\", state=\"\", openNow=True), sightseeing.popular_in_city(city=\"Miami\", state=\"\")]",
+        "model_result_decoded": [
+          {
+            "supermarket.find_in_city": {
+              "city": "Los Angeles",
+              "state": "",
+              "openNow": true
+            }
+          },
+          {
+            "sightseeing.popular_in_city": {
+              "city": "Miami",
+              "state": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_multiple_48",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Function name 'note_conversion.indian' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "Note_conversion.indian": {
+                  "note": "C"
+                }
+              },
+              "possible_answer_item": {
+                "note_conversion.indian": {
+                  "note": [
+                    "C"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Function name 'note_conversion.indian' not found in model output."
+              ],
+              "sub_error_type": "simple_function_checker:wrong_func_name",
+              "model_output_item": {
+                "frequency_to_wavelength": {
+                  "frequency": 440
+                }
+              },
+              "possible_answer_item": {
+                "note_conversion.indian": {
+                  "note": [
+                    "C"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "note_conversion.indian": {
+              "note": [
+                "C"
+              ]
+            }
+          },
+          {
+            "frequency_to_wavelength": {
+              "frequency": [
+                440.0
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[Note_conversion.indian(note=\"C\"), frequency_to_wavelength(frequency=440)]",
+        "model_result_decoded": [
+          {
+            "Note_conversion.indian": {
+              "note": "C"
+            }
+          },
+          {
+            "frequency_to_wavelength": {
+              "frequency": 440
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

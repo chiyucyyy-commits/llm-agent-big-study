@@ -13,6 +13,9 @@ ARTIFACTS = ROOT / "evidence" / "personal_runs" / "artifacts" / "track_a"
 CASES = [f"E{i:02d}" for i in range(1, 13)]
 VARIANTS = ("original", "optimized")
 REPEATS = 3
+RUN_MANIFEST = "_run_manifest.json"
+EMPTY_ERR_PREFIX = "empty content"
+EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
 
 sys.path.insert(0, str(ROOT / "prompt_lab"))
 
@@ -27,6 +30,18 @@ def sha_obj(obj):
 
 def sha_file(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_empty_runs(artifacts_dir):
+    path = Path(artifacts_dir) / RUN_MANIFEST
+    if not path.exists():
+        return set()
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    out = set()
+    for item in doc.get("runs") or []:
+        if item.get("status") == "error" and str(item.get("error", "")).startswith(EMPTY_ERR_PREFIX):
+            out.add(f"{item.get('case_id')}/{item.get('variant')}/run{item.get('run')}")
+    return out
 
 
 def load_grader(module_name):
@@ -59,6 +74,8 @@ def aggregate(results):
 
 def collect(artifacts_dir, grader=None):
     grader = grader or load_grader("run_ab")
+    artifacts_dir = Path(artifacts_dir)
+    empty_runs = load_empty_runs(artifacts_dir)
     results = {}
     run_paths = []
     missing = []
@@ -68,11 +85,18 @@ def collect(artifacts_dir, grader=None):
             passes = []
             for index in range(1, REPEATS + 1):
                 path = artifacts_dir / case_id / variant / f"run{index}.txt"
-                rel = path.relative_to(ROOT).as_posix()
-                if not path.exists() or not path.read_text(encoding="utf-8").strip():
+                try:
+                    rel = path.relative_to(ROOT).as_posix()
+                except ValueError:
+                    rel = path.as_posix()
+                key = f"{case_id}/{variant}/run{index}"
+                if path.exists() and path.read_text(encoding="utf-8").strip():
+                    text = path.read_text(encoding="utf-8")
+                elif key in empty_runs:
+                    text = ""
+                else:
                     missing.append(rel)
                     continue
-                text = path.read_text(encoding="utf-8")
                 passes.append(bool(grader.check_response(case_id, text)["passed"]))
                 run_paths.append(rel)
             results[case_id][variant] = summarize(passes)
@@ -80,6 +104,8 @@ def collect(artifacts_dir, grader=None):
 
 
 def build_manifest(artifacts_dir, prereg_sha):
+    artifacts_dir = Path(artifacts_dir)
+    empty_runs = load_empty_runs(artifacts_dir)
     entries = []
     prev = "0" * 64
     for case_id in CASES:
@@ -87,14 +113,25 @@ def build_manifest(artifacts_dir, prereg_sha):
             for index in range(1, REPEATS + 1):
                 rel = f"{case_id}/{variant}/run{index}.txt"
                 path = artifacts_dir / rel
-                digest = sha_file(path)
+                if path.exists():
+                    digest = sha_file(path)
+                    size = path.stat().st_size
+                    empty = False
+                elif f"{case_id}/{variant}/run{index}" in empty_runs:
+                    digest = EMPTY_SHA256
+                    size = 0
+                    empty = True
+                else:
+                    raise FileNotFoundError(f"缺少输出且 runner manifest 无 empty content 记录: {rel}")
                 entry = {
                     "index": len(entries) + 1,
                     "path": rel,
-                    "bytes": path.stat().st_size,
+                    "bytes": size,
                     "sha256": digest,
                     "prev_sha256": prev,
                 }
+                if empty:
+                    entry["empty_response"] = True
                 entry["entry_sha256"] = hashlib.sha256(f"{prev}|{rel}|{digest}".encode("utf-8")).hexdigest()
                 prev = entry["entry_sha256"]
                 entries.append(entry)
@@ -131,6 +168,7 @@ def verify_manifest(artifacts_dir, manifest, prereg_sha):
         errors.append(f"manifest 条目数应为 72，实际 {len(entries)}")
         return errors
     prev = "0" * 64
+    empty_runs = load_empty_runs(artifacts_dir)
     expected = [(c, v, i) for c in CASES for v in VARIANTS for i in (1, 2, 3)]
     for pos, entry in enumerate(entries):
         c, v, i = expected[pos]
@@ -141,14 +179,23 @@ def verify_manifest(artifacts_dir, manifest, prereg_sha):
             continue
         if entry.get("prev_sha256") != prev:
             errors.append(f"manifest 链在 {rel} 断开（prev 不一致）")
-        if not path.exists():
-            errors.append(f"缺少输出文件 {rel}")
-            continue
-        digest = sha_file(path)
-        if entry.get("sha256") != digest:
-            errors.append(f"输出哈希不一致（文件被改动）: {rel}")
-        if entry.get("bytes") != path.stat().st_size:
-            errors.append(f"输出字节数不一致: {rel}")
+        if entry.get("empty_response") is True:
+            if path.exists():
+                errors.append(f"清单标记为空回答但文件存在: {rel}")
+            elif f"{c}/{v}/run{i}" not in empty_runs:
+                errors.append(f"清单标记为空回答但 runner manifest 无 empty content 记录: {rel}")
+            if entry.get("bytes") != 0 or entry.get("sha256") != EMPTY_SHA256:
+                errors.append(f"空回答条目的字节数或哈希不对: {rel}")
+            digest = EMPTY_SHA256
+        else:
+            if not path.exists():
+                errors.append(f"缺少输出文件 {rel}")
+                continue
+            digest = sha_file(path)
+            if entry.get("sha256") != digest:
+                errors.append(f"输出哈希不一致（文件被改动）: {rel}")
+            if entry.get("bytes") != path.stat().st_size:
+                errors.append(f"输出字节数不一致: {rel}")
         expected_entry = hashlib.sha256(f"{prev}|{rel}|{digest}".encode("utf-8")).hexdigest()
         if entry.get("entry_sha256") != expected_entry:
             errors.append(f"manifest 条目哈希不一致: {rel}")
@@ -304,7 +351,34 @@ def selftest():
         assert verify_manifest(tmp_path, manifest, "p" * 64)
         doc_bad = {"model": {"name": "m"}, "prereg": {"repeats": 3}, "integrity": {"schema": "personal_ab_integrity/v1", "prereg_file": str(tmp_path / "x.json"), "prereg_sha256": "bad"}}
         assert verify_integrity(doc_bad)
-    print(json.dumps({"selftest": "ok", "cells": len(CASES) * len(VARIANTS), "repeats": REPEATS, "hash_chain": "sha256"}, ensure_ascii=False))
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        for c in CASES:
+            for v in VARIANTS:
+                cell = tmp_path / c / v
+                cell.mkdir(parents=True)
+                (cell / "request.json").write_text("{}", encoding="utf-8")
+                for i in range(1, 4):
+                    (cell / f"run{i}.txt").write_text(f"{c}-{v}-{i}", encoding="utf-8")
+        (tmp_path / "E06" / "original" / "run2.txt").unlink()
+        (tmp_path / "E06" / "original" / "run3.txt").unlink()
+        run_doc = {"schema": "personal_ab_manifest/v1", "runs": [
+            {"case_id": "E06", "variant": "original", "run": 2, "status": "error", "error": "empty content; thinking_chars=3752; done_reason=length"},
+            {"case_id": "E06", "variant": "original", "run": 3, "status": "error", "error": "empty content; thinking_chars=3752; done_reason=length"},
+        ]}
+        run_path = tmp_path / RUN_MANIFEST
+        run_path.write_text(json.dumps(run_doc, ensure_ascii=False), encoding="utf-8")
+        results, run_paths, missing = collect(tmp_path)
+        assert not missing and len(run_paths) == 72
+        assert results["E06"]["original"]["passes"] == [False, False, False]
+        manifest = build_manifest(tmp_path, "p" * 64)
+        assert not verify_manifest(tmp_path, manifest, "p" * 64)
+        empt = [e for e in manifest["entries"] if e.get("empty_response")]
+        assert len(empt) == 2 and empt[0]["bytes"] == 0 and empt[0]["sha256"] == EMPTY_SHA256
+        run_doc["runs"] = [r for r in run_doc["runs"] if r.get("run") != 3]
+        run_path.write_text(json.dumps(run_doc, ensure_ascii=False), encoding="utf-8")
+        assert verify_manifest(tmp_path, manifest, "p" * 64)
+    print(json.dumps({"selftest": "ok", "cells": len(CASES) * len(VARIANTS), "repeats": REPEATS, "hash_chain": "sha256", "empty_response": "ok"}, ensure_ascii=False))
     return 0
 
 

@@ -1,0 +1,1022 @@
+{
+  "category": "parallel",
+  "correct_count": 147,
+  "total_count": 200,
+  "accuracy": 0.735,
+  "valid_entries": 147,
+  "invalid_entries": 53,
+  "failure_type_distribution": {
+    "parallel_function_checker_no_order:cannot_find_match": 40,
+    "parallel_function_checker_no_order:wrong_count": 13
+  },
+  "latency_seconds": {
+    "count": 200,
+    "total_seconds": 415.837,
+    "mean_seconds": 2.079,
+    "median_seconds": 1.884,
+    "p95_seconds": 3.638,
+    "min_seconds": 0.873,
+    "max_seconds": 8.474
+  },
+  "failure_examples": {
+    "parallel_function_checker_no_order:cannot_find_match": [
+      {
+        "id": "parallel_0",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Missing required parameter: 'artist'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "spotify.play": {
+                  "type": {
+                    "artist": "Taylor Swift",
+                    "duration": 20
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "spotify.play": {
+                  "artist": [
+                    "Taylor Swift"
+                  ],
+                  "duration": [
+                    20
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Missing required parameter: 'artist'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "spotify.play": {
+                  "type": {
+                    "artist": "Maroon 5",
+                    "duration": 15
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "spotify.play": {
+                  "artist": [
+                    "Taylor Swift"
+                  ],
+                  "duration": [
+                    20
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "spotify.play": {
+              "artist": [
+                "Taylor Swift"
+              ],
+              "duration": [
+                20
+              ]
+            }
+          },
+          {
+            "spotify.play": {
+              "artist": [
+                "Maroon 5"
+              ],
+              "duration": [
+                15
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[spotify.play(type={\"artist\": \"Taylor Swift\", \"duration\": 20}), spotify.play(type={\"artist\": \"Maroon 5\", \"duration\": 15})]",
+        "model_result_decoded": [
+          {
+            "spotify.play": {
+              "type": {
+                "artist": "Taylor Swift",
+                "duration": 20
+              }
+            }
+          },
+          {
+            "spotify.play": {
+              "type": {
+                "artist": "Maroon 5",
+                "duration": 15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_2",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Missing required parameter: 'length'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "calculate_resistance": {
+                  "type": {
+                    "length": 5,
+                    "area": 0.01,
+                    "resistivity": "copper"
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "calculate_resistance": {
+                  "length": [
+                    5
+                  ],
+                  "area": [
+                    0.01
+                  ],
+                  "resistivity": [
+                    "copper",
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Missing required parameter: 'length'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "calculate_resistance": {
+                  "type": {
+                    "length": 5,
+                    "area": 0.01,
+                    "resistivity": "aluminum"
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "calculate_resistance": {
+                  "length": [
+                    5
+                  ],
+                  "area": [
+                    0.01
+                  ],
+                  "resistivity": [
+                    "copper",
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "calculate_resistance": {
+              "length": [
+                5
+              ],
+              "area": [
+                0.01
+              ],
+              "resistivity": [
+                "copper",
+                ""
+              ]
+            }
+          },
+          {
+            "calculate_resistance": {
+              "length": [
+                5
+              ],
+              "area": [
+                0.01
+              ],
+              "resistivity": [
+                "aluminum"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculate_resistance(type={'length': 5, 'area': 0.01, 'resistivity': 'copper'}), calculate_resistance(type={'length': 5, 'area': 0.01, 'resistivity': 'aluminum'})]",
+        "model_result_decoded": [
+          {
+            "calculate_resistance": {
+              "type": {
+                "length": 5,
+                "area": 0.01,
+                "resistivity": "copper"
+              }
+            }
+          },
+          {
+            "calculate_resistance": {
+              "type": {
+                "length": 5,
+                "area": 0.01,
+                "resistivity": "aluminum"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_3",
+        "error": [
+          "Could not find a matching function among index [0, 1, 2] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Incorrect type for parameter 'model_3d'. Expected type boolean, got str. Parameter value: 'true'."
+              ],
+              "sub_error_type": "type_error:simple",
+              "model_output_item": {
+                "protein_info.get_sequence_and_3D": {
+                  "protein_name": "human HbA1c",
+                  "model_3d": "true"
+                }
+              },
+              "possible_answer_item": {
+                "protein_info.get_sequence_and_3D": {
+                  "protein_name": [
+                    "human HbA1c",
+                    "HbA1c"
+                  ],
+                  "model_3d": [
+                    true,
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Invalid value for parameter 'protein_name': 'normal hemoglobin'. Expected one of ['human HbA1c', 'HbA1c']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "protein_info.get_sequence_and_3D": {
+                  "protein_name": "normal hemoglobin",
+                  "model_3d": "true"
+                }
+              },
+              "possible_answer_item": {
+                "protein_info.get_sequence_and_3D": {
+                  "protein_name": [
+                    "human HbA1c",
+                    "HbA1c"
+                  ],
+                  "model_3d": [
+                    true,
+                    ""
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 2": {
+              "sub_error": [
+                "Invalid value for parameter 'protein_name': 'rat hemoglobin'. Expected one of ['human HbA1c', 'HbA1c']. Case insensitive."
+              ],
+              "sub_error_type": "value_error:string",
+              "model_output_item": {
+                "protein_info.get_sequence_and_3D": {
+                  "protein_name": "rat hemoglobin",
+                  "model_3d": "true"
+                }
+              },
+              "possible_answer_item": {
+                "protein_info.get_sequence_and_3D": {
+                  "protein_name": [
+                    "human HbA1c",
+                    "HbA1c"
+                  ],
+                  "model_3d": [
+                    true,
+                    ""
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "protein_info.get_sequence_and_3D": {
+              "protein_name": [
+                "human HbA1c",
+                "HbA1c"
+              ],
+              "model_3d": [
+                true,
+                ""
+              ]
+            }
+          },
+          {
+            "protein_info.get_sequence_and_3D": {
+              "protein_name": [
+                "normal hemoglobin"
+              ],
+              "model_3d": [
+                true,
+                ""
+              ]
+            }
+          },
+          {
+            "protein_info.get_sequence_and_3D": {
+              "protein_name": [
+                "rat hemoglobin"
+              ],
+              "model_3d": [
+                true,
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[protein_info.get_sequence_and_3D(protein_name=\"human HbA1c\", model_3d=true), protein_info.get_sequence_and_3D(protein_name=\"normal hemoglobin\", model_3d=true), protein_info.get_sequence_and_3D(protein_name=\"rat hemoglobin\", model_3d=true)]",
+        "model_result_decoded": [
+          {
+            "protein_info.get_sequence_and_3D": {
+              "protein_name": "human HbA1c",
+              "model_3d": "true"
+            }
+          },
+          {
+            "protein_info.get_sequence_and_3D": {
+              "protein_name": "normal hemoglobin",
+              "model_3d": "true"
+            }
+          },
+          {
+            "protein_info.get_sequence_and_3D": {
+              "protein_name": "rat hemoglobin",
+              "model_3d": "true"
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_15",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Missing required parameter: 'short_term_gain'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "calculate_capital_gains_tax": {
+                  "type": {
+                    "short_term_gain": 15000,
+                    "long_term_gain": 25000
+                  },
+                  "state": "California"
+                }
+              },
+              "possible_answer_item": {
+                "calculate_capital_gains_tax": {
+                  "short_term_gain": [
+                    15000
+                  ],
+                  "long_term_gain": [
+                    25000
+                  ],
+                  "state": [
+                    "CA",
+                    "California"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Missing required parameter: 'short_term_gain'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "calculate_capital_gains_tax": {
+                  "type": {
+                    "short_term_gain": 20000,
+                    "long_term_gain": 50000
+                  },
+                  "state": "Florida"
+                }
+              },
+              "possible_answer_item": {
+                "calculate_capital_gains_tax": {
+                  "short_term_gain": [
+                    15000
+                  ],
+                  "long_term_gain": [
+                    25000
+                  ],
+                  "state": [
+                    "CA",
+                    "California"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "calculate_capital_gains_tax": {
+              "short_term_gain": [
+                15000
+              ],
+              "long_term_gain": [
+                25000
+              ],
+              "state": [
+                "CA",
+                "California"
+              ]
+            }
+          },
+          {
+            "calculate_capital_gains_tax": {
+              "short_term_gain": [
+                20000
+              ],
+              "long_term_gain": [
+                50000
+              ],
+              "state": [
+                "FL",
+                "Florida"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[calculate_capital_gains_tax(type={\"short_term_gain\": 15000, \"long_term_gain\": 25000}, state=\"California\"), calculate_capital_gains_tax(type={\"short_term_gain\": 20000, \"long_term_gain\": 50000}, state=\"Florida\")]",
+        "model_result_decoded": [
+          {
+            "calculate_capital_gains_tax": {
+              "type": {
+                "short_term_gain": 15000,
+                "long_term_gain": 25000
+              },
+              "state": "California"
+            }
+          },
+          {
+            "calculate_capital_gains_tax": {
+              "type": {
+                "short_term_gain": 20000,
+                "long_term_gain": 50000
+              },
+              "state": "Florida"
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_21",
+        "error": [
+          "Could not find a matching function among index [0, 1] of model output for index 0 of possible answers.",
+          {
+            "Model Result Index 0": {
+              "sub_error": [
+                "Missing required parameter: 'crime'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "law_crimes.search": {
+                  "type": {
+                    "crime": "money laundering",
+                    "location": "San Francisco",
+                    "year": 2019
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "law_crimes.search": {
+                  "crime": [
+                    "money laundering"
+                  ],
+                  "location": [
+                    "San Francisco",
+                    "SF"
+                  ],
+                  "year": [
+                    2019
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "Model Result Index 1": {
+              "sub_error": [
+                "Missing required parameter: 'crime'."
+              ],
+              "sub_error_type": "simple_function_checker:missing_required",
+              "model_output_item": {
+                "law_crimes.search": {
+                  "type": {
+                    "crime": "money laundering",
+                    "location": "Texas",
+                    "year": 2018
+                  }
+                }
+              },
+              "possible_answer_item": {
+                "law_crimes.search": {
+                  "crime": [
+                    "money laundering"
+                  ],
+                  "location": [
+                    "San Francisco",
+                    "SF"
+                  ],
+                  "year": [
+                    2019
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "possible_answer": [
+          {
+            "law_crimes.search": {
+              "crime": [
+                "money laundering"
+              ],
+              "location": [
+                "San Francisco",
+                "SF"
+              ],
+              "year": [
+                2019
+              ]
+            }
+          },
+          {
+            "law_crimes.search": {
+              "crime": [
+                "money laundering"
+              ],
+              "location": [
+                "Texas",
+                "TX"
+              ],
+              "year": [
+                2018
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[law_crimes.search(type={\"crime\": \"money laundering\", \"location\": \"San Francisco\", \"year\": 2019}), law_crimes.search(type={\"crime\": \"money laundering\", \"location\": \"Texas\", \"year\": 2018})]",
+        "model_result_decoded": [
+          {
+            "law_crimes.search": {
+              "type": {
+                "crime": "money laundering",
+                "location": "San Francisco",
+                "year": 2019
+              }
+            }
+          },
+          {
+            "law_crimes.search": {
+              "type": {
+                "crime": "money laundering",
+                "location": "Texas",
+                "year": 2018
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "parallel_function_checker_no_order:wrong_count": [
+      {
+        "id": "parallel_9",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "find_movie_showing": {
+              "location": [
+                "San Diego",
+                "San Diego, CA",
+                "CA"
+              ],
+              "movie": [
+                [
+                  "Tenet"
+                ]
+              ],
+              "time": [
+                [
+                  "5 pm"
+                ],
+                [
+                  "17:00"
+                ]
+              ]
+            }
+          },
+          {
+            "find_movie_showing": {
+              "location": [
+                "San Diego",
+                "San Diego, CA",
+                "CA"
+              ],
+              "movie": [
+                [
+                  "No Time To Die"
+                ]
+              ],
+              "time": [
+                [
+                  "7:30 pm"
+                ],
+                [
+                  "19:30"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "find_movie_showing(location=\"San Diego, CA\", movie=[\"Tenet\", \"No Time To Die\"], time=[\"5 pm\", \"7:30 pm\"])",
+        "model_result_decoded": [
+          {
+            "find_movie_showing": {
+              "location": "San Diego, CA",
+              "movie": [
+                "Tenet",
+                "No Time To Die"
+              ],
+              "time": [
+                "5 pm",
+                "7:30 pm"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_17",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "get_stock_data": {
+              "symbol": [
+                "AAPL"
+              ],
+              "data_points": [
+                [
+                  "price",
+                  "volume"
+                ],
+                [
+                  "volume",
+                  "price"
+                ]
+              ]
+            }
+          },
+          {
+            "get_stock_data": {
+              "symbol": [
+                "GOOG",
+                "GOOGL"
+              ],
+              "data_points": [
+                [
+                  "price",
+                  "volume"
+                ],
+                [
+                  "volume",
+                  "price"
+                ]
+              ]
+            }
+          },
+          {
+            "get_stock_data": {
+              "symbol": [
+                "MSFT"
+              ],
+              "data_points": [
+                [
+                  "price",
+                  "volume"
+                ],
+                [
+                  "volume",
+                  "price"
+                ]
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[get_stock_data(symbol=[\"AAPL\", \"GOOGL\", \"MSFT\"], data_points=[\"price\", \"volume\"])]",
+        "model_result_decoded": [
+          {
+            "get_stock_data": {
+              "symbol": [
+                "AAPL",
+                "GOOGL",
+                "MSFT"
+              ],
+              "data_points": [
+                "price",
+                "volume"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_18",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "financials.calculate_future_value": {
+              "present_value": [
+                1000
+              ],
+              "annual_interest_rate": [
+                0.05
+              ],
+              "number_of_years": [
+                1
+              ]
+            }
+          },
+          {
+            "financials.calculate_future_value": {
+              "present_value": [
+                1000
+              ],
+              "annual_interest_rate": [
+                0.05
+              ],
+              "number_of_years": [
+                5
+              ]
+            }
+          },
+          {
+            "financials.calculate_future_value": {
+              "present_value": [
+                1000
+              ],
+              "annual_interest_rate": [
+                0.05
+              ],
+              "number_of_years": [
+                10
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[financials.calculate_future_value(present_value=1000, annual_interest_rate=0.05, number_of_years=15), financials.calculate_future_value(present_value=1000, annual_interest_rate=0.05, number_of_years=10)]",
+        "model_result_decoded": [
+          {
+            "financials.calculate_future_value": {
+              "present_value": 1000,
+              "annual_interest_rate": 0.05,
+              "number_of_years": 15
+            }
+          },
+          {
+            "financials.calculate_future_value": {
+              "present_value": 1000,
+              "annual_interest_rate": 0.05,
+              "number_of_years": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_22",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "court_info.get_case_status": {
+              "case_number": [
+                "XY1234"
+              ],
+              "court": [
+                "Los Angeles County Court",
+                "Los Angeles",
+                "Los Angeles, CA",
+                "LA"
+              ],
+              "details": [
+                "status",
+                ""
+              ]
+            }
+          },
+          {
+            "court_info.get_case_status": {
+              "case_number": [
+                "GH5678"
+              ],
+              "court": [
+                "Orange County Court",
+                "Orange County",
+                "OC"
+              ],
+              "details": [
+                "status",
+                ""
+              ]
+            }
+          },
+          {
+            "court_info.get_case_status": {
+              "case_number": [
+                "XY1234"
+              ],
+              "court": [
+                "Los Angeles County Court",
+                "Los Angeles",
+                "Los Angeles, CA",
+                "LA"
+              ],
+              "details": [
+                "trial_date"
+              ]
+            }
+          },
+          {
+            "court_info.get_case_status": {
+              "case_number": [
+                "GH5678"
+              ],
+              "court": [
+                "Orange County Court",
+                "Orange County",
+                "OC"
+              ],
+              "details": [
+                "trial_date"
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[court_info.get_case_status(case_number=\"XY1234\", court=\"Los Angeles County Court\", details=\"status\"), court_info.get_case_status(case_number=\"GH5678\", court=\"Orange County Court\", details=\"trial_date\")]",
+        "model_result_decoded": [
+          {
+            "court_info.get_case_status": {
+              "case_number": "XY1234",
+              "court": "Los Angeles County Court",
+              "details": "status"
+            }
+          },
+          {
+            "court_info.get_case_status": {
+              "case_number": "GH5678",
+              "court": "Orange County Court",
+              "details": "trial_date"
+            }
+          }
+        ]
+      },
+      {
+        "id": "parallel_26",
+        "error": [
+          "Wrong number of functions."
+        ],
+        "possible_answer": [
+          {
+            "court_case.find": {
+              "location": [
+                "New York District",
+                "NY District",
+                "New York",
+                "New York, NY",
+                "NY"
+              ],
+              "case_number": [
+                [
+                  "67813"
+                ]
+              ],
+              "case_type": [
+                "Civil",
+                ""
+              ]
+            }
+          },
+          {
+            "court_case.find": {
+              "location": [
+                "New York District",
+                "NY District",
+                "New York",
+                "New York, NY",
+                "NY"
+              ],
+              "case_number": [
+                [
+                  "71249"
+                ]
+              ],
+              "case_type": [
+                "Criminal"
+              ]
+            }
+          },
+          {
+            "court_case.find": {
+              "location": [
+                "New York District",
+                "NY District",
+                "New York",
+                "New York, NY",
+                "NY"
+              ],
+              "case_number": [
+                [
+                  "67813"
+                ]
+              ],
+              "case_type": [
+                "Criminal"
+              ]
+            }
+          },
+          {
+            "court_case.find": {
+              "location": [
+                "New York District",
+                "NY District",
+                "New York",
+                "New York, NY",
+                "NY"
+              ],
+              "case_number": [
+                [
+                  "71249"
+                ]
+              ],
+              "case_type": [
+                "Civil",
+                ""
+              ]
+            }
+          }
+        ],
+        "model_result_raw": "[court_case.find(location=\"New York District court\", case_number=[\"67813\", \"71249\"], case_type=[\"Civil\", \"Criminal\"])]",
+        "model_result_decoded": [
+          {
+            "court_case.find": {
+              "location": "New York District court",
+              "case_number": [
+                "67813",
+                "71249"
+              ],
+              "case_type": [
+                "Civil",
+                "Criminal"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

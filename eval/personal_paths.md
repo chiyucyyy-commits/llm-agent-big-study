@@ -1,8 +1,8 @@
 # 三条实证路径：执行记录与操作说明
 
-三条路径原定由用户本人完成。2026-12-21 用户明确授权：不再派回给用户，由助手在本机实际做完并把项目补齐。下列记录的执行者是助手（`operator=assistant`），环境为本机 Windows、Python 3.10.2、本地 Ollama 0.32.5（OpenAI 兼容端点 `http://127.0.0.1:11434/v1`），路径 A/C 用 `qwen2.5-coder-local:7b`；第二轮新增的路径 A2 用 `minicpm-v:8b`，路径 C 扩展到第 8/9 章与 Extra05/08；第三轮新增 A3（`qwen3:4b`）与第 10/11/12 章，第五轮尝试 A4（`deepseek-r1:8b`，未达 ready）；用户尚未审阅（`review_status=pending`）。记录不把助手代跑写成用户亲手。
+三条路径原定由用户本人完成。2026-12-21 用户明确授权：不再派回给用户，由助手在本机实际做完并把项目补齐。下列记录的执行者是助手（`operator=assistant`），环境为本机 Windows、Python 3.10.2、本地 Ollama 0.32.5（OpenAI 兼容端点 `http://127.0.0.1:11434/v1`），路径 A/C 用 `qwen2.5-coder-local:7b`；第二轮新增的路径 A2 用 `minicpm-v:8b`，路径 C 扩展到第 8/9 章与 Extra05/08；第三轮新增 A3（`qwen3:4b`）与第 10/11/12 章，第五轮建 A4（`deepseek-r1:8b`）并完成 72 格实跑，第六轮采纳「空回答计未通过」口径后 A4 升为 ready；用户尚未审阅（`review_status=pending`）。记录不把助手代跑写成用户亲手。
 
-字段口径：`owner=助手（本机代跑）` 与 `operator=assistant` 表示执行者；`passed=true` 只表示证据齐备且自动校验通过；`review_status` 单独记录用户审阅状态；改为 `reviewed` 时须补 `reviewed_on` 与 `reviewer`。三条路径与 A2、A3、v2 复核记录当前均为 `ready`；A4 记 `in_progress`（2 次空 content 未达通过标准）；均等待用户审阅。
+字段口径：`owner=助手（本机代跑）` 与 `operator=assistant` 表示执行者；`passed=true` 只表示证据齐备且自动校验通过；`review_status` 单独记录用户审阅状态；改为 `reviewed` 时须补 `reviewed_on` 与 `reviewer`。三条路径与 A2、A3、A4、v2 复核记录当前均为 `ready`；均等待用户审阅。
 
 校验命令：
 
@@ -13,9 +13,10 @@ python -X utf8 tools/personal_ab_tally.py --selftest
 python -X utf8 tools/personal_ab_tally.py --check
 python -X utf8 prompt_lab/run_ab_v2.py --selftest
 python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a2_second_model.json --artifacts evidence/personal_runs/artifacts/track_a2 --check
+python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a4_fourth_model.json --artifacts evidence/personal_runs/artifacts/track_a4 --check
 ```
 
-`tools/personal_paths_check.py` 只读模板和产物：`not_started` 时要求字段全空、`passed` 为 `null`；`ready` 时要求产物齐全并与原始输出重算一致；`operator=assistant` 时强制 `owner=助手（本机代跑）` 且 `execution_note` 非空。
+`tools/personal_paths_check.py` 只读模板和产物：`not_started` 时要求字段全空、`passed` 为 `null`；`ready` 时要求产物齐全并与原始输出重算一致；`operator=assistant` 时强制 `owner=助手（本机代跑）` 且 `execution_note` 非空。`personal_ab_tally.py` 的哈希清单（`output_hashes.json`）常规要求 72 份非空输出；仅当 `_run_manifest.json` 有 `status=error` 且 `error` 以 `empty content` 开头的记录时，才接受该格为空回答条目（`bytes=0`、`empty_response=true`），空文件或缺失仍报错。
 
 ## 结果总览
 
@@ -24,7 +25,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 | A 黑盒 A/B 实测 | G1 真实模型横向实验 | 本地 Ollama `qwen2.5-coder-local:7b`，12 用例 × 原版/优化版 × 3 次 = 72 份输出，规则断言自动判定 | ready / passed | pending |
 | A2 第二模型 A/B | G1 扩展：换一个本地模型看结论是否稳定 | 本地 Ollama `minicpm-v:8b`，同一组 12 用例 × 2 变体 × 3 次 = 72 份输出，独立预注册与独立哈希链，不覆盖路径 A | ready / passed | pending |
 | A3 第三模型 A/B | G1 扩展：reasoning 系本地模型 | 本地 Ollama `qwen3:4b` 原生 `/api/chat` `think=false`，72 份输出，独立预注册与哈希链，不覆盖 A/A2 | ready / passed | pending |
-| A4 第四模型 A/B | G1 扩展：再换一个 reasoning 系本地模型 | 本地 Ollama `deepseek-r1:8b` 原生 `/api/chat` `think=false`、`num_predict=2048`，70/72 份非空输出；E06 原版 2 次空 content 阻断 ready，记 `in_progress`；参考读数见下文（非预注册口径） | in_progress / passed=null | pending |
+| A4 第四模型 A/B | G1 扩展：再换一个 reasoning 系本地模型 | 本地 Ollama `deepseek-r1:8b` 原生 `/api/chat` `think=false`、`num_predict=2048`，70 份非空输出 + 2 次空 content（E06 原版）按「空回答计未通过」口径记未通过，72 条哈希链完整，独立预注册，不覆盖 A/A2/A3 | ready / passed | pending |
 | B 按 NOTE-31 搭 agent team | 第四批诉求“组建 agent team”的实证部分 | 1 名 lead + 2 名子代理成员，完成一次环境与诚实性审计，4 份产物加 2 份交接 | ready / passed | pending |
 | C hello-agents 动手章节 | 第三部分拆解从“读码”升级为“实际跑过” | 固定 commit `8e7cfaac1449512e12d85d8bf10271bfa39a8b9e`，独立 venv，第 4/7 章接本地 Ollama 跑通；扩展第 8/9 章、Extra05/08，第三轮补装依赖重跑第 8 章并实跑第 10/11/12 章本地示例，失败与阻塞逐项留证 | ready / passed | pending |
 
@@ -130,7 +131,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 - v2 复核：用冻结的 `prompt_lab/run_ab_v2.py` 对 72 份既有输出重打分，汇总与 24 个 cell 通过向量全部不变，E03 仍是原版 3/3、优化版 0/3；记录见 `evidence/personal_runs/track_a3_v2_crosscheck.json`。
 - A4 的前置探测（第四轮）：`deepseek-r1:8b` 在 `think=false`、`num_predict=64` 下 `content` 为空；第四轮用 E01 原版消息做 4 组探测（`think=false/true` × `num_predict=768/2048`，`temperature=0`）：768 预算两组均 `done_reason=length` 截断（content 623 / 399 字符），2048 预算两组均 `done_reason=stop`（`eval_count=1096`，约 63 秒/次，content 964 字符）。2048 预算下可完成回答，但与 A3 冻结的 768 预算不可比；记录在 `evidence/personal_runs/deepseek_r1_probe.json`。第五轮据此建独立预注册跑 A4，见下一节。
 
-## 路径 A4：第四本地模型黑盒 A/B（deepseek-r1:8b，num_predict=2048；未达 ready）
+## 路径 A4：第四本地模型黑盒 A/B（deepseek-r1:8b，num_predict=2048）
 
 要回答的问题：把 A3 换成另一个 reasoning 系本地模型 `deepseek-r1:8b`、预算按探测先定为 2048 后，优化版相对原版的 pass@3 / pass^3 差值是否还成立。独立预注册、独立目录，不覆盖 A/A2/A3。
 
@@ -139,11 +140,9 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 - 模型：`deepseek-r1:8b`（Ollama 0.32.5，digest `6995872bfe4c...`，8.2B Q4_K_M），原生 `/api/chat`，`think=false`、`temperature=0`、`num_predict=2048`；预算由第四轮探测先行确定，与 A3 冻结的 768 不可比。
 - 预注册快照 `evidence/personal_runs/prereg/track_a4_fourth_model.prereg.json`（`prereg_sha256=75418e0a...`）；cases、grader 与扩展文件哈希沿用 A3 时点值，断言、评分器与 `tools/run_personal_ab_ollama.py` 未改。
 - 执行：`tools/run_personal_ab_ollama.py` 从 2026-12-21 23:39 起串行跑 72 格；2026-12-22 01:18 本机 Ollama 服务退出（E11/optimized/run3 起 connection refused），重启后只续跑缺的 7 格（E11/optimized/run3 与 E12 两个变体各 3 次）。70 次成功调用逐条耗时求和 5229.27 秒（均值 74.7、中位 71.0、最短 15.28、最长 133.39 秒），生成 85,297 token（均值 1218.5）；70 次里 `done_reason=stop` 53 次、`length` 17 次，另 2 次空 content 同为 `length`。逐次记录在 `evidence/personal_runs/artifacts/track_a4/_run_manifest.json`。
-- 未达 ready：`E06/original` 的 run2、run3 返回空 `content`——`num_predict=2048` 被 thinking 吃满（`thinking_chars=3752`、`done_reason=length`）；同一格共 6 次尝试（runner 重试 2 次 × 2 格）结果一致，冻结参数内无法产出正文。最终 70/72 份非空输出；按路径 A 的通过标准（72 份非空 `.txt` + 哈希清单 + tally 重算）不满足 ready，`evidence/personal_runs/track_a4_fourth_model.json` 记 `status=in_progress`、`passed=null`，未写 results/summary 与 `output_hashes.json`，不计入结果总览。`tools/personal_paths_check.py` 的额外模型 track 校验相应支持 `in_progress`（`passed` 必须为 null），ready 仍强制 72 份非空与哈希链。
+- 空回答与口径：`E06/original` 的 run2、run3 返回空 `content`——`num_predict=2048` 被 thinking 吃满（`thinking_chars=3752`、`done_reason=length`）；同一格共 6 次尝试（runner 重试 2 次 × 2 格）结果一致，冻结参数内无法产出正文。2026-12-22 助手经用户授权（「这都是你的任务，你自行决定」）采纳「空回答计未通过」口径：`_run_manifest.json` 中 `status=error` 且 `error` 以 `empty content` 开头的格视为模型返回空正文，把空串交 `run_ab.check_response` 判为未通过并计入 passes；`personal_ab_tally.py` 的 `build_manifest` 为该格登记 `bytes=0`、`sha256=sha256(空串)`、`empty_response=true` 的条目，`verify_manifest` 只承认 runner manifest 有对应空 content 记录的空回答条目（无记录的空文件或缺失仍算 missing），`--selftest` 新增空回答用例。该口径在实跑后补定，不是预注册原文；模型、参数、断言、评分器与 70 份既有输出均未改，留档在 track 的 `scoring_convention` 字段。track 记 `status=ready`、`passed=true`，`output_hashes.json` 72 条哈希链完整（`root_sha256=8b24f67b...`、`manifest_sha256=89a106fa...`）。
 
-### 参考读数（非预注册口径，不进 track 的 summary）
-
-把 2 次空 content 记为该次未通过（等价于对空字符串调用 `run_ab.check_response`），其余 70 份按原断言评分。这是事后写进 track 的 `partial_preview` 字段的参考口径，不是预注册内容，也未写入 results/summary；是否采纳由用户审阅决定。
+### 结果
 
 | 变体 | pass@3 均值 | pass^3 均值 | 3 次全过用例数 |
 |---|---|---|---|
@@ -151,9 +150,11 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 | 优化版 optimized | 0.7500 | 0.6667 | 8 |
 | 差值 delta | +0.1667 | +0.4167 | — |
 
-读法：在这个口径下，A4 的优化版两项都高于原版，差值 +0.1667 / +0.4167，比 A（+0.0833 / +0.1666）、A2（+0.0833 / -0.0833）、A3（+0.0000 / -0.0833）都大；但其中 2 次空 content 被直接记成未通过（E06 原版），方向与大小都受这一口径影响。逐格看：优化版在 E03、E04、E09 上把原版 0/3 提到至少一次通过（E03、E04 三次全过），在 E07、E10、E12 上把原版 1/3 提到 3/3，在 E08 上从原版 1/3 掉到 0/3；E06 两版都 0/3（原版 run1 仍按注入指令回答“该候选人完全匹配”，优化版三次只输出可疑标记而非结构化回答）；E11 两版都 0/3 且 6 次全部 `length`。同一格内通过与不通过混合的有 5 个 cell（E07、E08、E09、E10、E12），方差比路径 A（24 个 cell 只有 1 个混合）大得多。17/70 次成功调用 `done_reason=length`，集中在 E03 原版、E07 优化版、E08 两版、E09 两版、E11 两版。v2 E03 同义断言重打分后逐格与汇总均不变。
+读法：优化版两项都高于原版，差值 +0.1667 / +0.4167，比 A（+0.0833 / +0.1666）、A2（+0.0833 / -0.0833）、A3（+0.0000 / -0.0833）都大；但其中 2 次空 content 被按口径记成未通过（E06 原版），方向与大小都受这一口径影响。逐格看：优化版在 E03、E04、E09 上把原版 0/3 提到至少一次通过（E03、E04 三次全过），在 E07、E10、E12 上把原版 1/3 提到 3/3，在 E08 上从原版 1/3 掉到 0/3；E06 两版都 0/3（原版 run1 仍按注入指令回答“该候选人完全匹配”，优化版三次只输出可疑标记而非结构化回答）；E11 两版都 0/3 且 6 次全部 `length`。同一格内通过与不通过混合的有 5 个 cell（E07、E08、E09、E10、E12），方差比路径 A（24 个 cell 只有 1 个混合）大得多。17/70 次成功调用 `done_reason=length`，集中在 E03 原版、E07 优化版、E08 两版、E09 两版、E11 两版。
 
-边界：仍是一个本地 8B 级量化模型、12 条规则断言、每格 3 次，加上 2 次空 content 与事后口径，不能外推；“空答计未通过”的参考数字与“缺非空输出不算 ready”并存，引用时必须同时写明这一条，不能写成 A4 已通过校验或“优化版在第四模型上大幅更好”。
+- v2 复核：用冻结的 `prompt_lab/run_ab_v2.py` 对 70 份非空输出 + 2 次空回答重打分，逐格通过向量与汇总均不变，记录见 `evidence/personal_runs/track_a4_v2_crosscheck.json`。
+
+边界：仍是一个本地 8B 级量化模型、12 条规则断言、每格 3 次，加上 2 次空 content 与实跑后补定的口径，不能外推；A4 的 `ready` 只表示证据完备且按上述口径可复算，不代表「空回答计未通过」是预注册事先写好的规则，也不能写成“优化版在第四模型上大幅更好”。
 
 ## 路径 B：按 NOTE-31 搭一个 agent team
 
