@@ -20,9 +20,9 @@
 
 | 资产 | 位置 | 作用 |
 |---|---|---|
-| 提示词库 | `prompt_lab/prompts.json`、`prompt_lab/library.md` | 46 条结构化条目，8 类、3 种处置；原版/问题/优化版/变更/变量/风险齐全 |
+| 提示词库 | `prompt_lab/prompts.json`、`prompt_lab/library.md` | 64 条结构化条目，10 类、3 种处置；原版/问题/优化版/变更/变量/风险齐全 |
 | 清洗记录 | `prompt_lab/corpus_cleaning.md` | 来源盘点、原文/转写标注、去重、未纳入项与隐私边界 |
-| 静态契约评测 | `prompt_lab/evaluate_prompts.py`、`evidence/prompt_library_eval.json` | 10 维静态 lint；46 条不变量 10/10 通过 |
+| 静态契约评测 | `prompt_lab/evaluate_prompts.py`、`evidence/prompt_library_eval.json` | 10 维静态 lint；64 条不变量 10/10 通过 |
 | 黑盒评测用例 | `prompt_lab/eval_cases.json`、`prompt_lab/run_ab.py` | 12 条预注册用例与断言；`--selftest` 通过，真实模型 A/B 未跑 |
 | 基准调研 | `prompt_lab/benchmarks.md`、`prompt_lab/rubric.md` | S27–S37 一手来源与静态/黑盒 rubric |
 

@@ -3,7 +3,7 @@
   "run_on": "2026-12-22",
   "summary": {
     "markdown_files": 80,
-    "markdown_bytes": 1013649,
+    "markdown_bytes": 1013756,
     "by_category": {
       "提示词库": {
         "files": 12,
@@ -15,7 +15,7 @@
       },
       "十站讲义与题库": {
         "files": 40,
-        "bytes": 172059
+        "bytes": 172166
       },
       "调研": {
         "files": 5,
@@ -214,7 +214,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 1013649,
+        "bytes": 1013756,
         "limit": 1200000,
         "ok": true
       },
@@ -473,7 +473,7 @@
     },
     {
       "path": "stations/01_prompt/anchor.md",
-      "bytes": 5123,
+      "bytes": 5124,
       "category": "十站讲义与题库"
     },
     {
@@ -488,7 +488,7 @@
     },
     {
       "path": "stations/01_prompt/讲义.md",
-      "bytes": 12370,
+      "bytes": 12476,
       "category": "十站讲义与题库"
     },
     {
