@@ -298,8 +298,6 @@ body.reading{overflow:hidden}
 .rd-crumb b{font-weight:400;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
 .rd-crumb i{font-style:normal;color:var(--line-strong)}
 .rd-crumb span{color:var(--ink);font-weight:600}
-.rd-bar-right{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
-.rd-raw{display:inline-flex;align-items:center;min-height:32px;padding:0 8px;font-size:12.5px;color:var(--accent);white-space:nowrap}
 .rd-progress{position:absolute;inset-inline:0;bottom:-1px;height:2px;pointer-events:none}
 .rd-progress i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
 .rd-body{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:272px minmax(0,1fr)}
@@ -329,7 +327,6 @@ body.reading{overflow:hidden}
 .rd-article{min-width:0}
 .rd-title{margin:0 0 10px;font-family:var(--serif);font-size:clamp(28px,3vw,36px);line-height:1.28;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .rd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--faint)}
-.rd-meta code{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .rd-content{font-family:var(--sans);font-size:15.5px;line-height:1.85;color:var(--ink-2);overflow-wrap:break-word;text-wrap:pretty}
 .rd-content > :first-child{margin-top:0}
 .rd-content h2{margin:40px 0 12px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--sans);font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
@@ -380,7 +377,7 @@ body.reading{overflow:hidden}
 @media (hover:hover){
   .btn:hover{border-color:var(--ink);color:var(--ink)}
   .btn.solid:hover{background:var(--ink-2);border-color:var(--ink-2);color:var(--paper)}
-  .text-link:hover,.rd-raw:hover,.pc-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .text-link:hover,.pc-link:hover{text-decoration:underline;text-underline-offset:3px}
   .top-docs:hover{background:var(--ink-2)}
   .search-btn:hover{border-color:var(--ink);color:var(--ink)}
   .skin button:not([aria-pressed="true"]):hover{color:var(--ink)}

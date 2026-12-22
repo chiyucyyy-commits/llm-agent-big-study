@@ -16,7 +16,7 @@
 
 ![Light 模式文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。皮肤两套（Light / Night），顶栏切换；字体与排布参照 Claude / ChatGPT 文档：衬线标题、无衬线正文、窄栏阅读与右侧小节导航；64 条提示词是对齐网格卡片，可切中文/English，可搜索并按分类、来源、处置筛选，【】与 [] 为待填字段。内置阅读器：站内 `.md` 页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。文末列全部文档索引。
+`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。皮肤两套（Light / Night），顶栏切换；字体与排布参照 Claude / ChatGPT 文档：衬线标题、无衬线正文、窄栏阅读与右侧小节导航；64 条提示词是对齐网格卡片，可切中文/English，可搜索并按分类、来源、处置筛选，【】与 [] 为待填字段。内置阅读器：站内文档页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/…`。文末列全部文档索引。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -57,9 +57,9 @@
 
 1. **读讲义**：读 [`stations/<站>/讲义.md`](stations/01_prompt/讲义.md)，先看顶部“学完能做什么”与“前置”。
 2. **跑复现**：跑 `stations/<站>/repro/`，先看 `expected.txt` 预测结果，再执行、对照；预测题就是该站 quiz 第 4 题。
-3. **读锚点**：读 `stations/<站>/anchor.md`，对照参考项目的真实实现与取舍（`REF:` 指向参考项目文件与行号）。
-4. **读失败样本**：读 `stations/<站>/failure.md`，记住该站对应的失败模式与判断规则。
-5. **做诊断题**：做 `stations/<站>/quiz.md`（每站 4–5 题），至少答对四分之三且预测题要能解释与实跑的对照。答错回读对应讲义段落并核对 [`misconceptions.md`](misconceptions.md)。
+3. **读锚点**：读该站锚点篇，对照参考项目的真实实现与取舍（“参考项目·模块（L行号）”即源码定位）。
+4. **读失败样本**：读该站失败样本篇，记住该站对应的失败模式与判断规则。
+5. **做诊断题**：做该站诊断题（每站 4–5 题），至少答对四分之三且预测题要能解释与实跑的对照。答错回读对应讲义段落并核对 [《误区清单》](misconceptions.md)。
 
 ## 怎么用：从零到综合实战
 
@@ -140,7 +140,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 - 64 条：参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31；10 类；42 条改写、3 条保留、19 条新增。中英双语唯一源 `prompt_lab/prompts.json`，`library.md` 由 `build_library.py` 生成。
 - 静态契约分（10 维 × 0–2，满分 20）：原版均值 5.02，优化版均值 19.02，均值差 +14.00；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
 - 非提示词形态的思路与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`、`notes_batch5.md`。
-- 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条见 `prompt_lab/notes_batch4.md`。
+- 前两轮 19 条随手记条目的进一步归纳见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条见 `prompt_lab/notes_batch4.md`。
 - 批次入库机制：`data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md` 与第四批逐项闭环 `prompt_lab/closure_batch4.md`（48 项：材料 → 落点 → 验证）。
 - 黑盒 A/B 由助手在本机 Ollama 代跑（`operator=assistant`，待审阅）：`qwen2.5-coder-local:7b` 72 份输出 0.5000/0.4167→0.5833/0.5833，`minicpm-v:8b` 0.5000/0.5000→0.5833/0.4167，`qwen3:4b`（原生 `/api/chat` `think=false`）0.5000/0.5000→0.5000/0.4167（pass@3/pass^3）；A3 69/72 次因自我推理截断；A4（`deepseek-r1:8b`）70 份非空+2 次空答按「空答计未通过」记 ready，0.5833/0.2500→0.7500/0.6667（事后口径）；E03 v2 复核 A/A2/A3/A4 汇总均不变。小样本与规则断言，不外推；详见 `eval/personal_paths.md`。
 - 路径 C 扩展：第 8 章补装 `qdrant-client` 重跑，Neo4j/TF-IDF 未 `fit()`/gradio 接口仍阻断；第 10 章 01/11/12/13/14_test 跑通，第 10–12 章其余按外部依赖阻断；G9 BFCL 单轮七类 1390 条官方 AST 评分：`simple_python` 366/400、`simple_java` 50/100、`simple_javascript` 38/50、`multiple` 183/200、`parallel` 147/200、`parallel_multiple` 160/200、`irrelevance` 169/240（详见 `coverage-gap.md`）；A4 见 `eval/personal_paths.md`。

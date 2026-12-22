@@ -114,7 +114,7 @@
           <div><dt><!--N_PROMPTS--></dt><dd>条提示词 · 中英双语</dd></div>
           <div><dt><!--N_SOURCES--></dt><dd>条来源 · <!--N_MISCONCEPTIONS--> 条误区</dd></div>
         </dl>
-        <p class="footnote">复现实跑 <!--REPRO_OK--> 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见 eval/personal_paths.md。</p>
+<p class="footnote">复现实跑 <!--REPRO_OK--> 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见《三条实证路径》。</p>
 
         <section id="stations" class="sec">
           <div class="sec-head">
@@ -317,7 +317,7 @@
             <li class="step">
               <span class="step-num">第二步</span>
               <h3>站内 · 边学边验</h3>
-              <p>每站 4–5 道诊断题同样交给 AI 出题与判分，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，记录到 evidence/。</p>
+              <p>每站 4–5 道诊断题同样交给 AI 出题与判分，含 1 道“先预测再运行”；每个复现在干净环境从零跑通，对照 expected 输出，把实跑证据留存为复现记录。</p>
               <div class="step-links">
                 <a href="evidence/repro_runs.json">复现实跑汇总</a>
                 <a href="misconceptions.md"><!--N_MISCONCEPTIONS--> 条误区清单</a>
@@ -376,7 +376,6 @@
     <button class="rd-back" id="rdBack" type="button">← 返回</button>
     <button class="rd-menu" id="rdMenu" type="button" aria-expanded="false" aria-controls="rdSide">目录</button>
     <div class="rd-crumb" id="rdCrumb"></div>
-    <div class="rd-bar-right"><a class="rd-raw" id="rdRaw" href="#" target="_blank" rel="noopener">原文件 ↗</a></div>
     <div class="rd-progress"><i id="rdProgress"></i></div>
   </div>
   <p class="sr-only" id="rdLive" role="status" aria-live="polite"></p>

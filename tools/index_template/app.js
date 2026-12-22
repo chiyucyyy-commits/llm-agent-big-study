@@ -687,7 +687,6 @@ const readerEl = document.getElementById("reader");
 const rdBack = document.getElementById("rdBack");
 const rdMenu = document.getElementById("rdMenu");
 const rdCrumb = document.getElementById("rdCrumb");
-const rdRaw = document.getElementById("rdRaw");
 const rdProgress = document.getElementById("rdProgress");
 const rdSearch = document.getElementById("rdSearch");
 const rdLib = document.getElementById("rdLib");
@@ -1090,7 +1089,7 @@ function runSearch() {
   const top = results.slice(0, 40);
   rdLive.textContent = `${results.length} 份文档，${total} 处匹配`;
   rdLib.innerHTML = `<div class="rd-hits"><p class="rd-hits-sum">${results.length} 份文档 · ${total} 处匹配</p>` +
-    top.map(r => `<button type="button" class="rd-hit" data-doc="${escAttr(r.p)}"><b>${escHtml(r.at.l)}</b><small>${escHtml(r.at.g)} · ${escHtml(r.p)}</small>${r.snips.map(s => `<p>${s}</p>`).join("")}</button>`).join("") +
+    top.map(r => `<button type="button" class="rd-hit" data-doc="${escAttr(r.p)}"><b>${escHtml(r.at.l)}</b><small>${escHtml(r.at.g)}</small>${r.snips.map(s => `<p>${s}</p>`).join("")}</button>`).join("") +
     `</div>`;
 }
 
@@ -1131,9 +1130,8 @@ function renderArticle(path) {
   rdTitle.textContent = title;
   const chars = raw.replace(/\s/g, "").length;
   const mins = Math.max(1, Math.round(chars / 450));
-  rdMeta.innerHTML = `<code>${escHtml(path)}</code><span>${chars} 字</span><span>约 ${mins} 分钟</span><span>作者 池鱼cy</span>`;
+  rdMeta.innerHTML = `<span>${chars} 字</span><span>约 ${mins} 分钟</span><span>作者 池鱼cy</span>`;
   rdContent.innerHTML = html;
-  rdRaw.href = encodeURI(path);
 
   if (ctx.toc.length) {
     rdDoc.classList.remove("no-toc");

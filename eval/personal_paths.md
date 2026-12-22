@@ -66,7 +66,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 | 项 | 要求 |
 |---|---|
 | 模板 | `model` 三项、`prereg_frozen=true`、`status=ready`、`passed=true` |
-| 原始输出 | 72 份非空 `.txt`，路径 `evidence/personal_runs/artifacts/track_a/<E01..E12>/<original|optimized>/run{1,2,3}.txt` |
+| 原始输出 | 72 份非空 `.txt`，按“用例 × 原版/优化版 × 3 次”的目录结构留档 |
 | 重算一致 | `results` 中 `passes`、`pass_at_3`、`pass_caret_3` 与 72 份原文逐条重算一致 |
 | 汇总 | `summary` 含 `original`、`optimized` 与 `delta` |
 | 结论 | `notes` 写明结果与边界，不把“证据完备”写成“优化版一定更好”或“模型已被验证” |

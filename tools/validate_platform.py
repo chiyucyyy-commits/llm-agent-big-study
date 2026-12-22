@@ -226,6 +226,7 @@ def main():
     run_tool("audit_agent_surface.py", "agent_surface_audit_exit", "agent surface audit")
     run_tool("intake_check.py", "intake_check_exit", "intake check")
     run_tool("personal_paths_check.py", "personal_paths_check_exit", "personal paths check")
+    run_tool("public_paths_check.py", "public_paths_check_exit", "public paths check")
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))
