@@ -3,7 +3,7 @@
   "run_on": "2026-12-22",
   "summary": {
     "markdown_files": 80,
-    "markdown_bytes": 1011577,
+    "markdown_bytes": 1013649,
     "by_category": {
       "提示词库": {
         "files": 12,
@@ -11,7 +11,7 @@
       },
       "根导航文档": {
         "files": 8,
-        "bytes": 173129
+        "bytes": 173246
       },
       "十站讲义与题库": {
         "files": 40,
@@ -31,7 +31,7 @@
       },
       "更新记录": {
         "files": 1,
-        "bytes": 35236
+        "bytes": 37191
       }
     },
     "agent_rules": {},
@@ -190,7 +190,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 16201,
+        "bytes": 16318,
         "limit": 16384,
         "ok": true
       },
@@ -214,7 +214,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 1011577,
+        "bytes": 1013649,
         "limit": 1200000,
         "ok": true
       },
@@ -258,7 +258,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 35236,
+      "bytes": 37191,
       "category": "更新记录"
     },
     {
@@ -413,7 +413,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 16201,
+      "bytes": 16318,
       "category": "根导航文档"
     },
     {

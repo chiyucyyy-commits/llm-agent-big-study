@@ -1,5 +1,13 @@
 # 更新记录
 
+## 首页字体与排布：对齐 Claude / ChatGPT 文档样式（2026-12-22）
+
+- 字体系统：页题与章节标题换衬线（Georgia + Noto Serif SC，600，取消斜体与 900 粗黑），正文、卡片、筛选、表格与阅读器改无衬线（Segoe UI / MiSans / Noto Sans SC）；编号与参数用等宽/表格数字。正文 15px / 1.7，阅读器正文 15.5px / 1.85，首页标题 48px。
+- 版式：左侧 264px 文档式分组目录；首页内容栏收窄到 920px（原 1040px），首屏左文右五层骨架改为逐层缩进细线行，章节以 1px 细线分隔（间距 72px），卡片圆角 10px、细边框无阴影；五层嵌套、概念依赖图、提示词对齐网格、筛选/展开/中英切换与文档索引的功能与 DOM 不动。
+- 文档阅读器：272px 左侧分组目录 + 740px 正文 + 200px 右侧目录（≤1180px 收起右栏，≤900px 侧栏变抽屉）；衬线 36px 页题、无衬线小节标题、细线表格、圆角边框引用与 `.vol` 提示卡。代码块改用 `--code-*` 变量（Light 浅灰底深字 / Night 墨底暖字）。
+- 保留与兼容：色板沿用同轮 C 棒的 Apple 白灰 Light 与墨夜 Night，`theme-color` / favicon 保持 C 棒版本；`app.js` 卡片重排动效、`body.html` 的评测/综合实战文案、64 条提示词与 `build_index.py` 校验零改动。
+- 文档与校验：更新 `README.md`（16,318 bytes，≤16,384）；重截 `assets/readme/site-home.png`、`site-reader.png`（2880×1800）；重建 `index.html`；`validate_platform.py`、`audit_agent_surface.py --check`（20/20、0 error）、`intake_check.py --check`、`personal_paths_check.py --check` 全部 exit 0；`eval_c_ui.py` 13/13、`eval_c_light_ui.py` 14/14、`eval_c_extra_ui.py` 8/8 全过；Playwright 在 1440×900 / 1280×800 / 1024×768 / 768×900 / 390×844 五档核对零横向溢出、零控制台报错、阅读器左/右目录、抽屉、主题切换与筛选清空。
+
 ## 第九轮 C 棒：评测面改为给 AI 的判据、卡片自动重排动画与 Light 苹果白灰皮肤（2026-12-22）
 
 - 评测内容为 AI 准备：`tools/index_template/body.html` 第 07 节标题改“评测 · 为 AI 准备”，lead 与三步文案改成“题库、判据、rubric 都是交给 AI 的输入，由 AI 出题、判分、挑错并给出诊断，人只负责作答与决定下一步”；侧栏改 `07 评测 · 给 AI`、`09 综合实战`；`tools/build_index.py` 的 `PROMPT_COUNTS` 同步 64 条 / 10 类，并写明“评测 rubric、12 条黑盒用例与静态评测报告都是给 AI 用的判据和数据”；`eval/**` 5 处旧称替换（`criteria.md`、`pre_test.json`、`pre_test.md`、`rubric_blind.md`、`rubric_capstone.md`）；`body.html` 首页数字改 64 条、静态契约改 5.02 → 19.02（64 条，满分 20，10/10 条不变量通过）。构建期校验：`check_prompt_counts()` 对账 `prompts.json` stats ↔ `PROMPT_COUNTS`，`build_html()` 对账首页“条提示词”和 `evidence/prompt_library_eval.json`，不一致直接报错退出。
