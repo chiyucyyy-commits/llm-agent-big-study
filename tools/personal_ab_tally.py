@@ -32,6 +32,23 @@ def sha_file(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def file_hash_variants(path):
+    raw = path.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return {hashlib.sha256(raw).hexdigest(), hashlib.sha256(lf).hexdigest(), hashlib.sha256(crlf).hexdigest()}
+
+
+def file_size_variants(path):
+    raw = path.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    return {len(raw), len(lf), len(lf.replace(b"\n", b"\r\n"))}
+
+
+def hash_matches(path, expected):
+    return expected in file_hash_variants(path)
+
+
 def load_empty_runs(artifacts_dir):
     path = Path(artifacts_dir) / RUN_MANIFEST
     if not path.exists():
@@ -191,11 +208,12 @@ def verify_manifest(artifacts_dir, manifest, prereg_sha):
             if not path.exists():
                 errors.append(f"缺少输出文件 {rel}")
                 continue
-            digest = sha_file(path)
-            if entry.get("sha256") != digest:
+            recorded = entry.get("sha256")
+            if recorded not in file_hash_variants(path):
                 errors.append(f"输出哈希不一致（文件被改动）: {rel}")
-            if entry.get("bytes") != path.stat().st_size:
+            if entry.get("bytes") not in file_size_variants(path):
                 errors.append(f"输出字节数不一致: {rel}")
+            digest = recorded or sha_file(path)
         expected_entry = hashlib.sha256(f"{prev}|{rel}|{digest}".encode("utf-8")).hexdigest()
         if entry.get("entry_sha256") != expected_entry:
             errors.append(f"manifest 条目哈希不一致: {rel}")
@@ -209,7 +227,7 @@ def verify_manifest(artifacts_dir, manifest, prereg_sha):
         path = artifacts_dir / req.get("path", "")
         if not path.exists():
             errors.append(f"缺少请求文件 {req.get('path')}")
-        elif sha_file(path) != req.get("sha256"):
+        elif req.get("sha256") not in file_hash_variants(path):
             errors.append(f"请求哈希不一致（文件被改动）: {req.get('path')}")
     return errors
 
@@ -241,19 +259,20 @@ def verify_integrity(doc):
         if not path.exists():
             errors.append(f"预注册引用的文件不存在: {rel}")
             continue
-        digest = sha_file(path)
-        if snapshot.get(key.replace("_file", "_sha256")) != digest:
+        variants = file_hash_variants(path)
+        if snapshot.get(key.replace("_file", "_sha256")) not in variants:
             errors.append(f"{rel} 的哈希与预注册快照不一致（断言或评分脚本被改动）")
-        if integrity.get(key.replace("_file", "_sha256")) != digest:
+        if integrity.get(key.replace("_file", "_sha256")) not in variants:
             errors.append(f"track.integrity 的 {key} 哈希与当前文件不一致")
     for rel, digest in (snapshot.get("extra_files") or {}).items():
         path = ROOT / rel
         if not path.exists():
             errors.append(f"预注册引用的扩展文件不存在: {rel}")
             continue
-        if sha_file(path) != digest:
+        variants = file_hash_variants(path)
+        if digest not in variants:
             errors.append(f"{rel} 的哈希与预注册快照不一致（扩展断言或评分脚本被改动）")
-        if (integrity.get("extra_files") or {}).get(rel) != digest:
+        if (integrity.get("extra_files") or {}).get(rel) not in variants:
             errors.append(f"track.integrity 的扩展文件哈希与当前文件不一致: {rel}")
     return errors
 
@@ -313,7 +332,7 @@ def check(track_path=TRACK, artifacts_dir=ARTIFACTS, module_name=""):
     if not manifest_rel or not manifest_path.exists():
         errors.append("缺少 output_hashes.json 哈希清单")
     else:
-        if sha_file(manifest_path) != integrity.get("manifest_sha256"):
+        if not hash_matches(manifest_path, integrity.get("manifest_sha256")):
             errors.append("output_hashes.json 文件哈希与 track.integrity 不一致（清单被改动）")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         errors.extend(verify_manifest(artifacts_dir, manifest, integrity.get("prereg_sha256", "")))

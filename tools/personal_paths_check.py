@@ -153,7 +153,7 @@ def check_track_a(doc, status, errors):
         if not manifest_rel or not manifest_path.exists():
             errors.append("track A: 缺少 output_hashes.json 哈希清单")
         else:
-            if personal_ab_tally.sha_file(manifest_path) != integrity.get("manifest_sha256"):
+            if not personal_ab_tally.hash_matches(manifest_path, integrity.get("manifest_sha256")):
                 errors.append("track A: output_hashes.json 文件哈希与 track.integrity 不一致")
             manifest = load_json(manifest_path)
             artifacts_dir = ARTIFACTS / "track_a"
@@ -295,7 +295,7 @@ def check_extra_model_track(errors, track, filename, artifacts_subdir):
         if not integrity.get("manifest_file") or not manifest_path.exists():
             errors.append(f"{label}: 缺少 output_hashes.json 哈希清单")
         else:
-            if tally_mod.sha_file(manifest_path) != integrity.get("manifest_sha256"):
+            if not tally_mod.hash_matches(manifest_path, integrity.get("manifest_sha256")):
                 errors.append(f"{label}: output_hashes.json 文件哈希与 track.integrity 不一致")
             manifest = load_json(manifest_path)
             artifacts_dir = (ARTIFACTS / artifacts_subdir).resolve()
@@ -328,7 +328,7 @@ def check_v2_assertion(errors):
         path_rel = ROOT / rel
         if not path_rel.exists():
             errors.append(f"v2 断言复核: 缺少 {rel}")
-        elif load_json_hash(path_rel) != doc.get(key.replace("_file", "_sha256")):
+        elif doc.get(key.replace("_file", "_sha256")) not in load_json_hashes(path_rel):
             errors.append(f"v2 断言复核: {rel} 哈希不一致")
     sys.path.insert(0, str(LAB))
     import importlib
@@ -348,9 +348,11 @@ def check_v2_assertion(errors):
     return {"models": list(models), "updated_on": doc.get("updated_on")}
 
 
-def load_json_hash(path):
+def load_json_hashes(path):
     import hashlib
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    raw = path.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    return {hashlib.sha256(b).hexdigest() for b in (raw, lf, lf.replace(b"\n", b"\r\n"))}
 
 
 def check_all():

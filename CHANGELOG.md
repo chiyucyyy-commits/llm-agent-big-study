@@ -5,6 +5,7 @@
 - 公开仓库与 GitHub Pages：<https://github.com/chiyucyyy-commits/llm-agent-big-study>，在线浏览 <https://chiyucyyy-commits.github.io/llm-agent-big-study/>；根目录 `.nojekyll` 直接托管 `index.html`，无构建、无第三方依赖。
 - 发布前复跑：平台校验（含指令面审计、入库校验、实证路径校验、公开去路径门禁）exit 0，13/13 教学复现一致，提示词库构建幂等；首次用户 E2E 35/35 与 7 套 UI 回归全部通过。
 - 公开材料：README 顶部补在线浏览地址；重截 `assets/readme/site-home.png`、`site-reader.png`（2880×1800），阅读器元信息只保留标题、字数、约读时长与作者；重建 `index.html`（81 篇文档、15 组、64 条提示词）。
+- 仓库卫生：新增 `.gitattributes` 固定文本 LF 检出；预注册哈希校验（`tools/personal_ab_tally.py`、`tools/personal_paths_check.py`）改为 EOL 不敏感（原始、LF、CRLF 三种字节变体），Windows 克隆与检出不再误报，篡改内容仍会报错。
 
 ## 审计与根因精简（2026-12-22）
 
