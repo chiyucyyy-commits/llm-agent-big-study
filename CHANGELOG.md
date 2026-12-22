@@ -1,5 +1,11 @@
 # 更新记录
 
+## GitHub 公开部署（2026-12-22）
+
+- 公开仓库与 GitHub Pages：<https://github.com/chiyucyyy-commits/llm-agent-big-study>，在线浏览 <https://chiyucyyy-commits.github.io/llm-agent-big-study/>；根目录 `.nojekyll` 直接托管 `index.html`，无构建、无第三方依赖。
+- 发布前复跑：平台校验（含指令面审计、入库校验、实证路径校验、公开去路径门禁）exit 0，13/13 教学复现一致，提示词库构建幂等；首次用户 E2E 35/35 与 7 套 UI 回归全部通过。
+- 公开材料：README 顶部补在线浏览地址；重截 `assets/readme/site-home.png`、`site-reader.png`（2880×1800），阅读器元信息只保留标题、字数、约读时长与作者；重建 `index.html`（81 篇文档、15 组、64 条提示词）。
+
 ## 审计与根因精简（2026-12-22）
 
 - 单一真源：`prompt_lab/prompts.json` 成为 64 条提示词与双语、槽位标签的唯一手改源；删除 `entries_*.py` 7 个、`translations_en.json`、`slot_labels.py`，重写 `build_library.py` 只做校验与生成，输出 `library.md` 与基线逐字节一致；入库台账/分片落点迁移到 `prompts.json#NOTE-*`。

@@ -4,7 +4,9 @@
 
 **让AI更会用AI。** 从会用大模型，到真正理解并会做 LLM Agent。
 
-本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：64 条提示词结构化库、随手记汇总、第三/四批盘点、清洗记录、基准调研、预注册 A/B 用例与入库方案；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。无后端、无数据库、不依赖在线大模型；除第 8 站外，复现只靠标准库即可确定性跑通。
+在线浏览：https://chiyucyyy-commits.github.io/llm-agent-big-study/
+
+静态学习平台：五层骨架（Prompt → Context → Harness → Loop → Graph）＋ 第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：64 条提示词结构化库、随手记汇总、批次盘点、清洗记录、基准调研、预注册 A/B 用例与入库方案；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。无后端、无数据库、不依赖在线大模型；除第 8 站外，复现只靠标准库跑通。
 
 作者：池鱼cy
 
