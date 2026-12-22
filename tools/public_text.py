@@ -455,6 +455,28 @@ AUX_LABELS.update({
 })
 
 
+AUX_LABELS.update({
+    "tools/repo_hygiene_check.py": "仓库卫生门禁",
+    "repo_hygiene_check.py": "仓库卫生门禁",
+    ".github/workflows/validate.yml": "持续集成工作流",
+    "validate.yml": "持续集成工作流",
+    ".github/CONTRIBUTING.md": "贡献指南",
+    "CONTRIBUTING.md": "贡献指南",
+    ".github/SECURITY.md": "安全政策",
+    "SECURITY.md": "安全政策",
+    ".github/PULL_REQUEST_TEMPLATE.md": "拉取请求模板",
+    "PULL_REQUEST_TEMPLATE.md": "拉取请求模板",
+    "docs/audits/": "审计报告目录",
+    "docs/": "文档目录",
+    "data/": "数据目录",
+    "research/": "调研目录",
+    "prompt_lab/notes/": "提示词思路目录",
+    "prompt_lab/batches/": "批次过程稿目录",
+    ".github/": "社区规范目录",
+    "intake_ledger.json": "入库台账",
+})
+
+
 def _doc_label_map(doc_lib):
     full = {}
     base = {}

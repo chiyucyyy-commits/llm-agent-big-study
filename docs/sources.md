@@ -44,23 +44,23 @@
 | S18 | OpenAI, *A practical guide to building agents* | https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf | 易变（PDF 无版本号） | 单/多 Agent、护栏与编排；0、4、6、8 站 |
 | S19 | OpenAI, *Function calling* 指南 | https://platform.openai.com/docs/guides/function-calling | 易变（living doc） | 工具 schema、参数与工具结果回传；1、3 站 |
 | S20 | Model Context Protocol Specification | https://modelcontextprotocol.io/specification/2026-07-28 | 易变（按规范日期锚定） | JSON-RPC 2.0、tools/resources/prompts、安全原则；第 3 站 |
-| S21 | Hugging Face Agents Course | https://huggingface.co/learn/agents-course/unit0/introduction | 易变（在线课程） | 覆盖差距检查；`coverage-gap.md` |
+| S21 | Hugging Face Agents Course | https://huggingface.co/learn/agents-course/unit0/introduction | 易变（在线课程） | 覆盖差距检查；`docs/coverage-gap.md` |
 | S22 | LangGraph 官方文档 Overview | https://docs.langchain.com/oss/python/langgraph/overview | 易变（living doc） | 状态图、持久化与 human-in-the-loop；第 8 站 |
 | S23 | smolagents 官方文档 | https://huggingface.co/docs/smolagents/index | 易变（living doc） | CodeAgent / ToolCallingAgent 与工具；第 8 站 |
 | S24 | smolagents `v1.26.1` 源码 | commit `8c31c0f02d0872039df52edfb39f54badbc5a2d7`；`src/smolagents/agents.py:540-611,772-820,1276-1359` | 易变（固定 commit） | 多步循环、工具执行与错误分支；第 8 站 |
 | S25 | LangGraph `1.2.25` 源码 | PyPI wheel `langgraph==1.2.25`；安装后 `langgraph/pregel/_loop.py:670`（`PregelLoop.tick`）、`langgraph/pregel/main.py:3083,3554`（主循环调用 `loop.tick`） | 易变（固定版本） | Pregel `tick` 与图执行循环；第 8 站 |
 | S37 | promptfoo 官方文档 | https://www.promptfoo.dev/docs/（living doc） | 易变（在线文档） | 提示词/模型矩阵测试、断言与 CI 的工程参考；`prompt_lab/benchmarks.md` |
-| S38 | Anthropic, *Writing effective tools for agents* | https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11） | 易变（工程文章） | 面向模型的工具描述、参数与返回设计；`external_landscape.md`、第 3 站外部对照 |
-| S39 | Anthropic, *Effective harnesses for long-running agents* | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26） | 易变（工程文章） | Initializer / Coding 双会话、进度文件与干净状态；`external_landscape.md`、第 4、5 站外部对照 |
+| S38 | Anthropic, *Writing effective tools for agents* | https://www.anthropic.com/research/writing-tools-for-agents（2025-09-11） | 易变（工程文章） | 面向模型的工具描述、参数与返回设计；`docs/external_landscape.md`、第 3 站外部对照 |
+| S39 | Anthropic, *Effective harnesses for long-running agents* | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents（2025-11-26） | 易变（工程文章） | Initializer / Coding 双会话、进度文件与干净状态；`docs/external_landscape.md`、第 4、5 站外部对照 |
 | S40 | Anthropic, *Agent Skills*（原路径 `/news/agent-skills` 已 404，2026-12-22 改为 `/news/skills`） | https://www.anthropic.com/news/skills（2025-10-16，页面注明 2025-12-18 更新） | 易变（产品公告） | 技能包与按需加载；第 3 站 CLI / MCP / SKILL 三层外部佐证 |
 | S41 | OpenAI Agents SDK 文档 | https://openai.github.io/openai-agents-python/ | 易变（living doc） | agent、handoff、guardrail、session 等原语；第 8 站框架对照 |
-| S42 | OpenAI Academy | https://academy.openai.com | 易变（在线学习站） | AI Foundations、Agents and Workflows 等课程入口；`external_landscape.md` |
-| S43 | Google & Kaggle, *5-Day AI Agents Intensive* | https://www.kaggle.com/learn-guide/5-day-agents | 易变（在线课程） | 5 天白皮书 + 代码实验；`external_landscape.md`、`coverage-gap.md` |
+| S42 | OpenAI Academy | https://academy.openai.com | 易变（在线学习站） | AI Foundations、Agents and Workflows 等课程入口；`docs/external_landscape.md` |
+| S43 | Google & Kaggle, *5-Day AI Agents Intensive* | https://www.kaggle.com/learn-guide/5-day-agents | 易变（在线课程） | 5 天白皮书 + 代码实验；`docs/external_landscape.md`、`docs/coverage-gap.md` |
 | S44 | Google, Agent Development Kit（ADK） | https://adk.dev ；codelab：https://codelabs.developers.google.com/build-ai-agent-google-adk | 易变（living doc） | 代码优先的 Agent 工具包；第 8 站生态坐标 |
-| S45 | Microsoft, *AI Agents for Beginners* | https://microsoft.github.io/ai-agents-for-beginners/ | 易变（在线课程） | 18 课入门（含中文）；`external_landscape.md`、`coverage-gap.md` |
+| S45 | Microsoft, *AI Agents for Beginners* | https://microsoft.github.io/ai-agents-for-beginners/ | 易变（在线课程） | 18 课入门（含中文）；`docs/external_landscape.md`、`docs/coverage-gap.md` |
 | S46 | Microsoft Learn, Foundry Agent Service overview | https://learn.microsoft.com/azure/foundry/agents/overview | 易变（living doc） | 托管 Agent 服务与部署；属于平台不覆盖的生产层 |
 | S47 | Microsoft Agent Framework 仓库 | https://github.com/microsoft/agent-framework | 易变（仓库） | 微软开源 Agent 框架；第 8 站线索 |
-| S48 | 阿里云百炼 Managed Agents 文档 | https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition | 易变（云文档） | 托管式 Agent 定义；`external_landscape.md` |
+| S48 | 阿里云百炼 Managed Agents 文档 | https://help.aliyun.com/zh/model-studio/managed-agents-agent-definition | 易变（云文档） | 托管式 Agent 定义；`docs/external_landscape.md` |
 | S49 | 阿里云 AgentLoop 文档 | https://help.aliyun.com/zh/document_detail/3033860.html | 易变（云文档） | 平台化 Agent 循环；第 4 站外部对照 |
 | S50 | 阿里云, *From Agent Framework to Agent Harness*（AgentScope 2.0） | https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759 | 易变（官方博客） | AgentScope 重新定位为 Agent Harness；第 4、8 站外部对照 |
 | S51 | 腾讯轻量云 LoopForge 开源（InfoQ） | https://www.infoq.cn/article/QGaIWSgd9uwx2WGw0yFv ；腾讯新闻：http://news.qq.com/rain/a/20261117A0AQ0O00 | 易变（报道） | 自托管 coding-agent 交付工作流、人工审批门与 RSI；第 4、6、9 站外部案例 |
@@ -71,11 +71,11 @@
 | S56 | 美团技术团队, *LongCat 2.5* | https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html | 易变（技术博客） | 模型侧发布；第 8 站背景 |
 | S57 | DeepSeek Harness | https://deepseek.com/en/harness ；https://github.com/deepseek-ai/deepseek-harness | 易变（产品页 + 仓库） | 插件化 Agent Harness；第 4 站趋势参照 |
 | S58 | Kimi, Agent Harness 资源页 | https://www.kimi.ai/resources/agent-harness | 易变（官方资源页） | Harness 开源项目盘点与选型导航；第 4、8 站二手导航 |
-| S59 | 中国信通院, *驾驭工程：赋能智能原生软件工程研究报告（2026 年）* | http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf | 易变（研究报告） | 驾驭工程定义、六大设计原则、L1–L5 成熟度；`external_landscape.md` |
-| S60 | DAIR.AI, *Prompt Engineering Guide* | https://www.promptingguide.ai/ | 易变（在线指南） | 提示工程、上下文工程、RAG、Agent 选读；`external_landscape.md` |
-| S61 | HumanLayer, *12-factor-agents* | https://github.com/humanlayer/12-factor-agents | 易变（仓库，2025-09 后未更新） | 生产 Agent 的 12 条原则；`external_landscape.md` |
-| S62 | Datawhale, *LLM Universe* | https://datawhalechina.github.io/llm-universe/ | 易变（在线教程） | 中文 LLM 应用开发教程；`external_landscape.md` |
-| S63 | 阿里云博客, 约束基础设施（Harness = 约束定义 + 输出校验 + 反馈闭环） | https://www.alibabacloud.com/blog/603305 | 易变（官方博客） | 与平台 Harness 层、第 7 站输出校验同口径；`external_landscape.md` |
+| S59 | 中国信通院, *驾驭工程：赋能智能原生软件工程研究报告（2026 年）* | http://www.caict.ac.cn/kxyj/qwfb/ztbg/202609/P020261116420130077369.pdf | 易变（研究报告） | 驾驭工程定义、六大设计原则、L1–L5 成熟度；`docs/external_landscape.md` |
+| S60 | DAIR.AI, *Prompt Engineering Guide* | https://www.promptingguide.ai/ | 易变（在线指南） | 提示工程、上下文工程、RAG、Agent 选读；`docs/external_landscape.md` |
+| S61 | HumanLayer, *12-factor-agents* | https://github.com/humanlayer/12-factor-agents | 易变（仓库，2025-09 后未更新） | 生产 Agent 的 12 条原则；`docs/external_landscape.md` |
+| S62 | Datawhale, *LLM Universe* | https://datawhalechina.github.io/llm-universe/ | 易变（在线教程） | 中文 LLM 应用开发教程；`docs/external_landscape.md` |
+| S63 | 阿里云博客, 约束基础设施（Harness = 约束定义 + 输出校验 + 反馈闭环） | https://www.alibabacloud.com/blog/603305 | 易变（官方博客） | 与平台 Harness 层、第 7 站输出校验同口径；`docs/external_landscape.md` |
 | S64 | Gloaguen 等, *Evaluating AGENTS.md*（arXiv 2602.11988v3） | https://arxiv.org/abs/2602.11988 | 预印本（2026-09-29 v3） | 上下文文件无普遍提分、推理成本 +20% 的对照研究；`research/agent_surface_and_rea/` |
 | S65 | AI Engineer, *All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI* 演讲页 | https://ai.engineer/code/2026/talks/lauren-tan | 易变（会议演讲页） | 信任倒金字塔、把纠错落进 lint 与测试；`research/agent_surface_and_rea/` |
 | S66 | Sulat News, *Grok Bot team shipped 11,000 pull requests in a month, Lauren Tan says* | https://news.sulat.com/2026/11/16/lauren-tan-ai-engineer-talk/ | 易变（新闻报道） | 11,000 PR / 0.5% 回退率，团队自报；`research/agent_surface_and_rea/` |
@@ -86,35 +86,35 @@
 | S71 | 腾讯新闻, *全网疯传！Grok 一姐教你如何月提交 3000 个 PR* | https://news.qq.com/rain/a/20261121A0CEZ400 | 易变（中文报道） | 演讲内容的中文整理与信任倒金字塔同口径；`research/agent_surface_and_rea/` |
 | S72 | Bilibili, *【中英双语】poteto：别再加规则了，把 Agent 的错误堵进代码里* | https://www.bilibili.com/video/BV1qtWC6jE2e/ | 易变（转载视频） | 演讲录像与章节时间戳；`research/agent_surface_and_rea/` |
 | S73 | cursor/plugins PR #1422（pstack `/no-prose`） | https://github.com/cursor/plugins/pull/1422 | 易变（Pull Request） | `/no-prose` 技能的提交记录；`research/agent_surface_and_rea/` |
-| S74 | 36氪, *许愿式编程发布，谁说梁文锋不宠“小白”？* | https://36kr.com/p/4030781004502915 | 易变（科技媒体，2026-10-18） | 许愿式编程定义、与 Agent 的差别；`prompt_lab/notes_ideas.md`、`prompt_lab/synthesis.md` |
-| S75 | 腾讯新闻, *从 Vibe Coding 到 Wish Coding，AI 编程迎来 C 端拐点* | http://news.qq.com/rain/a/20260420A05FZT00 | 易变（科技媒体，2026-04-20） | 蚂蚁灵光 Wish Coding（意图编程）；`prompt_lab/notes_ideas.md` |
-| S76 | 网易新闻, *DeepSeek 许愿式编程实测，普通人也能轻松造软件* | https://c.m.163.com/news/a/LAQCRF8L00019HUL.html | 易变（测评，2026-11-02） | 词源、盲盒式许愿与 94 项自动验收对照；`prompt_lab/notes_ideas.md` |
-| S77 | InfoQ 写作社区, *13 万 Star 的 Spec Kit……目标要可验收，不是许愿* | https://xie.infoq.cn/article/576781f5b30b30bc1920c6e60 | 易变（技术文章，2026-10-30） | Spec Coding / 目标模式与可验收愿望；`prompt_lab/synthesis.md` |
-| S78 | cloudspannerecosystem/spannercg（Spanner Code Graph） | https://github.com/cloudspannerecosystem/spannercg | 易变（开源仓库，快照 2026-12-21） | 给编码 Agent 的企业代码库上下文；532 star；`external_landscape.md`、第 3 站外部对照 |
-| S79 | datawhalechina/hello-agents | https://github.com/datawhalechina/hello-agents | 易变（开源教程，快照 2026-12-21；拆解固定 commit `8e7cfaac`） | 《从零开始构建智能体》中文教程；90,428 star；`external_landscape.md`、`research/hello_agents/` 拆解、第 2–9 站外部对照 |
-| S80 | Copybook | https://copybook.page/ | 易变（提示词站，快照 2026-12-21） | 面向 coding agent 的复制粘贴提示词与 skills；`prompt_lab/notes_ideas.md` |
-| S81 | the-shop/mitnc（MITNC-1.0） | https://github.com/the-shop/mitnc | 易变（开源许可文本，快照 2026-12-21） | MIT + NO CLAUDE License；17,389 star；`external_landscape.md` |
-| S82 | PixVerseAI/enterprise · plugin/dsh | https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh | 易变（开源仓库，快照 2026-12-21） | PixVerse CLI / 远程 MCP / dsh 插件；`external_landscape.md`、第 3 站 MCP 对照 |
-| S83 | Minglink/dsh-infinite-gen-n | https://github.com/Minglink/dsh-infinite-gen-n | 易变（开源仓库，快照 2026-12-21） | DeepSeek Harness 插件；5,488 star；`external_landscape.md` |
-| S84 | confident-ai/deepeval | https://github.com/confident-ai/deepeval | 易变（开源仓库，快照 2026-12-21） | LLM 评测框架；20,373 star；`external_landscape.md`、第 7 站工具对照 |
-| S85 | NVIDIA/garak | https://github.com/NVIDIA/garak | 易变（开源仓库，快照 2026-12-21） | LLM 漏洞扫描器；11,220 star；`external_landscape.md`、第 7 站安全对照 |
-| S86 | *Freehand: The Bitter Lesson Comes to Agent Harnesses*（arXiv 2612.02442v2） | https://arxiv.org/abs/2612.02442 | 预印本（2026-12-01 v2） | 只给 shell、自有记忆与计量的通用 harness；`external_landscape.md`、第 4 站外部对照 |
-| S87 | f/prompts.chat | https://github.com/f/prompts.chat | 易变（开源仓库，快照 2026-12-21） | 原 Awesome ChatGPT Prompts；180,460 star；`external_landscape.md` |
-| S88 | AlephAITech/DoubaoWorkGuide | https://github.com/AlephAITech/DoubaoWorkGuide | 易变（开源仓库，快照 2026-12-21） | 豆包工作系统化中文指南；`external_landscape.md`、第 3 站中文对照 |
-| S89 | p-e-w/heretic | https://github.com/p-e-w/heretic | 易变（开源仓库，已归档，快照 2026-12-21） | 免训练模型改写；49,174 star；`external_landscape.md` |
-| S90 | andyhuo520/digital-human-koubo | https://github.com/andyhuo520/digital-human-koubo | 易变（开源仓库，快照 2026-12-21） | 照片生成数字人口播视频；2,446 star；`external_landscape.md` |
-| S91 | nexu-io/openmotion | https://github.com/nexu-io/openmotion | 易变（开源仓库，快照 2026-12-21） | 开源动效图形；20,517 star；`external_landscape.md` |
-| S92 | OpenMAIC | https://open.maic.chat/tagi | 易变（在线课程，快照 2026-12-21） | 开源 AI 互动课堂；`external_landscape.md` |
-| S93 | MinerU 在线文档解析 | https://mineru.net/OpenSourceTools/Extractor | 易变（在线工具，快照 2026-12-21） | PDF / Office / 图片转 Markdown / JSON；`external_landscape.md` |
-| S94 | Arjun Kumar, *The bitter lesson for agent memory*（Hatchery） | https://hatchery.build/blog/the-bitter-lesson-for-agent-memory（2026-12-02） | 易变（博客，快照 2026-12-21） | 事件日志 + SQL/FTS5 让 Agent 自查记忆；`prompt_lab/notes_ideas.md`、第 5 站外部对照 |
-| S95 | Tech with Mak, *My AI Handbooks* | https://thecuriousmak.substack.com/p/my-ai-handbooks | 易变（Substack，发布日期未知） | AI 底层原理手册系列；`external_landscape.md` |
-| S96 | NextAgentX/qoder-trae-workbuddy-switch | https://github.com/NextAgentX/qoder-trae-workbuddy-switch | 易变（开源仓库，快照 2026-12-21） | 账号切换桌面工具；712 star；`external_landscape.md` |
-| S97 | pen.dev | https://www.pen.dev/ | 易变（在线产品，快照 2026-12-21） | Claude / ChatGPT design canvas；`external_landscape.md`、`prompt_lab/notes_ideas.md` |
-| S98 | togg53192-cmd/jailbreaks | https://github.com/togg53192-cmd/jailbreaks | 易变（开源仓库，快照 2026-12-21） | 越狱提示词集合，只登记不引用内容；29,126 star；`external_landscape.md` |
-| S99 | Jamailar/Beav | https://github.com/Jamailar/Beav | 易变（开源仓库，快照 2026-12-21） | 小红书 AI 运营工作台；2,808 star；`external_landscape.md` |
+| S74 | 36氪, *许愿式编程发布，谁说梁文锋不宠“小白”？* | https://36kr.com/p/4030781004502915 | 易变（科技媒体，2026-10-18） | 许愿式编程定义、与 Agent 的差别；`prompt_lab/notes/notes_ideas.md`、`prompt_lab/notes/synthesis.md` |
+| S75 | 腾讯新闻, *从 Vibe Coding 到 Wish Coding，AI 编程迎来 C 端拐点* | http://news.qq.com/rain/a/20260420A05FZT00 | 易变（科技媒体，2026-04-20） | 蚂蚁灵光 Wish Coding（意图编程）；`prompt_lab/notes/notes_ideas.md` |
+| S76 | 网易新闻, *DeepSeek 许愿式编程实测，普通人也能轻松造软件* | https://c.m.163.com/news/a/LAQCRF8L00019HUL.html | 易变（测评，2026-11-02） | 词源、盲盒式许愿与 94 项自动验收对照；`prompt_lab/notes/notes_ideas.md` |
+| S77 | InfoQ 写作社区, *13 万 Star 的 Spec Kit……目标要可验收，不是许愿* | https://xie.infoq.cn/article/576781f5b30b30bc1920c6e60 | 易变（技术文章，2026-10-30） | Spec Coding / 目标模式与可验收愿望；`prompt_lab/notes/synthesis.md` |
+| S78 | cloudspannerecosystem/spannercg（Spanner Code Graph） | https://github.com/cloudspannerecosystem/spannercg | 易变（开源仓库，快照 2026-12-21） | 给编码 Agent 的企业代码库上下文；532 star；`docs/external_landscape.md`、第 3 站外部对照 |
+| S79 | datawhalechina/hello-agents | https://github.com/datawhalechina/hello-agents | 易变（开源教程，快照 2026-12-21；拆解固定 commit `8e7cfaac`） | 《从零开始构建智能体》中文教程；90,428 star；`docs/external_landscape.md`、`research/hello_agents/` 拆解、第 2–9 站外部对照 |
+| S80 | Copybook | https://copybook.page/ | 易变（提示词站，快照 2026-12-21） | 面向 coding agent 的复制粘贴提示词与 skills；`prompt_lab/notes/notes_ideas.md` |
+| S81 | the-shop/mitnc（MITNC-1.0） | https://github.com/the-shop/mitnc | 易变（开源许可文本，快照 2026-12-21） | MIT + NO CLAUDE License；17,389 star；`docs/external_landscape.md` |
+| S82 | PixVerseAI/enterprise · plugin/dsh | https://github.com/PixVerseAI/enterprise/tree/main/plugin/dsh | 易变（开源仓库，快照 2026-12-21） | PixVerse CLI / 远程 MCP / dsh 插件；`docs/external_landscape.md`、第 3 站 MCP 对照 |
+| S83 | Minglink/dsh-infinite-gen-n | https://github.com/Minglink/dsh-infinite-gen-n | 易变（开源仓库，快照 2026-12-21） | DeepSeek Harness 插件；5,488 star；`docs/external_landscape.md` |
+| S84 | confident-ai/deepeval | https://github.com/confident-ai/deepeval | 易变（开源仓库，快照 2026-12-21） | LLM 评测框架；20,373 star；`docs/external_landscape.md`、第 7 站工具对照 |
+| S85 | NVIDIA/garak | https://github.com/NVIDIA/garak | 易变（开源仓库，快照 2026-12-21） | LLM 漏洞扫描器；11,220 star；`docs/external_landscape.md`、第 7 站安全对照 |
+| S86 | *Freehand: The Bitter Lesson Comes to Agent Harnesses*（arXiv 2612.02442v2） | https://arxiv.org/abs/2612.02442 | 预印本（2026-12-01 v2） | 只给 shell、自有记忆与计量的通用 harness；`docs/external_landscape.md`、第 4 站外部对照 |
+| S87 | f/prompts.chat | https://github.com/f/prompts.chat | 易变（开源仓库，快照 2026-12-21） | 原 Awesome ChatGPT Prompts；180,460 star；`docs/external_landscape.md` |
+| S88 | AlephAITech/DoubaoWorkGuide | https://github.com/AlephAITech/DoubaoWorkGuide | 易变（开源仓库，快照 2026-12-21） | 豆包工作系统化中文指南；`docs/external_landscape.md`、第 3 站中文对照 |
+| S89 | p-e-w/heretic | https://github.com/p-e-w/heretic | 易变（开源仓库，已归档，快照 2026-12-21） | 免训练模型改写；49,174 star；`docs/external_landscape.md` |
+| S90 | andyhuo520/digital-human-koubo | https://github.com/andyhuo520/digital-human-koubo | 易变（开源仓库，快照 2026-12-21） | 照片生成数字人口播视频；2,446 star；`docs/external_landscape.md` |
+| S91 | nexu-io/openmotion | https://github.com/nexu-io/openmotion | 易变（开源仓库，快照 2026-12-21） | 开源动效图形；20,517 star；`docs/external_landscape.md` |
+| S92 | OpenMAIC | https://open.maic.chat/tagi | 易变（在线课程，快照 2026-12-21） | 开源 AI 互动课堂；`docs/external_landscape.md` |
+| S93 | MinerU 在线文档解析 | https://mineru.net/OpenSourceTools/Extractor | 易变（在线工具，快照 2026-12-21） | PDF / Office / 图片转 Markdown / JSON；`docs/external_landscape.md` |
+| S94 | Arjun Kumar, *The bitter lesson for agent memory*（Hatchery） | https://hatchery.build/blog/the-bitter-lesson-for-agent-memory（2026-12-02） | 易变（博客，快照 2026-12-21） | 事件日志 + SQL/FTS5 让 Agent 自查记忆；`prompt_lab/notes/notes_ideas.md`、第 5 站外部对照 |
+| S95 | Tech with Mak, *My AI Handbooks* | https://thecuriousmak.substack.com/p/my-ai-handbooks | 易变（Substack，发布日期未知） | AI 底层原理手册系列；`docs/external_landscape.md` |
+| S96 | NextAgentX/qoder-trae-workbuddy-switch | https://github.com/NextAgentX/qoder-trae-workbuddy-switch | 易变（开源仓库，快照 2026-12-21） | 账号切换桌面工具；712 star；`docs/external_landscape.md` |
+| S97 | pen.dev | https://www.pen.dev/ | 易变（在线产品，快照 2026-12-21） | Claude / ChatGPT design canvas；`docs/external_landscape.md`、`prompt_lab/notes/notes_ideas.md` |
+| S98 | togg53192-cmd/jailbreaks | https://github.com/togg53192-cmd/jailbreaks | 易变（开源仓库，快照 2026-12-21） | 越狱提示词集合，只登记不引用内容；29,126 star；`docs/external_landscape.md` |
+| S99 | Jamailar/Beav | https://github.com/Jamailar/Beav | 易变（开源仓库，快照 2026-12-21） | 小红书 AI 运营工作台；2,808 star；`docs/external_landscape.md` |
 | S100 | jjyaoao/HelloAgents | https://github.com/jjyaoao/HelloAgents | 易变（开源仓库，快照 2026-12-21；HEAD `c597a7ca`） | hello-agents 配套的独立 Agent 框架包；Python；3,545 star，许可证 NOASSERTION；`research/hello_agents/` 与第 8 站只读参照 |
 
-> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，S74–S77 只用于 `prompt_lab/notes_ideas.md` 与 `prompt_lab/synthesis.md` 的许愿式编程小节，S78–S99 只用于 `external_landscape.md` 第四批增补、`research/hello_agents/` 拆解、第 2–9 站外部对照与 `prompt_lab/notes_batch4.md` / `notes_ideas.md` 的资源索引（快照 `evidence/batch4_links_snapshot.json`；S100 为 2026-12-21 GitHub API 实查），不替换任何站内一手来源。
+> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `docs/external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，S74–S77 只用于 `prompt_lab/notes/notes_ideas.md` 与 `prompt_lab/notes/synthesis.md` 的许愿式编程小节，S78–S99 只用于 `docs/external_landscape.md` 第四批增补、`research/hello_agents/` 拆解、第 2–9 站外部对照与 `prompt_lab/batches/notes_batch4.md` / `prompt_lab/notes/notes_ideas.md` 的资源索引（快照 `evidence/batch4_links_snapshot.json`；S100 为 2026-12-21 GitHub API 实查），不替换任何站内一手来源。
 
 ## 三、参考项目真实仓库锚点（只读）
 
@@ -150,7 +150,7 @@
 | R15 | `docs/research/美团技术团队_13篇拆解与参考项目落地.md` | 工程实践补充 | 平台规模差异大；哪些属“外卖场景统计推断”保留原边界 |
 | R16 | `docs/research/GitHub技能插件生态_深度拆解与参考项目落地.md` | 技能插件生态补充 | star 数不是质量；兼容性未实测；只作线索 |
 
-> 注：R03–R05、R08、R10、R13、R15、R16 在平台中只作补充线索，没有单独支撑关键结论；被引用的结论均回到对应一手论文、官方文档或 `REF:` 行号。原文档的“边界与未核实/诚实边界”原文摘录见 `known_uncertainties.md`。
+> 注：R03–R05、R08、R10、R13、R15、R16 在平台中只作补充线索，没有单独支撑关键结论；被引用的结论均回到对应一手论文、官方文档或 `REF:` 行号。原文档的“边界与未核实/诚实边界”原文摘录见 `docs/known_uncertainties.md`。
 
 ## 五、知识点 → 一手来源 → 可运行复现 / 真实 trace 对照
 
@@ -178,7 +178,7 @@
 | 框架核心循环与重写 | S22、S23、S24、S25 | `stations/08_frameworks_finetune/repro/smolagents_repro.py`、`langgraph_repro.py` |
 | 微调决策边界 | S16、S17、S18、S09 | 第 8 站决策树与 `quiz.md` |
 | 可评小项目与证据包 | S11、S12 | `stations/09_capstone/repro/capstone_evaluator.py`；`REF:docs/reviews/授权闸fail_closed评审.md:17-62` |
-| 外部生态坐标（Harness 趋势、开源项目、课程） | S38–S63 | `external_landscape.md`；`evidence/github_repos_snapshot.json` |
+| 外部生态坐标（Harness 趋势、开源项目、课程） | S38–S63 | `docs/external_landscape.md`；`evidence/github_repos_snapshot.json` |
 
 ## 六、易变层（可单独筛出）
 
@@ -201,7 +201,7 @@
 <!-- volatile:end -->
 
 <!-- volatile:start id=V05 anchor="GitHub REST API snapshot" -->
-- `external_landscape.md` 与 `evidence/github_repos_snapshot.json` 里的 star、fork、push 时间、课程费用与发布日期均为快照值，会随时间变化；引用前重新拉取或重新核对页面。
+- `docs/external_landscape.md` 与 `evidence/github_repos_snapshot.json` 里的 star、fork、push 时间、课程费用与发布日期均为快照值，会随时间变化；引用前重新拉取或重新核对页面。
 <!-- volatile:end -->
 
 <!-- volatile:start id=V06 anchor="第四批链接快照 2026-12-21" -->

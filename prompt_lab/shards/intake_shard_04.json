@@ -28,8 +28,8 @@
       "title": "nexu-io/openmotion（开源动效图形）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S91",
-        "external_landscape.md"
+        "docs/sources.md#S91",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -43,8 +43,8 @@
       "title": "OpenMAIC（AI 互动课堂）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S92",
-        "external_landscape.md"
+        "docs/sources.md#S92",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -58,8 +58,8 @@
       "title": "p-e-w/heretic（免训练模型改写；已归档）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S89",
-        "external_landscape.md"
+        "docs/sources.md#S89",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -73,8 +73,8 @@
       "title": "MinerU 在线文档解析",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S93",
-        "external_landscape.md",
+        "docs/sources.md#S93",
+        "docs/external_landscape.md",
         "stations/02_context_rag/讲义.md"
       ],
       "dedupe_of": null,
@@ -89,8 +89,8 @@
       "title": "The bitter lesson for agent memory（Hatchery，Arjun Kumar，2026-12-02）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S94",
-        "prompt_lab/notes_ideas.md",
+        "docs/sources.md#S94",
+        "prompt_lab/notes/notes_ideas.md",
         "stations/05_memory_state/讲义.md"
       ],
       "dedupe_of": null,
@@ -104,7 +104,7 @@
       "title": "X @mentalium_ 帖文",
       "disposition": "lead_only",
       "placement": [
-        "prompt_lab/notes_batch4.md"
+        "prompt_lab/batches/notes_batch4.md"
       ],
       "dedupe_of": null,
       "verify": "unreachable",
@@ -118,7 +118,7 @@
       "title": "两条纠错分流：硬检查与前置规则",
       "disposition": "note_idea",
       "placement": [
-        "prompt_lab/notes_ideas.md",
+        "prompt_lab/notes/notes_ideas.md",
         "research/agent_surface_and_rea/调研报告_指令面治理.md"
       ],
       "dedupe_of": null,
@@ -133,8 +133,8 @@
       "title": "My AI Handbooks（The Curious Mak）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S95",
-        "external_landscape.md"
+        "docs/sources.md#S95",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -148,8 +148,8 @@
       "title": "NextAgentX/qoder-trae-workbuddy-switch（账号切换桌面工具）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S96",
-        "external_landscape.md"
+        "docs/sources.md#S96",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -163,8 +163,8 @@
       "title": "pen.dev（Claude / ChatGPT design canvas）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S97",
-        "external_landscape.md"
+        "docs/sources.md#S97",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -196,7 +196,7 @@
         "prompt_lab/intake_playbook.md",
         "tools/intake_check.py",
         "data/intake_ledger.json",
-        "prompt_lab/closure_batch4.md",
+        "prompt_lab/batches/closure_batch4.md",
         "tools/personal_paths_check.py",
         "tools/personal_ab_tally.py",
         "eval/personal_paths.md"

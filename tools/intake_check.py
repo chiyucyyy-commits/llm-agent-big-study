@@ -88,7 +88,7 @@ def main():
     prompts = set()
     if prompts_path.exists():
         prompts = {e.get("id") for e in json.loads(prompts_path.read_text(encoding="utf-8")).get("entries", [])}
-    sources_text = (ROOT / "sources.md").read_text(encoding="utf-8") if (ROOT / "sources.md").exists() else ""
+    sources_text = (ROOT / "docs" / "sources.md").read_text(encoding="utf-8") if (ROOT / "docs" / "sources.md").exists() else ""
     source_ids = set(re.findall(r"^\|\s*(S\d{2,3})\s*\|", sources_text, re.M))
 
     seen_ids = set()

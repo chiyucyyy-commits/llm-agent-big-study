@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 IGNORE_PARTS = {".git", ".venv", ".ctx", "__pycache__", "node_modules"}
 
 ROOT_NAV = [
-    "README.md", "capabilities.md", "roadmap.md", "external_landscape.md",
-    "sources.md", "misconceptions.md", "known_uncertainties.md", "coverage-gap.md",
+    "README.md", "docs/capabilities.md", "docs/roadmap.md", "docs/external_landscape.md",
+    "docs/sources.md", "docs/misconceptions.md", "docs/known_uncertainties.md", "docs/coverage-gap.md",
 ]
 AGENT_RULE_GLOBS = [
     "AGENTS.md", "CLAUDE.md",
@@ -40,9 +40,9 @@ BUDGETS = {
     "常驻 Agent 规则文件合计": 2048,
     "单份 SKILL.md": 32768,
     "README.md": 16384,
-    "sources.md": 40960,
-    "external_landscape.md": 40960,
-    "known_uncertainties.md": 65536,
+    "docs/sources.md": 40960,
+    "docs/external_landscape.md": 40960,
+    "docs/known_uncertainties.md": 65536,
     "research 单篇文档": 65536,
     "全部 Markdown 合计": 1200000,
 }
@@ -69,7 +69,7 @@ def markdown_files():
 
 def category_of(rel_path: str) -> str:
     if rel_path in ROOT_NAV:
-        return "根导航文档"
+        return "核心导航文档"
     if rel_path == "CHANGELOG.md":
         return "更新记录"
     name = Path(rel_path).name
@@ -215,7 +215,7 @@ def check_claims(errors):
 def check_paths(errors, warnings):
     checked = 0
     targets = []
-    for name in ("README.md", "prompt_lab/README.md"):
+    for name in ("README.md", "docs/README.md", "prompt_lab/README.md"):
         p = ROOT / name
         if p.exists():
             targets.append(p)
@@ -229,7 +229,7 @@ def check_paths(errors, warnings):
                 continue
             if any(ch in t for ch in ("*", "{", "}", "…", "<", ">", " ", "|")):
                 continue
-            if not re.search(r"\.(md|py|json|ps1|txt)$", t):
+            if not re.search(r"\.(md|py|json|ps1|txt|ya?ml)$", t):
                 continue
             if t == "evidence/agent_surface_report.json":
                 continue
@@ -247,7 +247,7 @@ def check_unregistered_md(errors):
         errors.append(f"build_index.py 导入即退出: {exc}")
         return 0
     listed = {r for g in build_index.DOC_GROUPS for r, _ in g["items"]}
-    on_disk = {rel(p) for p in markdown_files()}
+    on_disk = {rel(p) for p in markdown_files() if not rel(p).startswith(".github/")}
     extra = sorted(on_disk - listed)
     missing = sorted(listed - on_disk)
     if extra:

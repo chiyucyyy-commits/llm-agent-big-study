@@ -1,0 +1,37 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Repo hygiene selftest and scan
+        run: |
+          python -X utf8 tools/repo_hygiene_check.py --selftest
+          python -X utf8 tools/repo_hygiene_check.py
+
+      - name: Platform offline checks
+        run: python -X utf8 tools/validate_platform.py
+
+      - name: Prompt A/B selftests
+        run: |
+          python -X utf8 prompt_lab/run_ab.py --selftest
+          python -X utf8 prompt_lab/run_ab_v2.py --selftest

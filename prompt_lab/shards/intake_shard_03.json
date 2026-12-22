@@ -27,7 +27,7 @@
       "title": "X @ErwinWu000 帖文（B4-24 的来源链接）",
       "disposition": "lead_only",
       "placement": [
-        "prompt_lab/notes_batch4.md"
+        "prompt_lab/batches/notes_batch4.md"
       ],
       "dedupe_of": null,
       "verify": "unreachable",
@@ -42,8 +42,8 @@
       "title": "confident-ai/deepeval（LLM Evaluation Framework）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S84",
-        "external_landscape.md",
+        "docs/sources.md#S84",
+        "docs/external_landscape.md",
         "stations/07_eval_evidence/讲义.md"
       ],
       "dedupe_of": null,
@@ -58,8 +58,8 @@
       "title": "NVIDIA/garak（LLM vulnerability scanner）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S85",
-        "external_landscape.md",
+        "docs/sources.md#S85",
+        "docs/external_landscape.md",
         "stations/07_eval_evidence/讲义.md"
       ],
       "dedupe_of": null,
@@ -74,8 +74,8 @@
       "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses（arXiv 2612.02442v2）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S86",
-        "external_landscape.md",
+        "docs/sources.md#S86",
+        "docs/external_landscape.md",
         "stations/04_loop_harness/讲义.md"
       ],
       "dedupe_of": null,
@@ -90,8 +90,8 @@
       "title": "Minglink/dsh-infinite-gen-n（DeepSeek Harness 插件）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S83",
-        "external_landscape.md"
+        "docs/sources.md#S83",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -105,8 +105,8 @@
       "title": "togg53192-cmd/jailbreaks（越狱提示词集合）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S98",
-        "external_landscape.md"
+        "docs/sources.md#S98",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -120,8 +120,8 @@
       "title": "f/prompts.chat（原 Awesome ChatGPT Prompts）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S87",
-        "external_landscape.md"
+        "docs/sources.md#S87",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -147,7 +147,7 @@
       "title": "X @iykshani 帖文",
       "disposition": "lead_only",
       "placement": [
-        "prompt_lab/notes_batch4.md"
+        "prompt_lab/batches/notes_batch4.md"
       ],
       "dedupe_of": null,
       "verify": "unreachable",
@@ -162,8 +162,8 @@
       "title": "AlephAITech/DoubaoWorkGuide（豆包工作系统化中文实践指南）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S88",
-        "external_landscape.md"
+        "docs/sources.md#S88",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -177,8 +177,8 @@
       "title": "Jamailar/Beav（小红书 AI 运营工作台）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S99",
-        "external_landscape.md"
+        "docs/sources.md#S99",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -192,8 +192,8 @@
       "title": "andyhuo520/digital-human-koubo（照片生成数字人口播视频）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S90",
-        "external_landscape.md"
+        "docs/sources.md#S90",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",

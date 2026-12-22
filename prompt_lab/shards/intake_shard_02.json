@@ -28,7 +28,7 @@
       "title": "Scrolltide：动画着色器背景（WebGL）",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -42,7 +42,7 @@
       "title": "Refero Styles：真实网站风格与 DESIGN.md 库",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -56,7 +56,7 @@
       "title": "Scrolltide：仪表盘与 App 界面提示词",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -70,7 +70,7 @@
       "title": "Lucide：开源图标库",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md",
+        "prompt_lab/notes/notes_ideas.md",
         "prompt_lab/library.md#NOTE-22"
       ],
       "dedupe_of": "NOTE-22（技术栈已列 Lucide React，此处只登记资源入口）",
@@ -85,8 +85,8 @@
       "title": "the-shop/mitnc（MIT + NO CLAUDE License，MITNC-1.0）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S81",
-        "external_landscape.md"
+        "docs/sources.md#S81",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -100,9 +100,9 @@
       "title": "HKUDS/nanobot（轻量开源个人 Agent）",
       "disposition": "duplicate",
       "placement": [
-        "external_landscape.md"
+        "docs/external_landscape.md"
       ],
-      "dedupe_of": "external_landscape.md 2.6 节已列 HKUDS/nanobot；路径大小写重定向",
+      "dedupe_of": "docs/external_landscape.md 2.6 节已列 HKUDS/nanobot；路径大小写重定向",
       "verify": "verified",
       "status": "filed"
     },
@@ -113,7 +113,7 @@
       "title": "X @jasonbuildai 帖文",
       "disposition": "lead_only",
       "placement": [
-        "prompt_lab/notes_batch4.md"
+        "prompt_lab/batches/notes_batch4.md"
       ],
       "dedupe_of": null,
       "verify": "unreachable",
@@ -127,7 +127,7 @@
       "title": "X @chengyongru 帖文",
       "disposition": "lead_only",
       "placement": [
-        "prompt_lab/notes_batch4.md"
+        "prompt_lab/batches/notes_batch4.md"
       ],
       "dedupe_of": null,
       "verify": "unreachable",
@@ -142,8 +142,8 @@
       "title": "PixVerseAI/enterprise · plugin/dsh（PixVerse 视频 OpenAPI 的 dsh 插件）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S82",
-        "external_landscape.md"
+        "docs/sources.md#S82",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -157,7 +157,7 @@
       "title": "promptfoo/promptfoo（提示词、Agent 与 RAG 测试）",
       "disposition": "duplicate",
       "placement": [
-        "sources.md#S37",
+        "docs/sources.md#S37",
         "evidence/batch4_links_snapshot.json"
       ],
       "dedupe_of": "S37（promptfoo 文档已登记），仓库元数据只入快照",
@@ -171,7 +171,7 @@
       "title": "精简思考令牌指令（含执行前读 SOP、交付前逐项核查）",
       "disposition": "note_idea",
       "placement": [
-        "prompt_lab/notes_ideas.md",
+        "prompt_lab/notes/notes_ideas.md",
         "stations/01_prompt/讲义.md"
       ],
       "dedupe_of": null,

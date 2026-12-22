@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全或隐私问题（私密报告）
+    url: https://github.com/chiyucyyy-commits/llm-agent-big-study/security/advisories/new
+    about: 请勿为密钥泄露、聊天记录或个人路径残留公开建 Issue

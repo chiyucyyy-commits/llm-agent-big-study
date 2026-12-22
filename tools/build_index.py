@@ -75,15 +75,15 @@ STATION_DOCS = [
 
 DOC_GROUPS = [
     {"label": "开始", "items": [
-        ("审计与精简报告_20261222.md", "审计与精简报告"),
         ("README.md", "使用说明"),
-        ("capabilities.md", "能力终点"),
-        ("roadmap.md", "路线与对账"),
-        ("external_landscape.md", "外部生态调研"),
-        ("sources.md", "来源清单"),
-        ("misconceptions.md", "误区清单"),
-        ("known_uncertainties.md", "已知不确定"),
-        ("coverage-gap.md", "覆盖差距"),
+        ("docs/README.md", "文档导航"),
+        ("docs/capabilities.md", "能力终点"),
+        ("docs/roadmap.md", "路线与对账"),
+        ("docs/external_landscape.md", "外部生态调研"),
+        ("docs/sources.md", "来源清单"),
+        ("docs/misconceptions.md", "误区清单"),
+        ("docs/known_uncertainties.md", "已知不确定"),
+        ("docs/coverage-gap.md", "覆盖差距"),
         ("CHANGELOG.md", "变更记录"),
     ]},
     {"label": "评测", "items": [
@@ -114,16 +114,20 @@ DOC_GROUPS += [
     {"label": "提示词库", "items": [
         ("prompt_lab/library.md", "提示词库"),
         ("prompt_lab/README.md", "说明"),
-        ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
-        ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
-        ("prompt_lab/notes_batch3.md", "第三批材料盘点"),
-        ("prompt_lab/notes_batch4.md", "第四批材料盘点"),
-        ("prompt_lab/notes_batch5.md", "第五批材料盘点"),
-        ("prompt_lab/closure_batch4.md", "第四批落地闭环"),
-        ("prompt_lab/intake_playbook.md", "材料入库方案"),
-        ("prompt_lab/synthesis.md", "随手记提示词归纳"),
-        ("prompt_lab/benchmarks.md", "评测基准调研"),
         ("prompt_lab/rubric.md", "评测 rubric"),
+        ("prompt_lab/benchmarks.md", "评测基准调研"),
+    ]},
+    {"label": "材料入库与溯源", "items": [
+        ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
+        ("prompt_lab/intake_playbook.md", "材料入库方案"),
+        ("prompt_lab/notes/notes_ideas.md", "随手记思路汇总"),
+        ("prompt_lab/notes/synthesis.md", "随手记提示词归纳"),
+    ]},
+    {"label": "批次归档", "items": [
+        ("prompt_lab/batches/notes_batch3.md", "第三批材料盘点"),
+        ("prompt_lab/batches/notes_batch4.md", "第四批材料盘点"),
+        ("prompt_lab/batches/notes_batch5.md", "第五批材料盘点"),
+        ("prompt_lab/batches/closure_batch4.md", "第四批落地闭环"),
     ]},
     {"label": "调研", "items": [
         ("research/agent_surface_and_rea/README.md", "指令面治理调研说明"),
@@ -131,6 +135,9 @@ DOC_GROUPS += [
         ("research/agent_surface_and_rea/REA_skill_逆向拆解.md", "REA skill 逆向拆解"),
         ("research/agent_surface_and_rea/85个界面交互术语.md", "85 个界面交互术语"),
         ("research/hello_agents/拆解报告.md", "hello-agents 深度拆解"),
+    ]},
+    {"label": "仓库审计", "items": [
+        ("docs/audits/2026-12-22-repository-cleanup.md", "仓库审计报告"),
     ]},
 ]
 
@@ -175,7 +182,7 @@ def collect_docs():
     extra = sorted(
         p.relative_to(ROOT).as_posix()
         for p in ROOT.rglob("*.md")
-        if ".venv" not in p.parts and ".ctx" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
+        if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
     )
     if extra:
         raise SystemExit(f"build_index: 以下 Markdown 未加入 DOC_GROUPS: {extra}")
@@ -251,8 +258,8 @@ def render_prompt_counts(data):
 
 
 def render_stats_values(docs):
-    source_ids = re.findall(r"^\|\s*(S\d{2,3})\s*\|", (ROOT / "sources.md").read_text(encoding="utf-8"), re.M)
-    mis_count = len(set(re.findall(r"\bM\d{2}\b", (ROOT / "misconceptions.md").read_text(encoding="utf-8"))))
+    source_ids = re.findall(r"^\|\s*(S\d{2,3})\s*\|", (ROOT / "docs" / "sources.md").read_text(encoding="utf-8"), re.M)
+    mis_count = len(set(re.findall(r"\bM\d{2}\b", (ROOT / "docs" / "misconceptions.md").read_text(encoding="utf-8"))))
     runs = json.loads((ROOT / "evidence" / "repro_runs.json").read_text(encoding="utf-8"))
     stations = runs.get("stations", {})
     passed = sum(1 for v in stations.values() if v.get("status") == "pass")

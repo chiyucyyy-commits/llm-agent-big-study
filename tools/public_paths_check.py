@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP_PARTS = {".git", ".ctx", ".venv", "__pycache__", "node_modules"}
 ALLOW_DIR = {"tools/resources/prompts"}
 INTERNAL_PREFIX = re.compile(
-    r"(?<![A-Za-z0-9_./-])(?:stations|prompt_lab|evidence|eval|tools|research|data|skills_hub|assets)/[A-Za-z0-9_./<>{}\u4e00-\u9fff|-]*"
+    r"(?<![A-Za-z0-9_./-])(?:stations|prompt_lab|evidence|eval|tools|research|data|docs|skills_hub|assets)/[A-Za-z0-9_./<>{}\u4e00-\u9fff|-]*"
 )
 FILE_RE = re.compile(r"[A-Za-z0-9_\u4e00-\u9fff.-]+\.(?:md|py|json|ps1|txt|lock|yaml|yml|toml|js|ts|vue|css|html)\b")
 FENCE_RE = re.compile(r"```.*?```", re.S)

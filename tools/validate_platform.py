@@ -14,7 +14,7 @@ REPO = Path(os.environ["REFERENCE_REPO"]) if os.environ.get("REFERENCE_REPO") el
 ALLOWED_REL = {"depends_on", "verifies", "produces", "governs", "repairs", "maps_to"}
 NODE_FIELDS = {"id", "title", "domain", "purpose", "trigger", "inputs", "outputs", "evidence", "status", "source"}
 STATIONS = [s["id"] for s in STATION_DEFS]
-REQUIRED = ["README.md", "index.html", "capabilities.md", "roadmap.md", "sources.md", "misconceptions.md", "known_uncertainties.md", "coverage-gap.md", "CHANGELOG.md", "eval/criteria.md", "eval/rubric_blind.md", "eval/rubric_capstone.md", "eval/pre_test.json", "eval/post_test.json", "eval/answer_key.json", "eval/personal_paths.md", "evidence/personal_runs/track_a_blackbox_ab.json", "evidence/personal_runs/track_b_agent_team.json", "evidence/personal_runs/track_c_hello_agents.json", "tools/score_test.py", "tools/personal_paths_check.py", "tools/personal_ab_tally.py"]
+REQUIRED = ["README.md", "index.html", "docs/capabilities.md", "docs/roadmap.md", "docs/sources.md", "docs/misconceptions.md", "docs/known_uncertainties.md", "docs/coverage-gap.md", "CHANGELOG.md", "eval/criteria.md", "eval/rubric_blind.md", "eval/rubric_capstone.md", "eval/pre_test.json", "eval/post_test.json", "eval/answer_key.json", "eval/personal_paths.md", "evidence/personal_runs/track_a_blackbox_ab.json", "evidence/personal_runs/track_b_agent_team.json", "evidence/personal_runs/track_c_hello_agents.json", "tools/score_test.py", "tools/personal_paths_check.py", "tools/personal_ab_tally.py"]
 VOLATILE_START = "<!-- volatile:start"
 VOLATILE_END = "<!-- volatile:end -->"
 
@@ -28,7 +28,7 @@ def main():
         if not (ROOT / rel).exists():
             errors.append(f"missing required file: {rel}")
 
-    sources_text = (ROOT / "sources.md").read_text(encoding="utf-8") if (ROOT / "sources.md").exists() else ""
+    sources_text = (ROOT / "docs" / "sources.md").read_text(encoding="utf-8") if (ROOT / "docs" / "sources.md").exists() else ""
     source_ids = set(re.findall(r"^\|\s*(S\d{2,3})\s*\|", sources_text, re.M))
 
     roadmap_path = ROOT / "data" / "roadmap.json"
@@ -90,13 +90,13 @@ def main():
             known_quiz_ids.update(uniq)
     info["quiz_ids"] = sorted(known_quiz_ids, key=lambda x: (int(x.split("-")[0][1:]), int(x.split("-Q")[1])))
 
-    mis_text = (ROOT / "misconceptions.md").read_text(encoding="utf-8") if (ROOT / "misconceptions.md").exists() else ""
+    mis_text = (ROOT / "docs" / "misconceptions.md").read_text(encoding="utf-8") if (ROOT / "docs" / "misconceptions.md").exists() else ""
     for ref in re.findall(r"\b(?:S\d-Q\d+|PRE-\d{2}|POST-\d{2})\b", mis_text):
         if ref.startswith("S") and ref not in known_quiz_ids:
             errors.append(f"misconception references unknown quiz id {ref}")
 
     for path in ROOT.rglob("*.md"):
-        if ".venv" in path.parts or ".git" in path.parts or ".ctx" in path.parts:
+        if {".venv", ".git", ".ctx", ".github"} & set(path.parts):
             continue
         text = path.read_text(encoding="utf-8")
         if text.count(VOLATILE_START) != text.count(VOLATILE_END):
@@ -175,7 +175,7 @@ def main():
         if "__DOCS__" in html or "__DOC_LIB__" in html:
             errors.append("index.html still has unembedded doc placeholder; rebuild with tools/build_index.py")
         md_docs = sorted(
-            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".ctx" not in p.parts
+            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts
         )
         missing_docs = [rel for rel in md_docs if rel not in html]
         if missing_docs:
@@ -188,18 +188,18 @@ def main():
             errors.append("index.html missing tagline")
 
     public_patterns = {
-        "项目专名": r"参考项目|reference-project|参考项目",
-        "本地绝对路径": r"[A-Za-z]:\\\\Users|[A-Za-z]:\\\\项目|[A-Za-z]:\\\\Python",
-        "个人语料标识": r"微信文件传输助手|豆包会话|notes_extract|conversation_id",
+        "项目专名": "Job" + r"Compass|job" + "compass|参考项目|Spark" + "Trail|spark" + "trail",
+        "本地绝对路径": r"[A-Za-z]:[\\/]+(?:Users|项目代码|Python)(?:[\\/]|$)",
+        "个人语料标识": r"微信文件传输助手|豆包会话|notes_extract|wxid_[A-Za-z0-9_-]+|会话\s*\d{12,}|xwechat_files",
         "写作时间戳": r"核对日期：20\d\d|写定日期：20\d\d|生成日期：20\d\d|\"generated_at\"|\"captured_at\"|\"reviewed_at\"",
     }
     lint_hits = []
     for path in ROOT.rglob("*"):
         if any(part in {".git", ".venv", ".ctx", "__pycache__", "node_modules"} for part in path.parts):
             continue
-        if path.suffix.lower() not in {".md", ".py", ".ps1", ".json", ".txt"}:
+        if path.suffix.lower() not in {".md", ".py", ".ps1", ".json", ".jsonl", ".txt", ".yml", ".yaml"}:
             continue
-        if path.resolve() == Path(__file__).resolve() or path.name in {"index.html", "github_repos_snapshot.json", "prompt_library_eval.json"}:
+        if path.resolve() == Path(__file__).resolve() or path.name in {"repo_hygiene_check.py", "index.html", "github_repos_snapshot.json", "prompt_library_eval.json"}:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         for label, pattern in public_patterns.items():
@@ -227,6 +227,7 @@ def main():
     run_tool("intake_check.py", "intake_check_exit", "intake check")
     run_tool("personal_paths_check.py", "personal_paths_check_exit", "personal paths check")
     run_tool("public_paths_check.py", "public_paths_check_exit", "public paths check")
+    run_tool("repo_hygiene_check.py", "repo_hygiene_check_exit", "repo hygiene check")
 
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -2,51 +2,44 @@
   "schema": "agent_surface_report/v1",
   "run_on": "2026-12-22",
   "summary": {
-    "markdown_files": 80,
-    "markdown_bytes": 1019230,
+    "markdown_files": 85,
+    "markdown_bytes": 1054977,
     "by_category": {
       "提示词库": {
         "files": 12,
-        "bytes": 467530
-      },
-      "根导航文档": {
-        "files": 8,
-        "bytes": 173246
+        "bytes": 469090
       },
       "十站讲义与题库": {
         "files": 40,
-        "bytes": 172166
+        "bytes": 172232
+      },
+      "核心导航文档": {
+        "files": 8,
+        "bytes": 171672
+      },
+      "其他": {
+        "files": 13,
+        "bytes": 72060
       },
       "调研": {
         "files": 5,
-        "bytes": 64901
+        "bytes": 64680
       },
       "评测": {
         "files": 6,
-        "bytes": 59202
+        "bytes": 58724
       },
       "更新记录": {
         "files": 1,
-        "bytes": 42665
-      },
-      "其他": {
-        "files": 8,
-        "bytes": 39520
+        "bytes": 46519
       }
     },
     "agent_rules": {},
     "unbudgeted_agent_dirs": {},
-    "registered_docs": 80,
-    "path_refs_checked": 57,
+    "registered_docs": 82,
+    "path_refs_checked": 67,
     "evidence_items": 44,
     "claim_checks": [
-      {
-        "where": "README.md",
-        "claim": "README 提示词条数",
-        "expected": 64,
-        "actual": "64",
-        "ok": true
-      },
       {
         "where": "README.md",
         "claim": "README 提示词条数",
@@ -104,20 +97,6 @@
         "ok": true
       },
       {
-        "where": "tools/build_index.py",
-        "claim": "首页模板提示词段条数",
-        "expected": 64,
-        "actual": "64",
-        "ok": true
-      },
-      {
-        "where": "tools/build_index.py",
-        "claim": "首页模板来源分布合计",
-        "expected": 64,
-        "actual": "64",
-        "ok": true
-      },
-      {
         "where": "index.html",
         "claim": "首页内嵌提示词段条数",
         "expected": 64,
@@ -158,27 +137,6 @@
         "expected": 43,
         "actual": "43",
         "ok": true
-      },
-      {
-        "where": "README.md",
-        "claim": "概念节点数（文件表）",
-        "expected": 21,
-        "actual": "21",
-        "ok": true
-      },
-      {
-        "where": "README.md",
-        "claim": "关系数（文件表）",
-        "expected": 43,
-        "actual": "43",
-        "ok": true
-      },
-      {
-        "where": "README.md",
-        "claim": "站点数",
-        "expected": 10,
-        "actual": "10",
-        "ok": true
       }
     ],
     "budgets": [
@@ -190,31 +148,31 @@
       },
       {
         "label": "README.md",
-        "bytes": 16318,
+        "bytes": 14338,
         "limit": 16384,
         "ok": true
       },
       {
-        "label": "sources.md",
-        "bytes": 33086,
+        "label": "docs/sources.md",
+        "bytes": 33366,
         "limit": 40960,
         "ok": true
       },
       {
-        "label": "external_landscape.md",
-        "bytes": 34208,
+        "label": "docs/external_landscape.md",
+        "bytes": 34271,
         "limit": 40960,
         "ok": true
       },
       {
-        "label": "known_uncertainties.md",
-        "bytes": 50630,
+        "label": "docs/known_uncertainties.md",
+        "bytes": 50673,
         "limit": 65536,
         "ok": true
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 1019230,
+        "bytes": 1054977,
         "limit": 1200000,
         "ok": true
       },
@@ -226,7 +184,7 @@
       },
       {
         "label": "research research/agent_surface_and_rea/REA_skill_逆向拆解.md",
-        "bytes": 14024,
+        "bytes": 13919,
         "limit": 65536,
         "ok": true
       },
@@ -238,13 +196,13 @@
       },
       {
         "label": "research research/agent_surface_and_rea/调研报告_指令面治理.md",
-        "bytes": 22873,
+        "bytes": 22737,
         "limit": 65536,
         "ok": true
       },
       {
         "label": "research research/hello_agents/拆解报告.md",
-        "bytes": 12488,
+        "bytes": 12508,
         "limit": 65536,
         "ok": true
       }
@@ -252,19 +210,69 @@
   },
   "files": [
     {
-      "path": "capabilities.md",
-      "bytes": 4346,
-      "category": "根导航文档"
+      "path": ".github/CONTRIBUTING.md",
+      "bytes": 4567,
+      "category": "其他"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "bytes": 580,
+      "category": "其他"
+    },
+    {
+      "path": ".github/SECURITY.md",
+      "bytes": 1765,
+      "category": "其他"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 42665,
+      "bytes": 46519,
       "category": "更新记录"
     },
     {
-      "path": "coverage-gap.md",
-      "bytes": 20402,
-      "category": "根导航文档"
+      "path": "docs/audits/2026-12-22-repository-cleanup.md",
+      "bytes": 22549,
+      "category": "其他"
+    },
+    {
+      "path": "docs/capabilities.md",
+      "bytes": 4356,
+      "category": "核心导航文档"
+    },
+    {
+      "path": "docs/coverage-gap.md",
+      "bytes": 20407,
+      "category": "核心导航文档"
+    },
+    {
+      "path": "docs/external_landscape.md",
+      "bytes": 34271,
+      "category": "核心导航文档"
+    },
+    {
+      "path": "docs/known_uncertainties.md",
+      "bytes": 50673,
+      "category": "核心导航文档"
+    },
+    {
+      "path": "docs/misconceptions.md",
+      "bytes": 4376,
+      "category": "核心导航文档"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 3079,
+      "category": "其他"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 9885,
+      "category": "核心导航文档"
+    },
+    {
+      "path": "docs/sources.md",
+      "bytes": 33366,
+      "category": "核心导航文档"
     },
     {
       "path": "eval/criteria.md",
@@ -273,12 +281,12 @@
     },
     {
       "path": "eval/personal_paths.md",
-      "bytes": 31129,
+      "bytes": 30868,
       "category": "评测"
     },
     {
       "path": "eval/post_test.md",
-      "bytes": 9066,
+      "bytes": 8839,
       "category": "评测"
     },
     {
@@ -288,7 +296,7 @@
     },
     {
       "path": "eval/rubric_blind.md",
-      "bytes": 4215,
+      "bytes": 4225,
       "category": "评测"
     },
     {
@@ -337,19 +345,24 @@
       "category": "其他"
     },
     {
-      "path": "external_landscape.md",
-      "bytes": 34208,
-      "category": "根导航文档"
+      "path": "prompt_lab/batches/closure_batch4.md",
+      "bytes": 10526,
+      "category": "提示词库"
     },
     {
-      "path": "known_uncertainties.md",
-      "bytes": 50630,
-      "category": "根导航文档"
+      "path": "prompt_lab/batches/notes_batch3.md",
+      "bytes": 7450,
+      "category": "提示词库"
     },
     {
-      "path": "misconceptions.md",
-      "bytes": 4376,
-      "category": "根导航文档"
+      "path": "prompt_lab/batches/notes_batch4.md",
+      "bytes": 13418,
+      "category": "提示词库"
+    },
+    {
+      "path": "prompt_lab/batches/notes_batch5.md",
+      "bytes": 2395,
+      "category": "提示词库"
     },
     {
       "path": "prompt_lab/benchmarks.md",
@@ -357,64 +370,44 @@
       "category": "提示词库"
     },
     {
-      "path": "prompt_lab/closure_batch4.md",
-      "bytes": 10161,
-      "category": "提示词库"
-    },
-    {
       "path": "prompt_lab/corpus_cleaning.md",
-      "bytes": 11628,
+      "bytes": 11933,
       "category": "提示词库"
     },
     {
       "path": "prompt_lab/intake_playbook.md",
-      "bytes": 12121,
+      "bytes": 12421,
       "category": "提示词库"
     },
     {
       "path": "prompt_lab/library.md",
-      "bytes": 346585,
+      "bytes": 346615,
       "category": "提示词库"
     },
     {
-      "path": "prompt_lab/notes_batch3.md",
-      "bytes": 7212,
+      "path": "prompt_lab/notes/notes_ideas.md",
+      "bytes": 28856,
       "category": "提示词库"
     },
     {
-      "path": "prompt_lab/notes_batch4.md",
-      "bytes": 13011,
-      "category": "提示词库"
-    },
-    {
-      "path": "prompt_lab/notes_batch5.md",
-      "bytes": 2279,
-      "category": "提示词库"
-    },
-    {
-      "path": "prompt_lab/notes_ideas.md",
-      "bytes": 28741,
+      "path": "prompt_lab/notes/synthesis.md",
+      "bytes": 16972,
       "category": "提示词库"
     },
     {
       "path": "prompt_lab/README.md",
-      "bytes": 8675,
+      "bytes": 8484,
       "category": "提示词库"
     },
     {
       "path": "prompt_lab/rubric.md",
-      "bytes": 3771,
-      "category": "提示词库"
-    },
-    {
-      "path": "prompt_lab/synthesis.md",
-      "bytes": 17043,
+      "bytes": 3717,
       "category": "提示词库"
     },
     {
       "path": "README.md",
-      "bytes": 16318,
-      "category": "根导航文档"
+      "bytes": 14338,
+      "category": "核心导航文档"
     },
     {
       "path": "research/agent_surface_and_rea/85个界面交互术语.md",
@@ -423,7 +416,7 @@
     },
     {
       "path": "research/agent_surface_and_rea/REA_skill_逆向拆解.md",
-      "bytes": 14024,
+      "bytes": 13919,
       "category": "调研"
     },
     {
@@ -433,23 +426,13 @@
     },
     {
       "path": "research/agent_surface_and_rea/调研报告_指令面治理.md",
-      "bytes": 22873,
+      "bytes": 22737,
       "category": "调研"
     },
     {
       "path": "research/hello_agents/拆解报告.md",
-      "bytes": 12488,
+      "bytes": 12508,
       "category": "调研"
-    },
-    {
-      "path": "roadmap.md",
-      "bytes": 9880,
-      "category": "根导航文档"
-    },
-    {
-      "path": "sources.md",
-      "bytes": 33086,
-      "category": "根导航文档"
     },
     {
       "path": "stations/00_baseline/anchor.md",
@@ -468,27 +451,27 @@
     },
     {
       "path": "stations/00_baseline/讲义.md",
-      "bytes": 5388,
+      "bytes": 5439,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/01_prompt/anchor.md",
-      "bytes": 5124,
+      "bytes": 5086,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/01_prompt/failure.md",
-      "bytes": 2802,
+      "bytes": 2770,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/01_prompt/quiz.md",
-      "bytes": 3955,
+      "bytes": 3891,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/01_prompt/讲义.md",
-      "bytes": 12476,
+      "bytes": 12409,
       "category": "十站讲义与题库"
     },
     {
@@ -508,7 +491,7 @@
     },
     {
       "path": "stations/02_context_rag/讲义.md",
-      "bytes": 8372,
+      "bytes": 8377,
       "category": "十站讲义与题库"
     },
     {
@@ -528,7 +511,7 @@
     },
     {
       "path": "stations/03_tools_interfaces/讲义.md",
-      "bytes": 6666,
+      "bytes": 6726,
       "category": "十站讲义与题库"
     },
     {
@@ -548,7 +531,7 @@
     },
     {
       "path": "stations/04_loop_harness/讲义.md",
-      "bytes": 7944,
+      "bytes": 7954,
       "category": "十站讲义与题库"
     },
     {
@@ -568,7 +551,7 @@
     },
     {
       "path": "stations/05_memory_state/讲义.md",
-      "bytes": 6905,
+      "bytes": 6915,
       "category": "十站讲义与题库"
     },
     {
@@ -588,7 +571,7 @@
     },
     {
       "path": "stations/06_multi_agent_graph/讲义.md",
-      "bytes": 7056,
+      "bytes": 7061,
       "category": "十站讲义与题库"
     },
     {
@@ -603,22 +586,22 @@
     },
     {
       "path": "stations/07_eval_evidence/quiz.md",
-      "bytes": 5070,
+      "bytes": 5075,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/07_eval_evidence/讲义.md",
-      "bytes": 10170,
+      "bytes": 10185,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/08_frameworks_finetune/anchor.md",
-      "bytes": 3323,
+      "bytes": 3328,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/08_frameworks_finetune/failure.md",
-      "bytes": 1776,
+      "bytes": 1786,
       "category": "十站讲义与题库"
     },
     {
@@ -628,7 +611,7 @@
     },
     {
       "path": "stations/08_frameworks_finetune/讲义.md",
-      "bytes": 7432,
+      "bytes": 7437,
       "category": "十站讲义与题库"
     },
     {
@@ -648,7 +631,7 @@
     },
     {
       "path": "stations/09_capstone/讲义.md",
-      "bytes": 7274,
+      "bytes": 7360,
       "category": "十站讲义与题库"
     }
   ],

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-22 · 仓库目录与公开卫生整理
+
+- 根目录 8 份正文文档迁入文档目录，当日审计报告迁入审计专题目录并采用英文日期命名；提示词库归纳与批次过程稿分别归档，新增文档总索引与放置规则说明。
+- 参考 GitHub 社区资料文件约定，在社区配置目录补齐贡献指南、安全政策、Issue/PR 模板与离线校验工作流；新增仓库卫生门禁（根目录白名单、敏感文件、本机路径、会话标识、密钥、相对链接检查及 `--selftest` 负例测试）并接入平台总校验与 CI。
+- 去除提示词来源字段中的会话数字 ID 与内部笔记路径，公开署名统一为池鱼cy；旧提交中的原始导出、本机路径与旧身份另行通过历史重写清除。
+
 ## GitHub 公开部署（2026-12-22）
 
 - 公开仓库与 GitHub Pages：<https://github.com/chiyucyyy-commits/llm-agent-big-study>，在线浏览 <https://chiyucyyy-commits.github.io/llm-agent-big-study/>；根目录 `.nojekyll` 直接托管 `index.html`，无构建、无第三方依赖。
@@ -13,7 +19,7 @@
 - 构建去硬编码：`tools/build_index.py` 从数据动态注入侧栏十站、首页统计、概念图 aria、来源范围、提示词分布与评测契约，删除 `PROMPT_COUNTS` 手写副本；`validate_platform.py` 导入 `STATIONS` 去重；`audit_agent_surface.py --check` 改为只读并删除 monkeypatch 绕路；`intake_check.py` 去死分支。
 - 前端根因修复：统一动效偏好查询并删除三套旧变量；删除面板焦点三重重试，根因修为 reduced-motion 过渡时长与延迟归零后同步聚焦；Esc 叠层由 document 单点按“面板→灯箱→阅读器”消费；打开全文搜索改同步跳转；删除搜索 110 ms 防抖；删除皮肤切换禁过渡守卫及 body/topbar 颜色过渡；reveal 只保留 IntersectionObserver；合并重复 CSS 与媒体查询；标签常量改由 `prompts.json` taxonomy 注入；命令面板增加全文搜索兜底并统一顶栏搜索语义。
 - 死代码清理：删除 `build_anchor_snapshot.py`、`build_known_uncertainties.py`、`local_blind_review.py`、`render_tests.py`，同步更新静态快照说明与 README/prompt_lab 说明中的过时流程。
-- 验证与报告：新增 `审计与精简报告_20261222.md` 并登记到文档索引；非教学程序源码 10,648→6,485 行（−39.1%）、651,437→320,730 B（−50.8%）；平台校验、审计、入库校验、个人路径校验与 13/13 教学复现通过，7 套 UI 回归与 35 项首次用户 E2E 复测通过。
+- 验证与报告：新增 `docs/audits/2026-12-22-repository-cleanup.md` 并登记到文档索引；非教学程序源码 10,648→6,485 行（−39.1%）、651,437→320,730 B（−50.8%）；平台校验、审计、入库校验、个人路径校验与 13/13 教学复现通过，7 套 UI 回归与 35 项首次用户 E2E 复测通过。
 
 ## 侧栏目录高亮与正文一致性修复（2026-12-22）
 
@@ -63,9 +69,9 @@
 
 ## 第七轮：第五批知识点入库（输出长度/格式约束与精准名词，2026-12-22）
 
-- 用户口述两条知识点按第五批 B5 登记 `data/intake_ledger.json`（`B5-01` 在提示词中明确期望的长度或格式可让回答更简洁；`B5-02` 多接触各类精准名词能够更好的工作），新增批次报告 `prompt_lab/notes_batch5.md`；两条按归档规则走笔记通道（`note_idea`），不新建提示词条目，提示词 52 条口径不变，台账批次 4 → 5。
-- 内容落点：`prompt_lab/notes_ideas.md` 新增第十四节，把「简洁一点」换成可检查的上限，并列出库内既有写法（`CHAT-04`、`NOTE-17`、`CHAT-05`）、区分 `synthesis.md` 第七节「长度账」；`stations/01_prompt/讲义.md` §2 增补「长度」一条（标注【推】与来源）。B5-02 与 `research/agent_surface_and_rea/85个界面交互术语.md` 的「术语 + 行为 + 验收」及 `notes_ideas.md` 十一「术语反馈问句」互链。
-- 文档与校验：`tools/build_index.py` 的 DOC_GROUPS 登记 `notes_batch5.md`；`prompt_lab/README.md`、`prompt_lab/intake_playbook.md`、`README.md` 同步；重建 `index.html`（内嵌文档 79 → 80）；`intake_check`、`validate_platform`、`audit_agent_surface` 通过。
+- 用户口述两条知识点按第五批 B5 登记 `data/intake_ledger.json`（`B5-01` 在提示词中明确期望的长度或格式可让回答更简洁；`B5-02` 多接触各类精准名词能够更好的工作），新增批次报告 `prompt_lab/batches/notes_batch5.md`；两条按归档规则走笔记通道（`note_idea`），不新建提示词条目，提示词 52 条口径不变，台账批次 4 → 5。
+- 内容落点：`prompt_lab/notes/notes_ideas.md` 新增第十四节，把「简洁一点」换成可检查的上限，并列出库内既有写法（`CHAT-04`、`NOTE-17`、`CHAT-05`）、区分 `prompt_lab/notes/synthesis.md` 第七节「长度账」；`stations/01_prompt/讲义.md` §2 增补「长度」一条（标注【推】与来源）。B5-02 与 `research/agent_surface_and_rea/85个界面交互术语.md` 的「术语 + 行为 + 验收」及 `prompt_lab/notes/notes_ideas.md` 十一「术语反馈问句」互链。
+- 文档与校验：`tools/build_index.py` 的 DOC_GROUPS 登记 `prompt_lab/batches/notes_batch5.md`；`prompt_lab/README.md`、`prompt_lab/intake_playbook.md`、`README.md` 同步；重建 `index.html`（内嵌文档 79 → 80）；`intake_check`、`validate_platform`、`audit_agent_surface` 通过。
 
 ## 首页前端第四版：双皮肤、模板拆分与提示词瀑布卡片（2026-12-22）
 
@@ -79,22 +85,22 @@
 ## 第六轮补齐：A4 升 ready（空回答计未通过口径）、404 链接修复与 BFCL 四个单轮类别（2026-12-22）
 
 - A4 口径落地：助手依用户授权（「这都是你的任务，你自行决定」）采纳「空回答计未通过」口径：`_run_manifest.json` 中 `status=error` 且 `error` 以 `empty content` 开头的格视为模型返回空正文，把空串交 `run_ab.check_response` 判为未通过并计入 passes；`tools/personal_ab_tally.py` 的 `collect`/`build_manifest`/`verify_manifest` 支持该口径（`bytes=0`、`sha256=sha256(空串)`、`empty_response=true`；`verify_manifest` 只承认 runner manifest 有对应 `empty content` 记录的空回答条目，空文件或缺失仍报错），`--selftest` 新增空回答用例。口径为实跑后补定、非预注册原文，模型、参数、断言、评分器与 70 份既有输出均未改，留档在 track 的 `scoring_convention`。重算 A4：`status=ready`、`passed=true`，原版 0.5833/0.2500 → 优化版 0.7500/0.6667（差值 +0.1667/+0.4167，pass@3/pass^3）；`output_hashes.json` 72 条哈希链完整（`root_sha256=8b24f67b...`、`manifest_sha256=89a106fa...`，2 条 `empty_response` 条目为 E06/original/run2、run3）；`track_a4_v2_crosscheck.json` 用冻结的 v2 E03 同义断言重打分，逐格与汇总不变；track 的 `blocked`/`partial_preview` 删除，新增 `scoring_convention`、`supplement`、`v2_crosscheck_file`。
-- 404 链接修复：S40 的 Anthropic `https://www.anthropic.com/news/agent-skills` 仍 404，替代路径 `https://www.anthropic.com/news/skills` 返回 200（标题 *Introducing Agent Skills*，2025-10-16，重定向到 `claude.com/resources/articles/skills`），`sources.md` S40 已改；第三轮复测 15 个仍超时 URL（4 个网络超时 + 11 个 X/Twitter）仍全部失败，写入 `evidence/link_recheck_round3.json`，不改写既有三个链接 JSON；`prompt_lab/intake_playbook.md` 同步。
+- 404 链接修复：S40 的 Anthropic `https://www.anthropic.com/news/agent-skills` 仍 404，替代路径 `https://www.anthropic.com/news/skills` 返回 200（标题 *Introducing Agent Skills*，2025-10-16，重定向到 `claude.com/resources/articles/skills`），`docs/sources.md` S40 已改；第三轮复测 15 个仍超时 URL（4 个网络超时 + 11 个 X/Twitter）仍全部失败，写入 `evidence/link_recheck_round3.json`，不改写既有三个链接 JSON；`prompt_lab/intake_playbook.md` 同步。
 - G9 BFCL 四个单轮类别（同一 commit `6ea57973`、`qwen2.5-coder-local:7b`、`temperature=0.001`、`max_tokens=512`，官方 AST checker `--partial-eval`）：`multiple` 200 条 **183/200 = 91.50%**（失败 17：wrong_count 3、value_error:string 3、value_error:others 3、missing_optional 2、value_error:list/tuple 2、unexpected_param 1、missing_required 1、dict_value 1、type_error:simple 1；墙钟 228.31 秒）；`parallel` 200 条 **147/200 = 73.50%**（失败 53：cannot_find_match 40、wrong_count 13；416.08 秒）；`parallel_multiple` 200 条 **160/200 = 80.00%**（失败 40：cannot_find_match 31、wrong_count 5、decoder_failed 4；509.32 秒）；`irrelevance` 240 条 **169/240 = 70.42%**（失败 71 全为 irrelevance_error:decoder_success；502.87 秒）；四类推理错误均为 0，证据在 `evidence/personal_runs/artifacts/g9_bfcl/{multiple200,parallel200,parallel_multiple200,irrelevance240}/`；BFCL 累计七类 1390 条，live、multi_turn、agentic 与 GAIA 仍未跑。
-- 文档与收尾：`eval/personal_paths.md` A4 节与总览表改为 ready，`coverage-gap.md` G1/G8/G9、`README.md`（行 145/146，raw bytes ≤16384）、`CHANGELOG.md`、`prompt_lab/intake_playbook.md`、`research/hello_agents/拆解报告.md`、`evidence/personal_runs/artifacts/g9_bfcl/README.md` 同步；重建 `index.html`；全套校验通过，用户审阅保持 `pending`，代跑 `operator=assistant`。
+- 文档与收尾：`eval/personal_paths.md` A4 节与总览表改为 ready，`docs/coverage-gap.md` G1/G8/G9、`README.md`（行 145/146，raw bytes ≤16384）、`CHANGELOG.md`、`prompt_lab/intake_playbook.md`、`research/hello_agents/拆解报告.md`、`evidence/personal_runs/artifacts/g9_bfcl/README.md` 同步；重建 `index.html`；全套校验通过，用户审阅保持 `pending`，代跑 `operator=assistant`。
 
 ## 第五轮补齐：第四模型 A4 尝试（deepseek-r1:8b，num_predict=2048）与 70/72 输出（2026-12-22）
 
 - 第四模型 A4：新增独立预注册 `evidence/personal_runs/prereg/track_a4_fourth_model.prereg.json`（`prereg_sha256=75418e0a...`，预算 2048 由第四轮探测先行确定，与 A3 的 768 不可比）与 `track_a4_fourth_model.json`；`deepseek-r1:8b` 原生 `/api/chat` `think=false`、`temperature=0`、`num_predict=2048` 自 2026-12-21 23:39 起串行实跑 72 格，中途 01:18 本机 Ollama 服务退出，重启后续跑补齐 7 格；最终 70 份非空输出 + 2 次空 content（E06/original run2、run3 把 2048 全耗在 thinking，`done_reason=length`、`thinking_chars=3752`，6 次尝试一致）。按 72 份非空 + 哈希清单的通过标准不满足 ready，记 `status=in_progress`、`passed=null`，未写 results/summary/output_hashes.json；`tools/personal_paths_check.py` 的额外模型 track 校验相应支持 in_progress。
 - 参考读数（非预注册口径，track 的 `partial_preview` 字段）：空 content 计未通过时原版 0.5833 / 0.2500，优化版 0.7500 / 0.6667，差值 +0.1667 / +0.4167（pass@3 / pass^3，3 次全过 3 → 8）；70 次成功调用逐条耗时求和 5229.27 秒、均值 74.7 秒，`done_reason=length` 17 次；v2 复核逐格与汇总不变；只作参考，不进入 track summary。
-- 文档与收尾：`eval/personal_paths.md` 新增 A4 节并更新总览表，`coverage-gap.md` G1/G8、`README.md`、`CHANGELOG.md`、`prompt_lab/intake_playbook.md` 同步；重建 `index.html`；全套校验通过，用户审阅保持 `pending`，代跑 `operator=assistant`。
+- 文档与收尾：`eval/personal_paths.md` 新增 A4 节并更新总览表，`docs/coverage-gap.md` G1/G8、`README.md`、`CHANGELOG.md`、`prompt_lab/intake_playbook.md` 同步；重建 `index.html`；全套校验通过，用户审阅保持 `pending`，代跑 `operator=assistant`。
 
 ## 第四轮补齐：BFCL 单轮扩类、deepseek-r1 探测与链接二轮复测（2026-12-21）
 
 - G9 BFCL 单轮扩类：同一官方 commit `6ea57973` 与本地 `qwen2.5-coder-local:7b`；续完 `simple_java` 100/100 条（首段 80 条后中断，续跑最后 20 条），官方 AST checker `--partial-eval` 得 **50/100 = 50.00%**（失败：decoder_failed 26、type_error:simple 15、value_error:string 7、value_error:others 2）；新跑 `simple_javascript` 50/50 条得 **38/50 = 76.00%**（失败：type_error:simple 5、value_error:dict_value 2、value_error:string 1、value_error:list/tuple 1、decoder_wrong_output_format 1、type_error:nested 1、decoder_failed 1）；两类推理错误 0，证据在 `evidence/personal_runs/artifacts/g9_bfcl/simple_java100/` 与 `simple_javascript50/`；`simple_python` 400 条 366/400 既有结果未变，零填充聚合 CSV 仍不引用；未跑 multiple/parallel 等多轮、live、agentic 与 GAIA。
 - deepseek-r1:8b 探测：Ollama 原生 `/api/chat` 对 E01 原版消息做 4 组配置实测（`think=false/true` × `num_predict=768/2048`、`temperature=0`）：768 预算两组均 `done_reason=length` 截断，2048 预算两组均 `done_reason=stop`（`eval_count=1096`、约 63 秒/次）返回完整 content；记录 `evidence/personal_runs/deepseek_r1_probe.json`。2048 预算与 A3 冻结的 768 不可比，未建独立预注册，本轮不做 A4，不伪造结果。
 - 链接二轮复测：对首轮 5 个网络超时 + 11 个 X/Twitter 握手超时共 16 个 URL 复测，1 个恢复可达（`modelcontextprotocol.io/specification/2026-07-28`，200），15 个仍超时（4 个网络超时 + 11 个 X/Twitter）；写入 `evidence/link_recheck_round2.json`，不改写首轮 `evidence/link_recheck.json`。
-- 文档与收尾：同步 `evidence/personal_runs/artifacts/g9_bfcl/README.md`、`coverage-gap.md`、`eval/personal_paths.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`；全套校验通过，用户审阅保持 `pending`，全部代跑 `operator=assistant`。
+- 文档与收尾：同步 `evidence/personal_runs/artifacts/g9_bfcl/README.md`、`docs/coverage-gap.md`、`eval/personal_paths.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`；全套校验通过，用户审阅保持 `pending`，全部代跑 `operator=assistant`。
 
 ## 第三轮补齐：BFCL 全量、第三模型、第 10/11/12 章与 OCR 辅助（2026-12-21）
 
@@ -102,7 +108,7 @@
 - 第三模型 A3：新增 `tools/run_personal_ab_ollama.py`、独立预注册 `track_a3_third_model.prereg.json`（`prereg_sha256=1579eb32...`）、`track_a3_third_model.json` 与 72 份输出；`qwen3:4b` 原生 `/api/chat` `think=false` 原版 pass@3/pass^3 0.5000/0.5000，优化版 0.5000/0.4167，delta +0.0000/-0.0833；69/72 次因自我推理写入正文而截断；`track_a3_v2_crosscheck.json` 重打分汇总不变。`personal_paths_check.py` 泛化支持 A3/A4；`deepseek-r1:8b` 因 768 预算下 content 为空且未建公平预注册，未做 A4，不伪造结果。A/A2 旧结果未覆盖。
 - 路径 C 扩展：项目外 venv 补装 `qdrant-client 1.9.1` 等依赖重跑第 8 章，Qdrant 内存模式可建集合但 Neo4j 7687 仍阻断 01/02/06/08/09，框架未对 TF-IDF 调 `fit()` 使 04/05 向量化为空，07/10 超时，11 gradio 6.34 接口不兼容；第 10 章 01/11/12/13/14_test 本地跑通，14_weather_agent 工具注册但未有效调用，其余依赖社区 MCP/A2A 服务；第 11 章缺 TRL/torch 与 HF 下载，第 12 章仅 01 本地跑通、BFCL/GAIA 脚本未跑。新增 `chapter8_rerun.txt`、`chapter10_extra_run.txt`，更新 `track_c_hello_agents.json`，上游工作树 clean。
 - 长期建设：新增 `tools/ocr_screenshot_intake.py`（本地 `minicpm-v:8b`，`--selftest` 通过，只出 JSON 草稿不改台账）；NOTE-31 因原截图未留盘改用人工转写重建长图回归，字符相似度 0.9797、词相似度 0.9740、精确行 8/19，发现 `never do` 被读成 `always do` 的语义反转；产物在 `evidence/personal_runs/artifacts/ocr/`。23 个不可达链接复测分类写入 `evidence/link_recheck.json`（4 注释误入 URL、1 临时超时、1 个 403、1 个 404 路径变更、5 个网络超时、11 个 X/Twitter 握手超时）；`prompt_lab/intake_playbook.md` 第七节同步。
-- 文档与收尾：`tools/build_index.py` 与 `audit_agent_surface.py` 排除 `.ctx/` 账本；同步 `eval/personal_paths.md`、`coverage-gap.md`、`research/hello_agents/拆解报告.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`（内嵌文档 79 篇）；用户审阅保持 `pending`，全部代跑 `operator=assistant`。
+- 文档与收尾：`tools/build_index.py` 与 `audit_agent_surface.py` 排除 `.ctx/` 账本；同步 `eval/personal_paths.md`、`docs/coverage-gap.md`、`research/hello_agents/拆解报告.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`（内嵌文档 79 篇）；用户审阅保持 `pending`，全部代跑 `operator=assistant`。
 
 ## 证据加固、第二模型与 hello-agents 扩展（2026-12-21 第二轮）
 
@@ -110,34 +116,34 @@
 - 第二模型 A2：新增独立预注册 `evidence/personal_runs/prereg/track_a2_second_model.prereg.json`、`track_a2_second_model.json` 与 72 份输出目录；本地 `minicpm-v:8b` 原版 pass@3 0.5000 / pass^3 0.5000，优化版 0.5833 / 0.4167，差值 +0.0833 / -0.0833，与路径 A 方向只在 pass@3 一致；不覆盖路径 A，小样本不外推。
 - E03 断言 v2：新增 `prompt_lab/eval_cases_v2.json` 与 `prompt_lab/run_ab_v2.py`，只扩充 E03 同义词；复核记录 `evidence/personal_runs/track_a_v2_assertion.json` 对两模型 144 份输出重打分，汇总与逐格结果全部不变；v1 文件与旧结果未改。
 - 路径 C 扩展：固定同一上游 commit，在项目外升级 venv 到 `hello-agents==0.2.9`，第 8 章仅 `03_WorkingMemory` 跑通（其余缺 `qdrant-client`/`gradio` 或被降级错误阻断），第 9 章 GSSC/NoteTool 跑通、Terminal 示例受 Windows 与接口错位限制，Extra05/08 为纯文档无可执行入口；新增三份终端记录并同步 `research/hello_agents/拆解报告.md`、`track_c_hello_agents.json` 与 `eval/personal_paths.md`。
-- G9 BFCL 离线最小实跑：在项目外独立 venv 用官方 BFCL commit `6ea57973` 的 `simple_python` 前 12/400 条，本地 `qwen2.5-coder-local:7b` 生成、官方 AST checker `--partial-eval` 判分，得 11/12 = 91.67%（唯一失败 `simple_python_5` 漏 `root_type`）；评分别名复用 `google/gemma-3-4b-it`，官方零填充聚合 CSV 不引用，GAIA 与全量未跑。证据在 `evidence/personal_runs/artifacts/g9_bfcl/`，阻塞与边界写入 `coverage-gap.md` G9。
+- G9 BFCL 离线最小实跑：在项目外独立 venv 用官方 BFCL commit `6ea57973` 的 `simple_python` 前 12/400 条，本地 `qwen2.5-coder-local:7b` 生成、官方 AST checker `--partial-eval` 判分，得 11/12 = 91.67%（唯一失败 `simple_python_5` 漏 `root_type`）；评分别名复用 `google/gemma-3-4b-it`，官方零填充聚合 CSV 不引用，GAIA 与全量未跑。证据在 `evidence/personal_runs/artifacts/g9_bfcl/`，阻塞与边界写入 `docs/coverage-gap.md` G9。
 - 长期建设：`prompt_lab/prompts.json` 新增 `quality_gates`，`evaluate_prompts.py` 改为从配置读取门槛并动态读取 A/A2/v2 快照；新增 `tools/shard_batch.py`（48 项切 4 片）、`tools/check_links.py`（101 个 URL：78 可达、23 不可达）与 `tools/build_v2_crosscheck.py`；`prompt_lab/intake_playbook.md` 第七节同步为实际状态。
-- 文档与校验：同步 `eval/personal_paths.md`、`coverage-gap.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`；全套校验通过后提交，用户审阅状态保持 `pending`，全部代跑记录 `operator=assistant`。
+- 文档与校验：同步 `eval/personal_paths.md`、`docs/coverage-gap.md`、`README.md`、`CHANGELOG.md`，重建 `index.html`；全套校验通过后提交，用户审阅状态保持 `pending`，全部代跑记录 `operator=assistant`。
 
 ## 三条实证路径由助手本机代跑并补齐（2026-12-21）
 
 - 路径 A（真实模型黑盒 A/B）：在本地 Ollama `qwen2.5-coder-local:7b` 上按预注册跑完 12 用例 × 原版/优化版 × 3 次 = 72 份输出，`tools/run_personal_ab.py` 逐格保存请求与原始文本，`tools/personal_ab_tally.py` 按规则断言自动回填；原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833。
 - 路径 B（NOTE-31 agent team）：助手作为 lead 创建环境核查员与证据审查员 2 名子代理成员，完成一次环境与证据诚实性审计，产出 `team.md`、`run_log.md`、`task_output.md`、`lessons.md` 与两份交接；`output_reviewed_by_user=false`、`review_status=pending` 如实记录。
 - 路径 C（hello-agents 第 4/7 章）：固定 commit `8e7cfaac1449512e12d85d8bf10271bfa39a8b9e`，独立 venv 安装 `hello-agents==0.1.1`，用环境变量接本地 Ollama，上游脚本未改；第 4 章 ReAct/Reflection 与第 7 章 `my_simple_agent`/`my_react_agent`/`test_react_agent` 终端输出存入 `evidence/personal_runs/artifacts/track_c/`。
-- 三份模板补 `operator=assistant`、`review_status=pending`、`owner=助手（本机代跑）`、`execution_note`；`tools/personal_paths_check.py` 改为校验 owner/operator 一致性、reviewed 必填项、Track B 自审与用户审阅拆分；新增 `tools/run_personal_ab.py`；`eval/personal_paths.md`、`coverage-gap.md` G1/G8、`README.md`、`prompt_lab/README.md`、`external_landscape.md`、`research/hello_agents/拆解报告.md` 同步更新；重建 `index.html`（内嵌文档 71 → 77 篇，新增“实证路径产物”分组）。
+- 三份模板补 `operator=assistant`、`review_status=pending`、`owner=助手（本机代跑）`、`execution_note`；`tools/personal_paths_check.py` 改为校验 owner/operator 一致性、reviewed 必填项、Track B 自审与用户审阅拆分；新增 `tools/run_personal_ab.py`；`eval/personal_paths.md`、`docs/coverage-gap.md` G1/G8、`README.md`、`prompt_lab/README.md`、`docs/external_landscape.md`、`research/hello_agents/拆解报告.md` 同步更新；重建 `index.html`（内嵌文档 71 → 77 篇，新增“实证路径产物”分组）。
 
 ## 第四批闭环：hello-agents 拆解、两条复现与本人实证路径（2026-12-21）
 
 - 新增 `research/hello_agents/拆解报告.md` 与 `evidence.json`：按固定 commit `8e7cfaac` 逐章、逐脚本核对行号，给出吸收、选读、不做三类判断；新增 S100（`jjyaoao/HelloAgents` 独立框架包）。
 - 第 2、4 站各新增一条确定性复现并接入 `tools/build_repro_runs.py`：`gssc_budget.py`（GSSC 选材、分槽、压缩，预算 72 token 时从 88 压到 72）与 `reflection_anchor.py`（无锚点反思 3 轮失败、验证器反馈 2 轮收敛），全站复现 11/11 → 13/13。
 - 第 1 站 §9、第 2 站 §3/§7、第 3 站 §6、第 4 站 §5/§6、第 5 站 §6、第 6 站 §6、第 7 站 §10、第 8 站 §5、第 9 站 §6 增补外部对照；第 7 站新增诊断题 S7-Q5 与自动评估盲区失败样本；修复第 4 站 §8 标题粘连。
-- 新增 `prompt_lab/closure_batch4.md`：B4-01 至 B4-48 逐项“材料 → 落点 → 验证 → 判定”，其中 15 项进入项目实体、3 项去重、6 项 X 线索不可达只留档、24 项生态资源只登记并写明理由；同步更新 `data/intake_ledger.json` 落点。
+- 新增 `prompt_lab/batches/closure_batch4.md`：B4-01 至 B4-48 逐项“材料 → 落点 → 验证 → 判定”，其中 15 项进入项目实体、3 项去重、6 项 X 线索不可达只留档、24 项生态资源只登记并写明理由；同步更新 `data/intake_ledger.json` 落点。
 - 新增必须由本人完成的实证路径：`eval/personal_paths.md`、`evidence/personal_runs/` 三份模板与产物位、`tools/personal_paths_check.py`、`tools/personal_ab_tally.py`；三条路径（黑盒 A/B、NOTE-31 搭 agent team、hello-agents 第 4/7 章动手）当前全部 `not_started`，校验器接入 `validate_platform.py`。
-- `coverage-gap.md` 新增对 hello-agents 对照表与缺口 G8（本人实证路径）、G9（BFCL/GAIA 未实跑）；`sources.md` 的 S 编号正则扩到三位（支持 S100）。
-- 同步更新 `README.md`、`prompt_lab/README.md`、`external_landscape.md`、`tools/build_index.py`、`tools/validate_platform.py`、`tools/intake_check.py`、`tools/build_repro_runs.py`、`evidence/repro_runs.json`、`index.html`；内嵌文档 68 → 71 篇。
+- `docs/coverage-gap.md` 新增对 hello-agents 对照表与缺口 G8（本人实证路径）、G9（BFCL/GAIA 未实跑）；`docs/sources.md` 的 S 编号正则扩到三位（支持 S100）。
+- 同步更新 `README.md`、`prompt_lab/README.md`、`docs/external_landscape.md`、`tools/build_index.py`、`tools/validate_platform.py`、`tools/intake_check.py`、`tools/build_repro_runs.py`、`evidence/repro_runs.json`、`index.html`；内嵌文档 68 → 71 篇。
 
 ## 第四批材料归档与长期入库机制（2026-12-21）
 
 - 链接、X 帖、短链、截图与口述共 48 项逐项编号进台账 `data/intake_ledger.json`（B4-01 至 B4-48）；32 个链接联网核验、6 条 X 帖不可达只作线索，快照见 `evidence/batch4_links_snapshot.json`。
 - 提示词库由 46 条扩到 52 条：新增 `NOTE-26`（口述共创写作）、`NOTE-27`（最近发展区每日认知文章）、`NOTE-28`（狂想式工程指令四则）、`NOTE-29`（本地小模型委派规则）、`NOTE-30`（德语去 AI 味个人写作 Skill 构建）、`NOTE-31`（从零搭建 AI 团队蓝图，截图转写）；随手记来源 25→31。静态契约原版均值 6.28→5.83，优化版 18.85→18.92，均值差 +13.10，10/10 条不变量通过。
-- 新增 `prompt_lab/notes_batch4.md`（逐项清单、去重结论、核验边界与数字口径）、`prompt_lab/intake_playbook.md`（五阶段入库流水线、agent team 边界、扩展策略）；`notes_ideas.md` 增补第四批外部资源索引与协作笔记。
+- 新增 `prompt_lab/batches/notes_batch4.md`（逐项清单、去重结论、核验边界与数字口径）、`prompt_lab/intake_playbook.md`（五阶段入库流水线、agent team 边界、扩展策略）；`prompt_lab/notes/notes_ideas.md` 增补第四批外部资源索引与协作笔记。
 - 新增 `tools/intake_check.py`：校验台账编号唯一、URL 去重、落点存在、批次报告覆盖全部条目，并接入 `tools/validate_platform.py`。
-- `sources.md` 新增 S78–S99 共 22 条来源与易变块 V06；`external_landscape.md` 新增第七节第四批增补；同步更新 `README.md`、`prompt_lab/README.md`、`corpus_cleaning.md`、`rubric.md`、`synthesis.md`、`stations/01_prompt` 讲义、`research/agent_surface_and_rea/evidence.json`、首页模板与 `index.html`。
+- `docs/sources.md` 新增 S78–S99 共 22 条来源与易变块 V06；`docs/external_landscape.md` 新增第七节第四批增补；同步更新 `README.md`、`prompt_lab/README.md`、`corpus_cleaning.md`、`rubric.md`、`prompt_lab/notes/synthesis.md`、`stations/01_prompt` 讲义、`research/agent_surface_and_rea/evidence.json`、首页模板与 `index.html`。
 
 ## 首页第三轮改版：讲义式排版（2026-12-21）
 
@@ -149,7 +155,7 @@
 ## 第三批随手记材料归档（2026-12-21）
 
 - 23 张截图与 1 段粘贴文本逐项盘点：去重后 20 项有内容，新增 NOTE-20 至 NOTE-25（论文防御性写作审查、开题报告与文献综述原文组装、AI 前端界面实现、空上下文界面设计评审、全项目体检、认知负担减负系统提案），提示词库 40 条扩到 46 条；静态契约原版均值 6.80 → 6.28，优化版均值 18.68 → 18.85。
-- 新增 `prompt_lab/notes_batch3.md`：记录逐项清单、落点、同源去重、截断与未核实项；`notes_ideas.md` 增补论文语言检查、英文去 AI 味、开题与综述、顶级 UI 设计六步、语域错配与机检代号表、后端 23 个关键词、弹出提示组件、元提示词与 MiniMax Code 线索。
+- 新增 `prompt_lab/batches/notes_batch3.md`：记录逐项清单、落点、同源去重、截断与未核实项；`prompt_lab/notes/notes_ideas.md` 增补论文语言检查、英文去 AI 味、开题与综述、顶级 UI 设计六步、语域错配与机检代号表、后端 23 个关键词、弹出提示组件、元提示词与 MiniMax Code 线索。
 - 同步更新 `README.md`、`prompt_lab/README.md`、`corpus_cleaning.md`、`rubric.md`、`stations/01_prompt` 四件、`tools/build_index.py` 模板与 `index.html`、`research/agent_surface_and_rea/evidence.json` 的数字口径。
 
 ## README 与首页精修
@@ -160,13 +166,13 @@
 
 ## 公开版
 
-- 第二轮把提示词库扩到 40 条（现已 46 条）：全量复筛随手记文本 409 条（100 字以上 144 条），新增 NOTE-09 至 NOTE-19（网页复刻、SaaS 工作台、100 倍性能方案、多模块工作台规格、评分权重审查、论文润色与去 AI 味、中文逐句改稿风格块、论文复现最小信息表、组会 PPT、招聘检索核验、毕设选题），当时 40 条的静态契约原版均值 6.80 → 优化版 18.68；非提示词思路另收 `prompt_lab/notes_ideas.md`。
-- 新增 `prompt_lab/synthesis.md`：把 19 条随手记条目归纳成六类触发场景、五段式母版、原话到原则对照、七个反模式、长度账与归档判断。
-- 补「许愿式编程（Wish Coding / Wish-Driven Programming）」：在 `notes_ideas.md` 记定义、源流与“愿望 + 验收”最小模板，在 `synthesis.md` 说明它与 NOTE-09/10/11/12 及 Spec Coding 的关系；新增来源 S74–S77。
+- 第二轮把提示词库扩到 40 条（现已 46 条）：全量复筛随手记文本 409 条（100 字以上 144 条），新增 NOTE-09 至 NOTE-19（网页复刻、SaaS 工作台、100 倍性能方案、多模块工作台规格、评分权重审查、论文润色与去 AI 味、中文逐句改稿风格块、论文复现最小信息表、组会 PPT、招聘检索核验、毕设选题），当时 40 条的静态契约原版均值 6.80 → 优化版 18.68；非提示词思路另收 `prompt_lab/notes/notes_ideas.md`。
+- 新增 `prompt_lab/notes/synthesis.md`：把 19 条随手记条目归纳成六类触发场景、五段式母版、原话到原则对照、七个反模式、长度账与归档判断。
+- 补「许愿式编程（Wish Coding / Wish-Driven Programming）」：在 `prompt_lab/notes/notes_ideas.md` 记定义、源流与“愿望 + 验收”最小模板，在 `prompt_lab/notes/synthesis.md` 说明它与 NOTE-09/10/11/12 及 Spec Coding 的关系；新增来源 S74–S77。
 - 清理本地路径、写作时间戳、项目专名与个人语料标识；参考项目引用统一为 `REF:path:line`，只读快照见 `evidence/anchor_snapshot.json`。
 - 加入作者署名与站点页脚标识。
 - 提示词库来源改记为：参考项目、独立调研、对话记录、平台原创、随手记；原版、问题、优化版与改动理由逐条保留。
-- 移除内部盲评草稿与本地提取物；相关边界与结论保留在讲义、`known_uncertainties.md` 与 `coverage-gap.md`。
+- 移除内部盲评草稿与本地提取物；相关边界与结论保留在讲义、`docs/known_uncertainties.md` 与 `docs/coverage-gap.md`。
 - 首页采用暖纸底、松绿强调、衬线大标题与细线卡片；文档阅读器内嵌全部文档，支持分组目录、全文搜索、深链与响应式；支持键盘操作与 `prefers-reduced-motion`。
 - 新增 `research/agent_surface_and_rea/` 调研包（指令面治理调研报告、REA skill 逆向拆解、85 个界面交互术语对照、证据台账）与 `tools/audit_agent_surface.py`：清点 Markdown 与 Agent 规则预算、对账文档里的数字承诺、检查路径引用与未登记文档，并接入 `validate_platform.py` 默认校验。
 

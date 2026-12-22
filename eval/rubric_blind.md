@@ -4,7 +4,7 @@
 
 ## 评审边界
 
-- 评审者只拿到：交付物、`sources.md`、`known_uncertainties.md`、`eval/criteria.md`、本 rubric；不拿作者的自我评价与预期分数。
+- 评审者只拿到：交付物、`docs/sources.md`、`docs/known_uncertainties.md`、`eval/criteria.md`、本 rubric；不拿作者的自我评价与预期分数。
 - 评审者先独立抽检，再打分；抽检至少覆盖 5 个 file:line、3 个复现输出、2 个一手来源 URL/编号。
 - 任何“作者说已验证”不作为证据；只认文件、输出、行号、链接与可复跑命令。
 - 评审记录必须保留原始输出、模型名/人、时间与抽检清单，存 `evidence/`。

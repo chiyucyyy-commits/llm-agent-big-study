@@ -28,8 +28,8 @@
       "title": "cloudspannerecosystem/spannercg（Spanner Code Graph）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S78",
-        "external_landscape.md"
+        "docs/sources.md#S78",
+        "docs/external_landscape.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -43,11 +43,11 @@
       "title": "datawhalechina/hello-agents（《从零开始构建智能体》教程）",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S79",
-        "external_landscape.md",
+        "docs/sources.md#S79",
+        "docs/external_landscape.md",
         "research/hello_agents/拆解报告.md",
         "research/hello_agents/evidence.json",
-        "sources.md#S100",
+        "docs/sources.md#S100",
         "stations/02_context_rag/讲义.md",
         "stations/03_tools_interfaces/讲义.md",
         "stations/04_loop_harness/讲义.md",
@@ -60,7 +60,7 @@
         "stations/04_loop_harness/repro/reflection_anchor.py",
         "stations/07_eval_evidence/quiz.md",
         "stations/07_eval_evidence/failure.md",
-        "coverage-gap.md",
+        "docs/coverage-gap.md",
         "eval/personal_paths.md"
       ],
       "dedupe_of": null,
@@ -113,7 +113,7 @@
       "title": "X @0xCodez 帖文（B4-05 的来源链接）",
       "disposition": "lead_only",
       "placement": [
-        "prompt_lab/notes_batch4.md"
+        "prompt_lab/batches/notes_batch4.md"
       ],
       "dedupe_of": null,
       "verify": "unreachable",
@@ -128,8 +128,8 @@
       "title": "Copybook：面向 coding agent 的复制粘贴提示词站",
       "disposition": "source_registration",
       "placement": [
-        "sources.md#S80",
-        "prompt_lab/notes_ideas.md"
+        "docs/sources.md#S80",
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -156,7 +156,7 @@
       "title": "Scrolltide：滚动驱动网站模板与 AI 提示词库",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -170,7 +170,7 @@
       "title": "Navbar Gallery：导航栏设计灵感",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -184,7 +184,7 @@
       "title": "Scrolltide：带动画的 React 组件提示词",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",
@@ -198,7 +198,7 @@
       "title": "Footer.design：页脚设计画廊",
       "disposition": "resource_list",
       "placement": [
-        "prompt_lab/notes_ideas.md"
+        "prompt_lab/notes/notes_ideas.md"
       ],
       "dedupe_of": null,
       "verify": "verified",

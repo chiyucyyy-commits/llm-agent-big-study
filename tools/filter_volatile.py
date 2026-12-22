@@ -31,7 +31,7 @@ def main():
     parser.add_argument("paths", nargs="*")
     args = parser.parse_args()
     targets = [Path(p) for p in args.paths] if args.paths else sorted(
-        p for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".git" not in p.parts
+        p for p in ROOT.rglob("*.md") if not {".venv", ".git", ".ctx", ".github"} & set(p.parts)
     )
     items = collect(targets)
     if args.json:

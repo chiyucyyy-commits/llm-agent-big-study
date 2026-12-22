@@ -1,12 +1,12 @@
 {
   "schema": "intake_ledger/v1",
-  "note": "材料入库唯一台账，自第四批（B4）启用；之前批次以 prompt_lab/notes_batch3.md 等历史文档为准。一条材料一行：原始链接或文本、标题、处置、落点、去重对象、核验状态、归档状态。落点必须真实存在（文件、提示词 id 或来源编号）。；第四批逐项闭环见 prompt_lab/closure_batch4.md（材料→落点→验证）。",
+  "note": "材料入库唯一台账，自第四批（B4）启用；之前批次以 prompt_lab/batches/notes_batch3.md 等历史文档为准。一条材料一行：原始链接或文本、标题、处置、落点、去重对象、核验状态、归档状态。落点必须真实存在（文件、提示词 id 或来源编号）。；第四批逐项闭环见 prompt_lab/batches/closure_batch4.md（材料→落点→验证）。",
   "batches": [
     {
       "id": "B4",
       "date": "2026-12-21",
       "label": "第四批：链接、X 帖、短链、截图与口述想法",
-      "report": "prompt_lab/notes_batch4.md",
+      "report": "prompt_lab/batches/notes_batch4.md",
       "items": [
         {
           "id": "B4-01",
@@ -16,8 +16,8 @@
           "title": "cloudspannerecosystem/spannercg（Spanner Code Graph）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S78",
-            "external_landscape.md"
+            "docs/sources.md#S78",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -31,11 +31,11 @@
           "title": "datawhalechina/hello-agents（《从零开始构建智能体》教程）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S79",
-            "external_landscape.md",
+            "docs/sources.md#S79",
+            "docs/external_landscape.md",
             "research/hello_agents/拆解报告.md",
             "research/hello_agents/evidence.json",
-            "sources.md#S100",
+            "docs/sources.md#S100",
             "stations/02_context_rag/讲义.md",
             "stations/03_tools_interfaces/讲义.md",
             "stations/04_loop_harness/讲义.md",
@@ -48,7 +48,7 @@
             "stations/04_loop_harness/repro/reflection_anchor.py",
             "stations/07_eval_evidence/quiz.md",
             "stations/07_eval_evidence/failure.md",
-            "coverage-gap.md",
+            "docs/coverage-gap.md",
             "eval/personal_paths.md"
           ],
           "dedupe_of": null,
@@ -101,7 +101,7 @@
           "title": "X @0xCodez 帖文（B4-05 的来源链接）",
           "disposition": "lead_only",
           "placement": [
-            "prompt_lab/notes_batch4.md"
+            "prompt_lab/batches/notes_batch4.md"
           ],
           "dedupe_of": null,
           "verify": "unreachable",
@@ -116,8 +116,8 @@
           "title": "Copybook：面向 coding agent 的复制粘贴提示词站",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S80",
-            "prompt_lab/notes_ideas.md"
+            "docs/sources.md#S80",
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -144,7 +144,7 @@
           "title": "Scrolltide：滚动驱动网站模板与 AI 提示词库",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -158,7 +158,7 @@
           "title": "Navbar Gallery：导航栏设计灵感",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -172,7 +172,7 @@
           "title": "Scrolltide：带动画的 React 组件提示词",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -186,7 +186,7 @@
           "title": "Footer.design：页脚设计画廊",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -200,7 +200,7 @@
           "title": "Scrolltide：动画着色器背景（WebGL）",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -214,7 +214,7 @@
           "title": "Refero Styles：真实网站风格与 DESIGN.md 库",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -228,7 +228,7 @@
           "title": "Scrolltide：仪表盘与 App 界面提示词",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -242,7 +242,7 @@
           "title": "Lucide：开源图标库",
           "disposition": "resource_list",
           "placement": [
-            "prompt_lab/notes_ideas.md",
+            "prompt_lab/notes/notes_ideas.md",
             "prompt_lab/library.md#NOTE-22"
           ],
           "dedupe_of": "NOTE-22（技术栈已列 Lucide React，此处只登记资源入口）",
@@ -257,8 +257,8 @@
           "title": "the-shop/mitnc（MIT + NO CLAUDE License，MITNC-1.0）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S81",
-            "external_landscape.md"
+            "docs/sources.md#S81",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -272,9 +272,9 @@
           "title": "HKUDS/nanobot（轻量开源个人 Agent）",
           "disposition": "duplicate",
           "placement": [
-            "external_landscape.md"
+            "docs/external_landscape.md"
           ],
-          "dedupe_of": "external_landscape.md 2.6 节已列 HKUDS/nanobot；路径大小写重定向",
+          "dedupe_of": "docs/external_landscape.md 2.6 节已列 HKUDS/nanobot；路径大小写重定向",
           "verify": "verified",
           "status": "filed"
         },
@@ -285,7 +285,7 @@
           "title": "X @jasonbuildai 帖文",
           "disposition": "lead_only",
           "placement": [
-            "prompt_lab/notes_batch4.md"
+            "prompt_lab/batches/notes_batch4.md"
           ],
           "dedupe_of": null,
           "verify": "unreachable",
@@ -299,7 +299,7 @@
           "title": "X @chengyongru 帖文",
           "disposition": "lead_only",
           "placement": [
-            "prompt_lab/notes_batch4.md"
+            "prompt_lab/batches/notes_batch4.md"
           ],
           "dedupe_of": null,
           "verify": "unreachable",
@@ -314,8 +314,8 @@
           "title": "PixVerseAI/enterprise · plugin/dsh（PixVerse 视频 OpenAPI 的 dsh 插件）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S82",
-            "external_landscape.md"
+            "docs/sources.md#S82",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -329,7 +329,7 @@
           "title": "promptfoo/promptfoo（提示词、Agent 与 RAG 测试）",
           "disposition": "duplicate",
           "placement": [
-            "sources.md#S37",
+            "docs/sources.md#S37",
             "evidence/batch4_links_snapshot.json"
           ],
           "dedupe_of": "S37（promptfoo 文档已登记），仓库元数据只入快照",
@@ -343,7 +343,7 @@
           "title": "精简思考令牌指令（含执行前读 SOP、交付前逐项核查）",
           "disposition": "note_idea",
           "placement": [
-            "prompt_lab/notes_ideas.md",
+            "prompt_lab/notes/notes_ideas.md",
             "stations/01_prompt/讲义.md"
           ],
           "dedupe_of": null,
@@ -370,7 +370,7 @@
           "title": "X @ErwinWu000 帖文（B4-24 的来源链接）",
           "disposition": "lead_only",
           "placement": [
-            "prompt_lab/notes_batch4.md"
+            "prompt_lab/batches/notes_batch4.md"
           ],
           "dedupe_of": null,
           "verify": "unreachable",
@@ -385,8 +385,8 @@
           "title": "confident-ai/deepeval（LLM Evaluation Framework）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S84",
-            "external_landscape.md",
+            "docs/sources.md#S84",
+            "docs/external_landscape.md",
             "stations/07_eval_evidence/讲义.md"
           ],
           "dedupe_of": null,
@@ -401,8 +401,8 @@
           "title": "NVIDIA/garak（LLM vulnerability scanner）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S85",
-            "external_landscape.md",
+            "docs/sources.md#S85",
+            "docs/external_landscape.md",
             "stations/07_eval_evidence/讲义.md"
           ],
           "dedupe_of": null,
@@ -417,8 +417,8 @@
           "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses（arXiv 2612.02442v2）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S86",
-            "external_landscape.md",
+            "docs/sources.md#S86",
+            "docs/external_landscape.md",
             "stations/04_loop_harness/讲义.md"
           ],
           "dedupe_of": null,
@@ -433,8 +433,8 @@
           "title": "Minglink/dsh-infinite-gen-n（DeepSeek Harness 插件）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S83",
-            "external_landscape.md"
+            "docs/sources.md#S83",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -448,8 +448,8 @@
           "title": "togg53192-cmd/jailbreaks（越狱提示词集合）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S98",
-            "external_landscape.md"
+            "docs/sources.md#S98",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -463,8 +463,8 @@
           "title": "f/prompts.chat（原 Awesome ChatGPT Prompts）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S87",
-            "external_landscape.md"
+            "docs/sources.md#S87",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -490,7 +490,7 @@
           "title": "X @iykshani 帖文",
           "disposition": "lead_only",
           "placement": [
-            "prompt_lab/notes_batch4.md"
+            "prompt_lab/batches/notes_batch4.md"
           ],
           "dedupe_of": null,
           "verify": "unreachable",
@@ -505,8 +505,8 @@
           "title": "AlephAITech/DoubaoWorkGuide（豆包工作系统化中文实践指南）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S88",
-            "external_landscape.md"
+            "docs/sources.md#S88",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -520,8 +520,8 @@
           "title": "Jamailar/Beav（小红书 AI 运营工作台）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S99",
-            "external_landscape.md"
+            "docs/sources.md#S99",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -535,8 +535,8 @@
           "title": "andyhuo520/digital-human-koubo（照片生成数字人口播视频）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S90",
-            "external_landscape.md"
+            "docs/sources.md#S90",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -550,8 +550,8 @@
           "title": "nexu-io/openmotion（开源动效图形）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S91",
-            "external_landscape.md"
+            "docs/sources.md#S91",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -565,8 +565,8 @@
           "title": "OpenMAIC（AI 互动课堂）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S92",
-            "external_landscape.md"
+            "docs/sources.md#S92",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -580,8 +580,8 @@
           "title": "p-e-w/heretic（免训练模型改写；已归档）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S89",
-            "external_landscape.md"
+            "docs/sources.md#S89",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -595,8 +595,8 @@
           "title": "MinerU 在线文档解析",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S93",
-            "external_landscape.md",
+            "docs/sources.md#S93",
+            "docs/external_landscape.md",
             "stations/02_context_rag/讲义.md"
           ],
           "dedupe_of": null,
@@ -611,8 +611,8 @@
           "title": "The bitter lesson for agent memory（Hatchery，Arjun Kumar，2026-12-02）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S94",
-            "prompt_lab/notes_ideas.md",
+            "docs/sources.md#S94",
+            "prompt_lab/notes/notes_ideas.md",
             "stations/05_memory_state/讲义.md"
           ],
           "dedupe_of": null,
@@ -626,7 +626,7 @@
           "title": "X @mentalium_ 帖文",
           "disposition": "lead_only",
           "placement": [
-            "prompt_lab/notes_batch4.md"
+            "prompt_lab/batches/notes_batch4.md"
           ],
           "dedupe_of": null,
           "verify": "unreachable",
@@ -640,7 +640,7 @@
           "title": "两条纠错分流：硬检查与前置规则",
           "disposition": "note_idea",
           "placement": [
-            "prompt_lab/notes_ideas.md",
+            "prompt_lab/notes/notes_ideas.md",
             "research/agent_surface_and_rea/调研报告_指令面治理.md"
           ],
           "dedupe_of": null,
@@ -655,8 +655,8 @@
           "title": "My AI Handbooks（The Curious Mak）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S95",
-            "external_landscape.md"
+            "docs/sources.md#S95",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -670,8 +670,8 @@
           "title": "NextAgentX/qoder-trae-workbuddy-switch（账号切换桌面工具）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S96",
-            "external_landscape.md"
+            "docs/sources.md#S96",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -685,8 +685,8 @@
           "title": "pen.dev（Claude / ChatGPT design canvas）",
           "disposition": "source_registration",
           "placement": [
-            "sources.md#S97",
-            "external_landscape.md"
+            "docs/sources.md#S97",
+            "docs/external_landscape.md"
           ],
           "dedupe_of": null,
           "verify": "verified",
@@ -718,7 +718,7 @@
             "prompt_lab/intake_playbook.md",
             "tools/intake_check.py",
             "data/intake_ledger.json",
-            "prompt_lab/closure_batch4.md",
+            "prompt_lab/batches/closure_batch4.md",
             "tools/personal_paths_check.py",
             "tools/personal_ab_tally.py",
             "eval/personal_paths.md"
@@ -733,7 +733,7 @@
       "id": "B5",
       "date": "2026-12-22",
       "label": "第五批：用户口述的两条知识点（输出长度/格式、精准名词）",
-      "report": "prompt_lab/notes_batch5.md",
+      "report": "prompt_lab/batches/notes_batch5.md",
       "items": [
         {
           "id": "B5-01",
@@ -742,7 +742,7 @@
           "title": "提示词中明确期望的长度或格式，可以让回答更简洁",
           "disposition": "note_idea",
           "placement": [
-            "prompt_lab/notes_ideas.md",
+            "prompt_lab/notes/notes_ideas.md",
             "stations/01_prompt/讲义.md"
           ],
           "dedupe_of": null,
@@ -756,7 +756,7 @@
           "title": "多接触各类精准名词能够更好的工作",
           "disposition": "note_idea",
           "placement": [
-            "prompt_lab/notes_ideas.md"
+            "prompt_lab/notes/notes_ideas.md"
           ],
           "dedupe_of": null,
           "verify": "not_applicable",

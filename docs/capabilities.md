@@ -46,8 +46,8 @@ python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.
 
 ## 覆盖对账
 
-- 对外部路线基线（黑马 9 站）与参考项目五层地图的逐项对账见 `roadmap.md`。
-- 对公开课程与官方教程的差距检查见 `coverage-gap.md`。
+- 对外部路线基线（黑马 9 站）与参考项目五层地图的逐项对账见 `docs/roadmap.md`。
+- 对公开课程与官方教程的差距检查见 `docs/coverage-gap.md`。
 - 缺口只登记、不偷偷补成“已覆盖”；每一条缺口都写“刻意不做 / 留待后续 / 条件不足”。
 
 ## 自检门

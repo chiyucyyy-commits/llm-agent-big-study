@@ -96,7 +96,7 @@ REA 的 `AGENTS.md` 9,381 B、docs 787,692 B Markdown、v64 SKILL.md 39,639 B，
 | 直接搬 | Skill 路由模式：短 SKILL.md 只写触发边界、路由表、按需读的 references；description 写清“何时跳过” | 以后给平台加技能时沿用；不新建常驻 AGENTS.md | 常驻指令预算 ≤ 2,048 B 的机检 |
 | 直接搬 | 把“文档里的事实”变成测试 | 仿 `readmeConsistency.test.ts`：README / prompt_lab / 首页模板里的条目数、站点数、节点数、关系数对账 | `audit_agent_surface.py --check` 失败即阻止发布 |
 | 改写后搬 | summary-first + 保留引用 + 分页 | 大体积证据 JSON 加 `detail: summary` 与分页索引；研究文档引用证据编号而非整段复制 | 证据 JSON 索引表含 id 与摘要 |
-| 改写后搬 | 未知保持 unknown / 缺失不是不存在 | 我们的 `【缺】` 标签、来源清单“核不到就不写”、`known_uncertainties.md` 已同口径；把 `【缺】` 行数纳入报告 | 报告输出每篇调研的 `【缺】` 计数 |
+| 改写后搬 | 未知保持 unknown / 缺失不是不存在 | 我们的 `【缺】` 标签、来源清单“核不到就不写”、`docs/known_uncertainties.md` 已同口径；把 `【缺】` 行数纳入报告 | 报告输出每篇调研的 `【缺】` 计数 |
 | 不搬 | 30+ MCP 工具、多引擎适配器、1,700 源码文件 / 910 测试的体量、原生二进制与固件工具链 | 平台规模不匹配，维护成本远大于收益 | 只记录，不做 |
 | 不搬 | 66 份 docs / 787 KB Markdown 的全量重文档化 | 平台已有 59 篇学习文档；再加同量规格文档只会重演参考项目的文本膨胀 | 不增加常驻说明 |
 

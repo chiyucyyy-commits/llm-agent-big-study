@@ -22,12 +22,12 @@
 | Anthropic | *Agent Skills*（S40） | 以技能包形式给 Agent 增加可复用能力，强调按需加载 | 3、8 | 作为 CLI / MCP / SKILL 三层分工的外部佐证 |
 | Anthropic | *Effective harnesses for long-running agents*（S39，2025-11-26） | 长程任务用 Initializer agent 建环境（`init.sh`、进度文件、初始 git 提交），后续 Coding agent 每次只推进一小步并留下干净状态；关键是新窗口能快速恢复任务状态 | 4、5 | 第 4 站“上下文重置与交接”与第 5 站“状态外置到文件”的外部对照；本平台用确定性复现，不复刻 Claude Agent SDK |
 | OpenAI | OpenAI Agents SDK 文档（S41） | 轻量多 Agent 工作流原语：agent、handoff、guardrail、session、tracing 等（以文档页为准） | 6、8 | 第 8 站只作“框架替你做了什么”的对照，不展开 API 教程 |
-| OpenAI | *A practical guide to building agents*（S18） | 单 Agent 优先、工具与指令、护栏、停止条件、manager / decentralized 多 Agent | 4、6 | 已在 `coverage-gap.md` 对账 |
+| OpenAI | *A practical guide to building agents*（S18） | 单 Agent 优先、工具与指令、护栏、停止条件、manager / decentralized 多 Agent | 4、6 | 已在 `docs/coverage-gap.md` 对账 |
 | OpenAI | OpenAI Academy（S42） | 官方学习站；检索结果显示 2026-06 起有 AI Foundations、Applied AI Foundations、Agents and Workflows 等课程 | 8、9 | 仅作选学入口，平台不依赖 |
 | Google | Kaggle *5-Day AI Agents Intensive*（S43） | Google 与 Kaggle 的 5 天 Agent 课程（白皮书 + 代码实验），可自定进度；2026-06 有 Vibe Coding 版本 | 3、4、8 | 与 HF Agents Course 一样只作覆盖差距对照 |
 | Google | Agent Development Kit（ADK，S44） | 代码优先的 Python 工具包：构建、评测、部署 Agent；官方 codelab 给出从零到部署的实操 | 8 | 作为“代码优先框架”的生态坐标，平台不引入第三个框架依赖 |
 | Microsoft | *AI Agents for Beginners*（S45） | 18 课入门（仓库 `microsoft/ai-agents-for-beginners`，快照 83,606 star），含中文版；2026 年改为以 Microsoft Agent Framework 与 Azure Foundry 为主线 | 3–8 | 与 HF Agents Course 同级对照，不照搬 |
-| Microsoft | Foundry Agent Service 概览（S46）与 Agent Framework 仓库（S47） | 托管 Agent 服务与开源 Agent 框架（Python / .NET 多 Agent 工作流） | 8、9 | 属于生产平台与托管层，平台明确不覆盖（`coverage-gap.md` G3） |
+| Microsoft | Foundry Agent Service 概览（S46）与 Agent Framework 仓库（S47） | 托管 Agent 服务与开源 Agent 框架（Python / .NET 多 Agent 工作流） | 8、9 | 属于生产平台与托管层，平台明确不覆盖（`docs/coverage-gap.md` G3） |
 
 ### 1.2 国内
 
@@ -154,7 +154,7 @@
 
 | 名称 | 提供方 | 链接 | 形式 / 费用（以页面为准） | 主要内容 | 与本平台的关系 |
 |---|---|---|---|---|---|
-| Hugging Face Agents Course（S21） | Hugging Face | https://huggingface.co/learn/agents-course | 免费在线，单元 + 综合实战项目 + 证书 | Agent 基础、框架（smolagents / LangGraph / LlamaIndex）、Agentic RAG、综合实战项目 | 已作 `coverage-gap.md` 主对照；比平台多社区、多框架、多游戏环境；少失败样本与治理 |
+| Hugging Face Agents Course（S21） | Hugging Face | https://huggingface.co/learn/agents-course | 免费在线，单元 + 综合实战项目 + 证书 | Agent 基础、框架（smolagents / LangGraph / LlamaIndex）、Agentic RAG、综合实战项目 | 已作 `docs/coverage-gap.md` 主对照；比平台多社区、多框架、多游戏环境；少失败样本与治理 |
 | DeepLearning.AI 短课 | DeepLearning.AI | https://www.deeplearning.ai/short-courses/ | 短课，多为免费旁听，证书/部分课程收费 | Agentic AI、AI Agents in LangGraph、Multi AI Agent Systems with crewAI 等 | 选学；平台不依赖 |
 | LangChain Academy | LangChain | https://academy.langchain.com | 免费课程 | Introduction to LangChain / LangGraph 等 | 第 8 站 LangGraph 选学 |
 | Anthropic Academy | Anthropic | https://www.anthropic.com/learn （入口；课程含 Claude Code 101 等，带徽章） | 免费 | Claude / Claude Code / Agent 技能 | 第 3、4 站选学；旧仓库 `anthropics/courses` 已归档 |
@@ -178,7 +178,7 @@
 
 | 平台位置 | 这次调研补了什么 | 要不要改站内内容 |
 |---|---|---|
-| 第 1 站 Prompt | Prompt Engineering Guide、DSPy、OpenAI cookbook | 不改讲义；`coverage-gap.md` 已登记 |
+| 第 1 站 Prompt | Prompt Engineering Guide、DSPy、OpenAI cookbook | 不改讲义；`docs/coverage-gap.md` 已登记 |
 | 第 2 站 Context / RAG | Anthropic 上下文工程（S17）、graphrag、dify、ragflow 类产品 | 不改讲义 |
 | 第 3 站 工具与接口 | Anthropic *Writing effective tools for agents*（S38）、Agent Skills（S40）、MCP 仓库群、playwright-mcp | `anchor.md` 可加一条外部对照（本次只写在本文件，不改站内） |
 | 第 4 站 Loop / Harness | Anthropic *Effective harnesses for long-running agents*（S39）、AgentScope Harness（S50）、LoopForge（S51）、DeepSeek Harness（S57）、Kimi 资源页（S58）、信通院报告（S59） | 不改讲义；本文件作为外部佐证 |
@@ -188,7 +188,7 @@
 | 第 8 站 框架与微调 | ADK（S44）、Microsoft Agent Framework（S47）、OpenAI Agents SDK（S41）、HF Agents Course、DeepLearning.AI | 不改讲义；平台仍只固定 smolagents 与 LangGraph |
 | 第 9 站 综合实战 | OpenHands、LoopForge、agents-towards-production、SWE-agent | 不改综合实战要求 |
 
-结论：**外部生态调研只新增本文件与 `evidence/github_repos_snapshot.json`，不改 10 站讲义、复现与判据**；`coverage-gap.md` 追加一节说明本次补充。
+结论：**外部生态调研只新增本文件与 `evidence/github_repos_snapshot.json`，不改 10 站讲义、复现与判据**；`docs/coverage-gap.md` 追加一节说明本次补充。
 
 ## 五、核验边界与待核清单
 
@@ -242,13 +242,13 @@
 
 - **Freehand: The Bitter Lesson Comes to Agent Harnesses**（S86，arXiv 2612.02442v2，2026-12-01）：只给模型 shell、自有记忆与计量，其余交给模型决定；论文自述在五个领域、三个前沿模型家族上评分更高、成本更低、速度更快。未复现，第 4 站 §6 已引为选读对照。
 - **The bitter lesson for agent memory**（S94，Hatchery，2026-12-02）：让 Agent 对自有事件日志直接做 SQL 与 FTS5 查询，在作者自测的多个记忆基准上达到或超过专用记忆系统，并提出 L0 / L1 / L2 三层视图；作者自述，未独立复现，作第 5 站外部对照。
-- **设计资源清单**：Scrolltide 系列（站点、组件、着色器、整屏界面）、Navbar Gallery、Footer.design、Refero Styles、Lucide、pen.dev，统一收在 `prompt_lab/notes_ideas.md` 十二。
+- **设计资源清单**：Scrolltide 系列（站点、组件、着色器、整屏界面）、Navbar Gallery、Footer.design、Refero Styles、Lucide、pen.dev，统一收在 `prompt_lab/notes/notes_ideas.md` 十二。
 
 ### 7.3 对平台的落点
 
-- 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes_ideas.md`，来源进 `sources.md` S78–S100，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/notes_batch4.md`，逐项落地闭环见 `prompt_lab/closure_batch4.md`。
+- 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes/notes_ideas.md`，来源进 `docs/sources.md` S78–S100，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/batches/notes_batch4.md`，逐项落地闭环见 `prompt_lab/batches/closure_batch4.md`。
 - 新增 `tools/intake_check.py` 与 `prompt_lab/intake_playbook.md`，把批次入库的编号、去重、落点与校验固化下来。
-- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`coverage-gap.md` 第八节与缺口 G8/G9；实证路径与第二模型 A2 由助手在本机代跑并留证，待用户审阅，见 `eval/personal_paths.md` 与 `evidence/personal_runs/`。路径 C 扩展第 8/9 章（部分跑通）与 Extra05/08 清点；G9 的 BFCL 仅 `simple_python` 12 条离线子集（11/12），不等同全量榜单。
+- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`docs/coverage-gap.md` 第八节与缺口 G8/G9；实证路径与第二模型 A2 由助手在本机代跑并留证，待用户审阅，见 `eval/personal_paths.md` 与 `evidence/personal_runs/`。路径 C 扩展第 8/9 章（部分跑通）与 Extra05/08 清点；G9 的 BFCL 仅 `simple_python` 12 条离线子集（11/12），不等同全量榜单。
 
 ---
 

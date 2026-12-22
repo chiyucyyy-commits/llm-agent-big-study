@@ -2650,7 +2650,7 @@ Check that the rollback point exists; check that every disposition lands on a fi
 
 ### CHAT-08 · 技能库内容分类审计提示
 
-- 来源：对话记录 · 技能库内容分类审计（节选转写）
+- 来源：对话记录 · 技能库内容分类审计（节选转写，已去标识）
 - 用途：把项目文档、规则、技能和提示词分为删除、可强制执行、不可简化判断三类并落地检查。
 - 适用：技能库/规则库整理与治理。
 - 处置：revise · 风险：medium
@@ -3809,7 +3809,7 @@ Check whether the four questions actually changed the prompt; check that no work
 
 ### CHAT-06 · 独立审查蓝图提示
 
-- 来源：对话记录 · 独立审查蓝图（摘要转写）
+- 来源：对话记录 · 独立审查蓝图（摘要转写，已去标识）
 - 用途：在阅读他人材料或执行任务前，先独立判定，再核对，减少迎合与先入为主。
 - 适用：审查、评审、研究复核、事实核查。
 - 处置：revise · 风险：medium

@@ -102,7 +102,7 @@
 
 ## 七、外部生态调研补充
 
-本次额外做了大厂公开内容、GitHub 高热项目与现成教学网站的横向调研，完整结果在 `external_landscape.md`，仓库快照在 `evidence/github_repos_snapshot.json`。对覆盖差距的影响只有三点：
+本次额外做了大厂公开内容、GitHub 高热项目与现成教学网站的横向调研，完整结果在 `docs/external_landscape.md`，仓库快照在 `evidence/github_repos_snapshot.json`。对覆盖差距的影响只有三点：
 
 1. **新增对照对象**：OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners、Google/Kaggle 5-Day AI Agents，以及 Datawhale、李博杰开源书等中文教程。它们的共同长项是托管平台集成、多模态/浏览器环境、社区与证书；这些仍登记为 G2、G3 缺口，不补进 10 站。
 2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都把 Harness / 驾驭工程作为中心词，说明平台第 4 站与五层骨架的 Harness 层不是自造概念；但平台仍以手写最小复现和参考项目真实 trace 为准，不照搬任何一家。

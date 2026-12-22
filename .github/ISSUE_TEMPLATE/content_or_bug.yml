@@ -1,0 +1,35 @@
+name: 内容勘误或复现问题
+description: 报告讲义、来源、链接、提示词或复现脚本中的可核实问题
+title: "[内容/复现] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 文档或事实错误
+        - 来源或链接失效
+        - 复现运行结果不一致
+        - 提示词条目问题
+        - 仓库结构或门禁建议
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      placeholder: 例如 stations/04_loop_harness/讲义.md 或第 4 站
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题与证据
+      description: 请给出原文、运行输出或一手来源链接；不要粘贴本机绝对路径、会话 ID、聊天原文或凭证
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: 已运行的校验或复现命令（可选）
+      placeholder: python -X utf8 ...
