@@ -1,5 +1,15 @@
 # 更新记录
 
+## 第九轮 B 棒：Vibe Coding 视觉与动效（2026-12-22）
+
+- 首屏与质感：hero 背景加两团低饱和氛围光斑（Mesh / Aurora Gradient，Light 蓝雾、Night 暖灯，跟随滚动做 0.14 倍视差）；首屏文案与五层骨架按 40–60ms 错峰入场（opacity + blur 3px + 12px，`cubic-bezier(.16,1,.3,1)`，完整流程 0.74s 内结束）；五层骨架卡片随指针做 4°/5° 3D Tilt 与 Specular 高光扫过，行悬停高亮；全页跟随指针的 640px 柔光（Lagged 0.14 插值，仅精细指针启用）；夜间皮肤叠 4.5% Film Grain 胶片颗粒。
+- 交互反馈：数据带改 Bento Grid（左侧墨色竖格“10 站路线”跨两行 + 右侧 2×2 细框卡片，进入视口时 Count-up，初始视口内保持终值），悬停轻抬 3px 加 `--shadow`；hero 按钮 130px 内磁吸偏移（最大 6px / 4px）；统一按压 `scale .96`（150ms，solid 按钮加内阴影）；按钮/筛选 chip/卡片操作/翻页等指针按压与键盘触发 Ripple 水波纹；复制按钮换字时 blur 缩放（并修连点计时器串台）；文字链接下划线由左滑入（`background-size` 过渡）。
+- 滚动与阅读：顶栏改半透明毛玻璃（`backdrop-filter`，`color-mix` 80% 纸色）并在滚动后加投影；顶栏底部 2px 阅读进度条（`scaleX`，rAF）；章节分隔线用 `animation-timeline: view()` 随滚动绘制（不支持则静态整线）；十站卡片、外部调研、三步、对账卡、文档索引组与章节头使用 IntersectionObserver Scroll Reveal（只对视口外元素加 `.rv`，进入即揭示并反注册，另有滚动清扫兜底跳转，reduced-motion 不隐藏任何内容）。
+- 概念图与阅读器：选中节点及高亮关系边改虚线流动（`stroke-dashoffset` 动画，reduced-motion 关闭）；节点圆点 r/填充/描边与文字色加过渡，右侧详情切换 190ms 淡入；阅读器由 `display:none` 改为 `visibility + opacity + translateY` 进出过渡（关闭后仍不可聚焦、不拦截指针），文章切换 220ms 淡入，进度条改 `scaleX`；文档图片点击开 Lightbox（背景压暗、图片 0.97→1，Esc/点遮罩/关闭按钮退出，阅读器保持打开）。
+- Command Palette：`Ctrl/Cmd+K` 或首页 `/`（及顶栏搜索按钮）唤起，可搜 8 个章节 + 10 个站内锚点 + 80 篇文档 + 切换皮肤 / 阅读器全文搜索 / 回顶部 3 个动作；combobox + listbox 语义、`aria-activedescendant`、↑↓ 循环、Enter 执行、Esc 关闭并还原焦点、背景 `inert`；侧栏底部加 `/` 与 `Ctrl K` 快捷键提示。
+- 主题切换与降级：切皮肤时注入两帧 `transition:none!important; animation:none!important` 守卫再移除，避免全页颜色/阴影过渡；`prefers-reduced-motion` 下停用入场、揭示、磁吸、Tilt、聚光、水波纹、背景光斑与边流动，内容与终值直接呈现。未采用 Neumorphism / Claymorphism / Neobrutalism / Glitch / Chromatic Aberration / Hitstop / Impact Frame / Cursor Trail / Custom Cursor / Text Marquee / Typewriter / Infinite Scroll 等与本页文档气质不合或易喧宾夺主的效果。
+- 文档与校验：未改 `prompt_lab/**`、`eval/**`、`stations/**`、`README.md` 与截图；重建 `index.html`（1,024,530 chars，80 docs，15 groups，64 prompts）；`validate_platform.py`、`audit_agent_surface.py --check`（errors/warnings 均空）、`intake_check.py --check`、`prompt_lab/evaluate_prompts.py` 全部 exit 0；自建 Playwright 验收 61/61 通过（桌面 1440×900 Light/Night、移动 390×844、reduced-motion：64 卡可见、筛选/中英/展开、命令面板开合与焦点还原、阅读器与 Lightbox、概念图选点与流动边、滚动揭示与进度、皮肤切换守卫移除、reduced-motion 静态终值、横向溢出 0、控制台 0 报错）；截图在 `.ctx/parallel/reports/shots-b/`。
+
 ## 首页字体与排布：对齐 Claude / ChatGPT 文档样式（2026-12-22）
 
 - 字体系统：页题与章节标题换衬线（Georgia + Noto Serif SC，600，取消斜体与 900 粗黑），正文、卡片、筛选、表格与阅读器改无衬线（Segoe UI / MiSans / Noto Sans SC）；编号与参数用等宽/表格数字。正文 15px / 1.7，阅读器正文 15.5px / 1.85，首页标题 48px。

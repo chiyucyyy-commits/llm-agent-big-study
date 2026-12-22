@@ -18,6 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <div class="app">
   <aside class="side" id="sideNav" aria-label="站点导航">
@@ -59,6 +60,7 @@
         </ol>
       </div>
     </nav>
+    <p class="side-tip">按 <kbd>/</kbd> 或 <kbd>Ctrl K</kbd> 搜索章节、文档与命令</p>
   </aside>
   <div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
 
@@ -69,7 +71,7 @@
       </button>
       <p class="crumb"><span>学习手册</span><i>/</i><b id="crumbNow">十站路线</b></p>
       <div class="top-actions">
-        <button class="search-btn" id="topSearch" type="button" aria-label="搜索文档">
+        <button class="search-btn" id="topSearch" type="button" aria-label="搜索章节、文档或命令" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
           <span id="topSearchLabel">搜索文档</span>
           <kbd aria-hidden="true">/</kbd>
@@ -86,11 +88,13 @@
         </div>
         <a class="top-docs" href="#/doc/README.md">文档库</a>
       </div>
+      <i class="page-progress" id="pageProgress" aria-hidden="true"></i>
     </header>
 
     <main id="main" tabindex="-1">
       <div class="wrap">
         <section class="hero" id="top">
+          <div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
           <div class="hero-main">
             <p class="eyebrow"><b>池鱼cy 著</b><span>让AI更会用AI</span><span>静态学习手册</span></p>
             <h1>从会用大模型，<br>到真正会做 <em>LLM Agent</em></h1>
@@ -402,6 +406,28 @@
         </div>
         <nav class="rd-toc" id="rdToc" aria-label="本文目录"></nav>
       </article>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightboxImg" alt="">
+  <button class="lightbox-close" id="lightboxClose" type="button">关闭 Esc</button>
+</div>
+
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette-scrim" data-pal-close></div>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="palette-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" placeholder="搜索章节、文档或命令…" autocomplete="off" spellcheck="false" aria-label="搜索章节、文档或命令">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="搜索结果"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Ctrl K</kbd> 随时唤起</span>
     </div>
   </div>
 </div>

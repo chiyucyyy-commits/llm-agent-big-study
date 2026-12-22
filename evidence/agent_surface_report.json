@@ -3,7 +3,7 @@
   "run_on": "2026-12-22",
   "summary": {
     "markdown_files": 80,
-    "markdown_bytes": 1013756,
+    "markdown_bytes": 1017812,
     "by_category": {
       "提示词库": {
         "files": 12,
@@ -25,13 +25,13 @@
         "files": 6,
         "bytes": 59202
       },
+      "更新记录": {
+        "files": 1,
+        "bytes": 41247
+      },
       "其他": {
         "files": 8,
         "bytes": 39520
-      },
-      "更新记录": {
-        "files": 1,
-        "bytes": 37191
       }
     },
     "agent_rules": {},
@@ -214,7 +214,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 1013756,
+        "bytes": 1017812,
         "limit": 1200000,
         "ok": true
       },
@@ -258,7 +258,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 37191,
+      "bytes": 41247,
       "category": "更新记录"
     },
     {
