@@ -12,11 +12,11 @@
 
 ## 它长什么样
 
-![Light 模式首页：左侧目录、十站路线、五层嵌套、概念依赖图与瀑布流提示词库](assets/readme/site-home.png)
+![Light 模式首页：左侧目录、十站路线、五层嵌套、概念依赖图与对齐网格提示词库](assets/readme/site-home.png)
 
 ![Light 模式文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。皮肤两套（Light / Night），顶栏切换；52 条提示词是瀑布流卡片，可按分类、来源、处置筛选。内置阅读器：站内 `.md` 页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。文末列全部文档索引。
+`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。皮肤两套（Light / Night），顶栏切换；52 条提示词是对齐网格卡片，可切中文/English，可搜索并按分类、来源、处置筛选，【】与 [] 为待填字段。内置阅读器：站内 `.md` 页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。文末列全部文档索引。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -137,7 +137,7 @@ python -X utf8 prompt_lab/evaluate_prompts.py
 python -X utf8 prompt_lab/run_ab.py --selftest
 ```
 
-- 52 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31；8 类；42 条改写、3 条保留、7 条新增。
+- 52 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31；8 类；42 条改写、3 条保留、7 条新增。每条含中英两版，英文版见 `prompt_lab/translations_en.json`。
 - 静态契约分（10 维 × 0–2，满分 20）：原版均值 5.83，优化版均值 18.92，均值差 +13.10；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
 - 非提示词形态的思路与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`、`notes_batch5.md`。
 - 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条见 `prompt_lab/notes_batch4.md`。

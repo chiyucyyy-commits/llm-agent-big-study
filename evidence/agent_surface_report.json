@@ -3,15 +3,15 @@
   "run_on": "2026-12-22",
   "summary": {
     "markdown_files": 80,
-    "markdown_bytes": 821577,
+    "markdown_bytes": 958898,
     "by_category": {
       "提示词库": {
         "files": 12,
-        "bytes": 285161
+        "bytes": 419351
       },
       "根导航文档": {
         "files": 8,
-        "bytes": 173157
+        "bytes": 173242
       },
       "十站讲义与题库": {
         "files": 40,
@@ -31,13 +31,13 @@
       },
       "更新记录": {
         "files": 1,
-        "bytes": 27482
+        "bytes": 30528
       }
     },
     "agent_rules": {},
     "unbudgeted_agent_dirs": {},
     "registered_docs": 80,
-    "path_refs_checked": 56,
+    "path_refs_checked": 57,
     "evidence_items": 44,
     "claim_checks": [
       {
@@ -139,6 +139,13 @@
         "ok": true
       },
       {
+        "where": "prompt_lab/library.md",
+        "claim": "library.md 英文版条数",
+        "expected": 52,
+        "actual": 52,
+        "ok": true
+      },
+      {
         "where": "README.md",
         "claim": "概念节点数",
         "expected": 21,
@@ -183,7 +190,7 @@
       },
       {
         "label": "README.md",
-        "bytes": 16291,
+        "bytes": 16376,
         "limit": 16384,
         "ok": true
       },
@@ -207,7 +214,7 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 821577,
+        "bytes": 958898,
         "limit": 1200000,
         "ok": true
       },
@@ -251,7 +258,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 27482,
+      "bytes": 30528,
       "category": "更新记录"
     },
     {
@@ -366,7 +373,7 @@
     },
     {
       "path": "prompt_lab/library.md",
-      "bytes": 165548,
+      "bytes": 298745,
       "category": "提示词库"
     },
     {
@@ -391,7 +398,7 @@
     },
     {
       "path": "prompt_lab/README.md",
-      "bytes": 7362,
+      "bytes": 8355,
       "category": "提示词库"
     },
     {
@@ -406,7 +413,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 16291,
+      "bytes": 16376,
       "category": "根导航文档"
     },
     {

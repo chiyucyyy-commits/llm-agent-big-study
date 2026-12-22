@@ -1,4 +1,5 @@
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from entries_notes import ENTRIES as NOTE_ENTRIES
 from entries_notes_extra import ENTRIES as NOTE_EXTRA_ENTRIES
 from entries_notes_batch3 import ENTRIES as NOTE_BATCH3_ENTRIES
 from entries_notes_batch4 import ENTRIES as NOTE_BATCH4_ENTRIES
+from slot_labels import SLOT_LABELS, slot_labels_payload
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
@@ -47,6 +49,8 @@ PUBLIC_SOURCE = {
     "CHAT-04": "独立调研 · 知网 AI 文献调研提示词",
     "RESEARCH-01": "独立调研 · LLM 检索提示词",
 }
+PLACEHOLDER_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
+VERSION_PREFIX_RE = re.compile(r"^版本[：:]\s*v\d+(?:\.\d+)?\n+")
 
 
 def public_source(entry):
@@ -57,7 +61,29 @@ def public_source(entry):
     return entry["source"]
 
 
-def validate(entries):
+def readable(text, lang):
+    body = VERSION_PREFIX_RE.sub("", text)
+
+    def sub(match):
+        key = match.group(1)
+        if key not in SLOT_LABELS:
+            raise SystemExit(f"missing slot label for {key}")
+        label = SLOT_LABELS[key][0] if lang == "zh" else SLOT_LABELS[key][1]
+        return f"【{label}】" if lang == "zh" else f"[{label}]"
+
+    body = PLACEHOLDER_RE.sub(sub, body)
+    if "{{" in body or "}}" in body:
+        raise SystemExit("unreplaced placeholder in readable text")
+    return body
+
+
+def load_translations():
+    path = OUT / "translations_en.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data["translations"]
+
+
+def validate(entries, translations):
     ids = [e["id"] for e in entries]
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate ids")
@@ -73,24 +99,53 @@ def validate(entries):
         for v in e["variables"]:
             if "{{" + v + "}}" not in e["optimized_text"]:
                 raise SystemExit(f"{e['id']} variable {v} absent in optimized_text")
+        readable(e["optimized_text"], "zh")
+    missing_en = sorted(set(ids) - set(translations))
+    extra_en = sorted(set(translations) - set(ids))
+    if missing_en or extra_en:
+        raise SystemExit(f"translations_en mismatch missing={missing_en} extra={extra_en}")
+    for e in entries:
+        zh = e["optimized_text"]
+        en = translations[e["id"]]
+        zh_slots = set(PLACEHOLDER_RE.findall(zh))
+        en_slots = set(PLACEHOLDER_RE.findall(en))
+        if zh_slots != en_slots:
+            raise SystemExit(f"{e['id']} placeholder mismatch zh-only={sorted(zh_slots - en_slots)} en-only={sorted(en_slots - zh_slots)}")
+        unknown = sorted(slot for slot in zh_slots | en_slots if slot not in SLOT_LABELS)
+        if unknown:
+            raise SystemExit(f"{e['id']} missing slot labels {unknown}")
+        if "版本：" in en or "版本:" in en:
+            raise SystemExit(f"{e['id']} english text contains version prefix")
+        words = re.findall(r"[A-Za-z][A-Za-z'-]*", en)
+        cjk = re.findall(r"[\u4e00-\u9fff]", en)
+        if len(words) < 40:
+            raise SystemExit(f"{e['id']} english text too short ({len(words)} words)")
+        if len(cjk) > 20:
+            raise SystemExit(f"{e['id']} english text contains too many CJK chars ({len(cjk)})")
+        readable(en, "en")
     return ids
 
 
 def main():
-    validate(ENTRIES)
+    translations = load_translations()
+    validate(ENTRIES, translations)
+    bilingual = [dict(e, optimized_text_en=translations[e["id"]]) for e in ENTRIES]
     prev_path = OUT / "prompts.json"
     prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.exists() else {}
     payload = {
         "schema": "prompt_library/v1",
         "author": "池鱼cy",
+        "languages": ["zh", "en"],
         "taxonomy": {"categories": CATEGORY_DEF, "kinds": KIND_DEF},
+        "slot_labels": slot_labels_payload(),
         "stats": {
-            "total": len(ENTRIES),
-            "by_source_type": dict(Counter(e["source_type"] for e in ENTRIES)),
-            "by_category": dict(Counter(e["category"] for e in ENTRIES)),
-            "by_action": dict(Counter(e["action"] for e in ENTRIES)),
+            "total": len(bilingual),
+            "bilingual_entries": sum(1 for e in bilingual if e.get("optimized_text_en")),
+            "by_source_type": dict(Counter(e["source_type"] for e in bilingual)),
+            "by_category": dict(Counter(e["category"] for e in bilingual)),
+            "by_action": dict(Counter(e["action"] for e in bilingual)),
         },
-        "entries": ENTRIES,
+        "entries": bilingual,
     }
     if "quality_gates" in prev:
         payload["quality_gates"] = prev["quality_gates"]
@@ -101,7 +156,7 @@ def main():
     lines.append("")
     by_source = Counter(e["source_type"] for e in ENTRIES)
     source_summary = "、".join(f"{SOURCE_LABEL[k]} {by_source[k]}" for k in SOURCE_ORDER if by_source.get(k))
-    lines.append(f"版本：v1｜条目：{len(ENTRIES)} 条（{source_summary}）")
+    lines.append(f"条目：{len(ENTRIES)} 条（{source_summary}）｜每条含中文与 English 两版，【】与 [] 内为待填字段")
     lines.append("")
     lines.append("## 分类")
     lines.append("")
@@ -130,12 +185,20 @@ def main():
             lines.append(f"- 来源：{public_source(e)}")
             lines.append(f"- 用途：{e['task']}")
             lines.append(f"- 适用：{e['scope']}")
-            lines.append(f"- 处置：{e['action']} · 风险：{e['risk']} · 版本：{e['optimized_version']}")
-            lines.append(f"- 发现的问题：{'；'.join(e['issues'])}")
-            lines.append(f"- 改动：{'；'.join(e['changes'])}")
+            lines.append(f"- 处置：{e['action']} · 风险：{e['risk']}")
+            lines.append(f"- 发现的问题：{readable('；'.join(e['issues']), 'zh')}")
+            lines.append(f"- 改动：{readable('；'.join(e['changes']), 'zh')}")
+            lines.append("")
+            lines.append("**中文版**")
             lines.append("")
             lines.append("```text")
-            lines.append(e["optimized_text"])
+            lines.append(readable(e["optimized_text"], "zh"))
+            lines.append("```")
+            lines.append("")
+            lines.append("**English**")
+            lines.append("")
+            lines.append("```text")
+            lines.append(readable(translations[e["id"]], "en"))
             lines.append("```")
             lines.append("")
     lines += ["---", "", "作者：池鱼cy · 让AI更会用AI", ""]

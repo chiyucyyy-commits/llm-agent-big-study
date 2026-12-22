@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -143,10 +144,40 @@ DOC_GROUPS += [
 # 提示词库数字承诺（tools/audit_agent_surface.py 会核对本文件与 index.html 里的条数）
 PROMPT_COUNTS = (
     '<p class="sec-lead pl-lead">52 条提示词来自参考项目、对话记录、随手记与独立调研，按 8 类整理，先清洗再评测。'
-    "静态契约分只查要素齐不齐；真实模型黑盒 A/B 已由助手在本地 Ollama 上代跑，结果见 eval/personal_paths.md。</p>\n"
+    "每条优化版都有中文与 English 两版，卡片里【】与 [] 中是可直接替换的待填字段，切换右上角语言即可对照；"
+    "静态契约分只查要素齐不齐，真实模型黑盒 A/B 由助手在本地 Ollama 上代跑，结果见 eval/personal_paths.md。</p>\n"
     '          <p class="pl-counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>1</b> · 随手记 <b>31</b>，'
     "合计 <b>52</b> 条；42 条改写、3 条保留、7 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>"
 )
+
+SLOT_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
+VERSION_LINE_RE = re.compile(r"^版本[：:]\s*v\d+(?:\.\d+)?[ \t]*\r?\n+")
+
+
+def render_display(text, lang, labels):
+    body = VERSION_LINE_RE.sub("", text or "")
+    def sub(m):
+        key = m.group(1)
+        lab = (labels.get(key) or {}).get(lang)
+        if not lab:
+            raise SystemExit(f"build_index: 缺少字段标签 {key} ({lang})")
+        return f"【{lab}】" if lang == "zh" else f"[{lab}]"
+    body = SLOT_RE.sub(sub, body)
+    if "{{" in body or "}}" in body:
+        raise SystemExit("build_index: 展示文本仍残留 {{ }} 占位符")
+    if body.startswith("版本："):
+        raise SystemExit("build_index: 展示文本仍以版本号开头")
+    return body
+
+
+def slot_tokens(text, lang, labels):
+    toks = []
+    for key in SLOT_RE.findall(text or ""):
+        lab = (labels.get(key) or {}).get(lang, key)
+        tok = f"【{lab}】" if lang == "zh" else f"[{lab}]"
+        if tok not in toks:
+            toks.append(tok)
+    return sorted(toks, key=len, reverse=True)
 
 
 def collect_docs():
@@ -169,8 +200,15 @@ def collect_docs():
 def collect_prompts():
     path = ROOT / "prompt_lab" / "prompts.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    labels = data.get("slot_labels", {})
+    if not labels:
+        raise SystemExit("build_index: prompts.json 缺少 slot_labels，请先运行 prompt_lab/build_library.py")
     entries = []
     for e in data.get("entries", []):
+        raw_zh = e.get("optimized_text", "")
+        raw_en = e.get("optimized_text_en", "")
+        if not raw_en:
+            raise SystemExit(f"build_index: {e.get('id')} 缺少 optimized_text_en")
         entries.append({
             "id": e.get("id", ""),
             "title": e.get("title", ""),
@@ -183,8 +221,10 @@ def collect_prompts():
             "scope": e.get("scope", ""),
             "source": e.get("source", ""),
             "tags": e.get("tags", []),
-            "version": e.get("optimized_version", ""),
-            "text": e.get("optimized_text", ""),
+            "text": render_display(raw_zh, "zh", labels),
+            "text_en": render_display(raw_en, "en", labels),
+            "slots_zh": slot_tokens(raw_zh, "zh", labels),
+            "slots_en": slot_tokens(raw_en, "en", labels),
         })
     taxonomy = data.get("taxonomy", {})
     return entries, taxonomy

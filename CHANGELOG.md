@@ -1,5 +1,13 @@
 # 更新记录
 
+## 第八轮：双语提示词、对齐网格卡片与去版本号/学习进度（2026-12-22）
+
+- 双语数据层：新增 `prompt_lab/translations_en.json`（schema `prompt_library_translations_en/v1`，52 条英文优化版）与 `prompt_lab/slot_labels.py`（146 个槽位变量 + `role` 的中英标签表）；重写 `prompt_lab/build_library.py`，按 id 合并中英两版并校验占位符集合一致、槽位标签齐全、英文 ≥40 词、CJK ≤20、无版本前缀；`prompts.json` 顶层新增 `languages`、`slot_labels`、`stats.bilingual_entries=52`，每条新增 `optimized_text_en`；`library.md` 每条输出 **中文版** 与 **English** 两个代码块，正文变量渲染为 `【中文标签】` / `[English label]`，不再出现 `版本：vN` 行与 `{{var}}`（CHAT-10 标题去掉 ` v0.1`）。
+- 首页模板：`tools/build_index.py` 内嵌字段改为 `text` / `text_en` / `slots_zh` / `slots_en`（去版本行、渲染可读标签、残留 `{{` 直接报错）；`body.html` / `app.js` 删除学习进度条、侧栏进度、站点“学完”勾选与 `localStorage` 进度读写，卡片不再显示版本号，文档索引与筛选改成不依赖列布局的结构。
+- 提示词库界面：瀑布列改为 `grid-template-columns:repeat(auto-fill,minmax(288px,1fr))` 对齐网格（1440 宽下 3 列 336px），卡片等高（18 行全部行内等高），标题 2 行、任务 3 行、摘录 4 行截断，标签与操作区沉底；新增中文 / English 分段切换（记 `llm-agent-big-study-prompt-lang`）、复制中文 / 复制英文、展开后占满整行（1040px）且切换语言保持展开；正文中的待填字段按精确 token 高亮为 `.slot-token`；搜索同时匹配中英文正文；分类保留带计数 chips，来源与处置改为两个下拉框，清空筛选同步重置。
+- 审美与精修：沿用暖纸 + 朱砂与墨夜两套皮肤，删除顶部径向渐变光晕与卡片上移阴影动效，悬停只改边框或文字色；提示词工具条改平铺 hairline 布局；正文辅助色对比度提到 AA（浅色 `--faint:#63665a`、`--muted:#56594e`、`--accent:#a63618`，夜间 `--faint:#8f8c80`）；文档索引改自适应网格；窄屏单列时标题不再预留两行空白；重截 `assets/readme/site-home.png` 与 `site-reader.png`。
+- 文档与校验：同步 `README.md`（16,376 bytes，≤16,384 预算）、`prompt_lab/README.md`、`tools/audit_agent_surface.py`（library.md 中英双语、无 `{{`、entry 必有英文版、模板无“学习进度”/`{{`/`column-count` 断言）；`evaluate_prompts.py` 52 条均值 18.92、10/10 不变量通过；`validate_platform.py`、`audit_agent_surface.py --check`（20 条声明 0 失败）、`intake_check.py --check`、`personal_paths_check.py --check` 全部通过；Playwright 在 1440×900 与 390×844 核对 52 张卡片、三列/单列、行内等高、中英切换、展开跨整行、复制、筛选/清空、阅读器开关、抽屉导航、零横向溢出、控制台零报错。
+
 ## 第七轮：第五批知识点入库（输出长度/格式约束与精准名词，2026-12-22）
 
 - 用户口述两条知识点按第五批 B5 登记 `data/intake_ledger.json`（`B5-01` 在提示词中明确期望的长度或格式可让回答更简洁；`B5-02` 多接触各类精准名词能够更好的工作），新增批次报告 `prompt_lab/notes_batch5.md`；两条按归档规则走笔记通道（`note_idea`），不新建提示词条目，提示词 52 条口径不变，台账批次 4 → 5。

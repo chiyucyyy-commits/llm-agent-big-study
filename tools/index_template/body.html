@@ -59,11 +59,6 @@
         </ol>
       </div>
     </nav>
-
-    <div class="side-foot">
-      <div class="side-foot-row"><span>学习进度</span><b id="miniProgress" aria-live="polite">已学 0 / 10</b></div>
-      <div class="side-bar" aria-hidden="true"><i id="sideFill"></i></div>
-    </div>
   </aside>
   <div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
 
@@ -97,7 +92,7 @@
       <div class="wrap">
         <section class="hero" id="top">
           <div class="hero-main">
-            <p class="eyebrow"><b>池鱼cy 著</b><i></i><span>让AI更会用AI</span><i></i><span>静态学习手册</span></p>
+            <p class="eyebrow"><b>池鱼cy 著</b><span>让AI更会用AI</span><span>静态学习手册</span></p>
             <h1>从会用大模型，<br>到真正会做 <em>LLM Agent</em></h1>
             <p class="lede">五层骨架，十站路线。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、真实项目锚点、失败样本与诊断题。</p>
             <div class="actions">
@@ -121,7 +116,7 @@
           <div><dt>10</dt><dd>站路线</dd></div>
           <div><dt>21</dt><dd>概念节点 · 43 条关系</dd></div>
           <div><dt>13/13</dt><dd>复现与预期输出一致</dd></div>
-          <div><dt>52</dt><dd>条提示词 · 8 类</dd></div>
+          <div><dt>52</dt><dd>条提示词 · 中英双语</dd></div>
           <div><dt>100</dt><dd>条来源 · 19 条误区</dd></div>
         </dl>
         <p class="footnote">复现实跑 13/13 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见 eval/personal_paths.md。</p>
@@ -130,12 +125,6 @@
           <div class="sec-head">
             <h2><span class="ch">01</span>十站路线</h2>
             <p class="sec-lead">核心 = 学完能独立做并能评别人做的；认知 = 能读懂、能判断何时用，不要求动手精通。</p>
-          </div>
-          <div class="progress-row">
-            <span class="progress-label">学习进度</span>
-            <div class="progress-track" id="progressBar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="progress-fill" id="progressFill"></span></div>
-            <span class="progress-text" id="progressText">已学 0 / 10</span>
-            <span class="progress-note">进度只存在浏览器里</span>
           </div>
           <div class="stations" id="stationGrid"></div>
         </section>
@@ -185,26 +174,39 @@
           </div>
           <!--PROMPT_COUNTS-->
           <div class="pl-tools">
-            <div class="pl-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-              <input id="plSearch" type="search" placeholder="搜索标题、任务、标签或正文" autocomplete="off" spellcheck="false" aria-label="搜索提示词">
+            <div class="pl-row">
+              <label class="pl-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <input id="plSearch" type="search" placeholder="搜索标题、任务、标签或正文（中英文均可）" autocomplete="off" spellcheck="false" aria-label="搜索提示词">
+              </label>
+              <div class="pl-lang" role="group" aria-label="卡片显示语言">
+                <button type="button" data-pllang="zh" aria-pressed="true">中文</button>
+                <button type="button" data-pllang="en" aria-pressed="false">English</button>
+              </div>
             </div>
-            <div class="pl-filter" data-group="category" role="group" aria-label="按分类筛选"><span class="pl-fname">分类</span></div>
-            <div class="pl-filter" data-group="source" role="group" aria-label="按来源筛选"><span class="pl-fname">来源</span></div>
-            <div class="pl-filter" data-group="action" role="group" aria-label="按处置筛选"><span class="pl-fname">处置</span></div>
-            <div class="pl-countrow">
-              <p class="pl-count" id="plCount" aria-live="polite"></p>
-              <button type="button" class="pl-clear" id="plClear" hidden>清空筛选</button>
+            <div class="pl-row">
+              <div class="pl-filter" data-group="category" role="group" aria-label="按分类筛选"><span class="pl-fname">分类</span></div>
+            </div>
+            <div class="pl-row">
+              <div class="pl-picks">
+                <select class="pl-select" id="plSource" aria-label="按来源筛选"></select>
+                <select class="pl-select" id="plAction" aria-label="按处置筛选"></select>
+              </div>
+              <div class="pl-countrow">
+                <p class="pl-count" id="plCount" aria-live="polite"></p>
+                <button type="button" class="pl-clear" id="plClear" hidden>清空筛选</button>
+              </div>
             </div>
           </div>
-          <div class="pl-masonry" id="plGrid"></div>
+          <div class="pl-grid" id="plGrid"></div>
 
           <div class="pl-res">
             <div>
               <h3>提示词库</h3>
               <ul class="link-list">
-                <li><a href="prompt_lab/library.md">提示词库（人读版）</a></li>
-                <li><a href="prompt_lab/prompts.json">机器可读 JSON</a></li>
+                <li><a href="prompt_lab/library.md">提示词库（人读版 · 中英双语）</a></li>
+                <li><a href="prompt_lab/prompts.json">机器可读 JSON（含英文版）</a></li>
+                <li><a href="prompt_lab/translations_en.json">英文版翻译对照</a></li>
                 <li><a href="prompt_lab/corpus_cleaning.md">语料清洗记录</a></li>
                 <li><a href="prompt_lab/notes_ideas.md">随手记思路汇总</a></li>
                 <li><a href="prompt_lab/notes_batch3.md">第三批材料盘点</a></li>
@@ -216,7 +218,7 @@
             <div>
               <h3>基准、rubric 与对照</h3>
               <p>一手调研 PromptRobust、FormatSpread、MT-Bench / G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent 与 promptfoo；落地为 10 维静态 lint 与 12 条预注册黑盒用例。</p>
-              <p>静态契约 5.83 → 18.92（满分 20，10/10 条不变量通过）；黑盒 A/B 因本地模型未按 JSON 指令完成且无 API Key，标 not_run，不冒充实测质量提升。</p>
+              <p>静态契约 5.83 → 18.92（满分 20，10/10 条不变量通过）；黑盒 A/B 由助手在本机 Ollama 上代跑（operator=assistant，待用户审阅），属小样本规则断言，不外推为通用质量结论。</p>
               <ul class="link-list">
                 <li><a href="prompt_lab/benchmarks.md">评测基准调研</a></li>
                 <li><a href="prompt_lab/rubric.md">评测 rubric</a></li>

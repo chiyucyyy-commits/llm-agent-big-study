@@ -4,7 +4,6 @@ const RELATIONS = __RELATIONS__;
 const PROMPTS = __PROMPTS__;
 const PROMPT_TAXONOMY = __PROMPT_TAXONOMY__;
 
-const STORE_KEY = "llm-agent-big-study-progress";
 const THEME_KEY = "llm-agent-big-study-theme";
 
 function escHtml(s) {
@@ -38,7 +37,6 @@ function stationCard(s) {
     <div class="station-top">
       <span class="station-num" aria-hidden="true">${s.num}</span>
       <span class="station-depth ${s.depth === "核心" ? "is-core" : "is-cog"}">${s.depth}</span>
-      <label class="done"><input type="checkbox" data-station="${s.id}" aria-label="标记第 ${s.num} 站为已学"><span>学完</span></label>
     </div>
     <h3>${s.title}</h3>
     <p class="goal">${s.goal}</p>
@@ -49,34 +47,6 @@ function stationCard(s) {
 
 function renderStations() {
   document.getElementById("stationGrid").innerHTML = STATIONS.map(stationCard).join("");
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { saved = {}; }
-  const boxes = [...document.querySelectorAll(".done input")];
-  boxes.forEach(box => {
-    box.checked = !!saved[box.dataset.station];
-    box.addEventListener("change", updateProgress);
-  });
-  updateProgress();
-}
-
-function updateProgress() {
-  const boxes = [...document.querySelectorAll(".done input")];
-  const done = boxes.filter(b => b.checked).length;
-  const payload = {};
-  boxes.forEach(b => {
-    if (b.checked) payload[b.dataset.station] = true;
-    const card = b.closest(".station");
-    if (card) card.classList.toggle("is-done", b.checked);
-  });
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
-  const pct = boxes.length ? done / boxes.length * 100 : 0;
-  document.getElementById("progressFill").style.width = pct + "%";
-  const sideFill = document.getElementById("sideFill");
-  if (sideFill) sideFill.style.width = pct + "%";
-  const bar = document.getElementById("progressBar");
-  if (bar) { bar.setAttribute("aria-valuenow", String(done)); bar.setAttribute("aria-valuemax", String(boxes.length)); }
-  document.getElementById("progressText").textContent = `已学 ${done} / ${boxes.length}`;
-  document.getElementById("miniProgress").textContent = `已学 ${done} / ${boxes.length}`;
 }
 
 /* ---------- 03 概念依赖图 ---------- */
@@ -234,17 +204,18 @@ function renderDetail(id) {
     <p class="nd-src">${n.source}<br>${n.evidence}</p>`;
 }
 
-/* ---------- 04 提示词库：瀑布卡片 + 筛选 ---------- */
+/* ---------- 04 提示词库：对齐网格卡片 + 中英切换 + 筛选 ---------- */
 const SRC_LABEL = { reference_project: "参考项目", research: "独立调研", chat_log: "对话记录", platform: "平台原创", notes: "随手记" };
 const ACT_LABEL = { revise: "改写", keep: "保留", new: "新增" };
 const KIND_LABEL = { system: "系统提示", style: "风格块", task: "单次任务", meta: "元提示", judge: "评审质疑", workflow: "流程契约" };
 const SRC_ORDER = ["reference_project", "research", "chat_log", "platform", "notes"];
 const ACT_ORDER = ["revise", "keep", "new"];
-const plState = { q: "", category: "all", source: "all", action: "all" };
+const PL_LANG_KEY = "llm-agent-big-study-prompt-lang";
+const plState = { q: "", category: "all", source: "all", action: "all", lang: "zh", openId: null };
 
 function cleanExcerpt(t) {
   const s = String(t).replace(/\s+/g, " ").trim();
-  return s.length > 168 ? s.slice(0, 168) + " …" : s;
+  return s.length > 176 ? s.slice(0, 176) + " …" : s;
 }
 
 function plChipHtml(group, value, label, n, active) {
@@ -259,19 +230,27 @@ function buildPromptFilters() {
     counts.action[p.action] = (counts.action[p.action] || 0) + 1;
   });
   const catOrder = Object.keys(PROMPT_TAXONOMY.categories || {});
-  const chipsFor = (group, order, labels) => {
-    let s = plChipHtml(group, "all", "全部", PROMPTS.length, true);
+  if (!catOrder.length) {
+    PROMPTS.forEach(p => { if (catOrder.indexOf(p.category) < 0) catOrder.push(p.category); });
+  }
+  let html = plChipHtml("category", "all", "全部", PROMPTS.length, true);
+  catOrder.forEach(k => {
+    const n = counts.category[k] || 0;
+    if (n) html += plChipHtml("category", k, k, n, false);
+  });
+  document.querySelector('.pl-filter[data-group="category"]').insertAdjacentHTML("beforeend", html);
+  const fillSelect = (id, group, order, labels, allLabel) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    let s = `<option value="all">${escHtml(allLabel)}（${PROMPTS.length}）</option>`;
     order.forEach(k => {
       const n = counts[group][k] || 0;
-      if (n) s += plChipHtml(group, k, labels[k] || k, n, false);
+      if (n) s += `<option value="${escAttr(k)}">${escHtml(labels[k] || k)}（${n}）</option>`;
     });
-    return s;
+    sel.innerHTML = s;
   };
-  const catLabels = {};
-  catOrder.forEach(c => { catLabels[c] = c; });
-  document.querySelector('.pl-filter[data-group="category"]').insertAdjacentHTML("beforeend", chipsFor("category", catOrder, catLabels));
-  document.querySelector('.pl-filter[data-group="source"]').insertAdjacentHTML("beforeend", chipsFor("source", SRC_ORDER, SRC_LABEL));
-  document.querySelector('.pl-filter[data-group="action"]').insertAdjacentHTML("beforeend", chipsFor("action", ACT_ORDER, ACT_LABEL));
+  fillSelect("plSource", "source", SRC_ORDER, SRC_LABEL, "全部来源");
+  fillSelect("plAction", "action", ACT_ORDER, ACT_LABEL, "全部处置");
 }
 
 function promptMatches(p) {
@@ -280,32 +259,48 @@ function promptMatches(p) {
   if (plState.action !== "all" && p.action !== plState.action) return false;
   if (plState.q) {
     const q = plState.q.toLowerCase();
-    const hay = [p.id, p.title, p.task, p.scope, p.source, p.category, (p.tags || []).join(" "), p.text].join(" ").toLowerCase();
+    const hay = [p.id, p.title, p.task, p.scope, p.source, p.category, (p.tags || []).join(" "), p.text, p.text_en].join(" ").toLowerCase();
     if (hay.indexOf(q) < 0) return false;
   }
   return true;
 }
 
+function withSlots(escaped, tokens) {
+  let out = escaped;
+  (tokens || []).forEach(tok => {
+    const safe = escHtml(tok);
+    out = out.split(safe).join(`<span class="slot-token">${safe}</span>`);
+  });
+  return out;
+}
+
 function promptCard(p) {
+  const en = plState.lang === "en";
+  const text = en ? p.text_en : p.text;
+  const tokens = en ? p.slots_en : p.slots_zh;
+  const open = plState.openId === p.id;
   const tags = (p.tags || []).map(t => `<span>#${escHtml(t)}</span>`).join("");
-  const ver = p.version ? ` · ${escHtml(p.version)}` : "";
-  return `<article class="pcard" data-id="${escAttr(p.id)}">
+  const body = open
+    ? `<p class="pc-full">${withSlots(escHtml(text), tokens)}</p>`
+    : `<p class="pc-excerpt">${withSlots(escHtml(cleanExcerpt(text)), tokens)}</p>`;
+  return `<article class="pcard${open ? " is-open" : ""}" data-id="${escAttr(p.id)}">
     <div class="pcard-top"><span class="pc-id">${escHtml(p.id)}</span><span class="pc-cat">${escHtml(p.category)}</span></div>
     <h3 class="pc-title">${escHtml(p.title)}</h3>
-    <p class="pc-meta"><span>${escHtml(SRC_LABEL[p.source_type] || p.source_type)}</span><span>${escHtml(ACT_LABEL[p.action] || p.action)}</span><span>${escHtml(KIND_LABEL[p.kind] || p.kind)}${ver}</span></p>
+    <p class="pc-meta"><span>${escHtml(SRC_LABEL[p.source_type] || p.source_type)}</span><span>${escHtml(ACT_LABEL[p.action] || p.action)}</span><span>${escHtml(KIND_LABEL[p.kind] || p.kind)}</span></p>
     <p class="pc-task">${escHtml(p.task)}</p>
-    <div class="pc-text"><p class="pc-excerpt">${escHtml(cleanExcerpt(p.text))}</p><p class="pc-full" hidden></p></div>
+    <div class="pc-text">${body}</div>
+    ${tags ? `<p class="pc-tags">${tags}</p>` : ""}
     <div class="pc-foot">
-      <button type="button" class="pc-btn js-pc-toggle" aria-expanded="false">展开全文</button>
-      <button type="button" class="pc-btn js-copy-prompt">复制</button>
+      <button type="button" class="pc-btn js-pc-toggle" aria-expanded="${open ? "true" : "false"}">${open ? "收起" : "展开全文"}</button>
+      <button type="button" class="pc-btn js-copy-prompt">${en ? "复制英文" : "复制中文"}</button>
       <button type="button" class="pc-link" data-doc="prompt_lab/library.md">文档 ↗</button>
     </div>
-    <p class="pc-tags">${tags}</p>
   </article>`;
 }
 
 function renderPrompts() {
   const list = PROMPTS.filter(promptMatches);
+  if (plState.openId && !list.some(p => p.id === plState.openId)) plState.openId = null;
   const grid = document.getElementById("plGrid");
   grid.innerHTML = list.length
     ? list.map(promptCard).join("")
@@ -320,21 +315,49 @@ function resetPlFilters() {
   plState.category = "all";
   plState.source = "all";
   plState.action = "all";
+  plState.openId = null;
   document.getElementById("plSearch").value = "";
+  document.getElementById("plSource").value = "all";
+  document.getElementById("plAction").value = "all";
   document.querySelectorAll(".pl-filter .chip").forEach(c => {
     c.setAttribute("aria-pressed", c.dataset.v === "all" ? "true" : "false");
   });
   renderPrompts();
 }
 
+function applyPromptLang(lang) {
+  plState.lang = lang === "en" ? "en" : "zh";
+  document.querySelectorAll("[data-pllang]").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.pllang === plState.lang ? "true" : "false");
+  });
+  renderPrompts();
+}
+
 document.querySelector(".pl-tools").addEventListener("click", e => {
-  const chip = e.target instanceof Element ? e.target.closest(".chip") : null;
+  const t = e.target instanceof Element ? e.target : null;
+  if (!t) return;
+  const langBtn = t.closest("[data-pllang]");
+  if (langBtn) {
+    if (langBtn.dataset.pllang === plState.lang) return;
+    try { localStorage.setItem(PL_LANG_KEY, langBtn.dataset.pllang === "en" ? "en" : "zh"); } catch (err) {}
+    applyPromptLang(langBtn.dataset.pllang);
+    return;
+  }
+  const chip = t.closest(".chip");
   if (!chip) return;
   const g = chip.dataset.f, v = chip.dataset.v;
   if (g === "category") plState.category = v;
   else if (g === "source") plState.source = v;
   else if (g === "action") plState.action = v;
   chip.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip ? "true" : "false"));
+  renderPrompts();
+});
+document.querySelector(".pl-tools").addEventListener("change", e => {
+  const t = e.target;
+  if (!(t instanceof HTMLSelectElement)) return;
+  if (t.id === "plSource") plState.source = t.value;
+  else if (t.id === "plAction") plState.action = t.value;
+  else return;
   renderPrompts();
 });
 document.getElementById("plSearch").addEventListener("input", e => {
@@ -349,24 +372,19 @@ document.getElementById("plGrid").addEventListener("click", e => {
   const toggle = t.closest(".js-pc-toggle");
   if (toggle) {
     const card = toggle.closest(".pcard");
-    const p = PROMPTS.find(x => x.id === card.dataset.id);
-    if (!p) return;
-    const open = !card.classList.contains("is-open");
-    card.classList.toggle("is-open", open);
-    const full = card.querySelector(".pc-full");
-    const excerpt = card.querySelector(".pc-excerpt");
-    full.textContent = open ? p.text : "";
-    full.hidden = !open;
-    excerpt.hidden = open;
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.textContent = open ? "收起" : "展开全文";
+    if (!card) return;
+    const id = card.dataset.id;
+    plState.openId = plState.openId === id ? null : id;
+    renderPrompts();
+    const again = document.querySelector(`.pcard[data-id="${escAttr(id)}"] .js-pc-toggle`);
+    if (again) { try { again.focus({ preventScroll: true }); } catch (err) { again.focus(); } }
     return;
   }
   const cp = t.closest(".js-copy-prompt");
   if (cp) {
     const card = cp.closest(".pcard");
     const p = PROMPTS.find(x => x.id === card.dataset.id);
-    if (p) copyText(p.text, cp);
+    if (p) copyText(plState.lang === "en" ? p.text_en : p.text, cp);
   }
 });
 
@@ -1110,6 +1128,10 @@ buildLegend();
 showNode(null);
 setSkin(document.documentElement.dataset.theme || "light", false);
 buildPromptFilters();
+try {
+  const savedLang = localStorage.getItem(PL_LANG_KEY);
+  if (savedLang === "en") applyPromptLang("en");
+} catch (e) {}
 renderPrompts();
 renderDocIndex();
 setupScrollSpy();

@@ -1068,7 +1068,7 @@
     },
     {
       "id": "CHAT-10",
-      "title": "三维导览真实性方案提示 v0.1",
+      "title": "三维导览真实性方案提示",
       "category": "技术方案",
       "action": "keep",
       "source_type": "chat_log",

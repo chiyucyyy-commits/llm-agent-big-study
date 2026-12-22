@@ -164,7 +164,7 @@ def check_claims(errors):
         scan("prompt_lab/README.md", r"条目：(\d+) 条", "prompt_lab 结果条数")
         scan("prompt_lab/README.md", r"(\d+) 条中优化版最低", "prompt_lab 最低分条数")
         scan("prompt_lab/README.md", r"12 用例 × (\d+) 条目", "prompt_lab 黑盒引用条目数")
-        scan("prompt_lab/library.md", r"版本：v1｜条目：(\d+) 条", "library.md 条目数")
+        scan("prompt_lab/library.md", r"条目：(\d+) 条（", "library.md 条目数")
         scan("tools/build_index.py", r"<p[^>]*>(\d+) 条提示词来自", "首页模板提示词段条数")
         scan("tools/build_index.py", r"合计 <b>(\d+)</b> 条", "首页模板来源分布合计")
         scan("index.html", r"<p[^>]*>(\d+) 条提示词来自", "首页内嵌提示词段条数")
@@ -172,11 +172,26 @@ def check_claims(errors):
 
         lib_path = ROOT / "prompt_lab" / "library.md"
         if lib_path.exists():
-            lib_entries = re.findall(r"^### (\S+) · ", lib_path.read_text(encoding="utf-8"), re.M)
+            lib_text = lib_path.read_text(encoding="utf-8")
+            lib_entries = re.findall(r"^### (\S+) · ", lib_text, re.M)
             add("prompt_lab/library.md", "library.md 标题条目数", total, len(lib_entries))
             missing = sorted({e["id"] for e in entries} - set(lib_entries))
             if missing:
                 errors.append(f"library.md 缺少条目: {missing}")
+            en_blocks = len(re.findall(r"^\*\*English\*\*$", lib_text, re.M))
+            add("prompt_lab/library.md", "library.md 英文版条数", total, en_blocks)
+            if "{{" in lib_text:
+                errors.append("library.md 仍含 {{var}} 占位符")
+        missing_en = sorted(e.get("id", "?") for e in entries if not str(e.get("optimized_text_en", "")).strip())
+        if missing_en:
+            errors.append(f"prompts.json 缺少英文版: {missing_en}")
+        tpl_text = "".join((ROOT / "tools" / "index_template" / name).read_text(encoding="utf-8") for name in ("body.html", "app.js", "style.css"))
+        if "学习进度" in tpl_text:
+            errors.append("首页模板仍含学习进度")
+        if "{{" in tpl_text:
+            errors.append("首页模板仍含 {{var}} 占位符写法")
+        if "column-count" in tpl_text:
+            errors.append("首页模板仍含瀑布列布局 column-count")
 
     roadmap_path = ROOT / "data" / "roadmap.json"
     if roadmap_path.exists():

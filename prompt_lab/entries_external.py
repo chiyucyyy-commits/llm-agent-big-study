@@ -521,7 +521,7 @@ ENTRIES = [
     },
     {
         "id": "CHAT-10",
-        "title": "三维导览真实性方案提示 v0.1",
+        "title": "三维导览真实性方案提示",
         "source_type": "chat_log",
         "source": "对话记录 · 三维导览真实性方案（v0.1）",
         "category": "技术方案",
