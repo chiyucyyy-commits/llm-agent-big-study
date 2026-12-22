@@ -124,6 +124,7 @@ DOC_GROUPS += [
         ("prompt_lab/notes_ideas.md", "随手记思路汇总"),
         ("prompt_lab/notes_batch3.md", "第三批材料盘点"),
         ("prompt_lab/notes_batch4.md", "第四批材料盘点"),
+        ("prompt_lab/notes_batch5.md", "第五批材料盘点"),
         ("prompt_lab/closure_batch4.md", "第四批落地闭环"),
         ("prompt_lab/intake_playbook.md", "材料入库方案"),
         ("prompt_lab/synthesis.md", "随手记提示词归纳"),

@@ -728,6 +728,41 @@
           "status": "filed"
         }
       ]
+    },
+    {
+      "id": "B5",
+      "date": "2026-12-22",
+      "label": "第五批：用户口述的两条知识点（输出长度/格式、精准名词）",
+      "report": "prompt_lab/notes_batch5.md",
+      "items": [
+        {
+          "id": "B5-01",
+          "raw": "口述：在提示词中明确期望的长度或格式，可以让回答更简洁",
+          "type": "text",
+          "title": "提示词中明确期望的长度或格式，可以让回答更简洁",
+          "disposition": "note_idea",
+          "placement": [
+            "prompt_lab/notes_ideas.md",
+            "stations/01_prompt/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "not_applicable",
+          "status": "filed"
+        },
+        {
+          "id": "B5-02",
+          "raw": "口述：多接触各类精准名词能够更好的工作",
+          "type": "text",
+          "title": "多接触各类精准名词能够更好的工作",
+          "disposition": "note_idea",
+          "placement": [
+            "prompt_lab/notes_ideas.md"
+          ],
+          "dedupe_of": null,
+          "verify": "not_applicable",
+          "status": "filed"
+        }
+      ]
     }
   ]
 }

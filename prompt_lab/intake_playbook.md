@@ -110,6 +110,7 @@
 - 首轮 23 个不可达链接已完成复测分类并写入 `evidence/link_recheck.json`：4 个 URL 注释误入路径（去括号注释后可达）、1 个临时超时复测恢复、1 个 403 反爬、1 个真失联/路径变更（Anthropic `/news/agent-skills` 404，现存 `/news/skills`）、5 个网络超时/区域不可达、11 个 X/Twitter 域名握手超时。首轮 `evidence/link_reachability.json` 不改写。
 - 二轮复测（2026-12-21 晚，第四轮）：对首轮 5 个网络超时 + 11 个 X/Twitter 握手超时共 16 个 URL 再次探测，1 个恢复可达（`https://modelcontextprotocol.io/specification/2026-07-28`，200），15 个仍超时（4 个网络超时 + 11 个 X/Twitter）；写入 `evidence/link_recheck_round2.json`，不改写首轮两个 JSON。
 - 三轮复测与 404 修复（2026-12-22 早，第六轮）：15 个仍超时 URL 第三次探测仍全部失败（4 个网络超时 + 11 个 X/Twitter）；S40 的 Anthropic `/news/agent-skills` 仍 404，替代路径 `https://www.anthropic.com/news/skills` 返回 200（标题 *Introducing Agent Skills*，2025-10-16）并重定向到 `claude.com/resources/articles/skills`，`sources.md` S40 已改；记录写入 `evidence/link_recheck_round3.json`。
+- 第五批（2026-12-22）：用户口述两条知识点（B5-01 提示词写明长度/格式、B5-02 精准名词）登记为 `B5` 批次 2 项，`disposition=note_idea`，落入 `prompt_lab/notes_ideas.md` 十四与 `stations/01_prompt/讲义.md` §2，报告 `prompt_lab/notes_batch5.md`；不新建提示词条目，台账批次 4 → 5。
 
 仍待以后：
 

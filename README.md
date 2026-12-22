@@ -78,7 +78,7 @@
 | [`sources.md`](sources.md) | 一手来源清单（论文给 arXiv 编号与版本，框架给固定版本与行号，参考项目给 `REF:` 行号） |
 | `stations/00_baseline` … `stations/09_capstone` | 每站五件套：`讲义.md`、`anchor.md`、`failure.md`、`quiz.md`、`repro/` |
 | [`eval/`](eval/pre_test.md) | 前测卷、后测卷、答案、判据、盲评 rubric、结业 rubric、评分脚本，以及实证路径与 A2/A3/A4/v2 复核记录（`eval/personal_paths.md`，助手本机代跑，待用户审阅） |
-| [`prompt_lab/`](prompt_lab/README.md) | 52 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、第三批与第四批材料盘点（`notes_batch3.md` / `notes_batch4.md`）、第四批逐项落地闭环（`closure_batch4.md`）、材料入库方案（`intake_playbook.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
+| [`prompt_lab/`](prompt_lab/README.md) | 52 条提示词库（`library.md` / `prompts.json`）、随手记思路汇总（`notes_ideas.md`）、第三批至第五批材料盘点（`notes_batch3.md` / `notes_batch4.md` / `notes_batch5.md`）、第四批逐项落地闭环（`closure_batch4.md`）、材料入库方案（`intake_playbook.md`）、清洗记录、基准调研、静态契约评测与黑盒 A/B 用例 |
 | [`external_landscape.md`](external_landscape.md) | 大厂公开内容（Anthropic、OpenAI、Google、Microsoft、阿里、腾讯、字节、美团、DeepSeek、Kimi、信通院）、GitHub 60 个高热项目与现成教学网站/课程的对照表 |
 | [`misconceptions.md`](misconceptions.md) | 19 条误区，每条挂对应诊断题 |
 | [`known_uncertainties.md`](known_uncertainties.md) | 参考项目调研文档中继承下来的「边界与未核实」 |
@@ -139,7 +139,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 
 - 52 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31；8 类；42 条改写、3 条保留、7 条新增。
 - 静态契约分（10 维 × 0–2，满分 20）：原版均值 5.83，优化版均值 18.92，均值差 +13.10；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
-- 非提示词形态的思路与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`。
+- 非提示词形态的思路与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`、`notes_batch5.md`。
 - 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条见 `prompt_lab/notes_batch4.md`。
 - 批次入库机制：`data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md` 与第四批逐项闭环 `prompt_lab/closure_batch4.md`（48 项：材料 → 落点 → 验证）。
 - 黑盒 A/B 由助手在本机 Ollama 代跑（`operator=assistant`，待审阅）：`qwen2.5-coder-local:7b` 72 份输出 0.5000/0.4167→0.5833/0.5833，`minicpm-v:8b` 0.5000/0.5000→0.5833/0.4167，`qwen3:4b`（原生 `/api/chat` `think=false`）0.5000/0.5000→0.5000/0.4167（pass@3/pass^3）；A3 69/72 次因自我推理截断；A4（`deepseek-r1:8b`）70 份非空+2 次空答按「空答计未通过」记 ready，0.5833/0.2500→0.7500/0.6667（事后口径）；E03 v2 复核 A/A2/A3/A4 汇总均不变。小样本与规则断言，不外推；详见 `eval/personal_paths.md`。

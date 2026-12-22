@@ -1,5 +1,11 @@
 # 更新记录
 
+## 第七轮：第五批知识点入库（输出长度/格式约束与精准名词，2026-12-22）
+
+- 用户口述两条知识点按第五批 B5 登记 `data/intake_ledger.json`（`B5-01` 在提示词中明确期望的长度或格式可让回答更简洁；`B5-02` 多接触各类精准名词能够更好的工作），新增批次报告 `prompt_lab/notes_batch5.md`；两条按归档规则走笔记通道（`note_idea`），不新建提示词条目，提示词 52 条口径不变，台账批次 4 → 5。
+- 内容落点：`prompt_lab/notes_ideas.md` 新增第十四节，把「简洁一点」换成可检查的上限，并列出库内既有写法（`CHAT-04`、`NOTE-17`、`CHAT-05`）、区分 `synthesis.md` 第七节「长度账」；`stations/01_prompt/讲义.md` §2 增补「长度」一条（标注【推】与来源）。B5-02 与 `research/agent_surface_and_rea/85个界面交互术语.md` 的「术语 + 行为 + 验收」及 `notes_ideas.md` 十一「术语反馈问句」互链。
+- 文档与校验：`tools/build_index.py` 的 DOC_GROUPS 登记 `notes_batch5.md`；`prompt_lab/README.md`、`prompt_lab/intake_playbook.md`、`README.md` 同步；重建 `index.html`（内嵌文档 79 → 80）；`intake_check`、`validate_platform`、`audit_agent_surface` 通过。
+
 ## 首页前端第四版：双皮肤、模板拆分与提示词瀑布卡片（2026-12-22）
 
 - 模板拆分：`tools/build_index.py` 只保留数据（站点、文档分组、提示词常量）与拼装；页面样式、外壳与交互移到 `tools/index_template/` 的 `style.css`、`body.html`、`app.js`，构建时注入 `STATIONS` / `NODES` / `RELATIONS` / `PROMPTS` / 文档库。仍产出单文件 `index.html`，无外链 JS、字体或 CDN，`file://` 可用。
