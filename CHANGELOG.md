@@ -1,5 +1,19 @@
 # 更新记录
 
+## 2026-12-23 · v1.1.0 发布准备
+
+- 引用元数据 `CITATION.cff` 版本同步为 `1.1.0`（发布日期 `2026-12-23`），对应首次开源整改后的补丁发布。
+
+## 2026-12-22 · 首次开源发布体验与原型对标整改
+
+- **参考原型先行**：登记 S101–S108 参考原型（`microsoft/generative-ai-for-beginners`、`huggingface/agents-course`、Contributor Covenant 2.1 中文文本、CFF 官方 schema、Creative Commons 官方文本与 GitHub `/licenses` 列表、GitHub Docs 社区资料文件说明），快照 SHA-256 与固定 commit 存于 `evidence/opensource_reference_prototypes.json`，逐项取舍与实测记录在 `docs/open_source_prototypes.md`。
+- **开源许可证与引用**：根目录新增 `LICENSE`（代码 MIT 标准全文，供 GitHub 原生识别）、`LICENSE-CONTENT`（讲义与文档 CC BY 4.0 官方全文，396 行）与 `CITATION.cff`（CFF 1.2.0 双许可证数组，通过 schema 枚举核对）；`.github/` 新增 `CODE_OF_CONDUCT.md`（Contributor Covenant 2.1 中文全文，监督渠道替换为本仓库私密报告入口），`CONTRIBUTING.md` 补充行为准则与双许可投稿约定。
+- **网站 GitHub 闭环与链接修复**：`tools/index_template/body.html` 顶栏、侧栏、Hero 区、页脚补 GitHub 仓库、Issues 反馈、Releases、许可证链接，补 canonical 与 OG 元信息；`app.js` 非内嵌相对路径（`repro/` 目录、脚本、JSON 等）统一回退到 GitHub `tree/main/` 或 `blob/main/`，修复此前在 GitHub Pages 上点击「复现」打开 404 的问题；站内讲义、诊断题、锚点、失败样本卡片直接页内打开；阅读器元信息栏新增「GitHub 原文」与「提勘误」入口。重建 `index.html`。
+- **第 9 站公开靶子**：新增 [公开靶子评测脚本](stations/09_capstone/repro/calc_bench.py)（纯标准库、跨平台、离线无需 API Key，自动比对被测仓库前后 HEAD 与状态哈希）与 20 题预置契约（8 正例 + 6 边界 + 6 非工具），上游原版基线实测 `pass@3=0.30 / pass^3=0.30`、内置参考实现 `1.0/1.0`，快照 JSON 留档于 `repro/fixtures/`；第 9 站讲义新增 §7、综合实战 rubric 新增公开靶子映射与 `coverage-gap.md` 表述同步。原参考项目路径保留并写明「仅作者本机可跑」。
+- **README 首次开源体验**：顶部补在线阅读、CI、双许可、Python 3.10+ 徽章，新增 English Overview、锚点不随仓库分发的边界说明、跨平台（bash/PowerShell）复现与公开靶子命令、「问题反馈与参与贡献」「引用与致谢」「开源许可证」三节。
+- **CI 与平台校验加固**：`validate.yml` 将 `actions/checkout`、`actions/setup-python` 固定到已核实完整 commit SHA 并设 `persist-credentials: false`；新增 [离线复现校验脚本](tools/check_repro_offline.py)（只读运行 12 项标准库复现与 selftest，不写回 `evidence/`）接入 CI；`validate_platform.py` 新增 `index.html` 构建新鲜度比对、GitHub 链接存在性检查与社区规范文件存在检查；新增 [新贡献者欢迎工作流](.github/workflows/welcome-pr.yml)（固定 `actions/github-script` SHA，新 PR 自动加 `needs-review` 标签并留言提示自检命令，不自动关闭任何 Issue/PR）。
+- **社区分流与社交分享**：开启仓库 Discussions，Issue 模板配置关闭空白 Issue 并新增讨论区入口；Open Graph 与 Twitter 分享图指向新增的 1280×640 社交预览图（readme 资源目录下），`twitter:card` 升级为 `summary_large_image`；远端 `main` 已配置分支保护要求 `offline-checks` 状态检查通过。
+
 ## 2026-12-22 · 仓库目录与公开卫生整理
 
 - 根目录 8 份正文文档迁入文档目录，当日审计报告迁入审计专题目录并采用英文日期命名；提示词库归纳与批次过程稿分别归档，新增文档总索引与放置规则说明。

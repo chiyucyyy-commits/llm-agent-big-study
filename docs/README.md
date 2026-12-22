@@ -13,6 +13,7 @@
 | [误区清单](./misconceptions.md) | 19 条常见误区及对应诊断题 |
 | [已知不确定](./known_uncertainties.md) | 继承自参考项目调研的边界与未核实项 |
 | [覆盖差距](./coverage-gap.md) | 对外部路线与框架文档的差距检查（G 系列缺口） |
+| [开源发布参考原型对照](./open_source_prototypes.md) | 许可证、社区规范、README、网站外链、公开靶子与 CI 整改的原型出处、取舍与实测 |
 
 ## 审计与维护记录
 
@@ -24,7 +25,8 @@
 | 类型 | 位置 | 约束 |
 |---|---|---|
 | 仓库入口与变更记录 | 根目录 `README.md`、`CHANGELOG.md` | 根目录不再新增零散 Markdown |
-| 社区规范文件 | `.github/` | 贡献指南、安全政策、Issue/PR 模板、工作流；GitHub 自动识别，不进站内阅读器 |
+| 社区规范文件 | `.github/` | 行为准则、贡献指南、安全政策、Issue/PR 模板、工作流；GitHub 自动识别，不进站内阅读器 |
+| 许可证与引用元数据 | 根目录 `LICENSE`、`LICENSE-CONTENT`、`CITATION.cff` | `LICENSE` 为代码 MIT 标准全文（供 GitHub 识别）；`LICENSE-CONTENT` 为讲义与文档 CC BY 4.0 全文；非 Markdown 不受根目录白名单限制 |
 | 项目级正文与专题文档 | `docs/` | 用中文标题或英文小写短横线文件名，需在 `tools/build_index.py` 的 `DOC_GROUPS` 登记 |
 | 时点性审计报告 | 审计专题目录 | 文件名以日期开头、后接英文小写短横线短标题，标注快照性质，不冒充长期结论 |
 | 学习站讲义、复现与诊断题 | `stations/<站>/` | 固定五件套，不拆到其他目录 |

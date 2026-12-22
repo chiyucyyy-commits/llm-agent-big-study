@@ -1,0 +1,47 @@
+name: welcome-pr
+
+on:
+  pull_request_target:
+    types: [opened]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add needs-review label and welcome comment
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const author = context.payload.sender.login;
+            const labels = await github.rest.issues.listLabelsOnRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 100
+            });
+            if (!labels.data.some(l => l.name === 'needs-review')) {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: 'needs-review',
+                color: 'fbca04',
+                description: 'Awaiting maintainer review'
+              });
+            }
+            await github.rest.issues.addLabels({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: ['needs-review']
+            });
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `感谢你的贡献 @${author}！\n\n提交前请确认已在本地运行：\n- \`python -X utf8 tools/repo_hygiene_check.py\`\n- \`python -X utf8 tools/build_index.py\`（若改动了文档或页面模板）\n- \`python -X utf8 tools/validate_platform.py\`\n- \`python -X utf8 tools/check_repro_offline.py\`\n\n维护者会尽快审阅。`
+            });

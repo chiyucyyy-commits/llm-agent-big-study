@@ -55,6 +55,12 @@ python -X utf8 prompt_lab/run_ab_v2.py --selftest
 3. 同步更新受影响的链接、`DOC_GROUPS`、入库台账和 `CHANGELOG.md`（若涉及契约或口径变化）。
 4. 在本地跑通上述离线命令，并在 PR 描述中勾选自检项；CI 未通过时先修根因，不要跳过检查。
 
+## 社区行为与许可证
+
+- 参与社区讨论、Issue、PR 即表示同意遵守《[行为准则](./CODE_OF_CONDUCT.md)》（Contributor Covenant 2.1）；辱骂、骚扰或泄露他人隐私的行为可通过安全政策中的私密入口报告。
+- 提交 Pull Request 即表示你同意：你贡献的代码（Python / JS / CSS / 工作流等）按仓库根目录 [MIT 许可证](../LICENSE) 授权，文档与讲义内容按 [CC BY 4.0](../LICENSE-CONTENT) 授权。请不要粘贴许可证不兼容的第三方大段原文；引用外部项目机制时写清来源编号、固定 commit 与行号。
+- 如果你从 `research/hello_agents/` 或上游 CC BY-NC-SA 4.0 材料中转引内容，需单独注明上游许可证，不能默认并入本仓库 CC BY 4.0 素材。
+
 ## 参考规范
 
 本指南参考 GitHub 社区资料文件位置约定，以及高热开源项目的贡献实践：

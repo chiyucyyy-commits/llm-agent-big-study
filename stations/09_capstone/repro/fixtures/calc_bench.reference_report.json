@@ -1,0 +1,24 @@
+{
+  "schema": "calc_bench_report/v1",
+  "bench_version": "1.0.0",
+  "target_path": "reference_impl (built-in)",
+  "target_sha256": "6890b6a2aac751d44eb9cf86d3f40c9878ab6ca82f32ab34c972eca1385539eb",
+  "n_runs": 3,
+  "pass_at_k": 1.0,
+  "pass_caret_k": 1.0,
+  "by_group_last_run": {
+    "positive": {
+      "passed": 8,
+      "total": 8
+    },
+    "boundary": {
+      "passed": 6,
+      "total": 6
+    },
+    "out_of_scope": {
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "failures_last_run": []
+}

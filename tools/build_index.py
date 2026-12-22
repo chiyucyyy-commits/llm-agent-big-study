@@ -61,7 +61,7 @@ STATIONS = [
     },
     {
         "id": "09_capstone", "num": "09", "depth": "核心", "title": "综合实战", "nav": "综合实战",
-        "goal": "在参考项目副本上二选一：给现有角色加一个工具并配 20 题评测，或做 50 条黄金集的 Agent 评测器并出报告；用第 7 站判据评自己。",
+        "goal": "在参考项目副本或公开靶子（hello-agents 第 7 章，离线无需 Key）上二选一：工具 + 20 题评测，或 50 条黄金集评测器并出报告；用第 7 站判据评自己。",
         "anchors": "综合实战 rubric · 综合评测器 · 试跑脚本",
     },
 ]
@@ -84,6 +84,7 @@ DOC_GROUPS = [
         ("docs/misconceptions.md", "误区清单"),
         ("docs/known_uncertainties.md", "已知不确定"),
         ("docs/coverage-gap.md", "覆盖差距"),
+        ("docs/open_source_prototypes.md", "开源发布参考原型对照"),
         ("CHANGELOG.md", "变更记录"),
     ]},
     {"label": "评测", "items": [
@@ -316,7 +317,7 @@ def build_html():
 
 def main():
     html, n_docs, n_groups, n_prompts = build_html()
-    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
     print(f"index.html written: {len(html)} chars, {n_docs} docs embedded, {n_groups} groups, {n_prompts} prompts")
 
 

@@ -1,0 +1,26 @@
+# 引用元数据遵循 CFF 1.2.0；许可证采用双许可：代码 MIT，讲义与文档 CC-BY-4.0。
+cff-version: 1.2.0
+title: "LLM Agent Big Study：从会用大模型到真正会做 LLM Agent"
+message: "如果你在学习、课程或研究中引用了本项目，请引用此仓库。"
+type: software
+authors:
+  - family-names: 池鱼
+    given-names: cy
+    alias: chiyucyyy-commits
+version: 1.1.0
+date-released: "2026-12-23"
+repository-code: "https://github.com/chiyucyyy-commits/llm-agent-big-study"
+url: "https://chiyucyyy-commits.github.io/llm-agent-big-study/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - llm
+  - agents
+  - agent-harness
+  - prompt-engineering
+  - context-engineering
+  - evaluation
+  - tutorial
+  - chinese
+abstract: "一个纯静态、可离线运行的中文 LLM Agent 学习平台：五层骨架（Prompt / Context / Harness / Loop / Graph）、十站路线、每站五件套（讲义、标准库复现、锚点、失败样本、诊断题）以及提示词库与预注册评测材料。"

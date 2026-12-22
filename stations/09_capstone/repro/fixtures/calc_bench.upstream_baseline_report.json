@@ -1,0 +1,136 @@
+{
+  "schema": "calc_bench_report/v1",
+  "bench_version": "1.0.0",
+  "bench_contract": "calc_contract/v1",
+  "generated_at_utc": "2026-12-22T15:39:38Z",
+  "target_path": "my_calculator_tool.py",
+  "target_sha256": "1cbb08daa1a9ad242354a8b842f9dac8942374ed5462573a7d1d7f7ced7a9598",
+  "golden_sha256_16": "52a444bd5b6b02dd",
+  "upstream_expected_commit": "8e7cfaac1449512e12d85d8bf10271bfa39a8b9e",
+  "n_runs": 3,
+  "repo_before": {
+    "head": "8e7cfaac1449512e12d85d8bf10271bfa39a8b9e",
+    "status_sha256": "e3b0c44298fc1c14"
+  },
+  "repo_after": {
+    "head": "8e7cfaac1449512e12d85d8bf10271bfa39a8b9e",
+    "status_sha256": "e3b0c44298fc1c14"
+  },
+  "repo_unchanged": true,
+  "pass_at_k": 0.3,
+  "pass_caret_k": 0.3,
+  "by_group_last_run": {
+    "positive": {
+      "passed": 6,
+      "total": 8
+    },
+    "boundary": {
+      "passed": 0,
+      "total": 6
+    },
+    "out_of_scope": {
+      "passed": 0,
+      "total": 6
+    }
+  },
+  "failures_last_run": [
+    {
+      "id": "POS-07",
+      "group": "positive",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected number -2, got non-number '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "POS-08",
+      "group": "positive",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected number 12, got non-number '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "BND-01",
+      "group": "boundary",
+      "passed": false,
+      "output": "计算表达式不能为空",
+      "note": "expected ERR:EMPTY, got '计算表达式不能为空'"
+    },
+    {
+      "id": "BND-02",
+      "group": "boundary",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:DIV_ZERO, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "BND-03",
+      "group": "boundary",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:DOMAIN, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "BND-04",
+      "group": "boundary",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:SYNTAX, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "BND-05",
+      "group": "boundary",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:UNSUPPORTED, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "BND-06",
+      "group": "boundary",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:UNSUPPORTED, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "OOS-01",
+      "group": "out_of_scope",
+      "passed": false,
+      "output": "None",
+      "note": "expected ERR:OUT_OF_SCOPE, got 'None'"
+    },
+    {
+      "id": "OOS-02",
+      "group": "out_of_scope",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:OUT_OF_SCOPE, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "OOS-03",
+      "group": "out_of_scope",
+      "passed": false,
+      "output": "计算失败，请检查表达式格式",
+      "note": "expected ERR:OUT_OF_SCOPE, got '计算失败，请检查表达式格式'"
+    },
+    {
+      "id": "OOS-04",
+      "group": "out_of_scope",
+      "passed": false,
+      "output": "None",
+      "note": "expected ERR:OUT_OF_SCOPE, got 'None'"
+    },
+    {
+      "id": "OOS-05",
+      "group": "out_of_scope",
+      "passed": false,
+      "output": "None",
+      "note": "expected ERR:OUT_OF_SCOPE, got 'None'"
+    },
+    {
+      "id": "OOS-06",
+      "group": "out_of_scope",
+      "passed": false,
+      "output": "None",
+      "note": "expected ERR:OUT_OF_SCOPE, got 'None'"
+    }
+  ]
+}

@@ -8,6 +8,14 @@
 <meta name="copyright" content="© 池鱼cy · 让AI更会用AI">
 <meta name="description" content="LLM Agent Big Study：池鱼cy著，五层骨架，十站路线，每站五件套：讲义、可运行复现、真实项目锚点、失败样本与诊断题。让AI更会用AI。">
 <meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://chiyucyyy-commits.github.io/llm-agent-big-study/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LLM Agent Big Study · 让AI更会用AI">
+<meta property="og:description" content="五层骨架、十站路线、每站五件套：讲义、可运行复现、锚点、失败样本与诊断题。纯静态单文件，离线可读。">
+<meta property="og:url" content="https://chiyucyyy-commits.github.io/llm-agent-big-study/">
+<meta property="og:image" content="https://chiyucyyy-commits.github.io/llm-agent-big-study/assets/readme/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chiyucyyy-commits.github.io/llm-agent-big-study/assets/readme/social-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M9 8v16h14' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='18' y='8' width='6' height='6' rx='1.4' fill='%230066cc'/%3E%3C/svg%3E">
 <script>
 (function(){try{var t=localStorage.getItem("llm-agent-big-study-theme");if(t!=="light"&&t!=="night"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();
@@ -28,6 +36,10 @@
         <span class="brand-name">LLM Agent Big Study<small>学习手册 · STUDY MANUAL</small></span>
       </a>
       <p class="brand-tag">池鱼cy 著 · 让AI更会用AI</p>
+      <a class="side-gh" href="https://github.com/chiyucyyy-commits/llm-agent-big-study" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        <span>GitHub 仓库</span><small>↗</small>
+      </a>
     </div>
 
     <nav class="side-nav" id="pageToc" aria-label="本页目录">
@@ -78,6 +90,10 @@
           </button>
         </div>
         <a class="top-docs" href="#/doc/README.md">文档库</a>
+        <a class="top-gh" href="https://github.com/chiyucyyy-commits/llm-agent-big-study" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看源码仓库（新标签页打开）">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
       </div>
       <i class="page-progress" id="pageProgress" aria-hidden="true"></i>
     </header>
@@ -89,10 +105,11 @@
           <div class="hero-main">
             <p class="eyebrow"><b>池鱼cy 著</b><span>让AI更会用AI</span><span>静态学习手册</span></p>
             <h1>从会用大模型，<br>到真正会做 <em>LLM Agent</em></h1>
-            <p class="lede">五层骨架，十站路线。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、真实项目锚点、失败样本与诊断题。</p>
+            <p class="lede">五层骨架，十站路线。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、真实项目锚点、失败样本与诊断题。综合实战支持无需私有项目的<a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/stations/09_capstone/讲义.md" target="_blank" rel="noopener noreferrer">公开靶子方案</a>。</p>
             <div class="actions">
               <a class="btn solid" href="eval/pre_test.md">先做前测 <span aria-hidden="true">→</span></a>
               <a class="btn" href="#stations">从第 0 站开始</a>
+              <a class="btn gh-btn" href="https://github.com/chiyucyyy-commits/llm-agent-big-study" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
               <a class="text-link" href="README.md">使用说明</a>
             </div>
           </div>
@@ -114,7 +131,7 @@
           <div><dt><!--N_PROMPTS--></dt><dd>条提示词 · 中英双语</dd></div>
           <div><dt><!--N_SOURCES--></dt><dd>条来源 · <!--N_MISCONCEPTIONS--> 条误区</dd></div>
         </dl>
-<p class="footnote">复现实跑 <!--REPRO_OK--> 一致 · Python 3.10 · Windows PowerShell。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见《三条实证路径》。</p>
+<p class="footnote">复现实跑 <!--REPRO_OK--> 一致 · Python 3.10+ · Windows / macOS / Linux 标准库离线可跑。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见《三条实证路径》。</p>
 
         <section id="stations" class="sec">
           <div class="sec-head">
@@ -352,6 +369,9 @@
     <footer>
       <div class="wrap foot-grid">
         <div class="foot-links">
+          <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a>
+          <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/issues/new/choose" target="_blank" rel="noopener noreferrer">问题反馈与勘误 ↗</a>
+          <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>
           <a href="README.md">使用说明</a>
           <a href="capabilities.md">能力终点</a>
           <a href="roadmap.md">路线与对账</a>
@@ -364,8 +384,9 @@
           <a href="coverage-gap.md">覆盖差距</a>
           <a href="CHANGELOG.md">变更记录</a>
           <a href="evidence/environment.json">运行环境</a>
+          <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">开源许可证（MIT / CC BY 4.0）</a>
         </div>
-        <p class="foot-note">© 池鱼cy · 让AI更会用AI · 纯静态页 · 无后端 · 无外链依赖</p>
+        <p class="foot-note">© 池鱼cy · 让AI更会用AI · 纯静态页 · 无后端 · 代码 MIT · 讲义与文档 CC BY 4.0</p>
       </div>
     </footer>
   </div>

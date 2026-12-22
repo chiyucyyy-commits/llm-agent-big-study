@@ -15,7 +15,7 @@
 | LangChain/Dify | 覆盖（认知） | 第 8 站 | 只固定版本读 `smolagents` 与 `LangGraph`；Dify 与框架全景对比不做，避免变成产品导览 |
 | AI Agent（多 Agent、记忆、自主决策） | 覆盖（核心） | 第 4、5、6 站 | 拆开教学并补治理；“自主决策”明确受停止条件、预算与权限约束 |
 | 模型微调 | 覆盖（认知） | 第 8 站 | 只做决策层，不训练；理由：训练实操不是理解 Agent 的必要条件 |
-| 企业级项目实战 | 部分覆盖（核心） | 第 9 站 | 缩成参考项目副本上的二选一小项目；企业权限、部署、监控不搬 |
+| 企业级项目实战 | 部分覆盖（核心） | 第 9 站 | 参考项目副本或公开靶子（hello-agents 第 7 章计算器，讲义 §7）上的二选一小项目；企业权限、部署、监控不搬 |
 | 作品集与岗位转型 | 不覆盖 | 边界外 | 与能力终点无关，且容易挤占工程时间；在 `README.md` 写明 |
 
 ## 二、对 Hugging Face Agents Course
@@ -26,7 +26,7 @@
 | Unit 1 Introduction to Agents | Agent 定义、LLM、工具、Thought-Action-Observation | 第 3、4 站 | 平台要求手写 tool loop 与 Harness，不满足于调用现成 Agent 类 |
 | Unit 2 Frameworks | 用框架搭 Agent、工具与消息 | 第 8 站 | 平台只固定两个 commit 读源码并重写，不做多框架教程合集 |
 | Unit 3 Agentic RAG | 用检索增强 Agent、多步检索 | 第 2、4 站 | 平台把 BM25/向量/融合拆到可复现，并补来源冲突；Agentic RAG 只作为组合应用，不单列 |
-| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台综合实战必须落在参考项目副本并过硬门禁，范围更窄但更可复核 |
+| Unit 4 Final Project | 自选主题做 Agent 并评测 | 第 9 站 | 平台综合实战落在参考项目副本或公开靶子副本（无参考项目的外部学习者用后者）并过硬门禁，范围更窄但更可复核 |
 | Bonus：function calling / agents in games / fine-tuning / observability & evaluation | 各专题入门 | 第 3、7、8 站 | 游戏环境不做；可观测只做 Trace 与证据，不接托管平台；微调只做决策 |
 
 ## 三、对 Anthropic 与 OpenAI 官方 Agent 指南

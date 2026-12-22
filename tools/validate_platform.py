@@ -186,6 +186,19 @@ def main():
             errors.append("index.html missing author signature")
         if "让AI更会用AI" not in html:
             errors.append("index.html missing tagline")
+        if "https://github.com/chiyucyyy-commits/llm-agent-big-study" not in html:
+            errors.append("index.html missing GitHub repository link")
+        try:
+            from build_index import build_html
+            fresh_html, *_ = build_html()
+            if fresh_html != html:
+                errors.append("index.html is stale or differs from build_index.build_html(); run python -X utf8 tools/build_index.py")
+        except Exception as exc:
+            errors.append(f"index.html freshness check failed: {exc}")
+
+    for community_rel in ["LICENSE", "LICENSE-CONTENT", "CITATION.cff", ".github/CODE_OF_CONDUCT.md", ".github/CONTRIBUTING.md", ".github/SECURITY.md"]:
+        if not (ROOT / community_rel).exists():
+            errors.append(f"missing open-source community file: {community_rel}")
 
     public_patterns = {
         "项目专名": "Job" + r"Compass|job" + "compass|\u804c\u822a|Spark" + "Trail|spark" + "trail",

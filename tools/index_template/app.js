@@ -5,6 +5,16 @@ const PROMPTS = __PROMPTS__;
 const PROMPT_TAXONOMY = __PROMPT_TAXONOMY__;
 
 const THEME_KEY = "llm-agent-big-study-theme";
+const REPO_URL = "https://github.com/chiyucyyy-commits/llm-agent-big-study";
+function ghRepoHref(relPath) {
+  const clean = String(relPath || "").replace(/^\/+/, "");
+  const hashIdx = clean.indexOf("#");
+  const suffix = hashIdx >= 0 ? clean.slice(hashIdx) : "";
+  const p = hashIdx >= 0 ? clean.slice(0, hashIdx) : clean;
+  const enc = p.split("/").map(seg => encodeURIComponent(seg)).join("/");
+  const isDir = p.endsWith("/") || !/\.[A-Za-z0-9]{1,6}$/.test(p);
+  return REPO_URL + (isDir ? "/tree/main/" : "/blob/main/") + enc + suffix;
+}
 const RM_QUERY = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 const FINE_QUERY = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
 let vibeOpenPalette = null;
@@ -41,7 +51,10 @@ document.querySelectorAll(".skin button").forEach(b => {
 /* ---------- 01 十站路线 ---------- */
 function stationCard(s) {
   const cols = [["讲义", "讲义.md"], ["复现", "repro/"], ["锚点", "anchor.md"], ["失败样本", "failure.md"], ["诊断题", "quiz.md"]];
-  const links = cols.map(([label, file]) => `<a href="stations/${s.id}/${file}">${label}</a>`).join("");
+  const links = cols.map(([label, file]) => file.endsWith(".md")
+    ? `<a href="stations/${s.id}/${file}" data-doc="stations/${s.id}/${file}">${label}</a>`
+    : `<a href="${ghRepoHref(`stations/${s.id}/${file}`)}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看该站复现脚本（新标签页）">${label} ↗</a>`
+  ).join("");
   return `<article class="station" id="s-${s.num}" data-id="${s.id}">
     <div class="station-top">
       <span class="station-num" aria-hidden="true">${s.num}</span>
@@ -780,7 +793,8 @@ function renderLink(ctx, labelHtml, url) {
   if (Object.prototype.hasOwnProperty.call(DOCS, path)) {
     return `<a href="${docHash(path)}" data-doc="${escAttr(path)}">${labelHtml}</a>`;
   }
-  return `<a href="${escAttr(encodeURI(path))}" target="_blank" rel="noopener">${labelHtml}</a>`;
+  const rawHash = url.indexOf("#") >= 0 ? url.slice(url.indexOf("#")) : "";
+  return `<a href="${escAttr(ghRepoHref(path + rawHash))}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看该文件（未内嵌到单页阅读器）">${labelHtml} ↗</a>`;
 }
 
 function makeInline(ctx) {
@@ -1130,7 +1144,7 @@ function renderArticle(path) {
   rdTitle.textContent = title;
   const chars = raw.replace(/\s/g, "").length;
   const mins = Math.max(1, Math.round(chars / 450));
-  rdMeta.innerHTML = `<span>${chars} 字</span><span>约 ${mins} 分钟</span><span>作者 池鱼cy</span>`;
+  rdMeta.innerHTML = `<span>${chars} 字</span><span>约 ${mins} 分钟</span><span>作者 池鱼cy</span><a class="rd-gh" href="${escAttr(ghRepoHref(path))}" target="_blank" rel="noopener noreferrer">GitHub 原文 ↗</a><a class="rd-gh" href="${REPO_URL}/issues/new?template=content_or_bug.yml" target="_blank" rel="noopener noreferrer">提勘误 ↗</a>`;
   rdContent.innerHTML = html;
 
   if (ctx.toc.length) {
@@ -1286,13 +1300,19 @@ document.addEventListener("click", e => {
   const a = t.closest("a[href]");
   if (!a) return;
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-  if (a.closest(".rd-bar")) return;
+  if (a.closest(".rd-bar") || a.classList.contains("top-gh") || a.classList.contains("side-gh") || a.classList.contains("gh-btn")) return;
   const href = a.getAttribute("href") || "";
   if (a.closest("#rdContent")) {
     if (href.charAt(0) === "#") { e.preventDefault(); scrollToHeading(href.slice(1)); }
     return;
   }
   if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return;
+  const localClean = href.split("#")[0].split("?")[0];
+  if (localClean && !/\.md$/i.test(localClean)) {
+    e.preventDefault();
+    window.open(ghRepoHref(localClean), "_blank", "noopener");
+    return;
+  }
   const clean = href.split("#")[0].split("?")[0];
   if (!/\.md$/i.test(clean)) return;
   let path;
