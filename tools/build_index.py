@@ -2,6 +2,8 @@ import json
 import re
 from pathlib import Path
 
+import public_text
+
 ROOT = Path(__file__).resolve().parents[1]
 TPL = Path(__file__).resolve().parent / "index_template"
 DATA = json.loads((ROOT / "data" / "roadmap.json").read_text(encoding="utf-8"))
@@ -15,61 +17,61 @@ STATIONS = [
     {
         "id": "00_baseline", "num": "00", "depth": "认知", "title": "基线与地图",
         "goal": "解剖一次 LLM 调用：messages、system、采样、上下文窗口、token、成本与流式；Transformer 只讲到能解释幻觉、窗口与计费；先做前测。",
-        "anchors": "ai/client.py · ai/model_registry.py · ai/pricing.py · ai/llm_errors.py",
+        "anchors": "一次调用解剖 · 模型目录与定价 · 错误分类",
         "repro": "llm_call_anatomy.py",
     },
     {
         "id": "01_prompt", "num": "01", "depth": "核心", "title": "Prompt 层",
         "goal": "把指令、格式、示例、约束写成可检验契约；理解 Prompt 的确定性边界；改一句 Prompt 用同一套题前后对照。",
-        "anchors": "ai/prompts.py · skills_hub/ai_flavor.py · SOP_指令面治理",
+        "anchors": "提示词契约 · AI 味风格块 · 指令面治理",
         "repro": "prompt_ab.py",
     },
     {
         "id": "02_context_rag", "num": "02", "depth": "核心", "title": "Context 层与 RAG",
         "goal": "上下文预算与装配；BM25、向量、混合检索；切块、rerank、增量维护；来源分层与冲突显式化；知识库成本在整理不在检索。",
-        "anchors": "rag/ · knowledge_map/ · 百万上下文调研 · 知识库与评测基准三篇",
+        "anchors": "混合检索 · 知识地图 · 百万上下文调研 · 知识库与评测基准",
         "repro": "mini_rag.py",
     },
     {
         "id": "03_tools_interfaces", "num": "03", "depth": "核心", "title": "工具与接口",
         "goal": "Function Calling 的 schema、校验、错误处理、重试、超时、幂等；MCP 协议；CLI/MCP/SKILL 三层分工；不依赖框架手写 tool loop。",
-        "anchors": "reference_mcp/ · ai/tool_audit.py · ai/hooks.py · kernel/",
+        "anchors": "MCP 工具规格 · 工具审计 · 钩子与重试 · 内核",
         "repro": "mini_tool_loop.py",
     },
     {
         "id": "04_loop_harness", "num": "04", "depth": "核心", "title": "Agent Loop 与 Harness",
         "goal": "ReAct、规划、反思、停止条件、预算、超时、上下文重置、状态机、错误级联；Loop Engineering 管需求—执行—验证—迭代的外循环。",
-        "anchors": "ai/orchestrator.py · ai/routing.py · ai/plans.py · kernel/bus.py · kernel/lifecycle.py",
+        "anchors": "调度编排 · 模型路由 · 执行计划 · 事件总线 · 生命周期",
         "repro": "mini_harness.py",
     },
     {
         "id": "05_memory_state", "num": "05", "depth": "核心", "title": "Memory 与跨会话状态",
         "goal": "一次会话结束 Loop 就死了；AGENTS / MEMORY / USER 三文件；MEMORY 升格 AGENTS 必须由人做；记忆的准入、检索、遗忘与冲突。",
-        "anchors": "ai/memory.py · ai/memory_candidates.py · ai/context_segments.py",
+        "anchors": "记忆读写 · 记忆候选 · 上下文分段",
         "repro": "memory_lifecycle.py",
     },
     {
         "id": "06_multi_agent_graph", "num": "06", "depth": "核心", "title": "Multi-Agent 与 Graph",
         "goal": "角色分工让错误可归因、让权限可分配；handoff 与共享上下文；确定性冲突判定；判定权、评测权、生成权分开，识别自评自嗨与讨好型评测。",
-        "anchors": "ai/orchestrator.py 四角色两阶段 · ai/personas.py · 智能体技能图谱",
+        "anchors": "四角色两阶段编排 · 角色设定 · 智能体技能图谱",
         "repro": "mini_graph.py",
     },
     {
         "id": "07_eval_evidence", "num": "07", "depth": "核心", "title": "评测与证据",
         "goal": "贯穿 0–6 站：Turn/Session/Trace/Outcome 四层；规则主判、LLM 辅助、人工兜底；pass@N 与 pass^N；黄金集四类来源；Rubric 分层与反例；预注册、盲法、证据台账、RCA 与冻结对账。",
-        "anchors": "docs/experiments/ · 证据强度台账 · matcher/evaluation.py · scripts/system_probe.py",
+        "anchors": "实验记录 · 证据强度台账 · 评测匹配 · 系统探针",
         "repro": "mini_eval.py",
     },
     {
         "id": "08_frameworks_finetune", "num": "08", "depth": "认知", "title": "框架与微调",
         "goal": "固定版本读 smolagents 与 LangGraph 核心循环并重写第 3、4 站最小复现，写清框架替你做了什么、多付了什么；微调只到决策层，不做训练。",
-        "anchors": "smolagents 1.26.1 · LangGraph 1.2.25 · requirements.lock.txt",
+        "anchors": "smolagents 1.26.1 · LangGraph 1.2.25 · 依赖锁文件",
         "repro": "smolagents_repro.py + langgraph_repro.py",
     },
     {
         "id": "09_capstone", "num": "09", "depth": "核心", "title": "综合实战",
         "goal": "在参考项目副本上二选一：给现有角色加一个工具并配 20 题评测，或做 50 条黄金集的 Agent 评测器并出报告；用第 7 站判据评自己。",
-        "anchors": "eval/rubric_capstone.md · capstone_evaluator.py · dry_run.ps1",
+        "anchors": "综合实战 rubric · 综合评测器 · 试跑脚本",
         "repro": "capstone_evaluator.py",
     },
 ]
@@ -146,7 +148,7 @@ PROMPT_COUNTS = (
     '<p class="sec-lead pl-lead">64 条提示词来自参考项目、对话记录、随手记与独立调研，按 10 类整理，先清洗再评测。'
     "每条优化版都有中文与 English 两版，卡片里【】与 [] 中是可直接替换的待填字段，切换右上角语言即可对照；"
     "静态契约分只查要素齐不齐，评测 rubric、12 条黑盒用例与静态评测报告都是给 AI 用的判据和数据；"
-    "真实模型黑盒 A/B 由助手在本地 Ollama 上代跑，结果见 eval/personal_paths.md。</p>\n"
+    "真实模型黑盒 A/B 由助手在本地 Ollama 上代跑，结果见《三条实证路径》。</p>\n"
     '          <p class="pl-counts">参考项目 <b>9</b> · 独立调研 <b>5</b> · 对话记录 <b>6</b> · 平台原创 <b>13</b> · 随手记 <b>31</b>，'
     "合计 <b>64</b> 条；42 条改写、3 条保留、19 条新增。每条保留来源、原版、问题、优化版与改动理由。</p>"
 )
@@ -272,6 +274,9 @@ def build_html():
     body = (TPL / "body.html").read_text(encoding="utf-8")
     script = (TPL / "app.js").read_text(encoding="utf-8")
     doc_lib, docs = collect_docs()
+    transform = public_text.build_transformer(doc_lib)
+    docs = {rel: transform(txt) for rel, txt in docs.items()}
+    nodes = [{k: (transform(v) if isinstance(v, str) else [transform(x) for x in v] if isinstance(v, list) else v) for k, v in n.items()} for n in NODES]
     prompts, taxonomy = collect_prompts()
     m = re.search(r"<dt>(\d+)</dt><dd>条提示词 · 中英双语</dd>", body)
     if not m or int(m.group(1)) != len(prompts):
@@ -283,8 +288,8 @@ def build_html():
 
     html = body.replace("/*__STYLE__*/", style).replace("/*__SCRIPT__*/", script)
     html = html.replace("<!--PROMPT_COUNTS-->", PROMPT_COUNTS)
-    html = html.replace("__STATIONS__", js_json(STATIONS))
-    html = html.replace("__NODES__", js_json(NODES))
+    html = html.replace("__STATIONS__", js_json([{k: v for k, v in s.items() if k != "repro"} for s in STATIONS]))
+    html = html.replace("__NODES__", js_json(nodes))
     html = html.replace("__RELATIONS__", js_json(RELATIONS))
     html = html.replace("__PROMPTS__", js_json(prompts))
     html = html.replace("__PROMPT_TAXONOMY__", js_json(taxonomy))
