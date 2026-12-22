@@ -32,7 +32,7 @@ LOCAL_PATTERNS = [
     ("真实姓名或本机用户名", re.compile("\u66f9\u6587\u5b89|Cao" " Wenan|\u6c60\u9c7c(?!cy)")),
     ("个人常用邮箱", re.compile(r"[A-Za-z0-9._%+-]+(?:@qq\.com|@163\.com|@126\.com)", re.I)),
 ]
-CODENAME_RE = re.compile("Job" + "Compass|job" + "compass|参考项目|Spark" + "Trail|spark" + "trail")
+CODENAME_RE = re.compile("Job" + "Compass|job" + "compass|\u804c\u822a|Spark" + "Trail|spark" + "trail")
 CODENAME_ALLOW = {"tools/validate_platform.py", "tools/repo_hygiene_check.py"}
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*(<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
 TOKEN_RE = re.compile(r"`([^`\n]+)`")

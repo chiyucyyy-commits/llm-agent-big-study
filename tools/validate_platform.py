@@ -188,7 +188,7 @@ def main():
             errors.append("index.html missing tagline")
 
     public_patterns = {
-        "项目专名": "Job" + r"Compass|job" + "compass|参考项目|Spark" + "Trail|spark" + "trail",
+        "项目专名": "Job" + r"Compass|job" + "compass|\u804c\u822a|Spark" + "Trail|spark" + "trail",
         "本地绝对路径": r"[A-Za-z]:[\\/]+(?:Users|项目代码|Python)(?:[\\/]|$)",
         "个人语料标识": r"微信文件传输助手|豆包会话|notes_extract|wxid_[A-Za-z0-9_-]+|会话\s*\d{12,}|xwechat_files",
         "写作时间戳": r"核对日期：20\d\d|写定日期：20\d\d|生成日期：20\d\d|\"generated_at\"|\"captured_at\"|\"reviewed_at\"",
