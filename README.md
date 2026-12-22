@@ -4,7 +4,7 @@
 
 **让AI更会用AI。** 从会用大模型，到真正理解并会做 LLM Agent。
 
-本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：52 条提示词结构化库、随手记汇总、第三/四批盘点、清洗记录、基准调研、预注册 A/B 用例与入库方案；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。没有后端、没有数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
+本地静态学习平台：五层深度骨架（Prompt → Context → Harness → Loop → Graph）＋ 按题面编号的第 0–9 站路线。每站固定五件套：讲义、可运行复现、真实项目锚点、失败样本、诊断题。另有 `prompt_lab/`：52 条提示词结构化库、随手记汇总、第三/四批盘点、清洗记录、基准调研、预注册 A/B 用例与入库方案；`external_landscape.md`：大厂公开实践、GitHub 高热项目与现成教学网站调研。无后端、无数据库、不依赖在线大模型；所有复现只靠标准库（第 8 站除外）即可确定性跑通。
 
 作者：池鱼cy
 
@@ -12,11 +12,11 @@
 
 ## 它长什么样
 
-![白底讲义式首页：左侧目录、十站路线清单、五层骨架、概念依赖图、外部调研与评测入口](assets/readme/site-home.png)
+![Light 模式首页：左侧目录、十站路线、五层嵌套、概念依赖图与瀑布流提示词库](assets/readme/site-home.png)
 
-![内置文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
+![Light 模式文档阅读器：左侧分组目录与全文搜索，右侧小节导航，正文是内嵌的 Markdown 文档](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。内置阅读器：站内 `.md` 页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。页面为白底墨黑、群青强调的讲义式排版，文末列全部文档索引。
+`index.html` 是单个静态文件：双击打开即可，一页看全路线、五层嵌套、21 个概念节点与 43 条关系、对账与评测入口；全部文档随页面内嵌（无外链依赖、`file://` 可用）。皮肤两套（Light / Night），顶栏切换；52 条提示词是瀑布流卡片，可按分类、来源、处置筛选。内置阅读器：站内 `.md` 页内打开，左侧目录与搜索，右侧小节导航；支持深链 `#/doc/<相对路径>`，如 `index.html#/doc/README.md`。学习进度存在浏览器 `localStorage`，不上传。文末列全部文档索引。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -49,7 +49,7 @@
 | 8 | `stations/08_frameworks_finetune` | 认知 | 固定版本读 smolagents / LangGraph 核心循环并重写；微调只做决策 |
 | 9 | `stations/09_capstone` | 核心 | 参考项目副本上的可评小项目 |
 
-深度定义：**核心** = 学完能独立做并能评别人做的；**认知** = 能读懂、能判断何时用，不要求动手精通；**边界外** = 不做并写清理由。
+深度定义：**核心** = 能独立做并能评别人做的；**认知** = 能读懂、能判断何时用，不要求动手精通；**边界外** = 不做并写清理由。
 
 ## 一站怎么学：五件套
 
@@ -88,7 +88,7 @@
 | `data/roadmap.json` | 21 个概念节点、六类关系 43 条，节点字段沿用智能体技能图谱 schema |
 | `data/intake_ledger.json` | 材料入库台账：批次、条目编号、处置、落点、去重对象、核验状态；`tools/intake_check.py` 校验 |
 | `evidence/` | 每次实跑的输出快照、环境、锚点快照、框架运行记录、提示词库评测报告与审计报告；`evidence/personal_runs/` 放实证路径模板、预注册快照、输出哈希链与产物（助手本机代跑，待用户审阅） |
-| `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、指令面审计、首页生成、本人实证校验与 A/B 汇总等脚本 |
+| `tools/` | 结构校验、评分、复现证据生成、覆盖/易变内容筛选、指令面审计、首页生成、本人实证校验与 A/B 汇总等脚本；`tools/index_template/` 为首页模板 |
 | `assets/readme/` | 本页用到的 SVG 图与站点截图 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 公开版整理说明 |
 
@@ -127,7 +127,7 @@ stations/08_frameworks_finetune/.venv/Scripts/python.exe -X utf8 stations/08_fra
 python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
 ```
 
-把 `eval/answer_sheet.example.json` 复制成自己的作答文件填答案；开放题由人工或另一个模型按 `eval/criteria.md` 与 `eval/rubric_blind.md` 评分后填进 `--manual` 文件，脚本不猜分。做题顺序：前测 → 逐站讲义/复现/诊断题 → 后测 → 结业实战。
+把 `eval/answer_sheet.example.json` 复制成作答文件填答案；开放题由人工或另一模型按 `eval/criteria.md`、`eval/rubric_blind.md` 评分后填进 `--manual`，脚本不猜分。
 
 ## 提示词库与评测
 
@@ -139,8 +139,8 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 
 - 52 条：参考项目 9、独立调研 5、对话记录 6、平台原创 1、随手记 31；8 类；42 条改写、3 条保留、7 条新增。
 - 静态契约分（10 维 × 0–2，满分 20）：原版均值 5.83，优化版均值 18.92，均值差 +13.10；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
-- 非提示词形态的思路（设计交互词汇、术语对照、SCI 七步、评审 rubric、游戏科学十条等）与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`。
-- 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条（`NOTE-26` 至 `NOTE-31`）见 `prompt_lab/notes_batch4.md`。
+- 非提示词形态的思路与前几批盘点收在 `prompt_lab/notes_ideas.md`、`notes_batch3.md`、`notes_batch4.md`。
+- 前两轮 19 条随手记条目的进一步归纳（六类触发场景、五段式母版、原话到原则、七个反模式、长度账与归档判断）见 `prompt_lab/synthesis.md`；第三批 6 条见 `prompt_lab/notes_batch3.md`，第四批 6 条见 `prompt_lab/notes_batch4.md`。
 - 批次入库机制：`data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md` 与第四批逐项闭环 `prompt_lab/closure_batch4.md`（48 项：材料 → 落点 → 验证）。
 - 黑盒 A/B 由助手在本机 Ollama 代跑（`operator=assistant`，待审阅）：`qwen2.5-coder-local:7b` 72 份输出 0.5000/0.4167→0.5833/0.5833，`minicpm-v:8b` 0.5000/0.5000→0.5833/0.4167，`qwen3:4b`（原生 `/api/chat` `think=false`）0.5000/0.5000→0.5000/0.4167（pass@3/pass^3）；A3 69/72 次因自我推理截断；A4（`deepseek-r1:8b`）70/72 非空，E06 原版 2 次空 content 记 in_progress，参考读数 0.5833/0.2500→0.7500/0.6667；E03 v2 复核 A/A2 与 A3 汇总均不变。小样本与规则断言，不外推；详见 `eval/personal_paths.md`。
 - 路径 C 扩展：第 8 章补装 `qdrant-client` 重跑，Neo4j/TF-IDF 未 `fit()`/gradio 接口仍阻断；第 10 章 01/11/12/13/14_test 跑通，第 10–12 章其余按外部依赖阻断；G9 BFCL 单轮三类 550 条官方 AST 评分：`simple_python` 366/400=91.50%、`simple_java` 50/100=50.00%、`simple_javascript` 38/50=76.00%；A4 见 `eval/personal_paths.md`。
@@ -154,7 +154,7 @@ python -X utf8 prompt_lab/run_ab.py --selftest
 python -X utf8 tools/validate_platform.py
 ```
 
-校验脚本默认不依赖参考项目；核对快照哈希漂移可设 `REFERENCE_REPO` 指向参考项目根目录。同时调用指令面审计、材料台账与实证路径校验，也可单独运行：
+校验脚本默认不依赖参考项目；查快照哈希漂移可设 `REFERENCE_REPO` 指向其根目录。同时调用指令面审计、材料台账与实证路径校验，也可单独运行：
 
 ```powershell
 python -X utf8 tools/audit_agent_surface.py --check
@@ -180,8 +180,8 @@ python -X utf8 tools/filter_volatile.py --json
 
 - 证据标签：`【文】` 原始论文/文档原文，`【推】` 推断，`【验】` 实际运行验证，`【缺】` 未核实或未运行。
 - 调研文档中的结论一律回到原始出处或参考项目 `REF:` 行号复核后才使用；`evidence/anchor_snapshot.json` 记录所引文件哈希与行号范围。
-- 参考项目只读：平台不改其核心代码；需要动手的演示只在副本上做。哈希漂移时可设 `REFERENCE_REPO` 跑 `validate_platform.py` 看告警。
-- 不先搭后端、数据库或在线服务；`index.html` 是纯静态单文件，供阅读与筛选。
+- 参考项目只读：平台不改其核心代码；动手演示只在副本上做。哈希漂移时可设 `REFERENCE_REPO` 跑 `validate_platform.py` 看告警。
+- 不先搭后端、数据库或在线服务；`index.html` 是纯静态单文件。
 - 已知缺口与未核实项见 `known_uncertainties.md`、`coverage-gap.md` 以及各站讲义中的【缺】标记。
 
 ## 不做什么
@@ -190,11 +190,10 @@ python -X utf8 tools/filter_volatile.py --json
 - 不做框架全景横向对比（只固定版本读 `smolagents` 与 `LangGraph`）。
 - 不做微调训练实操（只到决策层）。
 - 不做通用编程教学。
-- 不先搭前后端与数据库。
 
 ## 评审状态
 
-内容在写讲义前先冻结判据与盲评 rubric；模型盲评未作为稳定结论对外发布，对外引用前建议由独立评审者按 `eval/rubric_blind.md` 复核。
+内容在写讲义前先冻结判据与盲评 rubric；模型盲评未作为稳定结论发布，引用前建议独立评审者按 `eval/rubric_blind.md` 复核。
 
 ---
 

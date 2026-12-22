@@ -1,5 +1,14 @@
 # 更新记录
 
+## 首页前端第四版：双皮肤、模板拆分与提示词瀑布卡片（2026-12-22）
+
+- 模板拆分：`tools/build_index.py` 只保留数据（站点、文档分组、提示词常量）与拼装；页面样式、外壳与交互移到 `tools/index_template/` 的 `style.css`、`body.html`、`app.js`，构建时注入 `STATIONS` / `NODES` / `RELATIONS` / `PROMPTS` / 文档库。仍产出单文件 `index.html`，无外链 JS、字体或 CDN，`file://` 可用。
+- 布局与字体：左侧 252px 固定目录（01–08 本页目录 + 00–09 十站快捷 + 底部学习进度），右侧固定顶栏（菜单、面包屑、文档搜索、皮肤开关、文档库）；首屏左文右五层嵌套条，其下五项数字带；十站路线改为两列卡片，五层骨架改为真实嵌套盒，概念依赖图与节点详情两栏；字体换成标题/阅读 Noto Serif SC、界面正文 MiSans、西文斜体 Sitka Display、等宽 Cascadia Mono；1180 / 1080 / 900 / 760 / 560 五档断点，窄屏目录与阅读器侧栏变抽屉。
+- 皮肤：只保留 Light（暖纸底 `#f1ede2`、朱砂 `#b23c1c`）与 Night（`#0d1117`、暖灯 `#ea8a5f`），顶栏分段开关切换并写入 `localStorage(llm-agent-big-study-theme)`，`<head>` 内联防闪脚本先套 `data-theme`，`meta theme-color` 与概念图配色随皮肤同步。
+- 提示词库：52 条提示词从 `prompt_lab/prompts.json` 取精简字段内嵌，改为 CSS 多列瀑布卡片（3 / 2 / 1 列），卡片含编号、分类、标题、来源·处置·形态、任务、正文摘录（168 字截断）、展开全文、复制优化版、文档链接与标签；顶部搜索框（标题/任务/范围/来源/标签/正文）与分类、来源、处置三组带计数的筛选片，实时显示 `显示 n / 52 条`，可一键清空。
+- 其他交互：顶栏面包屑随滚动更新当前小节；`/` 或顶栏搜索按钮打开阅读器并聚焦搜索；阅读器沿用原 79 篇文档、全文搜索、小节导航、上下篇与深链 `#/doc/…`；学习进度、概念图悬停/点选固定、图例按关系类型筛选均保留。
+- 文档与校验：README 的首页描述、目录表与重建说明同步；重截 `assets/readme/site-home.png` 与 `site-reader.png`；Playwright 在 1440×900 与 390×844 下核对两套皮肤、筛选/搜索/展开/复制、阅读器搜索与深链、进度持久化、控制台零报错；`validate_platform.py` 与 `audit_agent_surface.py --check` 通过。
+
 ## 第五轮补齐：第四模型 A4 尝试（deepseek-r1:8b，num_predict=2048）与 70/72 输出（2026-12-22）
 
 - 第四模型 A4：新增独立预注册 `evidence/personal_runs/prereg/track_a4_fourth_model.prereg.json`（`prereg_sha256=75418e0a...`，预算 2048 由第四轮探测先行确定，与 A3 的 768 不可比）与 `track_a4_fourth_model.json`；`deepseek-r1:8b` 原生 `/api/chat` `think=false`、`temperature=0`、`num_predict=2048` 自 2026-12-21 23:39 起串行实跑 72 格，中途 01:18 本机 Ollama 服务退出，重启后续跑补齐 7 格；最终 70 份非空输出 + 2 次空 content（E06/original run2、run3 把 2048 全耗在 thinking，`done_reason=length`、`thinking_chars=3752`，6 次尝试一致）。按 72 份非空 + 哈希清单的通过标准不满足 ready，记 `status=in_progress`、`passed=null`，未写 results/summary/output_hashes.json；`tools/personal_paths_check.py` 的额外模型 track 校验相应支持 in_progress。
