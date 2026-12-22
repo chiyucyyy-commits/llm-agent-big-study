@@ -1783,7 +1783,13 @@ function vibePalette() {
     document.body.classList.add("pal-open");
     input.value = "";
     render();
-    requestAnimationFrame(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } });
+    const grab = function () {
+      if (!isOpen || document.activeElement === input) return;
+      try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+    };
+    requestAnimationFrame(grab);
+    setTimeout(grab, 50);
+    setTimeout(grab, 160);
   };
   const close = function (restore) {
     if (!isOpen) return;
