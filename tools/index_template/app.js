@@ -1384,37 +1384,89 @@ function setupScrollSpy() {
   const secItems = all.filter(x => !x.el.classList.contains("station"));
   const stationItems = all.filter(x => x.el.classList.contains("station"));
   const crumbNow = document.getElementById("crumbNow");
+  const docTop = el => {
+    let y = 0, n = el;
+    while (n) { y += n.offsetTop; n = n.offsetParent; }
+    return y;
+  };
+  const buildStationRows = () => {
+    const rows = [];
+    stationItems.forEach(x => {
+      const top = docTop(x.el);
+      const row = rows.find(r => Math.abs(r.top - top) <= 6);
+      if (row) { row.items.push(x); if (top < row.top) row.top = top; }
+      else rows.push({ top: top, items: [x] });
+    });
+    return rows.sort((a, b) => a.top - b.top);
+  };
+  let stationRows = buildStationRows();
   let ticking = false;
+  let stationIntent = null;
+  let lastStationId = null;
+  let lastY = window.scrollY;
   const syncHeader = () => {
     const h = document.querySelector(".topbar");
     if (h) document.documentElement.style.setProperty("--header-h", h.offsetHeight + "px");
   };
-  const pick = (items, line) => {
+  const pickSec = line => {
     let best = null, bestTop = -Infinity;
-    items.forEach(x => {
-      const top = x.el.getBoundingClientRect().top;
+    secItems.forEach(x => {
+      const top = docTop(x.el);
       if (top <= line && top > bestTop) { best = x; bestTop = top; }
     });
     return best;
   };
   const update = () => {
     ticking = false;
+    if (stationIntent) {
+      const d = window.scrollY - stationIntent.targetY;
+      const away = Math.abs(d) > 160 && Math.sign(window.scrollY - lastY) === Math.sign(d);
+      if (away) stationIntent = null;
+    }
+    lastY = window.scrollY;
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 56;
-    const line = pad + 140;
-    const sec = pick(secItems, line);
-    const st = sec && sec.id === "stations" ? pick(stationItems, line) : null;
+    const line = window.scrollY + pad + 140;
+    const sec = pickSec(line);
+    let st = null;
+    if (stationIntent) st = stationItems.find(x => x.id === stationIntent.id) || null;
+    if (!st && sec && sec.id === "stations") {
+      let row = null;
+      for (const r of stationRows) { if (r.top <= line) row = r; else break; }
+      if (row) st = row.items.find(x => x.id === lastStationId) || row.items[0];
+    }
+    if (st) lastStationId = st.id;
+    const active = st || sec;
     all.forEach(x => {
-      const on = x === sec || x === st;
+      const on = x === active;
       if (on) x.a.setAttribute("aria-current", "true");
       else x.a.removeAttribute("aria-current");
     });
     if (crumbNow) {
-      const label = sec ? (sec.a.dataset.t || sec.a.textContent.trim()) : "十站路线";
+      const label = st ? (st.a.dataset.t || st.a.textContent.trim())
+        : (sec ? (sec.a.dataset.t || sec.a.textContent.trim()) : "十站路线");
       if (crumbNow.textContent !== label) crumbNow.textContent = label;
     }
   };
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", () => { syncHeader(); update(); });
+  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  const dropIntent = () => { if (stationIntent) { stationIntent = null; schedule(); } };
+  all.forEach(x => {
+    x.a.addEventListener("click", () => {
+      if (x.el.classList.contains("station")) {
+        const padTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        stationIntent = { id: x.id, targetY: Math.max(0, docTop(x.el) - padTop) };
+      } else {
+        stationIntent = null;
+      }
+      update();
+    });
+  });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("wheel", dropIntent, { passive: true });
+  window.addEventListener("touchmove", dropIntent, { passive: true });
+  window.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "PageDown" || e.key === "PageUp" || e.key === "Home" || e.key === "End" || e.key === " ") dropIntent();
+  });
+  window.addEventListener("resize", () => { syncHeader(); stationRows = buildStationRows(); update(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { syncHeader(); update(); });
   syncHeader();
   update();

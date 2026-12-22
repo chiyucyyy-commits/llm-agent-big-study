@@ -1,5 +1,12 @@
 # 更新记录
 
+## 侧栏目录高亮与正文一致性修复（2026-12-22）
+
+- 目录高亮：`setupScrollSpy` 改按文档坐标与整行判定十站两列卡片（不再按浮点 top 逐一比较）；同一行记住被点击的站点（点击意图），点击 18 个侧栏项（8 章节 + 10 站）时仅高亮对应项，顶栏面包屑同步显示当前站全称；滚轮、触摸、键盘滚动及滚离目标 160px 后解除点击意图并交还滚动定位。
+- 单高亮：位于「十站路线」一节并落在某排站点卡片时只高亮当前站，不再同时高亮 `01 十站路线` 与该站；其它章节仅高亮当前章节。
+- 侧栏文案对齐正文 h2：`04 提示词库`→`提示词库与评测`、`05 外部调研`→`外部生态调研`、`06 路线对账`→`两条参照线对账`、`07 评测 · 给 AI`→`评测 · 为 AI 准备`；十站侧栏项补 `data-t` 全称（基线与地图、Prompt 层、Context 层与 RAG 等）供命令面板与面包屑使用。
+- 文档与校验：重建 `index.html`（80 docs、15 groups、64 prompts）；新增 `.ctx/parallel/reports/toc-fix-raw/check_toc.py` 回归 12/12（标签对齐、单高亮、18 项点击逐一对位、连点、手动滚动行判定、滚轮解除意图、Night、移动端抽屉、reduced-motion、0 报错 0 溢出）；`validate_platform.py`、`audit_agent_surface.py --check`、`intake_check.py --check` 全 exit 0。
+
 ## 第九轮 B 棒：Vibe Coding 视觉与动效（2026-12-22）
 
 - 首屏与质感：hero 背景加两团低饱和氛围光斑（Mesh / Aurora Gradient，Light 蓝雾、Night 暖灯，跟随滚动做 0.14 倍视差）；首屏文案与五层骨架按 40–60ms 错峰入场（opacity + blur 3px + 12px，`cubic-bezier(.16,1,.3,1)`，完整流程 0.74s 内结束）；五层骨架卡片随指针做 4°/5° 3D Tilt 与 Specular 高光扫过，行悬停高亮；全页跟随指针的 640px 柔光（Lagged 0.14 插值，仅精细指针启用）；夜间皮肤叠 4.5% Film Grain 胶片颗粒。
