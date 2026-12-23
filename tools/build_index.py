@@ -1,6 +1,7 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 import public_text
 
@@ -233,10 +234,15 @@ def js_json(obj):
 
 
 def render_sidebar():
-    return "\n".join(
-        f'          <li><a href="#s-{s["num"]}" data-t="{s["num"]} {s["title"]}"><i>{s["num"]}</i>{s["nav"]}</a></li>'
-        for s in STATIONS
-    )
+    rows = []
+    for s in STATIONS:
+        doc = f"stations/{s['id']}/讲义.md"
+        href = "#/doc/" + quote(doc)
+        title = f"{s['num']} {s['title']} · 讲义"
+        rows.append(
+            f'          <li><a href="{href}" data-doc="{doc}" data-t="{s["num"]} {s["title"]}" title="{title}"><i>{s["num"]}</i>{s["nav"]}</a></li>'
+        )
+    return "\n".join(rows)
 
 
 def render_prompt_counts(data):

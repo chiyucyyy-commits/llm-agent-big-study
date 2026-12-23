@@ -48,7 +48,7 @@ document.querySelectorAll(".skin button").forEach(b => {
   b.addEventListener("click", () => setSkin(b.dataset.skin, true));
 });
 
-/* ---------- 01 十站路线 ---------- */
+/* ---------- 01 学习路线 ---------- */
 function stationCard(s) {
   const cols = [["讲义", "讲义.md"], ["复现", "repro/"], ["锚点", "anchor.md"], ["失败样本", "failure.md"], ["诊断题", "quiz.md"]];
   const links = cols.map(([label, file]) => file.endsWith(".md")
@@ -1214,7 +1214,6 @@ function backHome() {
   if (historyPushed) { history.back(); return; }
   try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
   hideReader();
-  window.scrollTo(0, 0);
 }
 
 function openDocSearch(q) {
@@ -1400,97 +1399,65 @@ function renderDocIndex() {
 
 /* ---------- 滚动定位（目录高亮 + 顶栏面包屑） ---------- */
 function setupScrollSpy() {
-  const all = [...document.querySelectorAll("#pageToc a[href^='#']")].map(a => {
+  const secItems = [...document.querySelectorAll("#pageToc a[href^='#']")].map(a => {
     const id = a.getAttribute("href").slice(1);
     const el = id && id.charAt(0) !== "/" ? document.getElementById(id) : null;
     return el ? { a, el, id } : null;
   }).filter(Boolean);
-  const secItems = all.filter(x => !x.el.classList.contains("station"));
-  const stationItems = all.filter(x => x.el.classList.contains("station"));
   const crumbNow = document.getElementById("crumbNow");
   const docTop = el => {
     let y = 0, n = el;
     while (n) { y += n.offsetTop; n = n.offsetParent; }
     return y;
   };
-  const buildStationRows = () => {
-    const rows = [];
-    stationItems.forEach(x => {
-      const top = docTop(x.el);
-      const row = rows.find(r => Math.abs(r.top - top) <= 6);
-      if (row) { row.items.push(x); if (top < row.top) row.top = top; }
-      else rows.push({ top: top, items: [x] });
-    });
-    return rows.sort((a, b) => a.top - b.top);
-  };
-  let stationRows = buildStationRows();
   let ticking = false;
-  let stationIntent = null;
-  let lastStationId = null;
-  let lastY = window.scrollY;
+  let lockId = null, lockTimer = null;
+  const clearLock = () => {
+    lockId = null;
+    if (lockTimer) { clearTimeout(lockTimer); lockTimer = null; }
+  };
   const syncHeader = () => {
     const h = document.querySelector(".topbar");
     if (h) document.documentElement.style.setProperty("--header-h", h.offsetHeight + "px");
   };
-  const pickSec = line => {
-    let best = null, bestTop = -Infinity;
-    secItems.forEach(x => {
-      const top = docTop(x.el);
-      if (top <= line && top > bestTop) { best = x; bestTop = top; }
-    });
-    return best;
-  };
   const update = () => {
     ticking = false;
-    if (stationIntent) {
-      const d = window.scrollY - stationIntent.targetY;
-      const away = Math.abs(d) > 160 && Math.sign(window.scrollY - lastY) === Math.sign(d);
-      if (away) stationIntent = null;
-    }
-    lastY = window.scrollY;
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 56;
-    const line = window.scrollY + pad + 140;
-    const sec = pickSec(line);
-    let st = null;
-    if (stationIntent) st = stationItems.find(x => x.id === stationIntent.id) || null;
-    if (!st && sec && sec.id === "stations") {
-      let row = null;
-      for (const r of stationRows) { if (r.top <= line) row = r; else break; }
-      if (row) st = row.items.find(x => x.id === lastStationId) || row.items[0];
+    const line = window.scrollY + pad + 60;
+    let sec = lockId ? secItems.find(x => x.id === lockId) || null : null;
+    if (!sec) {
+      secItems.forEach(x => {
+        const top = docTop(x.el);
+        if (top <= line && (!sec || top >= docTop(sec.el))) sec = x;
+      });
     }
-    if (st) lastStationId = st.id;
-    const active = st || sec;
-    all.forEach(x => {
-      const on = x === active;
-      if (on) x.a.setAttribute("aria-current", "true");
+    secItems.forEach(x => {
+      if (x === sec) x.a.setAttribute("aria-current", "true");
       else x.a.removeAttribute("aria-current");
     });
     if (crumbNow) {
-      const label = st ? (st.a.dataset.t || st.a.textContent.trim())
-        : (sec ? (sec.a.dataset.t || sec.a.textContent.trim()) : "十站路线");
+      const label = sec ? (sec.a.dataset.t || sec.a.textContent.trim()) : "学习路线";
       if (crumbNow.textContent !== label) crumbNow.textContent = label;
     }
   };
-  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  const dropIntent = () => { if (stationIntent) { stationIntent = null; schedule(); } };
-  all.forEach(x => {
+  const schedule = () => {
+    if (lockId) {
+      if (lockTimer) clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { lockId = null; lockTimer = null; update(); }, 200);
+    }
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  };
+  secItems.forEach(x => {
     x.a.addEventListener("click", () => {
-      if (x.el.classList.contains("station")) {
-        const padTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        stationIntent = { id: x.id, targetY: Math.max(0, docTop(x.el) - padTop) };
-      } else {
-        stationIntent = null;
-      }
+      lockId = x.id;
+      if (lockTimer) clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { lockId = null; lockTimer = null; update(); }, 1600);
       update();
     });
   });
+  ["wheel", "touchstart"].forEach(ev => window.addEventListener(ev, clearLock, { passive: true }));
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("wheel", dropIntent, { passive: true });
-  window.addEventListener("touchmove", dropIntent, { passive: true });
-  window.addEventListener("keydown", e => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "PageDown" || e.key === "PageUp" || e.key === "Home" || e.key === "End" || e.key === " ") dropIntent();
-  });
-  window.addEventListener("resize", () => { syncHeader(); stationRows = buildStationRows(); update(); });
+  window.addEventListener("resize", () => { syncHeader(); update(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { syncHeader(); update(); });
   syncHeader();
   update();
@@ -1767,14 +1734,23 @@ function vibePalette() {
   const build = function () {
     const sections = [];
     document.querySelectorAll("#pageToc a[href^='#']").forEach(function (a) {
-      const id = a.getAttribute("href").slice(1), el = document.getElementById(id);
+      const id = a.getAttribute("href").slice(1), el = id.charAt(0) !== "/" && document.getElementById(id);
       if (!el) return;
-      const isStation = !!(a.closest(".side-stations"));
       sections.push({
-        kind: isStation ? "十站" : "章节",
+        kind: "章节",
         label: a.dataset.t || a.textContent.trim(),
-        sub: isStation ? "站内材料" : "本页",
+        sub: "本页",
         run: function () { close(false); requestAnimationFrame(function () { el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); }); }
+      });
+    });
+    STATIONS.forEach(function (s) {
+      const doc = "stations/" + s.id + "/讲义.md";
+      if (!Object.prototype.hasOwnProperty.call(DOCS, doc)) return;
+      sections.push({
+        kind: "讲义",
+        label: s.num + " " + s.title,
+        sub: "讲义正文",
+        run: function () { close(false); switchDoc(doc); }
       });
     });
     const docs = DOC_ORDER.map(function (p) {

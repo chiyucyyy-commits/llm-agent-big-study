@@ -132,7 +132,7 @@ main{display:block;min-width:0;padding-bottom:24px;outline:none}
 .footnote{margin:14px 0 0;max-width:54em;font-size:12.5px;line-height:1.8;color:var(--faint);text-wrap:pretty}
 
 /* ---------- 通用章节 ---------- */
-.sec{margin-top:72px;scroll-margin-top:calc(var(--header-h) + 14px)}
+.sec{margin-top:72px}
 .sec::before{content:"";display:block;height:1px;background:var(--line);margin-bottom:26px}
 .sec-head{margin-bottom:22px}
 .sec h2{display:flex;align-items:baseline;gap:12px;margin:0 0 8px;font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);font-weight:600;line-height:1.32;letter-spacing:-.01em;color:var(--ink)}
@@ -141,7 +141,7 @@ main{display:block;min-width:0;padding-bottom:24px;outline:none}
 .sec-lead kbd{padding:0 5px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);font-family:var(--mono);font-size:.85em;color:var(--ink-2)}
 .sec-foot{margin:14px 0 0;font-size:12.5px;color:var(--faint)}
 
-/* ---------- 01 十站路线 ---------- */
+/* ---------- 01 学习路线 ---------- */
 .stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .station{display:flex;flex-direction:column;padding:18px 20px 15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .15s ease}
 .station-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
