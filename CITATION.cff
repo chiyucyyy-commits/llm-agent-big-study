@@ -23,4 +23,4 @@ keywords:
   - evaluation
   - tutorial
   - chinese
-abstract: "一个纯静态、可离线运行的中文 LLM Agent 学习平台：五层骨架（Prompt / Context / Harness / Loop / Graph）、十站路线、每站五件套（讲义、标准库复现、锚点、失败样本、诊断题）以及提示词库与预注册评测材料。"
+abstract: "一个纯静态、可离线运行的中文 LLM Agent 学习平台：五层骨架（Prompt / Context / Harness / Loop / Graph）、学习路线、每站五件套（讲义、标准库复现、锚点、失败样本、诊断题）以及提示词库与预注册评测材料。"

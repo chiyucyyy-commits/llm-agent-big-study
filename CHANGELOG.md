@@ -3,8 +3,8 @@
 ## 2026-12-24 · 公开历史清理与口径统一
 
 - 历史重写：从全部提交移除 2026-12-21 前端改版对照截图目录（旧版 12 张 PNG），旧版本中不再保留含本机目录与内部项目名的截图；当前 `main` 文件树与重写前一致。
-- 口径统一：GitHub 仓库简介、README 标题/头图、`social-preview.png` 与 Release 文案中的「十站路线」「第 N 站」统一改为「学习路线」与两位编号（06 / 07 / 09 等）。
-- 验证：重建 `index.html`（仅内嵌 README 文案变化）；平台校验与仓库卫生门禁通过。
+- 口径统一：GitHub 仓库简介、`CITATION.cff`、README 标题/头图、`assets/readme/stations.svg`、`social-preview.png` 与 Release 文案中的「十站路线」「第 N 站」统一改为「学习路线」与两位编号（06 / 07 / 09 等）。
+- 验证：重建 `index.html`（仅内嵌 README 与 CHANGELOG 文案变化）；平台校验与仓库卫生门禁通过。
 
 ## 2026-12-23 · 左侧目录与学习路线命名修正
 

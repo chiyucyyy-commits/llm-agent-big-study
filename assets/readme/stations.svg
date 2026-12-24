@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="stations-title stations-desc">
-  <title id="stations-title">十站路线：第 0–9 站的站名与深度</title>
+  <title id="stations-title">学习路线：第 0–9 站的站名与深度</title>
   <desc id="stations-desc">00 基线（认知）、01 Prompt（核心）、02 Context（核心）、03 工具（核心）、04 Loop（核心）、05 记忆（核心）、06 多智能体（核心）、07 评测（核心）、08 框架（认知）、09 综合实战（核心）。核心 8 站，认知 2 站。核心 = 学完能独立做并能评别人做的；认知 = 能读懂、能判断何时用，不要求动手精通。</desc>
 
   <rect x="1" y="1" width="1198" height="278" rx="4" fill="#fcfcfa" stroke="#e4e3dd" stroke-width="1.5"/>
 
-  <text x="64" y="58" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="800" fill="#161616">十站路线 · 第 0–9 站</text>
+  <text x="64" y="58" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="800" fill="#161616">学习路线 · 第 0–9 站</text>
   <text x="1136" y="57" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6f6f68">核心 8 站 · 认知 2 站（00、08）</text>
   <line x1="64" y1="88" x2="1136" y2="88" stroke="#161616" stroke-width="1.2"/>
   <g id="station-00">
