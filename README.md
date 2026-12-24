@@ -43,9 +43,9 @@
 
 外层不替代内层：没有好的 Context，Harness 只是空壳；没有好的 Harness，Loop 只会放大错误；没有 Graph，Loop 会只讨好评测集。第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。
 
-## 十站路线
+## 学习路线
 
-![十站路线：00 基线、01 Prompt、02 Context、03 工具、04 Loop、05 记忆、06 多智能体、07 评测、08 框架、09 综合实战](assets/readme/stations.svg)
+![学习路线：00 基线、01 Prompt、02 Context、03 工具、04 Loop、05 记忆、06 多智能体、07 评测、08 框架、09 综合实战](assets/readme/stations.svg)
 
 | 站 | 目录 | 深度 | 一句话 |
 |---|---|---|---|
@@ -85,7 +85,7 @@
 |---|---|
 | `index.html` | 单文件阅读器（公开文档内嵌） |
 | `docs/` | 项目文档总索引（见 `docs/README.md`）与开源参考原型对照 |
-| `stations/00_baseline` … `stations/09_capstone` | 十站五件套（讲义、锚点、失败样本、诊断题、`repro/`） |
+| `stations/00_baseline` … `stations/09_capstone` | 各站五件套（讲义、锚点、失败样本、诊断题、`repro/`） |
 | `eval/`、`prompt_lab/` | 前后测与 rubric；提示词库（源文件 `prompt_lab/prompts.json`）与评测 |
 | `research/`、`data/`、`evidence/`、`tools/` | 外部拆解、概念图与台账、实跑快照、构建与门禁脚本 |
 

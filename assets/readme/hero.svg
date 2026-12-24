@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">LLM Agent Big Study：从会用大模型，到真正会做 LLM Agent</title>
-  <desc id="hero-desc">本地学习手册。五层骨架由外到内为 Graph、Loop、Harness、Context、Prompt，分别对应第 6、7、9 站，第 4、9 站，第 3、4、7 站，第 2、5 站，第 1 站。十站路线，每站五件套：讲义、可运行复现、真实锚点、失败样本、诊断题。内嵌 66 篇文档，11/11 复现一致，46 条提示词，21 个概念节点与 43 条关系。</desc>
+  <desc id="hero-desc">本地学习手册。五层骨架由外到内为 Graph、Loop、Harness、Context、Prompt，分别对应 06/07/09、04/09、03/04/07、02/05、01。学习路线，每站五件套：讲义、可运行复现、真实锚点、失败样本、诊断题。内嵌 66 篇文档，11/11 复现一致，46 条提示词，21 个概念节点与 43 条关系。</desc>
 
   <rect x="1" y="1" width="1198" height="438" rx="4" fill="#fcfcfa" stroke="#e4e3dd" stroke-width="1.5"/>
 
@@ -19,23 +19,23 @@
     <line x1="742" y1="92" x2="1136" y2="92" stroke="#161616" stroke-width="1.2"/>
     <line x1="742" y1="92" x2="1136" y2="92" stroke="#e4e3dd" stroke-width="1"/>
     <text x="742" y="117" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#161616">Graph</text>
-    <text x="1136" y="117" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">第 6、7、9 站</text>
+    <text x="1136" y="117" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">06 · 07 · 09</text>
     <text x="742" y="139" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#57574f">用什么治理结构防止 Loop 跑偏</text>
     <line x1="742" y1="150" x2="1136" y2="150" stroke="#e4e3dd" stroke-width="1"/>
     <text x="758" y="175" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#161616">Loop</text>
-    <text x="1136" y="175" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">第 4、9 站</text>
+    <text x="1136" y="175" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">04 · 09</text>
     <text x="758" y="197" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#57574f">自己发现改进点、自己跑一轮、自己验</text>
     <line x1="742" y1="208" x2="1136" y2="208" stroke="#e4e3dd" stroke-width="1"/>
     <text x="774" y="233" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#161616">Harness</text>
-    <text x="1136" y="233" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">第 3、4、7 站</text>
+    <text x="1136" y="233" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">03 · 04 · 07</text>
     <text x="774" y="255" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#57574f">在什么环境里干、干完怎么验</text>
     <line x1="742" y1="266" x2="1136" y2="266" stroke="#e4e3dd" stroke-width="1"/>
     <text x="790" y="291" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#161616">Context</text>
-    <text x="1136" y="291" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">第 2、5 站</text>
+    <text x="1136" y="291" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">02 · 05</text>
     <text x="790" y="313" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#57574f">模型知道什么</text>
     <line x1="742" y1="324" x2="1136" y2="324" stroke="#e4e3dd" stroke-width="1"/>
     <text x="806" y="349" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700" fill="#161616">Prompt</text>
-    <text x="1136" y="349" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">第 1 站</text>
+    <text x="1136" y="349" text-anchor="end" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#1f3d99">01</text>
     <text x="806" y="371" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#57574f">这一次怎么说</text>
     <line x1="742" y1="382" x2="1136" y2="382" stroke="#e4e3dd" stroke-width="1"/>
     <text x="742" y="412" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#6f6f68">外层不替代内层</text>
