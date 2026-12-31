@@ -86,7 +86,6 @@ REF_MODULES = {
     "docs/archive/thesis_instruction_audit/docs/论文/论文语言规范_外部写作提示词综合与裁决.md": "调研《论文语言规范：外部写作提示词综合与裁决》",
     "probe_reference_details.json": "参考项目探针明细",
     "ERRORS.md": "参考项目错误记录",
-    "AGENTS.md": "参考项目 AGENTS.md 约定",
     "CLAUDE.md": "参考项目 CLAUDE.md 约定",
     "rea_dsh.json": "技能拆解数据",
 }
@@ -292,6 +291,24 @@ AUX_LABELS = {
     "rubric.md": "《评测 rubric》",
     "library.md": "《提示词库》",
     "corpus_cleaning.md": "《语料清洗记录》",
+    "stations/02_context_rag/repro/state_check.py": "状态核查复现脚本",
+    "stations/02_context_rag/repro/state_check_expected.txt": "状态核查复现预期输出",
+    "stations/02_context_rag/repro/lazy_sweep.py": "前缀缓存延迟清扫复现脚本",
+    "stations/02_context_rag/repro/lazy_sweep_expected.txt": "前缀缓存延迟清扫预期输出",
+    "stations/05_memory_state/repro/memory_ops_hallucination.py": "记忆操作级幻觉复现脚本",
+    "stations/05_memory_state/repro/memory_ops_hallucination_expected.txt": "记忆操作级幻觉预期输出",
+    "stations/07_eval_evidence/repro/eval_contract_portability.py": "跨契约评测复现脚本",
+    "stations/07_eval_evidence/repro/eval_contract_portability_expected.txt": "跨契约评测预期输出",
+    "state_check.py": "状态核查复现脚本",
+    "state_check_expected.txt": "状态核查复现预期输出",
+    "lazy_sweep.py": "前缀缓存延迟清扫复现脚本",
+    "lazy_sweep_expected.txt": "前缀缓存延迟清扫预期输出",
+    "memory_ops_hallucination.py": "记忆操作级幻觉复现脚本",
+    "memory_ops_hallucination_expected.txt": "记忆操作级幻觉预期输出",
+    "eval_contract_portability.py": "跨契约评测复现脚本",
+    "eval_contract_portability_expected.txt": "跨契约评测预期输出",
+    "evidence.json": "结构化证据文件",
+    "research/agent_ecosystem_2026/evidence.json": "扩展调研证据合同",
 }
 
 
@@ -470,6 +487,38 @@ AUX_LABELS.update({
     "src/server": "REA 服务层", "实证留证目录*.json": "整证留证快照",
 })
 
+
+AUX_LABELS.update({
+    "agent/": "Agent 轨道目录",
+    "agent/capabilities/": "能力规范目录",
+    "agent/protocols/": "契约文件目录",
+    "agent/evals/": "自检用例目录",
+    "agent/evals/basic-checks.jsonl": "基础自检集",
+    "basic-checks.jsonl": "基础自检集",
+    "human/": "人类轨道",
+    "human/01-concepts/": "概念速通目录",
+    "human/02-tutorials/": "教学实验目录",
+    "examples/": "最小示例目录",
+    "examples/01-hello-agent/": "示例 01 目录",
+    "examples/02-tool-calling/": "示例 02 目录",
+    "examples/01-hello-agent/hello_agent.py": "示例 01 脚本",
+    "hello_agent.py": "示例 01 脚本",
+    "examples/02-tool-calling/tool_calling.py": "示例 02 脚本",
+    "tool_calling.py": "示例 02 脚本",
+    "tools/public_paths_check.py": "公开路径门禁",
+    "public_paths_check.py": "公开路径门禁",
+    "tools/public_text.py": "展示层路径清洗脚本",
+    "public_text.py": "展示层路径清洗脚本",
+    "assets/readme/hero.svg": "封面图",
+    "hero.svg": "封面图",
+    "tools/repo_hygiene_check.py": "仓库卫生门禁",
+    "repo_hygiene_check.py": "仓库卫生门禁",
+    "AGENTS.md": "AGENTS（Agent 入口）",
+    "data/learning_map.json": "学习导图数据",
+    "learning_map.json": "学习导图数据",
+    "data/flashcards.json": "速记卡数据",
+    "flashcards.json": "速记卡数据",
+})
 
 AUX_LABELS.update({
     "tools/repo_hygiene_check.py": "仓库卫生门禁",

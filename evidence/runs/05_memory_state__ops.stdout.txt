@@ -1,0 +1,32 @@
+{
+  "naive_chat_append": {
+    "occurrence_policy": "content_dedupe",
+    "stored_rows": 4,
+    "occurrence_lost_count": 1,
+    "occurrence_lost_ids": [
+      "o5"
+    ],
+    "silent_extra_copy_count": 0,
+    "extract_recall": 1.0,
+    "false_memory_resistance": 0.0,
+    "update_correct_rate": 0,
+    "update_omission_rate": 1,
+    "qa_answer": 300000,
+    "qa_hallucination_rate": 1,
+    "qa_omission_rate": 0
+  },
+  "governed_occurrence_memory": {
+    "occurrence_policy": "occurrence_ledger",
+    "stored_rows": 5,
+    "occurrence_lost_count": 0,
+    "occurrence_lost_ids": [],
+    "silent_extra_copy_count": 0,
+    "extract_recall": 1.0,
+    "false_memory_resistance": 1.0,
+    "update_correct_rate": 1,
+    "update_omission_rate": 0,
+    "qa_answer": 350000,
+    "qa_hallucination_rate": 0,
+    "qa_omission_rate": 0
+  }
+}

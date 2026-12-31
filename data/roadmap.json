@@ -435,6 +435,441 @@
       "evidence": "stations/09_capstone/repro/capstone_evaluator.py + stations/09_capstone/repro/dry_run.ps1",
       "status": "核心",
       "source": "REF:docs/reviews/任务级评测基线_冻结与回归对账.md:47-72, REF:docs/reviews/授权闸fail_closed评审.md:17-62, S11, S12"
+    },
+    {
+      "id": "C22",
+      "title": "状态持有与源真相核查",
+      "domain": "Context",
+      "purpose": "区分“把状态写进上下文或文件”与“在使用时对照源事件核查状态”，防止错误值随压缩与记忆持续传播。",
+      "trigger": "长程 Agent 跨天运行、维护进度记录或读取压缩摘要后做决定。",
+      "inputs": [
+        "源事件流/原始请求",
+        "本地 record 或压缩摘要",
+        "已释放的上下文预算",
+        "回读源工具"
+      ],
+      "outputs": [
+        "keep/carry/decide/emit 归因",
+        "核查与纠偏记录",
+        "漏动作与错值计数"
+      ],
+      "evidence": "stations/02_context_rag/repro/state_check.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S109, S05, S115"
+    },
+    {
+      "id": "C23",
+      "title": "前缀缓存与延迟上下文清扫",
+      "domain": "Context",
+      "purpose": "在前缀缓存价差下权衡死 token 租金与保留后缀重算价，用盈亏平衡规则决定何时把失效工具输出替换成短桩。",
+      "trigger": "工具输出大量失效、上下文持续增长，且模型供应商提供前缀缓存计费。",
+      "inputs": [
+        "缓存命中与未命中单价比",
+        "各段死亡位置与 token 数",
+        "累计租金与保留后缀重算价"
+      ],
+      "outputs": [
+        "LazySweep 触发点",
+        "重算 token 与总成本",
+        "缓存命中率影响说明"
+      ],
+      "evidence": "stations/02_context_rag/repro/lazy_sweep.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S112, S17, S114"
+    },
+    {
+      "id": "C24",
+      "title": "记忆操作级幻觉与发生次数",
+      "domain": "Context",
+      "purpose": "把记忆评测拆到抽取、更新、问答三段，区分消息发生次数（occurrence）与文本内容，并按证据等级给经验定级。",
+      "trigger": "记忆系统端到端问答分不低，却出现旧值回流、未确认干扰被记住或重复/漏存消息。",
+      "inputs": [
+        "宿主 transcript 与 occurrence id",
+        "金标准记忆点与更新对",
+        "未确认干扰项",
+        "分级评审证据"
+      ],
+      "outputs": [
+        "抽取 Recall/FMR、更新 C/H/O、问答 C/H/O",
+        "漏存与多余副本计数",
+        "E0–E4 证据等级"
+      ],
+      "evidence": "stations/05_memory_state/repro/memory_ops_hallucination.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S113, S115, S127, S04"
+    },
+    {
+      "id": "C25",
+      "title": "Harness 预置与能力匹配边界",
+      "domain": "Loop",
+      "purpose": "判断预置工作流、专用工具、阈值压缩与权限默认值何时是拐杖、何时变成牢笼，按不可逆语义优先排序建设。",
+      "trigger": "模型换代后旧 Harness 反而拖累表现，或团队争论该加规则还是放开 shell。",
+      "inputs": [
+        "模型档位与基准对照",
+        "预置拦截的错误与阻断的替代路径",
+        "闲置工具与重复探索开销"
+      ],
+      "outputs": [
+        "拐杖—牢笼匹配判断",
+        "不可演化回退语义清单",
+        "带恢复路径的黑盒成本控制"
+      ],
+      "evidence": "docs/external_landscape.md + stations/04_loop_harness/讲义.md + stations/04_loop_harness/repro/mini_harness.py",
+      "status": "认知",
+      "source": "S118, S114, S119, S123, S124"
+    },
+    {
+      "id": "C26",
+      "title": "跨契约评测可移植性",
+      "domain": "评测",
+      "purpose": "区分 prompt 可见参考契约与完整 harness 目标契约，检查模型排名和配置结论跨契约是否仍然成立。",
+      "trigger": "用低成本 prompt/离线检查给 Agent 或 Skill 选型，并准备把结论外推到真实运行环境。",
+      "inputs": [
+        "同一任务与同一 checker",
+        "不同执行契约矩阵",
+        "多模型与多暴露配置重复运行"
+      ],
+      "outputs": [
+        "Kendall tau 与逆序对统计",
+        "目标契约 regret",
+        "契约适用边界声明"
+      ],
+      "evidence": "stations/07_eval_evidence/repro/eval_contract_portability.py + evidence/repro_runs.json",
+      "status": "核心",
+      "source": "S111, S115, S29"
+    },
+    {
+      "id": "C27",
+      "title": "升沉通道与人工介入触发",
+      "domain": "Graph",
+      "purpose": "把“何时停下找人、通过什么工具/地址找谁”设计成显式契约与通道，而不是只在 Prompt 里写“必要时求助”。",
+      "trigger": "任务欠约束、需授权决策、发现违规指令或 Agent 无法合法完成目标。",
+      "inputs": [
+        "触发上报的理由分类",
+        "专用上报工具与目标责任人",
+        "权限与审批状态机"
+      ],
+      "outputs": [
+        "主动上报/交还任务/静默收尾三态",
+        "静默收尾率与误报率",
+        "专用升沉工具审计记录"
+      ],
+      "evidence": "stations/07_eval_evidence/repro/eval_contract_portability.py + stations/06_multi_agent_graph/repro/mini_graph.py",
+      "status": "核心",
+      "source": "S117, S18, S120"
+    },
+    {
+      "id": "C28",
+      "title": "世界模型与生活世界引擎",
+      "domain": "评测",
+      "purpose": "分清“预测世界怎么变”的世界模型与“让世界真的在变”的生活世界引擎：后者用独立状态、虚拟时钟、带权限的人物与应用来评长程 Agent；训练世界模型不在本站范围。",
+      "trigger": "评测要跨小时、跨应用、有多个外部参与者；或看到“世界模型 / 世界引擎 / 模拟环境”的说法，需要判断它属于哪一类。",
+      "inputs": [
+        "世界侧独立持久状态与虚拟时钟",
+        "带独立身份与权限的应用与模拟人物",
+        "任务前快照与任务后只读核验"
+      ],
+      "outputs": [
+        "时间、唤醒、权限三项边界判断清单",
+        "跨应用一致的世界状态核验证据"
+      ],
+      "evidence": "research/dots_lifearena_lifeworld_1224/调研报告_Dots_LifeArena与LifeWorld.md",
+      "status": "认知",
+      "source": "调研包 dots_lifearena_lifeworld_1224（LifeWorld 仓库与任务页）"
+    },
+    {
+      "id": "C29",
+      "title": "工具与提示注入防护",
+      "domain": "Harness",
+      "purpose": "分清直接提示注入、间接提示注入与工具投毒：外部内容与工具描述都可能是不可信输入，防护靠契约、最小权限与审批闸，而不是靠一句“忽略恶意指令”。",
+      "trigger": "工具结果、网页、文件或 MCP 工具描述来自外部，模型可能把其中内容当指令执行。",
+      "inputs": [
+        "外部内容与工具描述",
+        "工具权限与可写范围",
+        "审批闸与钩子规则",
+        "注入与越狱对抗样本"
+      ],
+      "outputs": [
+        "信任边界标注",
+        "拦截与降级记录",
+        "注入回归用例与结果"
+      ],
+      "evidence": "docs/concept-glossary.md（L1-07、L1-08、L3-21、L3-22、L3-23）",
+      "status": "认知",
+      "source": "S27, S120, S19, S38"
+    },
+    {
+      "id": "C30",
+      "title": "沙箱与代码执行边界",
+      "domain": "Harness",
+      "purpose": "把代码解释器、计算机操作与任意工具执行关进沙箱，明确文件系统、网络与资源边界，承认“可执行”不等于“可信任”。",
+      "trigger": "Agent 需要执行生成代码、读写文件、操作浏览器或安装依赖。",
+      "inputs": [
+        "执行环境与镜像",
+        "文件系统与网络白名单",
+        "资源与超时上限",
+        "失败与回滚策略"
+      ],
+      "outputs": [
+        "隔离执行结果",
+        "越界拦截记录",
+        "环境重置证据"
+      ],
+      "evidence": "docs/concept-glossary.md（L3-24、L3-25、L3-26）",
+      "status": "认知",
+      "source": "S16, S19, S120"
+    },
+    {
+      "id": "C31",
+      "title": "可观测性与 Trace 契约",
+      "domain": "元能力",
+      "purpose": "把一次任务拆成可检索的 session / trace / span 与 token 账本，让失败能回放、成本能归因、证据能落到统一结构上。",
+      "trigger": "线上出现失败或成本异常，却拿不到完整轨迹与每轮输入输出。",
+      "inputs": [
+        "事件与 span 结构",
+        "token 与计费字段",
+        "脱敏与保留策略",
+        "采样与告警阈值"
+      ],
+      "outputs": [
+        "可回放轨迹",
+        "token 成本报表",
+        "失败回放样本"
+      ],
+      "evidence": "docs/concept-glossary.md（L4-29、L8-14、L8-15、L8-16）",
+      "status": "认知",
+      "source": "S18, S61, S50"
+    },
+    {
+      "id": "C32",
+      "title": "护栏与拒答边界",
+      "domain": "Harness",
+      "purpose": "把“不该答、不该做、要转人工”写成显式护栏与拒答条件，区分硬拒绝、降级回答与请求澄清三类出口。",
+      "trigger": "请求越界、缺关键输入、涉及高风险动作，或模型输出需要过滤与复检。",
+      "inputs": [
+        "拒答条件与反例",
+        "输入输出过滤规则",
+        "工具调用审批规则",
+        "转人工触点"
+      ],
+      "outputs": [
+        "拒答、澄清与降级记录",
+        "护栏拦截审计",
+        "误拦与漏拦对照"
+      ],
+      "evidence": "docs/concept-glossary.md（L1-12、L1-13、L3-17、L4-28）",
+      "status": "核心",
+      "source": "S18, S16, S120"
+    },
+    {
+      "id": "C33",
+      "title": "推理模型与测试时计算",
+      "domain": "基线",
+      "purpose": "分清普通生成、思维链与推理模型：推理预算是新的成本项，思考更长不等于更对，简单任务用推理模型是浪费。",
+      "trigger": "要在延迟、成本与复杂任务正确率之间选模型与推理强度。",
+      "inputs": [
+        "任务复杂度与可分解性",
+        "推理强度与最大思考 token",
+        "单价与延迟上限",
+        "同题对照结果"
+      ],
+      "outputs": [
+        "模型档位选择依据",
+        "推理预算上限",
+        "成本与正确率对照"
+      ],
+      "evidence": "docs/concept-glossary.md（L0-15、L0-16、L0-17）",
+      "status": "认知",
+      "source": "S26, S17, S18"
+    },
+    {
+      "id": "C34",
+      "title": "模型路由与级联降级",
+      "domain": "元能力",
+      "purpose": "按任务难度、预算与故障状态在模型、档位与供应商之间路由，用级联与降级保住可用性，同时记录每次路由的理由与成本。",
+      "trigger": "单一模型价格过高、超时频繁，或不同任务需要不同能力档位。",
+      "inputs": [
+        "任务分类与难度信号",
+        "各模型单价与延迟",
+        "降级顺序与熔断规则",
+        "路由日志"
+      ],
+      "outputs": [
+        "路由决策与理由",
+        "级联降级结果",
+        "单位任务成本"
+      ],
+      "evidence": "docs/concept-glossary.md（L8-13、L3-13、L8-17、L8-18）",
+      "status": "认知",
+      "source": "S16, S18, S61"
+    },
+    {
+      "id": "C35",
+      "title": "混合检索与重排工程",
+      "domain": "Context",
+      "purpose": "把召回、融合与重排拆成可分别评测的三段：BM25 与向量各召回、RRF 合并、交叉编码器精排，缺哪段补哪段。",
+      "trigger": "检索结果“看着像但不准”，或换了嵌入模型后排序变化无法解释。",
+      "inputs": [
+        "多路召回列表",
+        "融合参数",
+        "重排候选数与模型",
+        "标注查询与相关性判据"
+      ],
+      "outputs": [
+        "各通道命中与排序差异",
+        "重排前后对照",
+        "召回率与延迟账本"
+      ],
+      "evidence": "docs/concept-glossary.md（L2-17、L2-19、L2-25、L2-27）",
+      "status": "核心",
+      "source": "S09, S10, S17"
+    },
+    {
+      "id": "C36",
+      "title": "检索与生成质量评测",
+      "domain": "评测",
+      "purpose": "把 RAG 质量拆成检索命不命中和生成是否忠于证据两件事，用引用归因、忠实度与来源冲突把幻觉归到具体环节。",
+      "trigger": "RAG 看起来能答，但答错时说不清是没召回、排序错还是模型乱编。",
+      "inputs": [
+        "带标注的查询与金标准证据",
+        "引用与归因标注",
+        "忠实度判据",
+        "冲突来源样本"
+      ],
+      "outputs": [
+        "检索命中率与排序指标",
+        "忠实度与归因结果",
+        "错误归因清单"
+      ],
+      "evidence": "docs/concept-glossary.md（L2-31、L2-36、L7-29）",
+      "status": "核心",
+      "source": "S09, S11, S12, S29"
+    },
+    {
+      "id": "C37",
+      "title": "结构化规划与任务分解",
+      "domain": "Loop",
+      "purpose": "用可检查的计划工件（待办清单、任务图、子任务契约）约束长任务，让分解可验收，而不是把“思考一下”写进提示词。",
+      "trigger": "任务超过一轮可完成范围，或多次执行出现漏步与重复劳动。",
+      "inputs": [
+        "目标与验收条件",
+        "任务分解规则",
+        "计划工件格式",
+        "子任务完成判据"
+      ],
+      "outputs": [
+        "计划工件",
+        "子任务状态与依赖",
+        "漏步与返工记录"
+      ],
+      "evidence": "docs/concept-glossary.md（L4-03、L4-21、L4-22、L4-23）",
+      "status": "核心",
+      "source": "S01, S16, S17, S39"
+    },
+    {
+      "id": "C38",
+      "title": "技能与渐进披露",
+      "domain": "Harness",
+      "purpose": "把可复用流程写成带触发说明与验收条款的技能包，按需加载、渐进披露，避免把全部规则常驻上下文。",
+      "trigger": "某类任务反复做、步骤稳定，团队开始复制粘贴长提示词。",
+      "inputs": [
+        "技能触发描述",
+        "流程与判据",
+        "所需工具与权限",
+        "版本与依赖锚点"
+      ],
+      "outputs": [
+        "可调用技能包",
+        "按需加载记录",
+        "技能变更回归结果"
+      ],
+      "evidence": "docs/concept-glossary.md（L3-28、L3-29、L3-30）",
+      "status": "认知",
+      "source": "S40, S122, S121, S38"
+    },
+    {
+      "id": "C39",
+      "title": "智能体互操作协议 A2A 与 MCP",
+      "domain": "Harness",
+      "purpose": "分清 MCP 的“Agent 用工具”与 A2A 的“Agent 找 Agent”：前者是工具与资源接入协议，后者是代理间任务委派与能力发现，二者都需身份、权限与审计边界。",
+      "trigger": "需要跨客户端复用工具，或让不同团队的 Agent 互相委派任务并回传结果。",
+      "inputs": [
+        "工具与资源描述",
+        "代理能力卡",
+        "身份与授权机制",
+        "任务与消息契约"
+      ],
+      "outputs": [
+        "协议边界选型说明",
+        "端到端调用链",
+        "安全与审计记录"
+      ],
+      "evidence": "docs/concept-glossary.md（L3-18、L3-19、L3-20、L3-27）",
+      "status": "认知",
+      "source": "S20, S128, S120"
+    },
+    {
+      "id": "C40",
+      "title": "评测框架与红队工具",
+      "domain": "评测",
+      "purpose": "用评测框架把用例、判分器与回归跑成可复算流水线，用红队工具持续生成对抗样本，二者共同防止“只测自己会的题”。",
+      "trigger": "评测还停留在手工跑几道题，或安全样本只在事故后补。",
+      "inputs": [
+        "用例集与判分器",
+        "回归阈值",
+        "红队攻击类别",
+        "报表格式"
+      ],
+      "outputs": [
+        "可复算评测流水线",
+        "对抗样本回归结果",
+        "失败分类报表"
+      ],
+      "evidence": "docs/concept-glossary.md（L7-11、L7-30、L7-31、L8-25）",
+      "status": "认知",
+      "source": "S37, S84, S85"
+    },
+    {
+      "id": "C41",
+      "title": "多模态与视频 Agent",
+      "domain": "元能力",
+      "purpose": "理解多模态 Agent 的额外约束：视觉理解与视频生成、剪辑是长链工具调用，评测要看产物可核验性，而不仅是文本答案。",
+      "trigger": "任务需要读图、看视频、操作图形界面，或交付物是视频与设计稿。",
+      "inputs": [
+        "多模态输入与抽取结果",
+        "视觉与视频工具链",
+        "产物验收判据",
+        "成本与时长上限"
+      ],
+      "outputs": [
+        "多模态产物与核验记录",
+        "工具链瓶颈分析",
+        "失败样本"
+      ],
+      "evidence": "docs/concept-glossary.md（L3-26、L8-30、L8-32）",
+      "status": "认知",
+      "source": "S79, S16, 调研包 qoder_video_agent_1224"
+    },
+    {
+      "id": "C42",
+      "title": "岗位语料术语映射与三源对账",
+      "domain": "集成",
+      "purpose": "用岗位 JD 提及数、其它项目工程实践与调研文章三源对照词典，解释招聘点名与机制深度的错位，给出“用 JD 定坐标、用词典补机制”的学习路线。",
+      "trigger": "要准备面试、判断某个术语值不值得学，或需要把学习内容对齐真实岗位语言。",
+      "inputs": [
+        "岗位语料统计",
+        "词典条目与分层",
+        "项目实践抽取记录",
+        "调研来源"
+      ],
+      "outputs": [
+        "三源对账表",
+        "高频词与零提及词清单",
+        "面试追问清单"
+      ],
+      "evidence": "docs/job-market-terms.md + docs/concept-reconciliation.md",
+      "status": "核心",
+      "source": "S111, S128, S120, 岗位语料 2026-12-24"
     }
   ],
   "relations": [
@@ -695,6 +1130,360 @@
       "to": "C12",
       "type": "maps_to",
       "note": "综合实战交付把五层地图映射为一次完整工程实践。"
+    },
+    {
+      "from": "C22",
+      "to": "C05",
+      "type": "depends_on",
+      "note": "回读源事件核查必须在上下文预算内进行。"
+    },
+    {
+      "from": "C22",
+      "to": "C13",
+      "type": "depends_on",
+      "note": "跨会话状态常以记忆或进度文件为持有载体。"
+    },
+    {
+      "from": "C22",
+      "to": "C13",
+      "type": "repairs",
+      "note": "回读源真相纠正记忆记录中的漂移值。"
+    },
+    {
+      "from": "C23",
+      "to": "C05",
+      "type": "depends_on",
+      "note": "前缀缓存调度是上下文装配在计费层的延伸。"
+    },
+    {
+      "from": "C23",
+      "to": "C12",
+      "type": "maps_to",
+      "note": "清扫时机影响 Loop 的上下文占用与成本预算。"
+    },
+    {
+      "from": "C24",
+      "to": "C13",
+      "type": "verifies",
+      "note": "把抽取、更新、问答拆开验证记忆生命周期各步。"
+    },
+    {
+      "from": "C24",
+      "to": "C22",
+      "type": "depends_on",
+      "note": "记忆条目的可靠性依赖与源真相核对。"
+    },
+    {
+      "from": "C24",
+      "to": "C18",
+      "type": "produces",
+      "note": "操作级指标与存储审计产出可归因证据。"
+    },
+    {
+      "from": "C25",
+      "to": "C12",
+      "type": "governs",
+      "note": "预置工作流的松紧受模型能力边界约束。"
+    },
+    {
+      "from": "C25",
+      "to": "C03",
+      "type": "depends_on",
+      "note": "减少预置不等于取消任务契约，而是把契约与自由决策分层。"
+    },
+    {
+      "from": "C26",
+      "to": "C17",
+      "type": "depends_on",
+      "note": "跨契约可移植性建立在四层评测与硬门禁之上。"
+    },
+    {
+      "from": "C26",
+      "to": "C17",
+      "type": "verifies",
+      "note": "用目标 harness 契约复核 proxy 评测结论是否可迁移。"
+    },
+    {
+      "from": "C26",
+      "to": "C18",
+      "type": "repairs",
+      "note": "暴露参考契约偏差，防止把错误外推写进验收报告。"
+    },
+    {
+      "from": "C27",
+      "to": "C11",
+      "type": "governs",
+      "note": "升沉通道为 Agent Loop 提供模型之外的失败与求助出口。"
+    },
+    {
+      "from": "C27",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "升沉依赖专用工具契约、身份授权与审计。"
+    },
+    {
+      "from": "C28",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "世界里的应用与人物动作经工具契约暴露；权限校验在 Harness，不靠世界自报。"
+    },
+    {
+      "from": "C28",
+      "to": "C22",
+      "type": "depends_on",
+      "note": "世界状态是源真相：进度、摘要与记忆都可能漂移，要回读环境当前状态。"
+    },
+    {
+      "from": "C28",
+      "to": "C11",
+      "type": "maps_to",
+      "note": "世界只推进时间与事件，不主动唤醒；定时、轮询与跟进权归 Agent Loop。"
+    },
+    {
+      "from": "C28",
+      "to": "C18",
+      "type": "produces",
+      "note": "任务前快照与任务后只读核验产出跨应用一致的状态证据。"
+    },
+    {
+      "from": "C29",
+      "to": "C08",
+      "type": "governs",
+      "note": "工具描述、工具输出与外部内容都可能被注入，工具契约要声明信任边界。"
+    },
+    {
+      "from": "C29",
+      "to": "C10",
+      "type": "depends_on",
+      "note": "注入防护落在接口层：最小权限、审批闸与只读边界。"
+    },
+    {
+      "from": "C17",
+      "to": "C29",
+      "type": "verifies",
+      "note": "注入与越狱样本进入对抗评测与回归。"
+    },
+    {
+      "from": "C30",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "沙箱通过工具契约暴露受限执行能力。"
+    },
+    {
+      "from": "C30",
+      "to": "C09",
+      "type": "governs",
+      "note": "代码执行与浏览器操作的副作用必须受沙箱与资源上限约束。"
+    },
+    {
+      "from": "C30",
+      "to": "C29",
+      "type": "depends_on",
+      "note": "沙箱仍需防注入驱动的越权动作。"
+    },
+    {
+      "from": "C31",
+      "to": "C12",
+      "type": "depends_on",
+      "note": "可观测性承接外循环每轮的输入、输出与成本数据。"
+    },
+    {
+      "from": "C31",
+      "to": "C18",
+      "type": "maps_to",
+      "note": "trace 与 token 账本是证据台账的原始来源。"
+    },
+    {
+      "from": "C31",
+      "to": "C11",
+      "type": "verifies",
+      "note": "用轨迹回放核对循环是否真的按停止条件结束。"
+    },
+    {
+      "from": "C32",
+      "to": "C03",
+      "type": "depends_on",
+      "note": "拒答条件属于 Prompt 契约的一部分。"
+    },
+    {
+      "from": "C32",
+      "to": "C11",
+      "type": "governs",
+      "note": "护栏约束循环里的可答、可做与必须转人工边界。"
+    },
+    {
+      "from": "C32",
+      "to": "C29",
+      "type": "maps_to",
+      "note": "护栏是注入防护在输入输出两端的表层拦截。"
+    },
+    {
+      "from": "C33",
+      "to": "C01",
+      "type": "depends_on",
+      "note": "推理强度与思考 token 是调用预算的一部分。"
+    },
+    {
+      "from": "C33",
+      "to": "C25",
+      "type": "governs",
+      "note": "预置工作流的松紧随模型能力档位变化。"
+    },
+    {
+      "from": "C33",
+      "to": "C12",
+      "type": "maps_to",
+      "note": "推理预算映射为外循环每一轮的预算上限。"
+    },
+    {
+      "from": "C34",
+      "to": "C01",
+      "type": "depends_on",
+      "note": "路由需要各模型单价、延迟与能力档位的实测数据。"
+    },
+    {
+      "from": "C34",
+      "to": "C09",
+      "type": "depends_on",
+      "note": "超时、熔断与降级由工具循环与执行层承接。"
+    },
+    {
+      "from": "C34",
+      "to": "C12",
+      "type": "governs",
+      "note": "级联与降级策略约束循环的可用性与成本预算。"
+    },
+    {
+      "from": "C35",
+      "to": "C06",
+      "type": "maps_to",
+      "note": "把召回、融合与重排三段映射为可分别评测的检索工程。"
+    },
+    {
+      "from": "C35",
+      "to": "C05",
+      "type": "depends_on",
+      "note": "重排后的候选仍要服从上下文预算。"
+    },
+    {
+      "from": "C36",
+      "to": "C17",
+      "type": "depends_on",
+      "note": "检索与生成质量评测建立在四层评测与硬门禁之上。"
+    },
+    {
+      "from": "C36",
+      "to": "C06",
+      "type": "verifies",
+      "note": "用命中和排序指标判断检索通道是否值得加。"
+    },
+    {
+      "from": "C36",
+      "to": "C07",
+      "type": "verifies",
+      "note": "用来源冲突与归因结果检验知识整理质量。"
+    },
+    {
+      "from": "C36",
+      "to": "C18",
+      "type": "produces",
+      "note": "检索评测产出可复算的错误归因证据。"
+    },
+    {
+      "from": "C37",
+      "to": "C11",
+      "type": "depends_on",
+      "note": "规划与分解是 Agent 循环内的范式。"
+    },
+    {
+      "from": "C37",
+      "to": "C12",
+      "type": "maps_to",
+      "note": "计划工件映射为外循环的状态、检查点与验收条件。"
+    },
+    {
+      "from": "C38",
+      "to": "C10",
+      "type": "depends_on",
+      "note": "技能是接口三层中面向流程编排的一层。"
+    },
+    {
+      "from": "C38",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "技能包要声明所需工具与权限。"
+    },
+    {
+      "from": "C39",
+      "to": "C10",
+      "type": "depends_on",
+      "note": "A2A 与 MCP 是接口三层在协议方向的延伸。"
+    },
+    {
+      "from": "C39",
+      "to": "C15",
+      "type": "maps_to",
+      "note": "代理间委派与能力发现映射到多角色分工与交接。"
+    },
+    {
+      "from": "C39",
+      "to": "C29",
+      "type": "depends_on",
+      "note": "代理间调用同样需要身份、授权与工具投毒防护。"
+    },
+    {
+      "from": "C40",
+      "to": "C17",
+      "type": "depends_on",
+      "note": "评测框架承担四层评测的用例、判分与回归执行。"
+    },
+    {
+      "from": "C40",
+      "to": "C18",
+      "type": "maps_to",
+      "note": "回归阈值与报表映射为冻结基线与回归对账。"
+    },
+    {
+      "from": "C40",
+      "to": "C17",
+      "type": "verifies",
+      "note": "红队样本用来验证评测集本身没有漏掉对抗场景。"
+    },
+    {
+      "from": "C41",
+      "to": "C08",
+      "type": "depends_on",
+      "note": "视觉与视频能力通过工具契约与外部服务暴露。"
+    },
+    {
+      "from": "C41",
+      "to": "C30",
+      "type": "depends_on",
+      "note": "渲染、剪辑与浏览器操作要在受控执行环境里跑。"
+    },
+    {
+      "from": "C17",
+      "to": "C41",
+      "type": "verifies",
+      "note": "多模态产物是否可核验要纳入评测与门禁。"
+    },
+    {
+      "from": "C42",
+      "to": "C18",
+      "type": "depends_on",
+      "note": "三源对账复用证据体系与来源分级。"
+    },
+    {
+      "from": "C42",
+      "to": "C18",
+      "type": "produces",
+      "note": "岗位统计、项目抽取与调研抽取产出可复算对账证据。"
+    },
+    {
+      "from": "C42",
+      "to": "C17",
+      "type": "maps_to",
+      "note": "岗位提及率是评测选题与学习优先级的信号之一。"
     }
   ]
 }

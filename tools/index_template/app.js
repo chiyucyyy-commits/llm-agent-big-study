@@ -3,8 +3,12 @@ const NODES = __NODES__;
 const RELATIONS = __RELATIONS__;
 const PROMPTS = __PROMPTS__;
 const PROMPT_TAXONOMY = __PROMPT_TAXONOMY__;
+const LEARNING_MAP = __LEARNING_MAP__;
+const FLASHCARDS = __FLASHCARDS__;
 
 const THEME_KEY = "llm-agent-big-study-theme";
+const FS_KEY = "llm-agent-big-study-rd-fs";
+const FS_LEVELS = { sm: "14.5px", md: "16px", lg: "18px" };
 const REPO_URL = "https://github.com/chiyucyyy-commits/llm-agent-big-study";
 function ghRepoHref(relPath) {
   const clean = String(relPath || "").replace(/^\/+/, "");
@@ -113,6 +117,8 @@ function el(name, attrs) {
 
 function buildGraph() {
   graph.innerHTML = "";
+  const width = Math.max(1040, Math.ceil(X0 + (NODES.length - 1) * DX + 44));
+  graph.setAttribute("viewBox", `0 0 ${width} 420`);
   const edgesLayer = el("g", {});
   const nodesLayer = el("g", {});
   graph.appendChild(edgesLayer);
@@ -137,7 +143,7 @@ function buildGraph() {
     path.appendChild(tip);
     edgesLayer.appendChild(path);
   });
-  graph.appendChild(el("line", { x1: 20, y1: BASE, x2: 1020, y2: BASE, stroke: TC.line, "stroke-width": 1 }));
+  graph.appendChild(el("line", { x1: 20, y1: BASE, x2: width - 20, y2: BASE, stroke: TC.line, "stroke-width": 1 }));
   NODES.forEach(n => {
     const x = xOf(n.id);
     const g = el("g", { class: "gnode", "data-id": n.id, tabindex: 0 });
@@ -711,6 +717,41 @@ const rdContent = document.getElementById("rdContent");
 const rdPager = document.getElementById("rdPager");
 const rdToc = document.getElementById("rdToc");
 const rdLive = document.getElementById("rdLive");
+const fsButtons = Array.from(document.querySelectorAll(".rd-fs button"));
+const modeButtons = Array.from(document.querySelectorAll(".rd-mode button"));
+const MODE_KEY = "llmas_rd_mode";
+const READ_KEY = "llmas_rd_done";
+const READ_SET = new Set();
+try {
+  const savedRead = JSON.parse(localStorage.getItem(READ_KEY) || "[]");
+  if (Array.isArray(savedRead)) savedRead.forEach(p => { if (typeof p === "string") READ_SET.add(p); });
+} catch (e) {}
+function saveReadSet() {
+  try { localStorage.setItem(READ_KEY, JSON.stringify(Array.from(READ_SET))); } catch (e) {}
+}
+function setRdMode(mode, save) {
+  const m = mode === "focus" ? "focus" : "evidence";
+  if (readerEl) readerEl.dataset.rdmode = m;
+  modeButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.rdmode === m ? "true" : "false"));
+  if (save) {
+    try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
+    if (rdLive) rdLive.textContent = m === "focus" ? "已切换为专注阅读模式（隐藏证据标签与来源注释）" : "已切换为完整证据模式";
+  }
+}
+modeButtons.forEach(b => b.addEventListener("click", () => setRdMode(b.dataset.rdmode, true)));
+let initMode = "evidence";
+try { initMode = localStorage.getItem(MODE_KEY) || "evidence"; } catch (e) {}
+setRdMode(initMode, false);
+function setRdFs(level, save) {
+  const lv = FS_LEVELS[level] ? level : "md";
+  if (rdDoc) rdDoc.style.setProperty("--rd-fs", FS_LEVELS[lv]);
+  fsButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.rdfs === lv ? "true" : "false"));
+  if (save) { try { localStorage.setItem(FS_KEY, lv); } catch (e) {} }
+}
+fsButtons.forEach(b => b.addEventListener("click", () => setRdFs(b.dataset.rdfs, true)));
+let initFs = "md";
+try { initFs = localStorage.getItem(FS_KEY) || "md"; } catch (e) {}
+setRdFs(initFs, false);
 const topSearchLabel = document.getElementById("topSearchLabel");
 if (topSearchLabel) topSearchLabel.textContent = "搜索文档与全文";
 let currentDoc = null;
@@ -751,6 +792,76 @@ function emphasize(s) {
   s = s.replace(/(^|[^\w])_(?=\S)([^_\n]*?\S)_(?!\w)/g, "$1<em>$2</em>");
   s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>");
   return s;
+}
+
+function decorateSourceNote(html) {
+  html = html.replace(/[（(](<code>REF:[^<]+<\/code>(?:、\s*<code>REF:[^<]+<\/code>)*)[）)]/g, '<span class="ref-note">（$1）</span>');
+  const idx = html.lastIndexOf("来源：");
+  if (idx < 0) return html;
+  const tailHtml = html.slice(idx);
+  const tailText = tailHtml.replace(/<[^>]+>/g, "");
+  const rest = tailText.slice(3).replace(/[。；;\s]+$/, "");
+  if (rest.length < 4 || rest.length > 60 || rest.indexOf("。") >= 0) return html;
+  const trimmedHtml = tailHtml.replace(/([。；\s]+)$/, "");
+  const punct = tailHtml.slice(trimmedHtml.length);
+  return html.slice(0, idx) + '<span class="src-note">' + trimmedHtml + "</span>" + punct;
+}
+
+function decorateLegend(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return (node.nodeValue || "").indexOf("｜证据标签：") >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+    }
+  });
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(node => {
+    const val = node.nodeValue;
+    const idx = val.indexOf("｜证据标签：");
+    const frag = document.createDocumentFragment();
+    frag.appendChild(document.createTextNode(val.slice(0, idx)));
+    const sp = document.createElement("span");
+    sp.className = "ev-legend";
+    sp.textContent = val.slice(idx);
+    frag.appendChild(sp);
+    if (node.parentNode) node.parentNode.replaceChild(frag, node);
+  });
+}
+
+const EV_TAG_RE = /【(文|推|验|缺)】/;
+function decorateEvidence(root) {
+  if (!root || typeof document.createTreeWalker !== "function") return;
+  decorateLegend(root);
+  const skipSel = "code,pre,a,td,th,table,.table-wrap,script,style,.src-note,.ref-note,.ev-legend";
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const v = node.nodeValue || "";
+      if (!EV_TAG_RE.test(v)) return NodeFilter.FILTER_SKIP;
+      const el = node.parentElement;
+      if (!el || el.closest(skipSel)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  const splitRe = /(【(?:文|推|验|缺)】)/g;
+  nodes.forEach(node => {
+    const frag = document.createDocumentFragment();
+    node.nodeValue.split(splitRe).forEach(part => {
+      if (!part) return;
+      if (EV_TAG_RE.test(part)) {
+        const sp = document.createElement("span");
+        sp.className = "ev-tag";
+        sp.textContent = part;
+        frag.appendChild(sp);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    if (node.parentNode) node.parentNode.replaceChild(frag, node);
+  });
 }
 
 function extractCodeSpans(src, hold) {
@@ -803,7 +914,15 @@ function makeInline(ctx) {
     const hold = html => { store.push(html); return "\u0000" + (store.length - 1) + "\u0000"; };
     let s = extractCodeSpans(src, hold);
     s = escHtml(s);
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => hold(`<img src="${escAttr(encodeURI(resolveRel(ctx.docPath, url)))}" alt="${escAttr(alt)}" loading="lazy">`));
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => {
+      if (/^https?:\/\//i.test(url)) {
+        let label = alt;
+        try { label = decodeURIComponent(alt); } catch (e) { label = alt; }
+        label = String(label || "").replace(/\s+/g, " ").trim() || "外部图片";
+        return hold(`<span class="ext-badge">${escHtml(label)}</span>`);
+      }
+      return hold(`<img src="${escAttr(encodeURI(resolveRel(ctx.docPath, url)))}" alt="${escAttr(alt)}" loading="lazy">`);
+    });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (m, label, url) => hold(renderLink(ctx, emphasize(label), url.replace(/&amp;/g, "&"))));
     s = s.replace(/&lt;((?:https?:\/\/|mailto:)[^\s&]+)&gt;/g, (m, url) => hold(renderLink(ctx, escHtml(url), url)));
     s = s.replace(/https?:\/\/[^\s<>"'`）】，。；、]+/g, url => {
@@ -959,6 +1078,28 @@ function renderBlocks(lines, ctx) {
       continue;
     }
 
+    const dm = line.match(/^\s*<details\b[^>]*>\s*$/i);
+    if (dm) {
+      let j = i + 1, end = -1;
+      while (j < n) {
+        if (/^\s*<\/details>\s*$/i.test(lines[j])) { end = j; break; }
+        j++;
+      }
+      if (end > -1) {
+        let body = lines.slice(i + 1, end).join("\n");
+        let summaryText = "展开查看";
+        const sm = body.match(/<summary>([\s\S]*?)<\/summary>/i);
+        if (sm) {
+          summaryText = sm[1].replace(/<[^>]+>/g, "").trim() || summaryText;
+          body = body.replace(sm[0], "");
+        }
+        const inner = renderBlocks(body.replace(/^\n+|\n+$/g, "").split("\n"), ctx);
+        out.push(`<details class="md-details"><summary>${ctx.inline(summaryText)}</summary><div class="md-details-body">${inner}</div></details>`);
+        i = end + 1;
+        continue;
+      }
+    }
+
     const fm = line.match(FENCE_RE);
     if (fm) {
       const fc = fm[1].charAt(0);
@@ -1024,7 +1165,7 @@ function renderBlocks(lines, ctx) {
       const ln = lines[j];
       if (!ln.trim()) break;
       if (j > i && isBlockStart(lines, j)) break;
-      buf.push(ctx.inline(ln.trim()));
+      buf.push(decorateSourceNote(ctx.inline(ln.trim())));
       j++;
     }
     out.push(`<p>${buf.join("<br>")}</p>`);
@@ -1036,12 +1177,18 @@ function renderBlocks(lines, ctx) {
 function renderLib() {
   rdLib.innerHTML = DOC_LIB.map(g =>
     `<div class="rd-group"><p class="rd-group-title">${escHtml(g.label)}</p>` +
-    g.items.map(it => `<button type="button" class="rd-item${it.p === currentDoc ? " active" : ""}" data-doc="${escAttr(it.p)}"${it.p === currentDoc ? ' aria-current="page"' : ""}>${escHtml(it.l)}</button>`).join("") +
+    g.items.map(it => `<button type="button" class="rd-item${it.p === currentDoc ? " active" : ""}${READ_SET.has(it.p) ? " is-read" : ""}" data-doc="${escAttr(it.p)}"${it.p === currentDoc ? ' aria-current="page"' : ""}>${escHtml(it.l)}</button>`).join("") +
     `</div>`
   ).join("");
 }
 function updateActiveSide() {
-  rdLib.querySelectorAll(".rd-item").forEach(b => { const on = b.dataset.doc === currentDoc; b.classList.toggle("active", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  rdLib.querySelectorAll(".rd-item").forEach(b => {
+    const on = b.dataset.doc === currentDoc;
+    b.classList.toggle("active", on);
+    b.classList.toggle("is-read", READ_SET.has(b.dataset.doc));
+    if (on) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   const act = rdLib.querySelector(".rd-item.active");
   if (!act) return;
   const lr = rdLib.getBoundingClientRect(), ar = act.getBoundingClientRect();
@@ -1113,9 +1260,26 @@ function scrollToHeading(id) {
   const y = el.getBoundingClientRect().top - rdMain.getBoundingClientRect().top + rdMain.scrollTop - 26;
   rdMain.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 }
+let currentMins = 1;
 function updateScrollUi() {
   const max = rdMain.scrollHeight - rdMain.clientHeight;
-  rdProgress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, rdMain.scrollTop / max) : 1).toFixed(4) + ")";
+  const ratio = max > 0 ? Math.min(1, rdMain.scrollTop / max) : 1;
+  rdProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+  const remEl = document.getElementById("rdRem");
+  if (remEl && currentDoc) {
+    if (ratio >= 0.88 || READ_SET.has(currentDoc)) {
+      if (!READ_SET.has(currentDoc)) {
+        READ_SET.add(currentDoc);
+        saveReadSet();
+        const sideBtn = rdLib.querySelector(`.rd-item[data-doc="${CSS.escape(currentDoc)}"]`);
+        if (sideBtn) sideBtn.classList.add("is-read");
+      }
+      remEl.textContent = "已读完 ✓";
+    } else {
+      const left = Math.max(1, Math.ceil(currentMins * (1 - ratio)));
+      remEl.textContent = `还剩约 ${left} 分钟`;
+    }
+  }
   if (!tocLinks.length) return;
   const line = rdMain.getBoundingClientRect().top + 110;
   let act = tocLinks[0];
@@ -1144,8 +1308,10 @@ function renderArticle(path) {
   rdTitle.textContent = title;
   const chars = raw.replace(/\s/g, "").length;
   const mins = Math.max(1, Math.round(chars / 450));
-  rdMeta.innerHTML = `<span>${chars} 字</span><span>约 ${mins} 分钟</span><span>作者 池鱼cy</span><a class="rd-gh" href="${escAttr(ghRepoHref(path))}" target="_blank" rel="noopener noreferrer">GitHub 原文 ↗</a><a class="rd-gh" href="${REPO_URL}/issues/new?template=content_or_bug.yml" target="_blank" rel="noopener noreferrer">提勘误 ↗</a>`;
+  currentMins = mins;
+  rdMeta.innerHTML = `<span>${chars} 字</span><span>约 ${mins} 分钟</span><span class="rd-rem" id="rdRem">${READ_SET.has(path) ? "已读完 ✓" : "还剩约 " + mins + " 分钟"}</span><span>作者 池鱼cy</span><a class="rd-gh" href="${escAttr(ghRepoHref(path))}" target="_blank" rel="noopener noreferrer">GitHub 原文 ↗</a><a class="rd-gh" href="${REPO_URL}/issues/new?template=content_or_bug.yml" target="_blank" rel="noopener noreferrer">提勘误 ↗</a>`;
   rdContent.innerHTML = html;
+  decorateEvidence(rdContent);
 
   if (ctx.toc.length) {
     rdDoc.classList.remove("no-toc");
@@ -1481,6 +1647,7 @@ try {
 } catch (e) {}
 renderPrompts({ mode: "init" });
 renderDocIndex();
+buildLearningTools();
 setupScrollSpy();
 
 /* ---------- 视觉与动效（Vibe Coding 85 术语落地 · 克制版） ---------- */
@@ -1860,3 +2027,426 @@ function vibeInit() {
 }
 
 vibeInit();
+
+function buildLearningTools() {
+  const tabs = [document.getElementById("ltTabMap"), document.getElementById("ltTabCards")];
+  const panels = [document.getElementById("ltPanelMap"), document.getElementById("ltPanelCards")];
+  function selectTab(idx, focus) {
+    tabs.forEach(function (t, i) {
+      if (!t) return;
+      const on = i === idx;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+    if (focus && tabs[idx]) tabs[idx].focus();
+  }
+  tabs.forEach(function (t, i) {
+    if (!t) return;
+    t.addEventListener("click", function () { selectTab(i, false); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectTab((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length, true);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        selectTab(0, true);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        selectTab(tabs.length - 1, true);
+      }
+    });
+  });
+  setupMindMap();
+  setupFlashcards();
+}
+
+function setupMindMap() {
+  const rootEl = document.getElementById("mmNodes");
+  const view = document.getElementById("mmView");
+  const stage = document.getElementById("mmStage");
+  const canvas = document.getElementById("mmCanvas");
+  const linksSvg = document.getElementById("mmLinks");
+  const search = document.getElementById("mmSearch");
+  const countEl = document.getElementById("mmCount");
+  const zoomOutBtn = document.getElementById("mmZoomOut");
+  const zoomInBtn = document.getElementById("mmZoomIn");
+  const zoomFitBtn = document.getElementById("mmZoomFit");
+  const exportBtn = document.getElementById("mmExport");
+  if (!rootEl || !view || !stage || !canvas || !linksSvg || !LEARNING_MAP) return;
+
+  const PAD = 10;
+  const COL_GAP = 20;
+  const GAP_Y = 7;
+  const COL_W = [170, 164, 224, 268];
+  const ROW_H = [46, 40, 38, 36];
+  const COL_X = [PAD];
+  for (let d = 1; d < COL_W.length; d++) COL_X.push(COL_X[d - 1] + COL_W[d - 1] + COL_GAP);
+  const MAP_W = COL_X[COL_W.length - 1] + COL_W[COL_W.length - 1] + PAD;
+
+  const nodes = [];
+  const byId = {};
+  (function walk(node, depth, parentId) {
+    const n = {
+      id: node.id,
+      label: node.label,
+      summary: node.summary || "",
+      doc: node.doc || "",
+      depth: depth,
+      parent: parentId || null,
+      children: []
+    };
+    byId[n.id] = n;
+    nodes.push(n);
+    if (parentId) byId[parentId].children.push(n.id);
+    (node.children || []).forEach(function (ch) { walk(ch, depth + 1, n.id); });
+  })(LEARNING_MAP, 0, null);
+
+  const expanded = new Set();
+  expanded.add(LEARNING_MAP.id);
+  nodes.forEach(function (n) { if (n.depth === 1 && n.id !== "toolbox") expanded.add(n.id); });
+  let query = "";
+  let forcedOpen = new Set();
+  let hitIds = new Set();
+  let scale = 1;
+  let totalH = 0;
+
+  function isOpen(id) { return expanded.has(id) || forcedOpen.has(id); }
+
+  function collectVisible() {
+    const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+    hitIds = new Set();
+    forcedOpen = new Set();
+    if (tokens.length) {
+      nodes.forEach(function (n) {
+        if (n.depth === 0) return;
+        const hay = (n.label + " " + n.summary).toLowerCase();
+        if (tokens.every(function (t) { return hay.indexOf(t) >= 0; })) {
+          hitIds.add(n.id);
+          let p = n.parent;
+          while (p) {
+            forcedOpen.add(p);
+            p = byId[p].parent;
+          }
+        }
+      });
+    }
+    const vis = [];
+    (function collect(id) {
+      const n = byId[id];
+      vis.push(n);
+      if (!n.children.length || !isOpen(id)) return;
+      n.children.forEach(collect);
+    })(LEARNING_MAP.id);
+    return vis;
+  }
+
+  function layout(vis) {
+    let cursor = PAD;
+    (function place(n) {
+      const d = Math.min(n.depth, COL_X.length - 1);
+      n.x = COL_X[d];
+      n.w = COL_W[d];
+      n.h = ROW_H[d];
+      if (!n.children.length || !isOpen(n.id)) {
+        n.y = cursor;
+        cursor += n.h + GAP_Y;
+        return;
+      }
+      n.children.forEach(function (cid) { place(byId[cid]); });
+      const first = byId[n.children[0]];
+      const last = byId[n.children[n.children.length - 1]];
+      const center = ((first.y + first.h / 2) + (last.y + last.h / 2)) / 2;
+      n.y = Math.max(PAD, center - n.h / 2);
+    })(byId[LEARNING_MAP.id]);
+    totalH = Math.max(cursor - GAP_Y + PAD, 120);
+  }
+
+  function renderMap() {
+    const vis = collectVisible();
+    layout(vis);
+    stage.style.width = (MAP_W * scale) + "px";
+    stage.style.height = (totalH * scale) + "px";
+    canvas.style.width = MAP_W + "px";
+    canvas.style.height = totalH + "px";
+    canvas.style.transform = "scale(" + scale + ")";
+    linksSvg.setAttribute("viewBox", "0 0 " + MAP_W + " " + totalH);
+    const visSet = new Set();
+    vis.forEach(function (n) { visSet.add(n.id); });
+    const paths = [];
+    vis.forEach(function (n) {
+      if (!n.parent || !visSet.has(n.parent)) return;
+      const p = byId[n.parent];
+      const x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = n.x, y2 = n.y + n.h / 2;
+      const mx = x1 + (x2 - x1) / 2;
+      const hit = hitIds.has(n.id) || hitIds.has(p.id);
+      paths.push('<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" class="mm-link' + (hit ? ' is-hit' : '') + '"/>');
+    });
+    linksSvg.innerHTML = paths.join("");
+
+    const frag = document.createDocumentFragment();
+    vis.forEach(function (n) {
+      const hit = hitIds.has(n.id);
+      const pos = "left:" + n.x + "px;top:" + Math.round(n.y) + "px;width:" + n.w + "px;height:" + n.h + "px";
+      if (n.depth === 0) {
+        const root = document.createElement("div");
+        root.className = "mm-node mm-root" + (hit ? " mm-hit" : "");
+        root.style.cssText = pos;
+        const label = document.createElement("span");
+        label.className = "mm-label";
+        label.textContent = n.label;
+        root.appendChild(label);
+        frag.appendChild(root);
+        return;
+      }
+      if (!n.children.length) {
+        const a = document.createElement("a");
+        a.className = "mm-node mm-leaf" + (hit ? " mm-hit" : "");
+        a.style.cssText = pos;
+        a.href = docHash(n.doc);
+        a.dataset.doc = n.doc;
+        if (n.summary) a.title = n.summary;
+        const label = document.createElement("span");
+        label.className = "mm-label";
+        label.textContent = n.label;
+        a.appendChild(label);
+        frag.appendChild(a);
+        return;
+      }
+      const kind = n.depth === 1 ? "branch" : n.doc ? "station" : "group";
+      const box = document.createElement("div");
+      box.className = "mm-node mm-" + kind + (hit ? " mm-hit" : "");
+      box.style.cssText = pos;
+      const open = isOpen(n.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mm-main";
+      btn.dataset.toggle = n.id;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (n.summary) btn.title = n.summary;
+      const label = document.createElement("span");
+      label.className = "mm-label";
+      label.textContent = n.label;
+      btn.appendChild(label);
+      box.appendChild(btn);
+      if (n.doc) {
+        const a = document.createElement("a");
+        a.className = "mm-open";
+        a.href = docHash(n.doc);
+        a.dataset.doc = n.doc;
+        a.setAttribute("aria-label", "打开「" + n.label + "」讲义");
+        a.title = "打开讲义";
+        a.textContent = "↗";
+        box.appendChild(a);
+      }
+      frag.appendChild(box);
+    });
+    rootEl.innerHTML = "";
+    rootEl.appendChild(frag);
+    if (zoomOutBtn) zoomOutBtn.disabled = scale <= 0.56;
+    if (zoomInBtn) zoomInBtn.disabled = scale >= 1.3;
+  }
+
+  function updateCount() {
+    if (!countEl) return;
+    if (query) countEl.textContent = hitIds.size ? "匹配 " + hitIds.size + " 个节点" : "没有匹配的节点";
+    else countEl.textContent = nodes.length + " 个节点";
+  }
+
+  function refresh(focusId) {
+    renderMap();
+    updateCount();
+    if (focusId) {
+      const btn = rootEl.querySelector('[data-toggle="' + focusId + '"]');
+      if (btn) btn.focus({ preventScroll: true });
+    }
+  }
+
+  function setScale(next) {
+    const s = Math.max(0.5, Math.min(1.3, Math.round(next * 100) / 100));
+    if (s === scale) return;
+    const prev = scale;
+    const cx = (view.scrollLeft + view.clientWidth / 2) / prev;
+    const cy = (view.scrollTop + view.clientHeight / 2) / prev;
+    scale = s;
+    refresh();
+    view.scrollLeft = Math.max(0, cx * s - view.clientWidth / 2);
+    view.scrollTop = Math.max(0, cy * s - view.clientHeight / 2);
+  }
+
+  function exportSvg() {
+    const vis = collectVisible();
+    layout(vis);
+    const css = getComputedStyle(document.documentElement);
+    const tok = function (name, fb) { return (css.getPropertyValue(name) || "").trim() || fb; };
+    const paper = tok("--paper", "#ffffff");
+    const paper2 = tok("--paper-2", "#f5f5f7");
+    const surface = tok("--surface", "#ffffff");
+    const ink = tok("--ink", "#1d1d1f");
+    const ink2 = tok("--ink-2", "#333336");
+    const line = tok("--line", "#d2d2d7");
+    const lineStrong = tok("--line-strong", "#b4b4bb");
+    const accent = tok("--accent", "#0066cc");
+    const sans = "'Segoe UI','MiSans','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif";
+    const serif = "Georgia,'Noto Serif SC','Songti SC',serif";
+    const out = [];
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + MAP_W + '" height="' + totalH + '" viewBox="0 0 ' + MAP_W + ' ' + totalH + '" role="img" aria-label="LLM Agent 学习地图">');
+    out.push('<defs><pattern id="mm-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="' + line + '" opacity="0.55"/></pattern></defs>');
+    out.push('<rect width="' + MAP_W + '" height="' + totalH + '" fill="' + paper2 + '"/>');
+    out.push('<rect width="' + MAP_W + '" height="' + totalH + '" fill="url(#mm-dots)"/>');
+    const visSet = new Set(vis.map(function (n) { return n.id; }));
+    vis.forEach(function (n) {
+      if (!n.parent || !visSet.has(n.parent)) return;
+      const p = byId[n.parent];
+      const x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = n.x, y2 = n.y + n.h / 2;
+      const mx = x1 + (x2 - x1) / 2;
+      out.push('<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + lineStrong + '" stroke-width="1.4" stroke-linecap="round"/>');
+    });
+    vis.forEach(function (n) {
+      const x = n.x, y = Math.round(n.y), w = n.w, h = n.h, cy = y + h / 2;
+      if (n.depth === 0) {
+        out.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + ink + '"/>');
+        out.push('<text x="' + (x + 12) + '" y="' + cy + '" fill="' + paper + '" font-family="' + serif + '" font-size="13.5" font-weight="600" dominant-baseline="central">' + escHtml(n.label) + '</text>');
+        return;
+      }
+      if (!n.children.length) {
+        out.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + surface + '" stroke="' + line + '"/>');
+        out.push('<text x="' + (x + 12) + '" y="' + cy + '" fill="' + ink2 + '" font-family="' + sans + '" font-size="12.3" dominant-baseline="central">' + escHtml(n.label) + '</text>');
+        out.push('<text x="' + (x + w - 11) + '" y="' + cy + '" fill="' + accent + '" font-family="' + sans + '" font-size="11" text-anchor="end" dominant-baseline="central" opacity="0.8">↗</text>');
+        return;
+      }
+      const isBranch = n.depth === 1;
+      out.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="' + surface + '" stroke="' + (isBranch ? lineStrong : line) + '"/>');
+      if (isBranch) out.push('<circle cx="' + (x + 17) + '" cy="' + cy + '" r="3" fill="' + accent + '"/>');
+      out.push('<text x="' + (isBranch ? x + 30 : x + 12) + '" y="' + cy + '" fill="' + ink + '" font-family="' + sans + '" font-size="' + (isBranch ? 13.5 : 12.8) + '" font-weight="' + ((isBranch || !n.doc) ? 600 : 400) + '" dominant-baseline="central">' + escHtml(n.label) + '</text>');
+      if (n.doc) out.push('<text x="' + (x + w - 14) + '" y="' + cy + '" fill="' + accent + '" font-family="' + sans + '" font-size="12" text-anchor="end" dominant-baseline="central">↗</text>');
+    });
+    out.push('</svg>');
+    const blob = new Blob([out.join("")], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "llm-agent-learning-map.svg";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  rootEl.addEventListener("click", function (e) {
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    const btn = target.closest("[data-toggle]");
+    if (!btn) return;
+    const id = btn.dataset.toggle;
+    if (expanded.has(id)) expanded.delete(id);
+    else expanded.add(id);
+    refresh(id);
+  });
+
+  const expandBtn = document.getElementById("mmExpandAll");
+  const collapseBtn = document.getElementById("mmCollapseAll");
+  if (expandBtn) expandBtn.addEventListener("click", function () {
+    nodes.forEach(function (n) { if (n.children.length) expanded.add(n.id); });
+    refresh();
+  });
+  if (collapseBtn) collapseBtn.addEventListener("click", function () {
+    expanded.clear();
+    expanded.add(LEARNING_MAP.id);
+    refresh();
+    view.scrollTo(0, 0);
+  });
+  if (zoomOutBtn) zoomOutBtn.addEventListener("click", function () { setScale(scale - 0.1); });
+  if (zoomInBtn) zoomInBtn.addEventListener("click", function () { setScale(scale + 0.1); });
+  if (zoomFitBtn) zoomFitBtn.addEventListener("click", function () {
+    if (!view.clientWidth) return;
+    setScale(Math.min(1, (view.clientWidth - 4) / MAP_W));
+  });
+  if (exportBtn) exportBtn.addEventListener("click", exportSvg);
+  if (search) {
+    search.addEventListener("input", function () {
+      query = search.value.trim();
+      refresh();
+    });
+    search.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      const first = rootEl.querySelector(".mm-hit");
+      if (!first) return;
+      e.preventDefault();
+      first.scrollIntoView({ block: "center", inline: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+    });
+  }
+  refresh();
+}
+
+function setupFlashcards() {
+  const cardEl = document.getElementById("fcCard");
+  const tagEl = document.getElementById("fcTag");
+  const qEl = document.getElementById("fcQ");
+  const aEl = document.getElementById("fcA");
+  const posEl = document.getElementById("fcPos");
+  const docEl = document.getElementById("fcDoc");
+  const liveEl = document.getElementById("fcLive");
+  const front = cardEl ? cardEl.querySelector(".fc-front") : null;
+  const back = cardEl ? cardEl.querySelector(".fc-back") : null;
+  const panel = document.getElementById("ltPanelCards");
+  if (!cardEl || !tagEl || !qEl || !aEl || !posEl || !docEl || !FLASHCARDS || !FLASHCARDS.length) return;
+  const cards = FLASHCARDS.slice();
+  const order = cards.map(function (_, i) { return i; });
+  let idx = 0;
+  let flipped = false;
+
+  function render(announce) {
+    const c = cards[order[idx]];
+    tagEl.textContent = c.tag;
+    qEl.textContent = c.q;
+    aEl.textContent = c.a;
+    posEl.textContent = (idx + 1) + " / " + order.length;
+    docEl.href = docHash(c.doc);
+    docEl.dataset.doc = c.doc;
+    docEl.hidden = !flipped;
+    cardEl.setAttribute("aria-pressed", flipped ? "true" : "false");
+    cardEl.setAttribute("aria-label", flipped ? "答案：" + c.a : "问题：" + c.q);
+    if (front) front.setAttribute("aria-hidden", flipped ? "true" : "false");
+    if (back) back.setAttribute("aria-hidden", flipped ? "false" : "true");
+    if (announce && liveEl) liveEl.textContent = (flipped ? "答案：" : "问题：") + (flipped ? c.a : c.q);
+  }
+
+  function step(delta) {
+    idx = (idx + delta + order.length) % order.length;
+    flipped = false;
+    render(true);
+  }
+
+  cardEl.addEventListener("click", function () {
+    flipped = !flipped;
+    render(true);
+  });
+  const prevBtn = document.getElementById("fcPrev");
+  const nextBtn = document.getElementById("fcNext");
+  const shuffleBtn = document.getElementById("fcShuffle");
+  if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+  if (shuffleBtn) shuffleBtn.addEventListener("click", function () {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    idx = 0;
+    flipped = false;
+    render(true);
+  });
+  if (panel) panel.addEventListener("keydown", function (e) {
+    if (e.target instanceof Element && e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      step(1);
+    }
+  });
+  render(false);
+}

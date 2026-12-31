@@ -96,7 +96,7 @@ def main():
             errors.append(f"misconception references unknown quiz id {ref}")
 
     for path in ROOT.rglob("*.md"):
-        if {".venv", ".git", ".ctx", ".github"} & set(path.parts):
+        if {".venv", ".git", ".ctx", ".github", ".pytest_cache"} & set(path.parts):
             continue
         text = path.read_text(encoding="utf-8")
         if text.count(VOLATILE_START) != text.count(VOLATILE_END):
@@ -175,7 +175,7 @@ def main():
         if "__DOCS__" in html or "__DOC_LIB__" in html:
             errors.append("index.html still has unembedded doc placeholder; rebuild with tools/build_index.py")
         md_docs = sorted(
-            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts
+            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts and ".pytest_cache" not in p.parts
         )
         missing_docs = [rel for rel in md_docs if rel not in html]
         if missing_docs:
@@ -208,7 +208,7 @@ def main():
     }
     lint_hits = []
     for path in ROOT.rglob("*"):
-        if any(part in {".git", ".venv", ".ctx", "__pycache__", "node_modules"} for part in path.parts):
+        if any(part in {".git", ".venv", ".ctx", "__pycache__", "node_modules", ".pytest_cache"} for part in path.parts):
             continue
         if path.suffix.lower() not in {".md", ".py", ".ps1", ".json", ".jsonl", ".txt", ".yml", ".yaml"}:
             continue

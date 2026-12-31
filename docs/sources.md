@@ -122,9 +122,28 @@
 | S106 | datawhalechina/hello-agents 开源协议与第 7 章代码（见 S79） | https://github.com/datawhalechina/hello-agents/tree/8e7cfaac1449512e12d85d8bf10271bfa39a8b9e/code/chapter7 | 与 S79 同一固定 commit `8e7cfaac1449512e12d85d8bf10271bfa39a8b9e` | 上游 CC BY-NC-SA 4.0 在 GitHub 显示 `Other` 的实证、第 9 站公开靶子 `my_calculator_tool.py` 原型；`docs/open_source_prototypes.md` |
 | S107 | GitHub Docs：关于社区资料文件（Community Profile） | https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-community-profile | 官方文档（2026-12-22 核对） | 社区文件位置约定（`.github/` 同样被识别）；`docs/open_source_prototypes.md` |
 | S108 | Creative Commons BY 4.0 法律文本 | https://creativecommons.org/licenses/by/4.0/legalcode.txt | CC 官方许可证全文（CC BY 4.0，2026-12-22 抓取，396 行） | 根目录 `LICENSE-CONTENT`（讲义与文档 CC BY 4.0）；GitHub choosealicense 原生收录；`docs/open_source_prototypes.md` |
+| S109 | Wang et al., *Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It* | arXiv:2612.11030v1 | 预印本 | keep/carry/decide/emit；压缩止漏动作但留错值，record 篡改 23/30 被照搬；第 2、5 站 |
+| S110 | Woolford & Suzuki, *Wait… what was I doing? How Context Compaction Methods Shape a Coding Agent’s Task Continuity* | arXiv:2611.38421v2 | 预印本 | 决策的显式陈述与隐含后果；带原文+检索指引方向保持 24/35 vs 默认 13/35；第 2、4 站 |
+| S111 | Zhao et al., *ClawShiftBench* | arXiv:2611.35510v1 | 预印本 | prompt 可见契约 vs 完整 harness 契约的模型排序反转与 regret；第 7 站 |
+| S112 | Jia et al., *Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents* | arXiv:2612.28038v1 | 预印本 | 缓存租金与清扫价（只算保留后缀）、LazySweep 盈亏平衡；第 2、4 站 |
+| S113 | Li et al., *HaluMem*（EMNLP 2026） | arXiv:2511.03506v3；https://github.com/MemTensor/HaluMem | 正式发表 | 抽取/更新/问答三段幻觉与假记忆抵抗 FMR（代码仓 CC BY-NC-ND 不复制）；第 5 站 |
+| S114 | Li et al., *TokenEconomizer* | arXiv:2610.22732v1；https://github.com/microsoft/TokenEconomizer | 预印本/MIT | 三类浪费：重复仓库操作、闲置 schema、失败循环；micro-skill 三次确认；第 4 站 |
+| S115 | Andrew Ryan, *Lossless Is Not a Benchmark Score* | arXiv:2612.25039v1 | 预印本 | occurrence 契约（重放不增行、等文新 occurrence 不丢）与证据送达分离；第 5、7 站 |
+| S116 | Chen et al., *Reference-Free Skill-Based Self-Evolution for Professional Work* | arXiv:2612.13587v1 | 预印本 | critique 定学什么、validation 定留什么；验证差会抹掉增益；第 4 站 |
+| S117 | Kretschmar & Hagendorff, *Flag or Proceed* | arXiv:2612.18640v1 | 预印本 | 升沉通道决定静默收尾率；专用工具优于公告板（§4）；第 6、7 站 |
+| S118 | Zeng et al., *Freehand: The Bitter Lesson Comes to Agent Harnesses* | arXiv:2612.02442v2；https://github.com/microsoft/FreeHand | 预印本/MIT | 预置流程对弱模型是拐杖、对前沿模型可能变牢笼；Alpha 无沙箱；第 4 站 |
+| S119 | Zhai Wenjia, *Less Is More: Modern General Agent Paradigm* | arXiv:2612.24511v1 | 预印本 | 不可逆语义优先（不可逆性/恢复成本/依赖）；default-deny；第 4 站 |
+| S120 | MCP *Security Best Practices* | https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices | 规范 2026-07-28 | Confused Deputy、禁 token 透传、句柄非能力、MCP 预同意、scope 最小权限；第 3 站 |
+| S121 | NVIDIA/SkillSpector | https://github.com/NVIDIA/SkillSpector（commit `c41a67a6`，Apache-2.0） | 仓库快照 | 技能包安全扫描（17 类 71 模式）；自述 26.1% 漏洞率为作者口径；第 3 站 |
+| S122 | anthropics/skills 与 Agent Skills 标准 | https://github.com/anthropics/skills（`c82f95bc`）；https://agentskills.io | 仓库快照 | docx/pdf/pptx/xlsx 为 Apache-2.0；快照 210,826 star；第 3 站 |
+| S123 | earendil-works/pi（原 badlogic/pi-mono） | https://github.com/earendil-works/pi（HEAD `7fd9cc8f`） | 仓库快照 | 极简内核；默认无子代理/plan mode；无内置沙箱；128,414 star；第 3、4 站 |
+| S124 | 掘金 · ikoala《同样叫 Harness，DeepSeek Harness 和 Pi 根本不在同一层》 | https://juejin.cn/post/7688805244534325263 | 社区文（全文核） | Turn/Step 同名不同义；Model-visible means logged；第 4 站社区对照 |
+| S125 | B 站 · 三颗门牙X《为什么你的DeepSeek，和别人不一样？》 | https://bilibili.com/video/BV1btH36uEru | 视频（API 核） | 同模型七工具实测：view 1,745,982、like 37,365（无字幕，仅作热度佐证）；第 4 站 |
+| S126 | B 站 · 小行星AI观测站《8 个 AI 记忆系统从夯到拉》 | https://bilibili.com/video/BV1hitC61ELN | 视频（API 核） | 六维度横评 8 记忆系统（view 15,478、like 215），未独立复现；第 5 站社区对照 |
+| S127 | Ikalus1988/MisakaNet | https://github.com/Ikalus1988/MisakaNet（`10c69732`，Apache-2.0） | 仓库快照 | 失败记忆证据分级 E0→E1 reviewed→E2 reproduced→E3 CI→E4 复用；第 5 站 |
+| S128 | a2aproject/A2A | https://github.com/a2aproject/A2A（`bdd9c9ed`，Apache-2.0） | 仓库快照 | opaque agent 间协议（Agent Card、JSON-RPC 2.0），互补 MCP；27,048 star；第 6 站 |
 
-> 外部生态调研的证据：`evidence/github_repos_snapshot.json`（GitHub REST API，60 个仓库 + 6 个 topic 榜单）；提示词库随手记来源见 `prompt_lab/corpus_cleaning.md`。S38–S63 只用于 `docs/external_landscape.md` 的生态坐标与外部对照，S64–S73 只用于 `research/agent_surface_and_rea/` 的指令面治理调研，S74–S77 只用于 `prompt_lab/notes/notes_ideas.md` 与 `prompt_lab/notes/synthesis.md` 的许愿式编程小节，S78–S99 只用于 `docs/external_landscape.md` 第四批增补、`research/hello_agents/` 拆解、第 2–9 站外部对照与 `prompt_lab/batches/notes_batch4.md` / `prompt_lab/notes/notes_ideas.md` 的资源索引（快照 `evidence/batch4_links_snapshot.json`；S100 为 2026-12-21 GitHub API 实查），不替换任何站内一手来源。S101–S108 为 2026-12-22 开源发布整改的参考原型快照，清单与哈希见 `evidence/opensource_reference_prototypes.json` 与 `docs/open_source_prototypes.md`。
-
+> 外部生态调研的证据
 ## 三、参考项目真实仓库锚点（只读）
 
 参考项目是一个真实的招聘匹配 Agent 工程（原仓库不随本作品分发），本平台只读引用。为固定引用位置，本平台为每个被引文件另存只读快照 `evidence/anchor_snapshot.json`（路径、SHA-256、行号、摘录）；若原仓库后续改动导致行号漂移，以快照摘录为准并重新对账。平台不修改该仓库任何文件。
@@ -215,6 +234,10 @@
 
 <!-- volatile:start id=V06 anchor="第四批链接快照 2026-12-21" -->
 - S78–S100 的 star、pushed_at、archived 状态为 2026-12-21 抓取值（S78–S99 见 `evidence/batch4_links_snapshot.json`，S100 见 GitHub API 实查）；6 条 X 帖文未打开核对，只作线索。
+<!-- volatile:end -->
+
+<!-- volatile:start id=V16 anchor="第六批外部来源快照 S109-S128" -->
+- S109–S128 的论文版本、star、commit、播放量均为 2026-12-23 核验或快照值；X 与小红书未核到原文，不作事实依据。
 <!-- volatile:end -->
 
 ## 七、核不到就不写

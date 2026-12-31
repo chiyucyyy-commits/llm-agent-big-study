@@ -763,6 +763,629 @@
           "status": "filed"
         }
       ]
+    },
+    {
+      "id": "B6",
+      "date": "2026-12-23",
+      "label": "外部生态与概念边界扩展（arXiv 2026-11~12 预印本、MCP 安全规范、GitHub 高热仓库、掘金/B 站社媒核验与 X/小红书未达记录）",
+      "report": "prompt_lab/batches/notes_batch6.md",
+      "items": [
+        {
+          "id": "B6-01",
+          "raw": "https://arxiv.org/abs/2612.11030",
+          "type": "paper",
+          "title": "Remembering Is Not Being Right (状态持有≠核查)",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S109",
+            "stations/02_context_rag/讲义.md",
+            "stations/02_context_rag/repro/state_check.py"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-02",
+          "raw": "https://arxiv.org/abs/2611.38421",
+          "type": "paper",
+          "title": "Context Compaction 与任务方向保持",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S110",
+            "stations/02_context_rag/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-03",
+          "raw": "https://arxiv.org/abs/2611.35510",
+          "type": "paper",
+          "title": "ClawShiftBench 跨契约结论可移植性",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S111",
+            "stations/07_eval_evidence/讲义.md",
+            "stations/07_eval_evidence/repro/eval_contract_portability.py"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-04",
+          "raw": "https://arxiv.org/abs/2612.28038",
+          "type": "paper",
+          "title": "Mark Now, Sweep Later 前缀缓存延迟清扫",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S112",
+            "stations/02_context_rag/讲义.md",
+            "stations/02_context_rag/repro/lazy_sweep.py"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-05",
+          "raw": "https://arxiv.org/abs/2511.03506",
+          "type": "paper",
+          "title": "HaluMem 记忆三段幻觉评测",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S113",
+            "stations/05_memory_state/讲义.md",
+            "stations/05_memory_state/repro/memory_ops_hallucination.py"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-06",
+          "raw": "https://github.com/MemTensor/HaluMem",
+          "type": "repo",
+          "title": "HaluMem 官方代码仓库（CC BY-NC-ND 4.0）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S113"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-07",
+          "raw": "https://arxiv.org/abs/2610.22732",
+          "type": "paper",
+          "title": "TokenEconomizer 黑盒成本控制",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S114",
+            "stations/04_loop_harness/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-08",
+          "raw": "https://github.com/microsoft/TokenEconomizer",
+          "type": "repo",
+          "title": "TokenEconomizer 代码仓库",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S114"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-09",
+          "raw": "https://arxiv.org/abs/2612.25039",
+          "type": "paper",
+          "title": "Lossless Is Not a Benchmark Score 发生次数契约",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S115",
+            "stations/05_memory_state/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-10",
+          "raw": "https://arxiv.org/abs/2612.13587",
+          "type": "paper",
+          "title": "Reference-Free Skill-Based Self-Evolution",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S116",
+            "prompt_lab/notes/notes_ideas.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-11",
+          "raw": "https://arxiv.org/abs/2612.18640",
+          "type": "paper",
+          "title": "Flag or Proceed 升沉通道与静默收尾",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S117",
+            "stations/06_multi_agent_graph/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-12",
+          "raw": "https://arxiv.org/abs/2612.02442",
+          "type": "paper",
+          "title": "Freehand 预印本（拐杖到牢笼）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S118",
+            "stations/04_loop_harness/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-13",
+          "raw": "https://github.com/microsoft/FreeHand",
+          "type": "repo",
+          "title": "微软 FreeHand 仓库（Alpha 无沙箱）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S118"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-14",
+          "raw": "https://arxiv.org/abs/2612.24511",
+          "type": "paper",
+          "title": "Less Is More: 不可逆语义优先构建排序",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S119",
+            "stations/04_loop_harness/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-15",
+          "raw": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+          "type": "site",
+          "title": "MCP 2026-07-28 Security Best Practices",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S120",
+            "stations/03_tools_interfaces/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-16",
+          "raw": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+          "type": "site",
+          "title": "MCP 2026-07-28 Tools 规范（排序/x-mcp-header/句柄/错误分类）",
+          "disposition": "source_registration",
+          "placement": [
+            "stations/03_tools_interfaces/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-17",
+          "raw": "https://github.com/NVIDIA/SkillSpector",
+          "type": "repo",
+          "title": "NVIDIA SkillSpector 技能安全扫描",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S121",
+            "stations/03_tools_interfaces/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-18",
+          "raw": "https://github.com/anthropics/skills",
+          "type": "repo",
+          "title": "Anthropic 官方 skills 示例仓",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S122",
+            "stations/03_tools_interfaces/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-19",
+          "raw": "https://github.com/earendil-works/pi",
+          "type": "repo",
+          "title": "Pi 极简可嵌入 Agent 内核（原 badlogic/pi-mono 重定向）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S123",
+            "stations/03_tools_interfaces/讲义.md",
+            "stations/04_loop_harness/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-20",
+          "raw": "https://github.com/openai/skills",
+          "type": "repo",
+          "title": "OpenAI Codex Skills Catalog（登记生态坐标）",
+          "disposition": "resource_list",
+          "placement": [
+            "docs/external_landscape.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-21",
+          "raw": "https://github.com/modelcontextprotocol/specification",
+          "type": "repo",
+          "title": "MCP 旧 specification 仓（301 迁移到 modelcontextprotocol/modelcontextprotocol）",
+          "disposition": "resource_list",
+          "placement": [
+            "docs/external_landscape.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-22",
+          "raw": "https://juejin.cn/post/7688805244534325263",
+          "type": "article",
+          "title": "掘金 ikoala：DeepSeek Harness 与 Pi 源码对比全文",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S124",
+            "stations/04_loop_harness/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-23",
+          "raw": "https://www.bilibili.com/video/BV1btH36uEru/",
+          "type": "site",
+          "title": "B 站：同模型七款工具 Harness 同题实测（API 核元数据）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S125",
+            "stations/04_loop_harness/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-24",
+          "raw": "https://www.bilibili.com/video/BV1hitC61ELN/",
+          "type": "site",
+          "title": "B 站：8 个 AI 记忆系统六维横评（API 核元数据）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S126",
+            "stations/05_memory_state/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-25",
+          "raw": "https://github.com/Ikalus1988/MisakaNet",
+          "type": "repo",
+          "title": "MisakaNet 失败记忆库与 E0–E4 证据分级",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S127",
+            "stations/05_memory_state/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-26",
+          "raw": "https://github.com/a2aproject/A2A",
+          "type": "repo",
+          "title": "A2A 官方仓库（opaque agent 互操作）",
+          "disposition": "source_registration",
+          "placement": [
+            "docs/sources.md#S128",
+            "stations/06_multi_agent_graph/讲义.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B6-27",
+          "raw": "https://x.com/aaron_jli/status/2114797313613053952",
+          "type": "x",
+          "title": "X 线索：TokenEconomizer 作者发布帖（仓库徽章发现）",
+          "disposition": "lead_only",
+          "placement": [
+            "research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md"
+          ],
+          "dedupe_of": null,
+          "verify": "unreachable",
+          "status": "deferred"
+        },
+        {
+          "id": "B6-28",
+          "raw": "小红书「Agent Harness / 上下文工程 / AI 记忆」关键词搜索（游客态 loggedIn=false、feeds=[]，浏览器工具被策略禁用，未取得可核笔记正文）",
+          "type": "text",
+          "title": null,
+          "disposition": "lead_only",
+          "placement": [
+            "research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md"
+          ],
+          "dedupe_of": null,
+          "verify": "unreachable",
+          "status": "deferred"
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "date": "2026-12-23",
+      "label": "大厂 Agent 工程实践 11 篇（2026-12-22/23 公众号 W01–W11）",
+      "report": "prompt_lab/batches/notes_batch7.md",
+      "items": [
+        {
+          "id": "B7-01",
+          "raw": "https://mp.weixin.qq.com/s/Qs0qyN_NxHJmXeLVp72TeQ",
+          "type": "article",
+          "title": "W01 腾讯 WorkBuddy：个人长尾信息订阅（论文编辑部）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-02",
+          "raw": "https://mp.weixin.qq.com/s/rSJepGBkJR1Pj8udg6CydA",
+          "type": "article",
+          "title": "W02 腾讯 WeClaw：从 Prompt 到 Agent Runtime",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-03",
+          "raw": "https://mp.weixin.qq.com/s/BeN6Oql2l9CWH57R5fsSFQ",
+          "type": "article",
+          "title": "W03 小红书：推荐系统 Agent 实践·潮汐计算",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-04",
+          "raw": "https://mp.weixin.qq.com/s/eGGRVHxVaTiL4eXiOIz3Kg",
+          "type": "article",
+          "title": "W04 小红书 RednoteMT：文化有效性",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-05",
+          "raw": "https://mp.weixin.qq.com/s/L3OVsCe4ocYAH7yqVM5isg",
+          "type": "article",
+          "title": "W05 MiniMax：EDA Agent 评测、RL 与国产 EDA",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-06",
+          "raw": "https://mp.weixin.qq.com/s/qahfqDC96lr-x8vJ5MG_Zg",
+          "type": "article",
+          "title": "W06 淘宝闪购：AI 时代语义平台",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-07",
+          "raw": "https://mp.weixin.qq.com/s/4AlWvYFsR0OmYAUN2xFHkw",
+          "type": "article",
+          "title": "W07 百度 APP：Skill 自进化实践",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-08",
+          "raw": "https://mp.weixin.qq.com/s/nuqNgdZVF0CwrDGJhBnxug",
+          "type": "article",
+          "title": "W08 腾讯云：Agent 误删代码库复盘",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-09",
+          "raw": "https://mp.weixin.qq.com/s/X3ffworj072ps_7BRdKEwQ",
+          "type": "article",
+          "title": "W09 腾讯：微信 Harness 实践（动态 MLP 视角）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-10",
+          "raw": "https://mp.weixin.qq.com/s/7g70a-KepyISIyGF6Ua_rQ",
+          "type": "article",
+          "title": "W10 OpenCloudOS systop：单文件持续性能剖析",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B7-11",
+          "raw": "https://mp.weixin.qq.com/s/25k4S6CC-0iqdHD-vdD4Rg",
+          "type": "article",
+          "title": "W11 字节跳动：OpenViking SuperAgent",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+            "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+            "research/agent_practices_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "date": "2026-12-23",
+      "label": "基座模型与空间智能 3 篇（2026-12-23 公众号 W12–W14）",
+      "report": "prompt_lab/batches/notes_batch8.md",
+      "items": [
+        {
+          "id": "B8-01",
+          "raw": "https://mp.weixin.qq.com/s/ugOy6FwGOQ_PzlkdIaAfww",
+          "type": "article",
+          "title": "W12 阿里 LOGOS v1.5：让科学语言与自然语言在同一基座中共存",
+          "disposition": "source_registration",
+          "placement": [
+            "research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md",
+            "research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md",
+            "research/foundation_spatial_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B8-02",
+          "raw": "https://mp.weixin.qq.com/s/abPZpbK7Y5C-4k-NFoFRTw",
+          "type": "article",
+          "title": "W13 京东零售 XR 专访：稀疏视角 4DGS 换道夺冠",
+          "disposition": "source_registration",
+          "placement": [
+            "research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md",
+            "research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md",
+            "research/foundation_spatial_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B8-03",
+          "raw": "https://mp.weixin.qq.com/s/FroBSgkVEufYUUJaptAFEQ",
+          "type": "article",
+          "title": "W14 小红书 Dots SimpleHC：Hyper-Connections 做减法",
+          "disposition": "source_registration",
+          "placement": [
+            "research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md",
+            "research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md",
+            "research/foundation_spatial_1223/evidence.json"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,187 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-29 Claude (Anthropic) / OpenAI / Google (Gemini/ADK/A2A) 20 份一手技术文章、官方 PDF、开源 SDK 源码与 Gemini Interactions API 官方文档全量调研与 REA 六层逆向拆解",
+  "items": [
+    {
+      "id": "EV-BT-01",
+      "claim": "Anthropic《Building effective agents》(2024-12-19) 严格区分 Workflows（预定义代码路径编排 LLM）与 Agents（LLM 依据环境 ground truth 自主循环控制工具），归纳 5 种可组合工作流模式，并在 Appendix 2 提出 ACI（Agent-Computer Interface）与 Poka-yoke（如强制绝对路径）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/building-effective-agents",
+      "location": "What are agents?; Building blocks, workflows, and agents; Appendix 2: Prompt engineering your tools",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-02",
+      "claim": "Anthropic《How we built our multi-agent research system》(2025-06-13) 报告：Opus 4 主代理 + Sonnet 4 子代理在内部研究评测中较单代理 Opus 4 高 +90.2%；BrowseComp 方差中 token 用量单独解释 80%；单代理耗 token ~4x、多代理 ~15x 普通对话；两级并行使复杂查询耗时降幅高达 90%；生产运维采用 Rainbow Deployments 与外置 Artifact 防传话失真。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "location": "Benefits; Prompt engineering and evaluations for research agents; Production reliability; Appendix",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-03",
+      "claim": "Anthropic《Writing effective tools for AI agents》(作者 Ken A) 提出 5 项工具原则：合并高频工作流、按服务/资源命名空间、返回高信号语义信息并暴露 ResponseFormat（concise vs detailed，Slack 示例 206 -> 72 tokens）、分页截断（Claude Code 默认 25,000 tokens 上限）+ 可操作报错、以及让 Claude Code 读评测轨迹自动重构工具并在留出集上超越人工专家版。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "location": "What is a tool?; How to write tools; Principles for writing effective tools",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-04",
+      "claim": "Anthropic《Effective context engineering for AI agents》(2025-09-29) 以 Context rot 与有限 Attention budget 定义上下文工程：寻找最大化期望结果的最小高信号 token 集；提出系统提示 Right altitude、混合按需检索（CLAUDE.md + glob/grep）、Compaction（含最轻量的 Tool result clearing，Claude Code 保留摘要+最近 5 文件）、结构化笔记（Pokémon 跨 1,234 步）与子代理压缩（数万 -> 1,000-2,000 tokens）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "location": "Why context engineering is important; The anatomy of effective context; Context retrieval; Compaction; Structured note-taking",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-05",
+      "claim": "Anthropic《Code execution with MCP》(2025-11-04) 将 MCP 服务器映射为 ./servers/<server>/<tool>.ts 代码树实现渐进披露，示例 token 从 150,000 降至 2,000（-98.7%）；并在 MCP 客户端引入 PII 自动令牌化（入模前脱敏、出模调用时还原），同时支持把成熟脚本配 SKILL.md 持久化为技能。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "location": "Code execution with MCP improves context efficiency; Progressive disclosure; Privacy-preserving operations; State persistence and skills",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-06",
+      "claim": "Anthropic《Effective harnesses for long-running agents》(2025-11-26) 提出 Initializer Agent + Coding Agent 双会话：首轮建 init.sh、claude-progress.txt、初始 git commit 与 200+ 条 JSON 格式 feature_list.json（因模型较 Markdown 更不易误改 JSON）；后续每轮只做 1 个 feature、跑端到端测试并留干净 git 状态；指出 Puppeteer MCP 看不到浏览器原生 alert() 弹窗。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "location": "The long-running agent problem; Environment management (Feature list, Incremental progress, Testing)",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-07",
+      "claim": "Anthropic《Demystifying evals for AI agents》(2026-01-09) 确立评测原语（Task/Trial/Grader/Transcript/Outcome/Evaluation Harness/Agent Harness），区分 Capability vs Regression Evals 与 pass@k vs pass^k（75% 单次 -> pass^3 ≈ 42%），主张评 Outcome 而非僵化路径、以 0% pass@100 排查损坏题面（CORE-Bench 修评分器 bug 后 Opus 4.5 从 42% 升至 95%）；原文未使用 'Swiss Cheese model' 一词。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "location": "The structure of an evaluation; Capability vs. regression evals; How to think about non-determinism; Steps 0-8",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-08",
+      "claim": "Anthropic《Scaling Managed Agents: Decoupling the brain from the hands》(2026-04-08) 指出 Sonnet 4.5 的 context anxiety 迫使加重置，但到 Opus 4.5 重置变死重；将 Agent 虚拟化为 Session（只追加日志，getEvents() 切片，非上下文窗口）/ Harness（无状态脑，wake(sessionId)）/ Sandbox（按需 provision，execute(name, input)->string）；零凭证沙箱 + 外部 Vault MCP 代理；按需拉起容器使 p50 TTFT 降约 60%、p95 降超 90%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.anthropic.com/engineering/managed-agents",
+      "location": "Don't adopt a pet; The session is not Claude's context window; Many brains, many hands; Conclusion",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-09",
+      "claim": "anthropics/skills 仓库 README 明确 SKILL.md 仅要求两个 YAML frontmatter 必填字段（name 与 description），引用 agentskills.io 规范，其生产级文档技能（docx/pdf/pptx/xlsx）采用 Apache-2.0 开源。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/anthropics/skills/main/README.md",
+      "location": "L3, L7-8, L22-26, L67-91",
+      "status": "verified_primary_source"
+    },
+    {
+      "id": "EV-BT-10",
+      "claim": "OpenAI 官方 34 页 PDF《A practical guide to building agents》给出单代理优先原则、2 条拆分多代理触发条件（复杂条件分支失控、工具语义重叠而非单纯数量）、2 种多代理模式（Manager as_tool vs Decentralized handoffs）、7 类护栏分类、默认乐观并行护栏执行模型及 2 条人工介入触发条件（超失败阈值、高风险不可逆动作）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "location": "pp. 4-31 (Sec. 1-4)",
+      "status": "verified_primary_pdf"
+    },
+    {
+      "id": "EV-BT-11",
+      "claim": "OpenAI《Unrolling the Codex agent loop》(2026-01-23, Michael Bolin) 详述 Responses API 角色优先级（system > developer > user > assistant）、Codex 输入组装（含 32 KiB AGENTS.md 聚合上限与仅覆盖 shell 不包 MCP 的沙箱权限声明）、为满足 ZDR 禁用 previous_response_id 并用 encrypted_content 延续推理、为保前缀缓存中途配置变更一律尾部追加且 MCP 工具强制确定性排序，以及专用压缩端点 /responses/compact。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+      "location": "The agent loop; Building the initial prompt; The first turn; Performance considerations",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-12",
+      "claim": "OpenAI《Unlocking the Codex harness: how we built the App Server》(2026-02-04, Celia Chen) 披露曾尝试将 Codex 暴露为 MCP Server 接入 VS Code，但因难以承载 diff 流与双向审批暂停而改建双向 JSON-RPC lite（省略 jsonrpc:2.0，走 stdio JSONL）的 Codex App Server，抽象出 Thread / Turn / Item（item/started -> delta -> completed）三原语，支持 generate-ts 与 generate-json-schema。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://openai.com/index/unlocking-the-codex-harness/",
+      "location": "Origin of the App Server; Inside the Codex harness; The conversation primitives; Choosing the right protocol; Footnotes",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-13",
+      "claim": "OpenAI《Harness engineering: leveraging Codex in an agent-first world》(2026-02-11, Ryan Lopopolo) 报告 5 个月 0 手写代码产出 ~100 万行代码、~1,500 PR（3->7 人，3.5 PR/人/天）；主张 ~100 行 AGENTS.md 作目录指向 docs/ 知识库、per-worktree 应用启动 + CDP + LogQL/PromQL 支撑 6+ 小时单次运行、单向分层 DAG + 自定义 Linter 报错注入修复指令，以及 doc-gardening 与 GC 定期重构代理。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://openai.com/index/harness-engineering/",
+      "location": "We started with an empty git repository; Increasing application legibility; We made repository knowledge the system of record; Enforcing architecture and taste; Entropy and garbage collection",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-14",
+      "claim": "openai/openai-agents-python 源码实测：AgentRunner._run_impl(while True) 分派 NextStepFinalOutput / NextStepInterruption(RunState 序列化恢复) / NextStepHandoff / NextStepRunAgain 四态；输入护栏按 run_in_parallel 分流为阻塞 await 或与 model_task 并发 asyncio.gather，触发 tripwire 取消模型任务并延迟/脱敏会话写入；run.py 本身不内置 compaction 而交由 Session 实现。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/openai/openai-agents-python/main/src/agents/run.py; https://raw.githubusercontent.com/openai/openai-agents-python/main/src/agents/agent.py",
+      "location": "agent.py:216-575,711-910; run.py:359-687,895-985,1308-2850",
+      "status": "verified_primary_source"
+    },
+    {
+      "id": "EV-BT-15",
+      "claim": "Google Developers Blog《Architecting efficient context-aware multi-agent framework for production》(2025-12-04, Hangfei Lin) 提出 'Context as a compiled view'：四层模型（Working Context / Session / Memory / Artifacts）、Flows & Processors 有序编译管线、static_instruction 锁前缀缓存、Artifact 句柄+LoadArtifactsTool 临时展开、Memory 被动/主动双路召回，以及多 Agent 对话转译（Narrative Casting + Action Attribution）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/",
+      "location": "The design thesis; 1. Structure; 1.2 Flows and processors; 1.5 Context caching; 2.1 Artifacts; 2.2 Memory; 3.1-3.3 Multi-agent context",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-BT-16",
+      "claim": "google/adk-python (ADK 2.0) 源码实测：提供 Agent(=LlmAgent) 与显式图 Workflow 双抽象；BaseAgent/LlmAgent 提供 6 处 before/after 回调 + on_*_error（插件优先，before_* 返回非空 Content/LlmResponse/dict 即短接跳过真实调用）；LlmAgent 区分 static_instruction 与动态 instruction，提供 chat/task/single_turn 三模式、include_contents('default'|'none')、disallow_transfer_to_parent/peers 与 BaseAgentState 断点续跑。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/google/adk-python/main/src/google/adk/agents/base_agent.py; https://raw.githubusercontent.com/google/adk-python/main/src/google/adk/agents/llm_agent.py",
+      "location": "base_agent.py:121-215,340-464,543-682; llm_agent.py:276-684,974-1216",
+      "status": "verified_primary_source"
+    },
+    {
+      "id": "EV-BT-17",
+      "claim": "Gemini API 官方文档核验：Interactions API 自 2026 年 6 月起成为 Gemini 默认接口（generateContent 降为 legacy），以同一 client.interactions.create 支持 model= 与原生托管 agent=（如 antigravity-preview-09-2026），提供 previous_interaction_id、environment='remote'/environment_id、background=True 异步轮询与 status=='requires_action' 混合工具暂停回传。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "gemini-api-docs MCP: gemini-api-guides/index.md; gemini-api-guides/antigravity-agent.md",
+      "location": "index.md#interactions-api; antigravity-agent.md#function-calling; antigravity-agent.md#background-execution",
+      "status": "verified_primary_mcp_doc"
+    },
+    {
+      "id": "EV-BT-18",
+      "claim": "a2aproject/A2A (Apache-2.0, Linux Foundation) 定位为不透明 Agent 间互操作开放协议，通过 Agent Card 发现、Task 生命周期与 JSON-RPC 2.0 over HTTP(S)（同步 / SSE / Push）协作，不暴露内部记忆与状态，显式声明与 MCP 互补。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/a2aproject/A2A/main/README.md",
+      "location": "L49-90, L95-102, L117-128",
+      "status": "verified_primary_source"
+    },
+    {
+      "id": "EV-BT-19",
+      "claim": "同名异义实证：OpenAI 体系内部 'Turn' 即存在两套口径——Codex 定义 1 Turn = 1 次用户输入到最终 assistant 回复（内含多轮推理与工具调用），而 openai-agents-python 定义 1 turn = 1 次模型调用 + 其工具调用。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://openai.com/index/unrolling-the-codex-agent-loop/; https://raw.githubusercontent.com/openai/openai-agents-python/main/src/agents/run.py",
+      "location": "Unrolling: The agent loop; run.py:412-414,1886",
+      "status": "verified_cross_source"
+    },
+    {
+      "id": "EV-BT-20",
+      "claim": "本调研包配套纯标准库复现脚本 repro_bigtech_primitives.py 实跑通过 4 项确定性对照自检（前缀缓存命中/失效、多 Agent 叙事转译、阻塞/乐观并行护栏与会话脱敏、解耦 Session/Harness 崩溃恢复与代码模式 MCP 渐进披露）。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "research/bigtech_agent_architecture_1229/repro_bigtech_primitives.py",
+      "location": "run_selftest()",
+      "status": "verified_local_selftest"
+    }
+  ]
+}

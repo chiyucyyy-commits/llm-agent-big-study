@@ -13,6 +13,8 @@ NODES = [
     for n in DATA["nodes"]
 ]
 RELATIONS = DATA["relations"]
+LEARNING_MAP = json.loads((ROOT / "data" / "learning_map.json").read_text(encoding="utf-8"))
+FLASHCARDS = json.loads((ROOT / "data" / "flashcards.json").read_text(encoding="utf-8"))
 
 STATIONS = [
     {
@@ -88,6 +90,27 @@ DOC_GROUPS = [
         ("docs/open_source_prototypes.md", "开源发布参考原型对照"),
         ("CHANGELOG.md", "变更记录"),
     ]},
+    {"label": "双轨入口 · 人类轨道", "items": [
+        ("human/00-roadmap.md", "学习路线图"),
+        ("human/01-concepts/01-agent-vs-chat.md", "概念 01 · Agent 与对话模型"),
+        ("human/01-concepts/02-context-engineering.md", "概念 02 · Context 不是 Prompt"),
+        ("human/01-concepts/03-tool-use.md", "概念 03 · Tool Use"),
+        ("human/01-concepts/04-memory-and-state.md", "概念 04 · Memory 与 State"),
+        ("human/01-concepts/05-harness-and-eval.md", "概念 05 · Harness 与闭环验证"),
+        ("human/02-tutorials/01-hello-agent.md", "实验 01 · 最小可用 Agent"),
+        ("human/02-tutorials/02-tool-calling.md", "实验 02 · 工具调用与错误处理"),
+        ("examples/01-hello-agent/README.md", "示例 01 · 最小可用 Agent 说明"),
+        ("examples/02-tool-calling/README.md", "示例 02 · 工具调用说明"),
+    ]},
+    {"label": "双轨入口 · Agent 轨道", "items": [
+        ("AGENTS.md", "AGENTS（Agent 入口）"),
+        ("agent/capabilities/reasoning.md", "能力规范 · 推理与规划"),
+        ("agent/capabilities/tool-use.md", "能力规范 · 工具使用"),
+        ("agent/capabilities/memory-and-state.md", "能力规范 · 记忆与状态"),
+        ("agent/protocols/io-schema.md", "契约 · 输入输出结构"),
+        ("agent/protocols/error-handling.md", "契约 · 失败与回退"),
+        ("agent/evals/basic-checks.jsonl", "基础自检集（10 条 JSONL）"),
+    ]},
     {"label": "评测", "items": [
         ("eval/pre_test.md", "前测卷"),
         ("eval/post_test.md", "后测卷"),
@@ -129,17 +152,61 @@ DOC_GROUPS += [
         ("prompt_lab/batches/notes_batch3.md", "第三批材料盘点"),
         ("prompt_lab/batches/notes_batch4.md", "第四批材料盘点"),
         ("prompt_lab/batches/notes_batch5.md", "第五批材料盘点"),
+        ("prompt_lab/batches/notes_batch6.md", "第六批材料盘点"),
+        ("prompt_lab/batches/notes_batch7.md", "第七批材料盘点"),
+        ("prompt_lab/batches/notes_batch8.md", "第八批材料盘点"),
         ("prompt_lab/batches/closure_batch4.md", "第四批落地闭环"),
     ]},
+    {"label": "概念词典与三源对账", "items": [
+        ("docs/concept-glossary.md", "术语与概念词典（272 条）"),
+        ("docs/job-market-terms.md", "岗位招聘术语提及分析"),
+        ("docs/concept-reconciliation.md", "跨项目与调研文章概念对账"),
+    ]},
     {"label": "调研", "items": [
+        ("research/concept_expansion_1224/README.md", "概念知识三源扩充调研说明"),
         ("research/agent_surface_and_rea/README.md", "指令面治理调研说明"),
         ("research/agent_surface_and_rea/调研报告_指令面治理.md", "指令面治理调研报告"),
         ("research/agent_surface_and_rea/REA_skill_逆向拆解.md", "REA skill 逆向拆解"),
         ("research/agent_surface_and_rea/85个界面交互术语.md", "85 个界面交互术语"),
         ("research/hello_agents/拆解报告.md", "hello-agents 深度拆解"),
+        ("research/agent_ecosystem_2026/README.md", "外部生态扩展说明"),
+        ("research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md", "外部生态与概念边界扩展"),
+        ("research/agent_practices_1223/README.md", "Agent 工程实践调研说明"),
+        ("research/agent_practices_1223/调研报告_Agent工程实践11篇.md", "11 篇 Agent 工程实践调研报告"),
+        ("research/agent_practices_1223/REA_逆向拆解_11篇系统.md", "11 篇系统 REA 逆向拆解"),
+        ("research/foundation_spatial_1223/README.md", "基座模型与空间智能调研说明"),
+        ("research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md", "3 篇基座模型与空间智能调研报告"),
+        ("research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md", "3 篇系统 REA 逆向拆解"),
+        ("research/agent_frameworks_top10_1224/README.md", "Agent 框架 TOP10 复核与 DeerFlow 拆解说明"),
+        ("research/agent_frameworks_top10_1224/调研报告_Agent框架TOP10复核与DeerFlow拆解.md", "Agent 框架 TOP10 复核与 DeerFlow 拆解报告"),
+        ("research/agent_harness_minimal_1224/README.md", "手搓 Agent Harness 文章调研说明"),
+        ("research/agent_harness_minimal_1224/调研报告_从0到1手搓AgentHarness.md", "手搓 Agent Harness 文章调研报告"),
+        ("research/agent_harness_minimal_1224/REA_逆向拆解_最小AgentHarness.md", "最小 Agent Harness REA 逆向拆解"),
+        ("research/dots_lifearena_lifeworld_1224/README.md", "Dots LifeArena 与 LifeWorld 调研说明"),
+        ("research/dots_lifearena_lifeworld_1224/调研报告_Dots_LifeArena与LifeWorld.md", "Dots LifeArena 与 LifeWorld 调研报告"),
+        ("research/dots_lifearena_lifeworld_1224/REA_逆向拆解_LifeArena与LifeWorld.md", "LifeArena 与 LifeWorld REA 逆向拆解"),
+        ("research/qoder_video_agent_1224/README.md", "Qoder 视频 Agent 文章调研说明"),
+        ("research/qoder_video_agent_1224/调研报告_Qoder视频Agent工程实践.md", "Qoder 视频 Agent 工程实践调研报告"),
+        ("research/qoder_video_agent_1224/REA_逆向拆解_Qoder视频Agent.md", "Qoder 视频 Agent REA 逆向拆解"),
+        ("research/deltascience_v11_1224/README.md", "DeltaScience v1.1 文章调研说明"),
+        ("research/deltascience_v11_1224/调研报告_DeltaScience_v1.1.md", "DeltaScience v1.1 科研评测系统调研报告"),
+        ("research/deltascience_v11_1224/REA_逆向拆解_DeltaScience_v1.1.md", "DeltaScience v1.1 REA 逆向拆解"),
+        ("research/bigtech_agent_architecture_1229/README.md", "三巨头 Agent 工程路线调研说明"),
+        ("research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md", "三巨头 Agent 工程路线调研报告"),
+        ("research/bigtech_agent_architecture_1229/REA_逆向拆解_三巨头Agent体系.md", "三巨头 Agent 体系 REA 逆向拆解"),
+        ("research/five_articles_1230/README.md", "五篇文章调研说明（2026-12-30）"),
+        ("research/five_articles_1230/调研报告_五篇文章全文深读与回源.md", "五篇文章全文深读与回源调研报告"),
+        ("research/five_articles_1230/REA_逆向拆解_五篇文章.md", "五篇文章 REA 逆向拆解"),
     ]},
     {"label": "仓库审计", "items": [
         ("docs/audits/2026-12-22-repository-cleanup.md", "仓库审计报告"),
+    ]},
+    {"label": "每日认知拓展", "items": [
+        ("docs/每日认知拓展/index.md", "每日认知拓展索引"),
+        ("docs/每日认知拓展/2026-12-23_必要多样性.md", "每日认知拓展 · 必要多样性"),
+        ("docs/每日认知拓展/2026-12-24_上下文位置效应.md", "每日认知拓展 · 上下文位置效应"),
+        ("docs/每日认知拓展/2026-12-27_率失真.md", "每日认知拓展 · 率失真"),
+        ("docs/每日认知拓展/2026-12-31_链接腐烂.md", "每日认知拓展 · 链接腐烂"),
     ]},
 ]
 
@@ -184,7 +251,7 @@ def collect_docs():
     extra = sorted(
         p.relative_to(ROOT).as_posix()
         for p in ROOT.rglob("*.md")
-        if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
+        if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts and ".pytest_cache" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
     )
     if extra:
         raise SystemExit(f"build_index: 以下 Markdown 未加入 DOC_GROUPS: {extra}")
@@ -287,6 +354,35 @@ def render_stats_values(docs):
     }
 
 
+def validate_learning_tools(docs):
+    ids = set()
+
+    def walk(node):
+        nid = node.get("id", "")
+        if not nid or nid in ids:
+            raise SystemExit(f"build_index: learning_map 节点 id 为空或重复: {nid!r}")
+        ids.add(nid)
+        if not node.get("label"):
+            raise SystemExit(f"build_index: learning_map 节点缺 label: {nid}")
+        doc = node.get("doc")
+        if doc and doc not in docs:
+            raise SystemExit(f"build_index: learning_map 节点 {nid} 指向未嵌入文档 {doc}")
+        for child in node.get("children", []):
+            walk(child)
+
+    walk(LEARNING_MAP["root"])
+    card_ids = set()
+    for card in FLASHCARDS.get("cards", []):
+        for key in ("id", "tag", "q", "a", "doc"):
+            if not card.get(key):
+                raise SystemExit(f"build_index: flashcards 字段缺失 {card.get('id', '?')}.{key}")
+        if card["id"] in card_ids:
+            raise SystemExit(f"build_index: flashcards id 重复 {card['id']}")
+        card_ids.add(card["id"])
+        if card["doc"] not in docs:
+            raise SystemExit(f"build_index: flashcards {card['id']} 指向未嵌入文档 {card['doc']}")
+
+
 def build_html():
     style = (TPL / "style.css").read_text(encoding="utf-8")
     body = (TPL / "body.html").read_text(encoding="utf-8")
@@ -294,6 +390,7 @@ def build_html():
     doc_lib, docs = collect_docs()
     transform = public_text.build_transformer(doc_lib)
     docs = {rel: transform(txt) for rel, txt in docs.items()}
+    validate_learning_tools(docs)
     nodes = [{k: (transform(v) if isinstance(v, str) else [transform(x) for x in v] if isinstance(v, list) else v) for k, v in n.items()} for n in NODES]
     prompts, taxonomy, prompt_data = collect_prompts()
     prompts = [
@@ -318,6 +415,8 @@ def build_html():
     html = html.replace("__PROMPT_TAXONOMY__", js_json(taxonomy))
     html = html.replace("__DOC_LIB__", js_json(doc_lib))
     html = html.replace("__DOCS__", js_json(docs))
+    html = html.replace("__LEARNING_MAP__", js_json(LEARNING_MAP["root"]))
+    html = html.replace("__FLASHCARDS__", js_json(FLASHCARDS["cards"]))
     return html, len(docs), len(doc_lib), len(prompts)
 
 

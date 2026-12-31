@@ -1,0 +1,277 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-24 GitHub Agent 框架 TOP10 复核 与 DeerFlow 2.x（main@64c63b1）源码拆解、用户态 harness 对照",
+  "items": [
+    {
+      "id": "EV-AF-01",
+      "claim": "n8n-io/n8n 复核：Star 215,060，License 识别为 NOASSERTION（Sustainable Use License），未归档，最近 push 2026-12-23。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/n8n-io/n8n",
+      "location": "stargazers_count=215060; license.spdx_id=NOASSERTION; archived=false; pushed_at=2026-12-23T16:38:11Z",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-02",
+      "claim": "langgenius/dify 复核：Star 163,591，License 识别为 NOASSERTION（修改版 Apache 2.0），未归档。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/langgenius/dify",
+      "location": "stargazers_count=163591; license.spdx_id=NOASSERTION; archived=false; pushed_at=2026-12-23T16:38:17Z",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-03",
+      "claim": "langflow-ai/langflow（157,455，MIT）、langchain-ai/langchain（151,137，MIT）、bytedance/deer-flow（86,737，MIT）、crewAIInc/crewAI（62,172，MIT）复核均未归档，Star 与榜单图一致且略涨。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/{langflow-ai/langflow,langchain-ai/langchain,bytedance/deer-flow,crewAIInc/crewAI}",
+      "location": "stargazers_count=157455/151137/86737/62172; license=MIT×4; archived=false×4",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-04",
+      "claim": "agno-agi/agno（43,600，Apache-2.0）、openai/openai-agents-python（31,513，MIT）、google/adk-python（22,803，Apache-2.0）、pydantic/pydantic-ai（21,898，MIT）复核均未归档。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/{agno-agi/agno,openai/openai-agents-python,google/adk-python,pydantic/pydantic-ai}",
+      "location": "stargazers_count=43600/31513/22803/21898; archived=false×4",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-05",
+      "claim": "langchain-ai/langgraph 复核：Star 46,705，MIT，未归档；图上「LangGraph 另约 46k」成立。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/langchain-ai/langgraph",
+      "location": "stargazers_count=46705; license.spdx_id=MIT; archived=false; pushed_at=2026-12-22T18:54:43Z",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-06",
+      "claim": "microsoft/autogen 仓库 archived=true，最后 push 2026-11-12；License 为 CC-BY-4.0。图上「已归档」属实。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/microsoft/autogen",
+      "location": "archived=true; pushed_at=2026-11-12T10:19:36Z; stargazers_count=62041; license.spdx_id=CC-BY-4.0",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-07",
+      "claim": "microsoft/semantic-kernel 未归档（最近 push 2026-12-21，Star 28,907），但 README 首行写明「Semantic Kernel is now Microsoft Agent Framework」，官方继任者为 MAF。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub REST API /repos/microsoft/semantic-kernel; 仓库 README 首行",
+      "location": "archived=false; pushed_at=2026-12-21T22:24:29Z; README line 1",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-AF-08",
+      "claim": "AutoGen 官方 README 顶部声明归档、不再维护，并指向 Microsoft Agent Framework 迁移指南。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://learn.microsoft.com/en-ie/agent-framework/migration-guide/from-autogen/",
+      "location": "Microsoft Learn 迁移指南（AutoGen → Microsoft Agent Framework）",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-AF-09",
+      "claim": "n8n 采用 fair-code 的 Sustainable Use License：个人、学习、组织内部自托管可免费；为组织外的人托管/让其搭建或修改工作流、白标转售需商业授权。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://docs.n8n.io/sustainable-use-license/; https://support.n8n.io/article/can-i-use-your-license-for-my-use-case",
+      "location": "SUL 原文与官方 FAQ",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-AF-10",
+      "claim": "Dify 的 LICENSE 为基于 Apache 2.0 的修改版：附加两条——不得在未获授权时用于多租户（一个 workspace 对应一个 tenant）；使用前端时不得删除或修改 logo 与版权信息。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/langgenius/dify/blob/main/LICENSE",
+      "location": "LICENSE「Additional Conditions」",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-AF-11",
+      "claim": "PyPI 12-24 复核：openai-agents 0.29.0 ≥3.10；pydantic-ai 2.84.0 ≥3.11；google-adk 2.17.1 ≥3.11；crewai 1.15.54 ≥3.10,<3.14；agno 3.3.5 ≥3.9,<4；langgraph 1.3.6 ≥3.11；langchain 1.7.1 ≥3.11；langflow 1.14.1 ≥3.11,<3.15；Dify API 需 ~=3.13；DeerFlow 2.3.0-dev ≥3.12。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "PyPI JSON API /pypi/{pkg}/json; GitHub raw pyproject.toml",
+      "location": "info.version / info.requires_python（2026-12-24 00:30 UTC+8 截点）",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-AF-12",
+      "claim": "本站第 8 站的隔离 venv 用 Python 3.10.2 固定 langgraph 1.2.25；最新 langgraph 1.3.6 已要求 Python ≥3.11，升级需另开 3.11+ venv。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "stations/08_frameworks_finetune/.venv/pyvenv.cfg; PyPI langgraph",
+      "location": "pyvenv.cfg: version=3.10.2; site-packages langgraph-1.2.25; pypi requires_python>=3.11",
+      "status": "verified_local"
+    },
+    {
+      "id": "EV-AF-13",
+      "claim": "DeerFlow 是建立在 LangGraph 上的开源 super-agent harness：单个 lead agent 编排子代理、持久记忆、沙箱代码执行与可扩展 skills/tools，按会话线程隔离；IM（Feishu、Slack、Telegram、Discord、DingTalk）经 Gateway 接入同一个 agent。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo docs/ARCHITECTURE.md",
+      "location": "docs/ARCHITECTURE.md:15-23",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-14",
+      "claim": "DeerFlow 拓扑为四服务：Nginx 2026 统一入口、Gateway API 8001（FastAPI + 内嵌 LangGraph 兼容运行时）、Frontend 3000（Next.js 16、Node 22+、pnpm 10.26.2+）、可选 Provisioner 8002。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo docs/ARCHITECTURE.md",
+      "location": "docs/ARCHITECTURE.md:28-36、108-111",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-15",
+      "claim": "DeerFlow 后端分 Harness 包（deerflow.*）与 App（app.*，FastAPI Gateway 与 IM 渠道）两层，严格单向依赖；App 可 import deerflow，反向不行，CI 由 test_harness_boundary.py 强制。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo docs/ARCHITECTURE.md",
+      "location": "docs/ARCHITECTURE.md:53-66",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-16",
+      "claim": "DeerFlow 源代码静态规模：harness 30 个子目录、898 个 .py、208,855 行；app 184 个 .py；tests 1,443 个 .py；pyproject 版本 2.3.0-dev，requires-python ≥3.12；uv.lock 锁 langgraph 1.2.14、langchain 1.3.14、langchain-core 1.4.9。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "DeerFlow main@64c63b1 源码静态计数; backend/pyproject.toml; backend/uv.lock",
+      "location": "backend/packages/harness/deerflow/**, backend/app/**, backend/tests/**; pyproject version=2.3.0-dev; uv.lock",
+      "status": "verified_local"
+    },
+    {
+      "id": "EV-AF-17",
+      "claim": "DeerFlow 中间件分两段构建：共享基础链 _build_runtime_middlewares（tool_error_handling_middleware.py:427-640，15 个 append/extend 点，含 InputSanitization、ToolOutputBudget、ToolResultSanitization、PiiRedaction、ThreadData、Uploads、Sandbox、LLMErrorHandling、ToolReceipt、Guardrail、SandboxAudit、ReadBeforeWrite、ToolProgress 等）与 lead 专属链 build_middlewares（agent.py:486-896，31 个 append/extend 点），最后 compose_with_extensions 合并扩展。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/agents/middlewares/tool_error_handling_middleware.py:427-640; deerflow/agents/lead_agent/agent.py:486-896; deerflow/extensions/stack.py:1-10",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-18",
+      "claim": "DeerFlow 中间件设计原则：「The first middleware is the outermost model wrapper」「Order is behaviour」「Lead and subagent chains differ on purpose（subagents skip the lead-only part）」。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo middlewares/AGENTS.md",
+      "location": "deerflow/agents/middlewares/AGENTS.md:21-28",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-19",
+      "claim": "DeerFlow 的 DynamicContextMiddleware 把日期等动态信息注入第一条 HumanMessage（agent.py:586-596），以保持 system prompt 完全静态、便于前缀缓存复用；SystemMessageCoalescingMiddleware（agent.py:754）把全部 SystemMessage 并到最前一条。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/agents/lead_agent/agent.py:586-596、752-754",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-20",
+      "claim": "DeerFlow 的 LoopDetectionMiddleware（1827 行）按「tool 名 + 参数」指纹滑动窗口检测重复：同一指纹出现达到 warn 阈值就在下一次模型调用（wrap_model_call）注入提醒；达到 hard_limit 则剥掉该轮所有 tool_calls，强制模型给最终文本。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/agents/middlewares/loop_detection_middleware.py:1-25（文件 1827 行）",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-21",
+      "claim": "DeerFlow 的 DurableContextMiddleware（926 行）在压缩前捕获已完成的委派与已读技能文件，把 goal / summary / delegations / skill_context / tool_artifacts 注入持久上下文通道；渲染结果冻结为快照、之后只在尾部追加不重写，以保持连续请求共享整段前缀（前缀缓存）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/agents/middlewares/durable_context_middleware.py:1-30; deerflow/agents/lead_agent/agent.py:626-651, 786-820",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-22",
+      "claim": "DeerFlow 的上下文预算有三件：ToolOutputBudgetMiddleware（大结果外置磁盘）、ContextBudgetMiddleware（按模型 context_window 只裁请求副本）、TokenBudgetMiddleware（按 run 限 token）；另有只读记账的 ContextUsageMiddleware。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/agents/middlewares/tool_error_handling_middleware.py:463-468; agent.py:786-820; agent.py:733-747",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-23",
+      "claim": "DeerFlow 子代理隔离原则：「A subagent inherits scope, not state」——拿到父级身份、用户技能存储、知识执行范围与上传文件列表深拷贝，不共享父级消息历史；思考参数也不继承。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo subagents/AGENTS.md",
+      "location": "deerflow/subagents/AGENTS.md:70-76",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-24",
+      "claim": "DeerFlow 的子代理验收写在代码里：lead 提供验收标准，acceptance_checks.py 对记录的工具结果评估；另有 report_contract.py 约束报告；默认单轮委派总量 6（1–50）、进程并发默认 3（硬上限 64）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo subagents/AGENTS.md; config/subagents_config.py",
+      "location": "deerflow/subagents/AGENTS.md:6-7, 87-90; deerflow/config/subagents_config.py:10-46",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-25",
+      "claim": "DeerFlow 技能按需三级：<skill_index> 只列名称，describe_skill 返回结构化元数据（description、allowed tools、file location），模型再决定是否 read_file 读完整 SKILL.md；内置 public skill 共 23 个。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/skills/catalog.py:1-10; deerflow/skills/describe.py:1-8; skills/public/（23 个目录）",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-26",
+      "claim": "DeerFlow 沙箱：模型只看到 /mnt/user-data/{workspace,uploads,outputs} 与 /mnt/skills，虚拟路径只经 provider 挂载表映射；沙箱身份为 (user_id, thread_id) 并有租约；build_sandbox_env() 清除继承的凭证环境变量；网络审批需人工，无交互运行自动拒绝。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo sandbox/AGENTS.md",
+      "location": "deerflow/sandbox/AGENTS.md:21-28, 33-45, 56-62",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-27",
+      "claim": "DeerFlow 的记忆为 9 方法 MemoryManager 接口 + 可插拔后端；审批在 approvals/ 目录（middleware/policy/protocol/reviewer/runtime/store 等 7 个文件）；渠道目录含 10 个：telegram、slack、discord、feishu、dingtalk、wechat、wecom、buzz、qq、github。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow main@64c63b1 源码",
+      "location": "deerflow/agents/memory/manager.py:1-15; deerflow/approvals/*; backend/app/channels/catalog.py",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-28",
+      "claim": "DeerFlow 安装说明的默认偏好是 Docker 开发环境（其次本地）；无 Docker 时走 make check，缺 node / pnpm / uv / nginx 即停并报告。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "DeerFlow repo Install.md",
+      "location": "Install.md:9-12, 49-50",
+      "status": "verified_source_line"
+    },
+    {
+      "id": "EV-AF-29",
+      "claim": "用户态 harness 现状：RULES.md 为 7 条常驻规则；harness.py 450 行、8 个子命令（boot 100 / intent 140 / forge 176 / tool 203 / exp 220 / sync 250 / finish 300 / doctor 345）；ctx.py 9 个子命令（init/checkpoint/status/offload/verify/decide/handoff/resume/recall）；tools 3 个（backup/evidence/review）；experience 65 条 + INDEX；skills 只有 context-guard（SKILL.md + ctx.py + selftest.py）。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "用户态 harness 目录静态清点（RULES.md, harness.py, skills/context-guard/SKILL.md, tools/INDEX.md, experience/）",
+      "location": "RULES.md:6-12; harness.py:100-345; tools/INDEX.md:1-8; ctx.py --help",
+      "status": "verified_local"
+    },
+    {
+      "id": "EV-AF-30",
+      "claim": "用户态 harness 的收尾门禁（finish）检查意图契约、回退点、本轮新经验，跑 verify 后 checkpoint --done；context-guard 约定大输出 offload 落盘、同一路线失败两次记 rejected、交接前 checkpoint。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "用户态 harness 源码",
+      "location": "harness.py:300-342; skills/context-guard/SKILL.md:8-15",
+      "status": "verified_local"
+    }
+  ]
+}

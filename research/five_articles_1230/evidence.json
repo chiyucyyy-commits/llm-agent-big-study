@@ -1,0 +1,464 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "collected_at": "2026-12-31",
+  "scope": "2026-12-30 五篇公众号文章（阿里技术 DataWorks DataAgent 可观测、月之暗面 Kimi for Science、腾讯云开发者 Agent 成本优化、腾讯云开发者年终盘点、腾讯技术工程 AI Infra 与内存墙）全文深读 + 关键说法回源核验",
+  "articles": [
+    {
+      "id": "A1",
+      "account": "阿里技术",
+      "title": "从黑盒到可观测：DataWorks DataAgent 的可观测能力建设",
+      "published": "2026-12-30",
+      "url": "https://mp.weixin.qq.com/s/FhyTnCCFyrZpWeBdVuDMPA",
+      "kind": "一线架构复盘",
+      "sections": [
+        "三个问题与三个要求",
+        "1.0→2.0→3.0 演进",
+        "3.0 trace 树",
+        "四条原则",
+        "四类隔离与三层权限",
+        "子代理 token 错账",
+        "无统一计费标准的兜底"
+      ]
+    },
+    {
+      "id": "A2",
+      "account": "月之暗面 Kimi",
+      "title": "开放模型加速科学研究：科研工作者如何使用 Kimi？",
+      "published": "2026-12-30",
+      "url": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA",
+      "kind": "官方发布",
+      "sections": [
+        "开放权重三理由",
+        "Kimi 生命科学套件",
+        "Benchling 与 Periodic Labs 案例",
+        "开源 Infra 四件",
+        "Kimi for Science 计划"
+      ]
+    },
+    {
+      "id": "A3",
+      "account": "腾讯云开发者",
+      "title": "一文讲透Agent成本优化：输出砍掉44%，账单为何几乎没动？",
+      "published": "2026-12-30",
+      "url": "https://mp.weixin.qq.com/s/srzbbNPaW7BunMF9dklhvg",
+      "kind": "二手汇编 + 回源充分",
+      "sections": [
+        "先打印账单",
+        "输出砍 44% 的账",
+        "四个漏点",
+        "前三类怎么改",
+        "缓存这笔账",
+        "社区工具",
+        "场景选型表",
+        "结论"
+      ]
+    },
+    {
+      "id": "A4",
+      "account": "腾讯云开发者",
+      "title": "今年就干到这儿了",
+      "published": "2026-12-30",
+      "url": "https://mp.weixin.qq.com/s/Zg4_5_C1zDPZILS0dfocJw",
+      "kind": "年度盘点目录",
+      "sections": [
+        "AI 技术",
+        "架构经典",
+        "WorkBuddy",
+        "奇怪的知识",
+        "年度词汇迁徙 Prompt→Context→Harness→Skill"
+      ]
+    },
+    {
+      "id": "A5",
+      "account": "腾讯技术工程",
+      "title": "万字长文：AI Infra 与内存墙——从 HBM 瓶颈到注意力架构演进",
+      "published": "2026-12-30",
+      "url": "https://mp.weixin.qq.com/s/YpPQ-BK3cxxqPTZHHBkdHA",
+      "kind": "深度综述",
+      "sections": [
+        "内存墙",
+        "批处理与 PagedAttention",
+        "KV 压缩（MLA）",
+        "稀疏注意力（DSA / CSA / HCA / SWA）",
+        "线性注意力（KDA）",
+        "工程",
+        "存储分层（MFlashKV）",
+        "phase sensitivity",
+        "DeepSeek-V4.1-Flash",
+        "工程清单"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "EV-5A-01",
+      "article": "A1",
+      "claim": "DataWorks 存在 Data Agent 产品：面向数据开发全链路，一句话完成找表、写 SQL、调度配置",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://help.aliyun.com/zh/dataworks/user-guide/new-data-agent",
+      "location": "Data Agent 简介（2026-12-23 更新）",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-02",
+      "article": "A1",
+      "claim": "Claude Code 官方 Monitoring 支持 OpenTelemetry metrics、events(logs) 与可选分布式 traces（beta）——与文章「trace + log + metric 三类协同」一致",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://code.claude.com/docs/en/monitoring-usage",
+      "location": "Monitoring / metrics / logs / traces",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-03",
+      "article": "A1",
+      "claim": "Claude Code Agent SDK Observability：span 覆盖 model request、tool execution、hook；支持 W3C trace context 跨进程传播",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://code.claude.com/docs/en/agent-sdk/observability",
+      "location": "Traces / Span 类型 / Trace context propagation",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-04",
+      "article": "A1",
+      "claim": "文章引用的 OTel GenAI semantic conventions 页面已迁移：opentelemetry.io/docs/specs/semconv/gen-ai/ 显示 MOVED，新址 github.com/open-telemetry/semantic-conventions-genai；gen_ai.request.model、gen_ai.usage.input_tokens、gen_ai.usage.output_tokens 等属性仍在",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/open-telemetry/semantic-conventions-genai",
+      "location": "README / attributes",
+      "status": "verified_primary_link_moved"
+    },
+    {
+      "id": "EV-5A-05",
+      "article": "A1",
+      "claim": "traceparent = trace-id(16B) + parent-id(8B) + trace-flags(1B)，W3C Trace Context 标准格式",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.w3.org/TR/trace-context/",
+      "location": "traceparent header format",
+      "status": "standard_spec_well_known"
+    },
+    {
+      "id": "EV-5A-06",
+      "article": "A1",
+      "claim": "「排查线上问题 50% 时间花在定位问题本身」——文章自述，无公开报告出处",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/FhyTnCCFyrZpWeBdVuDMPA",
+      "location": "开篇",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-5A-07",
+      "article": "A2",
+      "claim": "Kimi 生命科学套件：约 20 个专业科研 Skills、10+ 生物医学数据库（PubMed、Open Targets、ChEMBL、UniProt 等），Kimi Work 与 Kimi.com 上线，按任务自动调用",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.kimi.com/news/open-model-for-science",
+      "location": "Kimi 生命科学套件",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-08",
+      "article": "A2",
+      "claim": "Benchling 联合 Applied Compute 与 NVIDIA：2,000 个真实湿实验任务、两周对 Kimi K3 后训练，BenchBench-Protocol 9 个生物实验领域 46.9%→71.8%，比同期 Claude Opus 5.5 高 11.3pp",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.kimi.ai/news/open-model-for-science",
+      "location": "Life sciences: Benchling",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-09",
+      "article": "A2",
+      "claim": "Benchling 2026-08-13 首版博客：BenchBench-Protocol 源自科学家对协议的数千次真实修改，Opus 5 59.2%、GPT 5.6 47.1%、Kimi K3 45.7%（开源最强）；论文：149 题、96 源协议、9 领域，其他模型 34.1%–47.1%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.benchling.com/blog/can-llms-work-in-the-wet-lab",
+      "location": "BenchBench-Protocol 一节；论文 https://arxiv.org/html/2608.23898",
+      "status": "verified_primary_version_gap"
+    },
+    {
+      "id": "EV-5A-10",
+      "article": "A2",
+      "claim": "Periodic Labs：以 Kimi K2.6 训练 Neon，FrontierXRD 134 个真实样本 2.7%→55.3%（约 20 倍），已部署于自动化实验室做超导/磁性材料",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://periodic.com/news/nature-is-our-learning-environment",
+      "location": "FrontierXRD / 134 samples",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-11",
+      "article": "A2",
+      "claim": "Mooncake 生产环境每日处理超 1,000 亿 token；AgentENV 服务 Kimi K3 / K3.1 训练数千万次 rollout，峰值吞吐比 E2B / Cube 高 8.2× / 42.0×，内存超卖 >6×",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://dl.acm.org/doi/full/10.1145/3773772 ; https://arxiv.org/abs/2612.35218",
+      "location": "Mooncake abstract；AgentENV abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-12",
+      "article": "A2",
+      "claim": "Kimi K3：2.8T 总参 / 104B 激活 / 93 层 / 69 KDA + 24 Gated MLA / 1M 上下文；K2.6 是上一代",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/MoonshotAI/Kimi-K3/",
+      "location": "Model Summary",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-13",
+      "article": "A3",
+      "claim": "Anthropic 成本文档：agent loop 读入的输入 token 中位 84% 来自缓存，前 10% 的循环 94%+；做得好时深处循环全额付费 <1%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://platform.claude.com/docs/en/docs/build-with-claude/optimizing-for-cost-and-intelligence",
+      "location": "Prompt caching 一节",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-14",
+      "article": "A3",
+      "claim": "DeepSeek 2025-02-27 到 28 日全部在线流量：6,080 亿输入 token，3,420 亿（56.3%）命中硬盘 KV 缓存",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md",
+      "location": "成本与缓存一节",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-15",
+      "article": "A3",
+      "claim": "Caveman LemonCrow 实验：300 次/组，billed output −44.1%，总成本 +0.06%（每轮初始缓存 +1,532 token）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/JuliusBrussee/caveman",
+      "location": "Honest Numbers / LemonCrow benchmark",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-16",
+      "article": "A3",
+      "claim": "JetBrains 用 86 个真实任务/A-B 测 Caveman：输出 token −8.5%，质量 p=0.82，约 USD 106",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://agentpedia.codes/blog/caveman-skill-token-savings-guide",
+      "location": "What JetBrains measured",
+      "status": "verified_secondary_summary"
+    },
+    {
+      "id": "EV-5A-17",
+      "article": "A3",
+      "claim": "Claude Code 662 个 session：输出只占总 token 的 0.3%；Caveman 净影响 ±0.2%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/JuliusBrussee/caveman",
+      "location": "Honest Numbers（662 sessions）",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-18",
+      "article": "A3",
+      "claim": "TokenEconomizer（UC Berkeley / Microsoft Research / Microsoft Security）：SWE-bench 6 repo、277 任务、5 个 agent-模型组合，平均 token 成本 −18.4%~−30.9%，Pass@1 4/5 上升（Claude Code + Opus 4.8 −1.0pp）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2610.22732 ; https://github.com/microsoft/TokenEconomizer",
+      "location": "Abstract / Results",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-19",
+      "article": "A3",
+      "claim": "RTK 自报：474 文件 git diff 811,181→15,414 tokens（98.1%）、git log 722→990（+37.1%）、eslint 7,849→548；自报整会话省 60–90%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/KuSh/rtk",
+      "location": "Token Savings / README",
+      "status": "verified_tool_selfreport"
+    },
+    {
+      "id": "EV-5A-20",
+      "article": "A3",
+      "claim": "RTK 的反证：JetBrains 复测低 effort 下每任务中位成本 +7.6%、「at no point did rtk save anything」；arXiv 2607.12161 测 RTK 省 1.3% 工具输出 ≈ 0.04% 成本，可访问上下文成本上限 ≈6%，被评工具最大 <1.3%；tokentruth 复测 dashboard 99.6% 自报不自洽",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://arxiv.org/pdf/2607.12161v4 ; https://github.com/arsyadal/tokentruth",
+      "location": "Section 7.2 / Table 8; tokentruth README",
+      "status": "verified_counter_evidence"
+    },
+    {
+      "id": "EV-5A-21",
+      "article": "A3",
+      "claim": "DeepSeek-V4.1-Flash 2026-09-10 上线，峰谷价、闲时 50%；V3.2-Exp 0.2/2/3 与 V4.1-Flash 0.02/1/4 的具体档位",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
+      "location": "Pricing",
+      "status": "verified_primary_partial"
+    },
+    {
+      "id": "EV-5A-22",
+      "article": "A3",
+      "claim": "GPT-6.3 Astra $8/$40、GPT-6.2 Sol $2/$10 每百万 token 价格表",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/srzbbNPaW7BunMF9dklhvg",
+      "location": "账单表",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-5A-23",
+      "article": "A4",
+      "claim": "年度词汇迁徙：Prompt → Context Engineering → Harness Engineering → Skill；「Harness 是围绕模型构建的执行基础设施，Skill 是专业能力模块」",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/Zg4_5_C1zDPZILS0dfocJw",
+      "location": "年度词汇段",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-5A-24",
+      "article": "A4",
+      "claim": "「微信团队 AI code review 准确率 20–30% 提升」「Harness Engineering 五层结构」等是盘点页对其他推文的转述",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/Zg4_5_C1zDPZILS0dfocJw",
+      "location": "AI 技术一节",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-5A-25",
+      "article": "A5",
+      "claim": "AI and Memory Wall：20 年峰值 FLOPS 60,000×、DRAM 带宽 100×、互连 30×",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2403.14123",
+      "location": "Fig.1 / Conclusion",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-26",
+      "article": "A5",
+      "claim": "vLLM（SOSP 2023）之前系统 KV 有效利用率仅 20.4%–38.2%；PagedAttention 分页管理后吞吐 2–4×",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2309.06180",
+      "location": "§3 Memory Challenges / Fig.2",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-27",
+      "article": "A5",
+      "claim": "NVIDIA L40S：FP16 Tensor 362.05 TFLOPS（dense）/ 733（sparse），864 GB/s，48GB GDDR6；文中「FP16 约 366 TFLOPS Dense」应为 TF32（366 为 TF32 sparse）之误，脊点应为 419 而非 424",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.nvidia.com/en-sg/data-center/l40s/",
+      "location": "Specifications",
+      "status": "verified_primary_correction"
+    },
+    {
+      "id": "EV-5A-28",
+      "article": "A5",
+      "claim": "MLA 576 维（512 latent + 64 RoPE key）→ FP16 1,152 B/token；DSA lightning indexer 64 头 + Top-2048（V3.2 报告、TensorRT-LLM 博客）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/vllm-project/FlashMLA ; https://nvidia.github.io/TensorRT-LLM/latest/blogs/tech_blog/blog15_Optimizing_DeepSeek_V32_on_NVIDIA_Blackwell_GPUs.html",
+      "location": "Support matrix; DSA 一节",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-29",
+      "article": "A5",
+      "claim": "Kimi K3：69 层 KDA + 24 层 Gated MLA（3:1 混合，末层补 MLA），93 层总",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2607.24653",
+      "location": "§2.1 Hybrid Attention",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-30",
+      "article": "A5",
+      "claim": "DeepSeek-V4.1-Flash：552B 主干 + 196B Engram = 763B 总参；prefill 激活 8B、decode 16B；全局 KV 890 B/token；CSA2 + FP4 KV + SWA Bounded Replay；CED 架构",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2609.19969 ; 模型卡 763B params",
+      "location": "Abstract / Introduction / HF model card",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-31",
+      "article": "A5",
+      "claim": "Phase Sensitivity（字节 Seed，arXiv 2609.36322）：分块 KV 压缩引入相位坐标，128K NIAH 检索准确率跨相位差最高 40.2pp；DeepSeek-V4.1-Flash-0910 缩至 6.1pp；周期 V4=4、V4.1=2",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2609.36322",
+      "location": "Abstract / §1 / Fig.2",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-5A-32",
+      "article": "A5",
+      "claim": "MFlashKV（MiniMax-M4）：SSD $1.25/GB vs HBM $220/GB（约 −99.4%）；4 KiB 页对齐；PureLRU 最差层命中率 85.2%→89.3%；prefill 预热 81.6%→90.5%；未训练 2-layer lookahead RULER-32K 81.8%→70.2%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2612.09588 ; https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/",
+      "location": "Abstract / §7 / Tables",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-5A-33",
+      "article": "A5",
+      "claim": "GLM-5.3-Flash 34 层 KDA + 11 层 NoPE DSA；Qwen3.8 3 层 GDN + 1 层 Attn；vLLM block_size 640",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/YpPQ-BK3cxxqPTZHHBkdHA",
+      "location": "线性注意力 / 工程 一节",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-5A-34",
+      "article": "A5",
+      "claim": "「1M 上下文下 V4.1-Flash 全局 KV 常驻约 380 GB」——未给并发假设",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/YpPQ-BK3cxxqPTZHHBkdHA",
+      "location": "V4.1-Flash 一节",
+      "status": "article_claim_unverified"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "CORR-01",
+      "article": "A5",
+      "wrong": "L40S 的官方 FP16 算力大约 366 TFLOPS（Dense）→ 脊点 424",
+      "right": "L40S FP16 Tensor 362.05 TFLOPS（dense，733 sparse）；366 是 TF32 sparse；脊点 362.05 ÷ 0.864 = 419",
+      "source": "https://www.nvidia.com/en-sg/data-center/l40s/"
+    },
+    {
+      "id": "CORR-02",
+      "article": "A1",
+      "wrong": "文章引用的 OTel GenAI semconv 链接（opentelemetry.io/docs/specs/semconv/gen-ai/）",
+      "right": "该页已 MOVED，指向 github.com/open-telemetry/semantic-conventions-genai",
+      "source": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+    },
+    {
+      "id": "GAP-01",
+      "article": "A2",
+      "wrong": "12-30 官方稿基线 46.9% / Opus 5.5 60.5%",
+      "right": "8-13 Benchling 首版 45.7% / Opus 5 59.2%；推测为重跑 + 换对标版本，官方未说明",
+      "source": "https://www.benchling.com/blog/can-llms-work-in-the-wet-lab"
+    }
+  ],
+  "counts": {
+    "items": 34,
+    "verified": 26,
+    "partially_verified": 1,
+    "article_only_unverified": 7
+  }
+}

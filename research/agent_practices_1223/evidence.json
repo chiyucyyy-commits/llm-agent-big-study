@@ -1,0 +1,295 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-22/23 公众号 11 篇（W01–W11）Agent 工程实践调研：正文全文、一手回源与三项目对账清单",
+  "items": [
+    {
+      "id": "EV-B7-01",
+      "claim": "WorkBuddy 论文编辑部的四路召回把收藏论文召回率从 50% 提到 97.4%（334/343，补检多出 185 篇），阶段漏斗为 1585 候选→353 相关→84 精读→10 精读+20 速览；不足 10 篇时触发 30 天内高评分未读的历史补读。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W01",
+      "location": "W01 第 2-3 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-02",
+      "claim": "WorkBuddy 编辑部编制为 1 主控 + 5 精读子代理（各 2 篇）+ 4 速览子代理（各 5 篇）+ 1 插图 + 1 质检；质检要求文献编号必须在候选清单、机构冲突写“—”、每维至少两句、发布后核对图位。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W01",
+      "location": "W01 第 4-6 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-03",
+      "claim": "WorkBuddy 将反馈拆成两条通道：收藏进入语义向量，划线评论驱动新关键词、排序权重与“事实修正库”；所有解读与质检都对照事实修正库。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W01",
+      "location": "W01 第 5 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-04",
+      "claim": "WeClaw 给出 5 个类型抽象（AgentBase、AgentState、GraphBuilder、BaseCheckpointSaver、StreamEventWriter）、上下文四层（工具分层、压缩保留回查、外置沙箱、可见上下文）与 Runtime 四层；压缩在 20 轮或 100K token 触发；MCP 工具集合 3.5 万 token，未治理默认上下文近 10 万。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W02",
+      "location": "W02 第 2-5 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-05",
+      "claim": "WeClaw 记录评测泄漏反例：红包客服搜索集 6-8 轮从 0/3 升到 2/3，留出集从 64/75 降到 60/75；数据飞轮防泄漏用相似度去重、近邻同集、金标防覆盖三招。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W02",
+      "location": "W02 第 10 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-06",
+      "claim": "WeClaw 自述不是完整 Durable Execution：CAS 不是执行锁或租约，checkpoint 不是 exactly-once，恢复最难的是外部世界一致性；多 Agent 有电话游戏、上下文漂移、同步成本。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W02",
+      "location": "W02 第 6-7 节、11 条判断",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-07",
+      "claim": "潮汐计算调度器用 16 个半小时时段，配额取前一天与一周前同期自然流量较大值向上取整；执行前冻结配置与分段排期；三处幂等键为数据分区、语料文件、外部单号；任务号 = 业务日期 + 任务池条目号，结果不明沿用原号回查。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W03",
+      "location": "W03 第 3-5 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-08",
+      "claim": "潮汐计算 C2C 场景自报收益：商品组件 CTR +3.39%、推荐渠道支付订单数 +4.49%、私信咨询点击 +4.40%、立即购买点击 +4.46%。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W03",
+      "location": "W03 收益段",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-09",
+      "claim": "RednoteMT 技术报告 arXiv:2612.06874 v1（2026-12-04）确认：CUE-MT 为 980 条人工评测集；RednoteMT-pro 文化无效率 4.49%，27B RednoteMT 非思考模式 5.82%；pro 基于 GLM-5（744B-A40B），27B 基于 Qwen3.6-27B。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.06874",
+      "location": "arXiv 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-10",
+      "claim": "RednoteMT 自报：文化有效性四档（0/1 无效、2 生硬、3 自然）；Judger 二分类 68.36%→77.29%（1,400 条）；检索率自主 12-16% vs 统一 68-74%；轨迹修订消融 8.79%→5.82%；pro 加按需检索 6.63%→4.49%。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W04",
+      "location": "W04 第 2-4 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-11",
+      "claim": "Analog Design Bench arXiv:2609.33356 v2（2026-12-17）确认：50 个晶体管级设计任务、17 位芯片设计师贡献、27 种 agent 配置、4,050 次两小时尝试，全规格通过率 5.3%-98.7%；独立验证器用基于规格的电学测试评测。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2609.33356",
+      "location": "arXiv 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-12",
+      "claim": "chipfirstexam.ai 榜单（2026-12-23 访问）：33 个模型、50 个任务、4,950 次运行；MiniMax M3 6.0%、M3.1-Flash 24.0%、M4 88.7%，与文章的三段时间线一致。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "chipfirstexam.ai",
+      "location": "榜单首页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-13",
+      "claim": "Analog Design Bench 摘要确认：通用 skill 文档帮助很小甚至降低表现；提供任务匹配的参考拓扑（电路 IP 检索的理想形态）把 DeepSeek V4 Pro 提升 18.0 个百分点，主要加速 GPT-5.6 Sol。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2609.33356",
+      "location": "arXiv 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-14",
+      "claim": "MiniMax 自报：98% 失败来自多指标耦合与全 PVT 收敛；可验证电学奖励 RL 比 SFT 高约 30pp、单题耗时 97→66 分钟；国产 EDA 4 家合作、200 拓扑转 Aether 平均 8.5 秒；M4 用 7 款国产 EDA 完成 RTL→版图（740.6 万等效门、12.05mm²、308mW@1.2V 100MHz）；ICLR 2027 录用为文章口径。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W05",
+      "location": "W05 第 3-5 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-15",
+      "claim": "淘宝闪购语义平台：指标两层四类（原子、自定义、派生、复合），复合 filter_policy 四选一（inherit/none/inherit_only/inherit_except）；维度分维度与属性并支持维度派生三模式；时间维度用时间角色、ds 投影映射、业务偏移关系；temporal_policy 为 point_in_time/latest/offset-N。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W06",
+      "location": "W06 第 2-3 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-16",
+      "claim": "淘宝闪购语义平台：主张“ADS 是 AI 时代最大绊脚石”，从 DW+ADS+语义层转向 DW+语义层；关联关系手动配置为主；199 张维表中 131 张（66%）自动归集；一个原子指标只绑一张表；跨源水位以最低公共水位为主、As-Of Join 为辅；角色扮演维度用维度族消歧。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W06",
+      "location": "W06 第 4-5 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-17",
+      "claim": "apache/ossie 仓库为 Apache 孵化的语义元数据交换规范项目，Apache-2.0，2,951 star、398 fork，创建于 2025-11-18（2026-12-23 查）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "api.github.com/repos/apache/ossie",
+      "location": "GitHub API",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-18",
+      "claim": "GEPA（arXiv:2507.19457 v2，ICLR 2026 Oral）确认：6 个任务上平均超 GRPO 6%、最高 20%、rollout 最多省 35 倍，超 MIPROv2 10% 以上（如 AIME-2025 +12%）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2507.19457",
+      "location": "arXiv 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-19",
+      "claim": "SkillOpt（arXiv:2605.23904 v2）确认：6 基准×7 模型×3 harness 共 52 组单元格全领跑或持平；GPT-5.5 上较无 skill 提升 23.5（直聊）/24.8（Codex）/19.1（Claude Code）分；推理期零额外模型调用；可跨模型规模、跨框架、跨邻近数学基准迁移。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2605.23904",
+      "location": "arXiv 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-20",
+      "claim": "百度 Skill 自进化实践：三方对齐（产品/评估/策略）与双轨评分（结果 5 项、过程 4 项），连续分用加权几何平均；信息图整体可用率 +24pp 到 85%，生图质量可用率 94%，海报连续分 0.65→0.74+。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W07",
+      "location": "W07 第 3-4 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-21",
+      "claim": "误删事故：2026-11-16 23:57 至 17 日 00:04，agent 建 NTFS junction 后执行 git worktree remove --force 删穿链接清空另一仓库的 src/pom.xml；返回码 0、3 项检查全绿，文件 mtime 为 00:04:22。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W08",
+      "location": "W08 第 1-4 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-22",
+      "claim": "Git for Windows 2.54.0（2026-04）为 git worktree remove 增加 is_mount_point 检查（PR #6151、issue #6545），较 git clean 在 2.23.0 的同类修复晚近七年；独立评测文章复现 2.53.0 删穿 junction、2.55.0 保留目标目录。",
+      "confidence": "derived",
+      "authority": "secondary",
+      "source": "W08 + 第三方实测",
+      "location": "W08 第 5 节；独立博客 fixture 复现",
+      "status": "cross_checked_secondary"
+    },
+    {
+      "id": "EV-B7-23",
+      "claim": "误删复盘给出可逆性四级判据（完全可逆、有成本、部分不可逆、完全不可逆），并引 OWASP LLM06:2025 Excessive Agency 三根因、Complete Mediation 与 Normal Accidents；防线包括升级 2.54+、禁 junction、受保护仓库不可写、删除前 dir /AL /S 列链接。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W08",
+      "location": "W08 第 6-7 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-24",
+      "claim": "微信 Harness 实践的动态两层 MLP 视角（Q 为输入、K/V 为前后两层权重、N 为隐层宽度；Harness 与 Memory 是中速权重）所引 MiTA 论文 arXiv:2602.01219 v7 为 NeurIPS 2026，确认为可扩展快权重的注意力统一框架。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2602.01219",
+      "location": "arXiv 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-25",
+      "claim": "微信 Harness 自报：279 题留出集基线 60.9%/83.2%；预算+跨步验证第 2 轮 3.9K 字符 68.5%（均值 88.5%）优于 12.9K 膨胀版；单场景 19.6K 跌 -10.4pp；22 次配对盲测挡回 12 次；10 步合入 9 步改工具或校验代码（+658/-14 行）。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W09",
+      "location": "W09 第 4-5 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-26",
+      "claim": "The Memory Trap（arXiv:2611.07554 v1，2026-11-05）确认：良性低风险交互写下的许可类记忆把高 stakes 场景不安全操作率从不到 1% 提到 Sonnet-4.6 的 66%-81%、Opus-4.7 的 35%-58%；原始对话记录也会被过度泛化。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.07554",
+      "location": "arXiv 摘要与 HTML 正文",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-27",
+      "claim": "OpenCloudOS systop 仓库确认：GPL-3.0-or-later、Rust 1.88+、静态单文件、Linux 4.4+/PSI 4.20+/eBPF 5.8+；支持常驻录制与回放、PMU 时间窗导出与扩展火焰图、eBPF 触发四类事件、调度时间线、KVM 视图；daemon dryrun 非 0 不得启动；默认保留 24 小时/1024MB，PMU 与 trigger 默认关闭。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "OpenCloudOS/systop README+doc/zh/usage.md",
+      "location": "仓库文档",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-28",
+      "claim": "volcengine/OpenViking 仓库（2026-12-23 查）：43,484 star、3,666 fork、AGPL-3.0、Python、创建于 2026-01-05，定位为“自进化上下文数据库，统一 Agent 记忆、知识 RAG 与 Skills”。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "api.github.com/repos/volcengine/OpenViking",
+      "location": "GitHub API",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-29",
+      "claim": "OpenViking SuperAgent 官方总览确认：Connector 子进程→Core 守护进程（入站账本、门控、收件箱、Router、ActionService 唯一出口）→后台 Worker 池（默认 3 常规槽+1 追问预留槽）→OpenViking 记忆；每条消息三选一（回复、派任务、stay_silent）；发送前 Freshness Fence；偏好按人隔离；只有 Router 能对外发言。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "docs.openviking.ai/zh/superagent/01-overview",
+      "location": "官方文档",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B7-30",
+      "claim": "SuperAgent 文章自报内部数字：88% 群消息被主动沉默（4 天 1,670 条）；1 个月合并 181 次提交；12 月初一周 4,300+ 条消息、2,058 条回复、首响中位数 <1 分钟；前缀缓存命中率 97%-99%。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "W11",
+      "location": "W11 第 6 节",
+      "status": "article_claim"
+    },
+    {
+      "id": "EV-B7-31",
+      "claim": "对账主工程：语义卡（指标/同义词/口径/时间角色/值域）、定时任务业务日期+任务号幂等、提示词留出集与字符预算、五步归因、隐藏验证器、事实修正库、删除前枚举链接、采样剖析替代 systop、Freshness Fence 九项映射均落到可验收事项，施工清单另存主工程 2026-12-23 调研文档。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "W01-W11 + 主工程路径核对",
+      "location": "调研报告 §4.1、§5",
+      "status": "landed_doc"
+    },
+    {
+      "id": "EV-B7-32",
+      "claim": "对账场景工程：B-70 时期场景短片采用双轨（结果+过程）与三方对齐验收，史料卡片采用九维精读+事实修正库，讲解词借文化有效性四档，夜间批次借冻结与幂等，五档视口实测借隐藏验证器，REA 两义（Resource-Event-Agent 与 reverse-engineer-anything）分开引用；施工清单另存场景工程 2026-12-23 第 53 号文档。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "W01-W11 + 场景工程文档结构",
+      "location": "调研报告 §4.2、§5",
+      "status": "landed_doc"
+    }
+  ]
+}

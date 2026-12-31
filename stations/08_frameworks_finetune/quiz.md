@@ -1,6 +1,6 @@
 # 第 8 站诊断题
 
-共 4 题。第 4 题是“先预测再运行”题。
+共 5 题。第 4 题是“先预测再运行”题。
 
 ## S8-Q1（单选）
 
@@ -49,6 +49,15 @@ cd stations\08_frameworks_finetune\repro
 
 与 `smolagents_expected.txt`、`langgraph_expected.txt` 对照；再说明如果重新创建环境，应该怎样从 `requirements.lock.txt` 复现。
 
+## S8-Q5（单选）
+
+Freehand（S118，arXiv:2612.02442v2）在 Terminal-Bench 4 上观察到：同一批预置工作流与专用工具，在 3 个较低档模型上让第一方 Harness 比极简 Freehand 高 5.1–6.7 个百分点，而在前沿模型上顺序反转。正确理解是：
+
+A. 所有模型都应该立即删掉全部规则、Hooks 和权限闸
+B. 预置决策只在“它拦下的错误损失 > 它阻断的更优路径损失 + 重算/提示开销”时净收益为正；权限、资金精度、记录先于执行等不可逆语义应固定，具体策略工作流应按模型档位与实测弹性调整
+C. Freehand 有完整沙箱，适合直接跑不可信代码
+D. 预置越少永远越好，与模型能力无关
+
 ---
 
 ## 答案与解析
@@ -57,6 +66,7 @@ cd stations\08_frameworks_finetune\repro
 - **S8-Q2：C**。框架代做控制流与状态管理，额外成本是适配与依赖；来源：`stations/08_frameworks_finetune/repro/`、S24、S25。
 - **S8-Q3：D**。知识过时先修检索与来源，不直接微调；对应误区 M18、后测 POST-17；来源：S09、S16、S17。
 - **S8-Q4 参考预测**：smolagents：`model_calls=2`，`tools_exposed_to_model=["search_policy", "final_answer"]`，`steps=3`，最终答案含“南昌”（50 字符）；LangGraph：`stream_snapshots=4`，最终 `llm_calls=2`、`tool_calls=1`、`checkpoint_threads` 1 个（`demo-thread-1`），循环图触发 `GraphRecursionError`。代做：smolagents 组装提示/工具 schema、解析 tool_calls、写 ActionStep 记忆与终止；LangGraph 提供显式状态图、checkpointer、recursion_limit。多付：适配 `ChatMessage/ToolCall/TokenUsage`、依赖与日志对象、checkpoint 序列化成本、错误仍需自己处理。来源：`stations/08_frameworks_finetune/repro/smolagents_expected.txt`、`langgraph_expected.txt`。
+- **S8-Q5：B**。S118 用能力×Harness 的差分（DiD）交互检验支持“拐杖到牢笼”（Claude 家族净反转 +13.7pp 等），但它仍是预印本作者团队的实验设置；Freehand 官方 README 明确标 Alpha、无内置沙箱（命令以用户权限直接运行）。S119 同时提醒不可回退语义（权限默认拒绝、金额精度、失败分类）要先于功能固化，S114 也给出“黑盒外挂式”给旧 Harness 降本的第三条路。对应误区 M23；来源 S118、S119、S114。
 
 ---
 

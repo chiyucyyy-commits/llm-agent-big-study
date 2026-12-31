@@ -1,0 +1,207 @@
+{
+  "schema": "concept-expansion-evidence-v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-24 LLM Agent 概念知识三源扩充：岗位语料统计、其它项目工程实践抽取、调研文章抽取、词典与概念图谱扩充",
+  "items": [
+    {
+      "id": "EV-CX-01",
+      "claim": "岗位语料统计基于本地岗位库 jobs 集合只读全量 11,238 条带正文岗位（内容哈希去重后仍为 11,238 条），AI 相关岗位 6,309 条，大模型与 Agent 岗 4,376 条。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地岗位库 jobs 集合；岗位术语统计证据",
+      "location": "corpus.total_docs 与 corpus.cohorts",
+      "status": "verified_script",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-02",
+      "claim": "按 272 条术语的文档级提及统计，AI 相关岗位中有 163 条术语至少出现一次；前五为智能体 2,641、大语言模型 2,570、检索增强生成 1,866、工作流 982、多智能体系统 967。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地岗位库 jobs 集合；岗位术语统计证据；岗位招聘术语提及分析",
+      "location": "summary.top20_ai 与逐条 ai 计数",
+      "status": "verified_script",
+      "glossary_ids": ["L4-31", "L0-01", "L2-13", "L4-14", "L6-01"]
+    },
+    {
+      "id": "EV-CX-03",
+      "claim": "272 条术语中有 109 条在 6,309 条 AI 相关岗位中零提及，集中在 L1 契约类（19 条）、L2 检索机制细节（23 条）、L3 韧性类（18 条）、L7 统计证据类（12 条）。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本地岗位库 jobs 集合；岗位术语统计证据",
+      "location": "summary.zero_ai_ids 与 summary.by_layer",
+      "status": "verified_script",
+      "glossary_ids": ["L1-09", "L2-03", "L3-12", "L7-19"]
+    },
+    {
+      "id": "EV-CX-04",
+      "claim": "模型上下文协议（MCP）在 AI 相关岗位中被 648 条提及，与 LangChain 的 658 条基本持平；抽样复查发现 A2A 的 421 条中有相当比例来自同一句“多智能体协作(MCP/A2A)”模板，此为抽样推断而非全量统计。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "本地岗位库 jobs 集合；岗位术语统计证据",
+      "location": "逐条 ai 计数；抽样回查命中上下文",
+      "status": "verified_script",
+      "glossary_ids": ["L3-18", "L8-04", "L3-27"]
+    },
+    {
+      "id": "EV-CX-05",
+      "claim": "词典共 272 条，按 L0–L8 九层分组，各层 22–37 条；每条含中英名、定义、阐述、易混、关联、来源、对应站点与岗位提及数；门禁逐条校验字段长度、关联存在性、来源可回溯与文档同步。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "机器可读词典；词典门禁输出",
+      "location": "concept_lexicon_check 报告",
+      "status": "verified_script",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-06",
+      "claim": "岗位统计可复算：重跑扫描脚本并与证据逐项比对，272 条术语在 all / ai / agent 三队列上的计数与语料规模全部一致，0 处差异；内置小样本自检通过。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "岗位术语扫描脚本 --check 与 --selftest 实跑输出",
+      "location": "命令输出 ok:true, errors:[]",
+      "status": "verified_script",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-07",
+      "claim": "项目工程实践源共抽取 39 条（主工程 28、场景工程 4、共享知识中枢 5、技能资产库 1、环境运维工程 1），覆盖 8 个层，指涉 39 个词典条目；公开版只用代称与主题级证据指针，无项目专名与盘符路径。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "项目抽取证据 JSON；285 张知识卡与项目文档",
+      "location": "items[0..38]",
+      "status": "verified_script",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-08",
+      "claim": "主工程把 LLM 与可选语义模型列为可替换增强：问答缺模型时退检索直答、分析缺模型时退示例模式、嵌入权重缺失时退本地 TF-IDF；降级后的数值会变、示例模式不等于真实输出质量。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "共享知识中枢·主工程知识卡（离线降级与熔断主题）",
+      "location": "项目抽取 PJ-01",
+      "status": "extracted_single_project",
+      "glossary_ids": ["L3-13"]
+    },
+    {
+      "id": "EV-CX-09",
+      "claim": "主工程采用词典概念库与别名索引作为确定性通道，命中后语义通道不得回改判决；语义通道仅在词典零命中且为硬句时按 top_k 与阈值启用。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "共享知识中枢·主工程知识卡（双通道混合检索主题）",
+      "location": "项目抽取 PJ-04",
+      "status": "extracted_single_project",
+      "glossary_ids": ["L2-25"]
+    },
+    {
+      "id": "EV-CX-10",
+      "claim": "主工程的评测治理以证据与基线冻结为重心：基线件只增不覆、换版留旧件；独立复算用无共享代码的第二实现对账；标注质量走匿名双盲仲裁；高风险看 pass^N 而非被动率。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "共享知识中枢·主工程知识卡（评测基线冻结与独立复算主题）",
+      "location": "项目抽取 PJ 相关条目（L7-19、L7-20、L7-21）",
+      "status": "extracted_single_project",
+      "glossary_ids": ["L7-19", "L7-20", "L7-21"]
+    },
+    {
+      "id": "EV-CX-11",
+      "claim": "主工程的记忆治理把闸门放在写侧与升格：主动规则、教训、偏好三文件分置；教训升格硬规则必须人工过闸；冲突替代需审计字段加结构化槽位两层。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "共享知识中枢·主工程知识卡（记忆三文件与升格治理主题）",
+      "location": "项目抽取 PJ 相关条目（L5-08、L5-16、L5-17）",
+      "status": "extracted_single_project",
+      "glossary_ids": ["L5-08", "L5-16", "L5-17"]
+    },
+    {
+      "id": "EV-CX-12",
+      "claim": "调研文章源共抽取 60 条，覆盖 10 个调研包与 9 个层，指涉 85 个词典条目；证据状态为 primary 46、secondary 8、local-measure 2、boundary 4。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "调研抽取证据 JSON；10 个调研包与来源清单",
+      "location": "items[0..59]",
+      "status": "verified_script",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-13",
+      "claim": "跨契约评测可移植性：prompt 可见的参考契约与完整 Harness 目标契约下，模型或配置排序可能反转；S111 在 12,600 条 episode 上报告 8/21、6/21、7/21 的排序反转。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S111（ClawShiftBench）",
+      "location": "调研抽取 RS-08",
+      "status": "in_research_pack",
+      "glossary_ids": ["L7-28"]
+    },
+    {
+      "id": "EV-CX-14",
+      "claim": "预置工作流、专用工具与阈值在弱模型上是拐杖、在前沿模型上可能变成牢笼，净收益要扣除被阻断的更优决策；S118 报告低档模型上第一方 Harness 高 5.1–6.7pp。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S118（Freehand）",
+      "location": "调研抽取 RS-09",
+      "status": "in_research_pack",
+      "glossary_ids": ["L4-12", "L4-13"]
+    },
+    {
+      "id": "EV-CX-15",
+      "claim": "记忆操作级幻觉按抽取、更新、问答三段测量；S113（HaluMem）报告多数系统在 HaluMemo-Long 上抽取 Recall < 60%、Acc < 62%，更新遗漏率 O 达 34.47%–98.51%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S113（HaluMem）",
+      "location": "调研抽取 RS-05",
+      "status": "in_research_pack",
+      "glossary_ids": ["L5-15", "L5-08"]
+    },
+    {
+      "id": "EV-CX-16",
+      "claim": "长程任务的状态持有不等于状态核查：S109 报告每日压缩后准确率 42.4%→75.9%，压缩加回读源重建建议后 84.8%；人工篡改 record 后 23/30 次后续动作照搬篡改值。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S109（Remembering Is Not Enough）",
+      "location": "调研抽取 RS-01、RS-02",
+      "status": "in_research_pack",
+      "glossary_ids": ["L5-21", "L2-03", "L5-20"]
+    },
+    {
+      "id": "EV-CX-17",
+      "claim": "岗位语料、项目实践与调研文章两两共同指涉 15 个词典条目，两源合并覆盖 106 条（占词典 39.0%）；其中记忆准入（L5-08）、预注册（L7-19）、证据等级（L7-24）是两源共同指涉但岗位零提及的条目。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "岗位术语统计证据 + 项目抽取证据 + 调研抽取证据",
+      "location": "跨项目与调研文章概念对账 §三",
+      "status": "derived_by_script",
+      "glossary_ids": ["L5-08", "L7-19", "L7-24"]
+    },
+    {
+      "id": "EV-CX-18",
+      "claim": "概念图谱新增 14 个节点（C29–C42）与 40 条关系，合计 42 节点 / 102 关系；新节点每个至少 2 条关系、无孤立节点，六类关系均有使用，平台校验通过。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "概念图谱数据；平台校验输出",
+      "location": "roadmap nodes/relations 与校验报告",
+      "status": "verified_script",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-19",
+      "claim": "调研源有 4 条 boundary 保留为未核实，包括文章与仓库口径冲突、教程未跑通、厂商自报待审计、视频自测帧未第三方复现；不以调研转述或自测数字作为已验证结论。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "调研抽取证据 JSON",
+      "location": "status=boundary 的 4 条（RS-40、RS-50、RS-55、RS-56）",
+      "status": "open_boundary",
+      "glossary_ids": []
+    },
+    {
+      "id": "EV-CX-20",
+      "claim": "三源扩充满足边界约束：未新增来源编号，未修改讲义、题库、提示词库与复现脚本；公开产物不含内部项目专名与本机绝对路径。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本包与门禁输出",
+      "location": "仓库卫生检查、公共路径检查与三源门禁",
+      "status": "verified_script",
+      "glossary_ids": []
+    }
+  ]
+}

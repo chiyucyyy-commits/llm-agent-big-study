@@ -48,12 +48,13 @@
         <ol class="side-links">
           <li><a href="#stations" data-t="学习路线"><i>01</i>学习路线</a></li>
           <li><a href="#layers" data-t="五层骨架"><i>02</i>五层骨架</a></li>
-          <li><a href="#concepts" data-t="概念依赖"><i>03</i>概念依赖</a></li>
-          <li><a href="#promptlab" data-t="提示词库与评测"><i>04</i>提示词库与评测</a></li>
-          <li><a href="#landscape" data-t="外部生态调研"><i>05</i>外部生态调研</a></li>
-          <li><a href="#recon" data-t="两条参照线对账"><i>06</i>两条参照线对账</a></li>
-          <li><a href="#testing" data-t="评测 · 为 AI 准备"><i>07</i>评测 · 为 AI 准备</a></li>
-          <li><a href="#docs" data-t="文档索引"><i>08</i>文档索引</a></li>
+          <li><a href="#mindmap" data-t="学习导图"><i>03</i>学习导图</a></li>
+          <li><a href="#concepts" data-t="概念依赖"><i>04</i>概念依赖</a></li>
+          <li><a href="#promptlab" data-t="提示词库与评测"><i>05</i>提示词库与评测</a></li>
+          <li><a href="#landscape" data-t="外部生态调研"><i>06</i>外部生态调研</a></li>
+          <li><a href="#recon" data-t="两条参照线对账"><i>07</i>两条参照线对账</a></li>
+          <li><a href="#testing" data-t="评测 · 为 AI 准备"><i>08</i>评测 · 为 AI 准备</a></li>
+          <li><a href="#docs" data-t="文档索引"><i>09</i>文档索引</a></li>
         </ol>
       </div>
       <div class="side-group">
@@ -166,9 +167,76 @@
           <p class="sec-foot">第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。</p>
         </section>
 
+        <section id="mindmap" class="sec">
+          <div class="sec-head">
+            <h2><span class="ch">03</span>学习导图</h2>
+            <p class="sec-lead">四段十站加工具箱。点节点展开或收起，点 ↗ 打开讲义；搜索直达要点，切到速记卡可以翻面自测。</p>
+          </div>
+          <div class="learn-tools">
+            <div class="lt-head">
+              <div class="lt-tabs" role="tablist" aria-label="学习工具">
+                <button type="button" class="lt-tab" id="ltTabMap" role="tab" aria-selected="true" aria-controls="ltPanelMap">思维导图</button>
+                <button type="button" class="lt-tab" id="ltTabCards" role="tab" aria-selected="false" aria-controls="ltPanelCards" tabindex="-1">速记卡</button>
+              </div>
+            </div>
+            <div class="lt-panel" id="ltPanelMap" role="tabpanel" aria-labelledby="ltTabMap">
+              <div class="lt-bar">
+                <label class="pl-search mm-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input id="mmSearch" type="search" placeholder="搜索节点，如 幂等、pass@N、评测" autocomplete="off" spellcheck="false" aria-label="搜索思维导图节点">
+                </label>
+                <span class="mm-count" id="mmCount" aria-live="polite"></span>
+                <div class="mm-actions">
+                  <button type="button" class="mm-act" id="mmExpandAll">展开要点</button>
+                  <button type="button" class="mm-act" id="mmCollapseAll">折叠分支</button>
+                  <div class="mm-zoom" role="group" aria-label="导图缩放">
+                    <button type="button" class="mm-zbtn" id="mmZoomOut" aria-label="缩小">−</button>
+                    <button type="button" class="mm-zbtn mm-zfit" id="mmZoomFit" aria-label="适应宽度">适应</button>
+                    <button type="button" class="mm-zbtn" id="mmZoomIn" aria-label="放大">＋</button>
+                  </div>
+                  <button type="button" class="mm-act" id="mmExport">导出 SVG</button>
+                </div>
+              </div>
+              <div class="mm-view" id="mmView" tabindex="0" role="region" aria-label="学习思维导图，可滚动，点节点展开或收起">
+                <div class="mm-stage" id="mmStage">
+                  <div class="mm-canvas" id="mmCanvas">
+                    <svg class="mm-links" id="mmLinks" aria-hidden="true" focusable="false"></svg>
+                    <div class="mm-nodes" id="mmNodes"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lt-panel" id="ltPanelCards" role="tabpanel" aria-labelledby="ltTabCards" hidden>
+              <div class="fc-deck">
+                <button type="button" class="fc-card" id="fcCard" aria-pressed="false" aria-label="速记卡，点击翻面">
+                  <span class="fc-inner">
+                    <span class="fc-face fc-front">
+                      <span class="fc-tag" id="fcTag"></span>
+                      <span class="fc-q" id="fcQ"></span>
+                      <span class="fc-tip" aria-hidden="true">点击或按空格翻面</span>
+                    </span>
+                    <span class="fc-face fc-back">
+                      <span class="fc-a" id="fcA"></span>
+                      <span class="fc-tip" aria-hidden="true">点击翻回问题</span>
+                    </span>
+                  </span>
+                </button>
+                <div class="fc-bar">
+                  <button type="button" class="fc-nav" id="fcPrev">← 上一张</button>
+                  <span class="fc-pos" id="fcPos" aria-live="polite"></span>
+                  <button type="button" class="fc-nav" id="fcNext">下一张 →</button>
+                  <button type="button" class="fc-nav fc-shuffle" id="fcShuffle">打乱</button>
+                  <a class="fc-doc" id="fcDoc" href="#">看原文 →</a>
+                </div>
+                <p class="sr-only" id="fcLive" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="concepts" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">03</span>概念依赖</h2>
+            <h2><span class="ch">04</span>概念依赖</h2>
             <p class="sec-lead">节点字段沿用智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
           </div>
           <div class="graph-layout">
@@ -182,7 +250,7 @@
 
         <section id="promptlab" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">04</span>提示词库与评测</h2>
+            <h2><span class="ch">05</span>提示词库与评测</h2>
           </div>
           <!--PROMPT_COUNTS-->
           <div class="pl-tools">
@@ -245,7 +313,7 @@
 
         <section id="landscape" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">05</span>外部生态调研</h2>
+            <h2><span class="ch">06</span>外部生态调研</h2>
             <p class="sec-lead">大厂公开实践、GitHub 高热项目、现成教学网站三类材料，只做生态坐标与对照锚点，不替代站内讲义和复现。数字为快照值。</p>
           </div>
           <div class="entries">
@@ -278,7 +346,7 @@
 
         <section id="recon" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">06</span>两条参照线对账</h2>
+            <h2><span class="ch">07</span>两条参照线对账</h2>
             <p class="sec-lead">外部路线基线用来查漏与划界；参考项目五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
           </div>
           <div class="recon">
@@ -317,7 +385,7 @@
 
         <section id="testing" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">07</span>评测 · 为 AI 准备</h2>
+            <h2><span class="ch">08</span>评测 · 为 AI 准备</h2>
             <p class="sec-lead">这一节所有评测内容都是为 AI 准备的：题库、判据、rubric 都是交给 AI 的输入，由 AI 出题、判分、挑错并给出诊断，人只负责作答与决定下一步。评测先于内容：每站先写通过判据，再写讲义；判据与盲评 rubric 在产出前写定。</p>
           </div>
           <ol class="steps">
@@ -358,7 +426,7 @@
 
         <section id="docs" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">08</span>文档索引</h2>
+            <h2><span class="ch">09</span>文档索引</h2>
             <p class="sec-lead">全部 <span id="docCount"><!--DOC_COUNT--></span> 篇文档都内嵌在这个页面里，点开即在页内阅读；打开后按 <kbd>/</kbd> 可在左侧搜索全文。</p>
           </div>
           <div class="doc-index" id="docIndex"></div>
@@ -397,6 +465,17 @@
     <button class="rd-back" id="rdBack" type="button">← 返回</button>
     <button class="rd-menu" id="rdMenu" type="button" aria-expanded="false" aria-controls="rdSide">目录</button>
     <div class="rd-crumb" id="rdCrumb"></div>
+    <div class="rd-tools">
+      <div class="rd-mode" role="group" aria-label="阅读模式">
+        <button type="button" data-rdmode="focus" aria-pressed="false" title="隐藏证据标签与来源注释，专心读主线">专注</button>
+        <button type="button" data-rdmode="evidence" aria-pressed="true" title="完整展示【文】【推】【验】标签与来源引用">证据</button>
+      </div>
+      <div class="rd-fs" role="group" aria-label="阅读器正文字号">
+        <button type="button" data-rdfs="sm" aria-label="小字号" aria-pressed="false">A−</button>
+        <button type="button" data-rdfs="md" aria-label="标准字号" aria-pressed="true">A</button>
+        <button type="button" data-rdfs="lg" aria-label="大字号" aria-pressed="false">A+</button>
+      </div>
+    </div>
     <div class="rd-progress"><i id="rdProgress"></i></div>
   </div>
   <p class="sr-only" id="rdLive" role="status" aria-live="polite"></p>

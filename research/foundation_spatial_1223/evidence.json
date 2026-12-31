@@ -1,0 +1,214 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-23 公众号 3 篇（W12–W14）基座模型与空间智能调研：正文全文、一手回源与三项目对账清单",
+  "items": [
+    {
+      "id": "EV-B8-01",
+      "claim": "LOGOS v1.5 论文 arXiv:2612.37338 v1 于 2026-12-22 提交（55 页），作者来自阿里 Token Hub 与中国人民大学高瓴人工智能学院，基座为 Qwen3.5-35B-A3B；目标是把科学语言与自然语言纳入共享离散词表与共享参数。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "arXiv 元数据 / PDF 首页与摘要",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-02",
+      "claim": "论文语料共 394.38B token，科学域 36.6%（144.38B）、通用域 63.4%（250B）；科学域构成为科学问答 35.2%、科学实体 33.7%、对象描述 25.6%、论文 5.5%；通用域数学 35.1%、通用文本 30.8%、代码 22.3%、STEM 8.4%、其他 3.4%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §2.1 Corpus composition",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-03",
+      "claim": "训练为四路流（科学→自然、自然→科学、原生科学语料 NSC、通用语料）加两阶段（继续预训练 → 联合后训练，含科学自蒸馏）；推理采用三段式：自然语言指令 → <LOGOS>...</LOGOS> 科学语言推理 → Answer 自然语言答案。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §2.1 / §2.3 / 摘要",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-04",
+      "claim": "规模探索：同等样本预算下损失从 1B 到 35B 单调下降；Qwen3.5-35B-A3B 在四项指标最优（Vina −7.87、CDR-H3 33.29%、CDR-L3 64.01%、MOF VNU 40.13%）并成为 v1.5 基座。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §2.2.1 与 Table 1",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-05",
+      "claim": "数据配比探索：继续预训练科学:通用固定 3:1；后训练混合比在三组任务都在 0.25 达峰；继续预训练 9:1 使通用语言掉 3.73 个百分点，退火后与 3:1 的差距缩到 1.41 个百分点。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §2.2.2 与图 3",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-06",
+      "claim": "原生科学语料 NSC 的效果：蛋白困惑度 102.413→57.943、抗体 8.125→2.190；真实 vs 打乱蛋白 top-1 为 10.96% vs 6.52%（无 NSC）、37.99% vs 6.86%（有 NSC）、23.47% vs 5.99%（混入后训练）；下游 COACH420 Top-n 50.2→70.8、逆合成 Top-1 68.2→76.5、MOF VNU 41.58→53.39、CDR-H3 AAR 49.76→57.52、CDR-L3 AAR 71.23→80.65。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §2.2.3、图 7、图 8",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-07",
+      "claim": "跨语言迁移：用序列与相互作用构造科学问答后，Rfam Full JSON EM 65→92、tRNA 45→87、cCRE 12→26、开放染色质 25→37、分子识别 35→50、正向合成 54→64、分子描述 Morgan Tanimoto 0.1780→0.2829。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §2.2.4 与表格",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-08",
+      "claim": "通用能力（Table 5，8 项等权）：LOGOS v1.5 均分 81.50，基座 Qwen3.5-35B-A3B 87.91，平均低 6.41 分；GSM8K 95.68 vs 95.45、MATH-500 97.60 vs 96.80、HumanEval 80.49 vs 94.51、IFEval 73.75 vs 86.14、MMLU-Pro 79.56 vs 83.87、GPQA-Diamond 71.21 vs 82.83、PubMedQA 73.80 vs 81.10、SciFact 79.94 vs 82.60。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §3.3 与 Table 5",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-09",
+      "claim": "文章与论文不一致（W12）：文章称基座通用均分 83.21、LOGOS 低 1.71 分，并称代码生成 −3.61、指令遵循 −3.70，论文均无此读数（论文为 87.91、−6.41、HumanEval −14.02、IFEval −12.39）；文章把 CDR-H3 与 CDR-L3 的 80.7%/57.5% 标反（论文 CDR-H3 57.52%、CDR-L3 80.65%）；文章称 MOF 从 39.02% 起跳，39.02% 实为 Table 1 的 Qwen3-8B 读数（论文 with/without NSC 为 41.58→53.39）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "W12 vs arXiv:2612.37338",
+      "location": "调研报告 §1.3",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-10",
+      "claim": "LOGOS 可解释性线索：不输入 3D 坐标时，模型对序列远但空间近的抗原残基分配注意力；注意力与丙氨酸取代 ΔΔG 的 Spearman ρ=0.464（3HFM，7 个残基）、0.500（1N8Z，4 个残基）。作者自称线索非证明。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2612.37338",
+      "location": "PDF §3.4 与图 12",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-11",
+      "claim": "LOGOS 开源状态：GitHub LOGOS-Hub/LOGOS-v1.5 于 2026-12-23 推送；Hugging Face LOGOS-Hub/LOGOSv1.5（12-22 创建，16 个 safetensors 分片，base_model=Qwen/Qwen3.5-35B-A3B）与 LOGOSv1.5-Base 可见。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "GitHub API / Hugging Face API",
+      "location": "组织与模型元数据（2026-12-23 查）",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-12",
+      "claim": "4DGS 论文 arXiv:2610.04606 v2（2026-10-03 提交、10-07 更新，4 页）入选 SIGGRAPH Asia 2026 Workshops，ACM DOI 10.1145/3829341.3850009；作者 Team MetaverseAI（清华、京东零售 XR 等）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2610.04606 / ACM DOI",
+      "location": "arXiv 元数据 / ACM 摘要页",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-13",
+      "claim": "4DGS 验证集：基线 25.60→物理重建 28.63→加生成 29.75 dB；LPIPS 0.2429/0.1938/0.1869；SSIM 0.9091/0.9268/0.9248；前景 PSNR 27.28/27.90/27.96 dB；官方测试集 30.04 dB 全图、27.88 dB 前景。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2610.04606",
+      "location": "PDF Table 1 与摘要",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-14",
+      "claim": "4DGS 消融：去背景深度约束全图 26.52（−2.11 dB）；去光流或 RIFE 各约 −0.2 dB；去掩码初始化前景 27.90→27.68；统一阈值顾此失彼（θ=5e-6：全图 28.27/前景 27.68；θ=1e-5：全图 28.49/前景 26.92）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2610.04606",
+      "location": "PDF Table 1 与 §6",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-15",
+      "claim": "4DGS 机制常量：前景/背景初始化时窗 τ_fg=0.01 s、τ_bg=1.0 s，K_bg=10，双致密化阈值 θ_fg=5e-6、θ_bg=1e-5，V_tol=3；K_rife=16、E_rife=2；递归二分新增 14 个虚拟机位，N_round=2，E_tail=2；30 轮半分辨率、单张 RTX 3090 24GB；YOLO11 + SAM 2。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2610.04606",
+      "location": "PDF §3–§5 与实现细节",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-16",
+      "claim": "4DGS 官方盲测 LPIPS 0.1794（全图）/0.2121（前景），含 SSIM 六项指标平均名次 2.167 排第一；赛事 51 支报名、23 份有效提交（约为去年 2.6 倍）、数据集下载 1500+；压缩赛道要求 200 KB/帧。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "京东云稿 2026-11-04 / 清华新闻网 / ACM 摘要页",
+      "location": "W13 引用稿与赛事页面",
+      "status": "cross_checked_secondary"
+    },
+    {
+      "id": "EV-B8-17",
+      "claim": "SimpleHC 论文 arXiv:2611.05984 v1 于 2026-11-04 提交，作者来自小红书 Dots 预训练团队；代码仓库 github.com/aHapBean/SimpleHC 可访问。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984 / GitHub",
+      "location": "arXiv 元数据 / 仓库 README",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-18",
+      "claim": "mHC 理论 FLOPs 增加不到 1%，PyTorch 实现训练时间增加 59%–99%，融合实现仍 7%–27%；瓶颈是每个子层反复读写宽度 nC 残差状态的访存。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984",
+      "location": "摘要与 §1／§4",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-19",
+      "claim": "12 组消融（15B MoE，5 项基准）：无约束混合 56.0、加 Sinkhorn 55.0、identityHC 55.4、mHC 55.0、固定门控+Sinkhorn 52.5、Vanilla 52.4、固定读门控 53.6、固定写门控 52.8；结论是学习读写门控与无约束混合各自可追平 mHC，Sinkhorn 约束抹掉混合收益。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984",
+      "location": "PDF Table 1 与 §3",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-20",
+      "claim": "共享访存：每 K=4 个子层一组，逻辑访存 18C→9C（K=2/4/8/16 为 11.5/9/9.25/12.375C）；读 8→2、写 4→1；激活存储 −31%（3,044.5→2,092.875 MiB，C=2048、T=8192）；去标量修正 Loss 1.660→1.705、均分 55.0→47.9；复用门控 55.0→53.5。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984",
+      "location": "PDF §4 与表 2–3",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-21",
+      "claim": "内核与开销：DeepGEMM/Triton；C=6144 额外训练开销从 PyTorch 22.5% 降到 2.4%，mHC 与 identityHC 约 7.0%，xHC 27.7%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984",
+      "location": "PDF §4.3 与表 4",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-22",
+      "claim": "30B MoE（30B-A2B）：验证损失 1.561（mHC 1.573、identityHC 1.571、Vanilla 1.579）；14 项基准均分 63.1（mHC 62.9、identityHC 62.8、Vanilla 59.3），在 MMLU、MMLU-Pro、MMLU-Redux、HellaSwag、DROP、MATH、C3 七项领先。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984",
+      "location": "PDF §5 与表 5",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-B8-23",
+      "claim": "稳定性与边界：15B 预热早期梯度范数滑动标准差 0.032（对照 0.206/0.248）；230B-A6B 十倍学习率压力测试 mHC 出现约 1.9e6 尖峰，SimpleHC 与 identityHC 有界；论文自述只测三个规模、一个骨架族、一套数据配比，230B 仅为压力测试。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "arXiv:2611.05984",
+      "location": "PDF 附录与 §6 限制",
+      "status": "verified_primary_page"
+    }
+  ]
+}

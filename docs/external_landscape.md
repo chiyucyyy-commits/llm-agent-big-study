@@ -252,4 +252,39 @@
 
 ---
 
+## 八、增补：2026-12-23 外部仓库与社媒坐标复查（第六批）
+
+> 完整取舍与机制落点见 [外部生态与概念边界扩展调研](../research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md)；下列 star 均为 2026-12-23 GitHub API 或仓库 HTML 页 `stargazerCount` 快照值。本批未 clone 或运行任何外部仓库。
+
+### 8.1 仓库迁移、归档与漏收高热项
+
+| 项目 | 2026-12-23 状态 | 相对原快照的变化 | 处理 |
+|---|---|---|---|
+| `earendil-works/pi`（原 `badlogic/pi-mono`，S123） | 128,414 star（HTML `stargazerCount`）；HEAD `7fd9cc8f` | 原快照漏收的高热极简可嵌入 Agent 内核；原 `badlogic/pi-mono` URL 301 迁移至此；README 默认不带子代理/plan mode、明示无内置沙箱 | 补入第 3、4、8 站源码选读坐标 |
+| `modelcontextprotocol/modelcontextprotocol` | 9,988 star；原 `modelcontextprotocol/specification` 301 重定向到本仓库 | MCP 规范与文档主仓库已合并迁移；与参考服务器集合 `modelcontextprotocol/servers`（93,029 star）区分开 | 第 3 站引用 S20 规范页不变，仓库坐标更正为本仓 |
+| `openai/skills` | 30,707 star（API），push 2026-10-28 | OpenAI Codex Skills Catalog；与 `anthropics/skills`（210,826 star，S122）并列代表两大厂商官方技能包目录 | 第 3 站技能生态对照，只登记不安装 |
+| `NVIDIA/SkillSpector`（S121） | 30,327 star，Apache-2.0 | 技能包安装前安全扫描（17 类 71 模式） | 第 3 站外部对照；不替代运行沙箱 |
+| `a2aproject/A2A`（S128） | 27,048 star，Apache-2.0 | Agent 间互操作协议官方仓（原 `google/A2A` 线索归口到此） | 第 6 站对照 |
+| `microsoft/FreeHand`（S118） | 14,179 star，MIT | *Freehand* 论文配套代码仓，Alpha、无沙箱 | 第 4 站趋势参照 |
+| `microsoft/TokenEconomizer`（S114） | 9,622 star，MIT | 跨任务黑盒成本控制 | 第 4 站成本优化参照 |
+| `bytedance/UI-TARS` | 11,717 star（API），**已归档** | 自动化 GUI 交互原生 Agent 仓库已 archived | 仅登记归档事实；属 G2 刻意不做范围 |
+| `bytedance/trae-agent` | 12,260 star，MIT | push 停在 2026-02-05 | 只登记 |
+| `anthropics/claude-code` | 160,112 star（API） | Claude Code 官方主仓 | 第 4 站生态背景 |
+
+### 8.2 中文社媒与社区公开内容的可用证据层级
+
+- **掘金长文（可核全文）**：S124 对 DeepSeek Harness 与 Pi 的对比给出了固定 commit 与包依赖路径（`@deepseek-ai/dsh-llm-pi-ai` → `@earendil-works/pi-ai`），是社媒内容里“可按源码索引复核”的正面样本；但作者关于未完工 `AgentHarness` 的判断只对其引用的 commit 成立。
+- **B 站（可核元数据与评论，不可默认核字幕）**：S125（同模型七工具实测，播放 174.6 万）与 S126（记忆系统六维横评，播放 1.55 万）的官方 API 数据证明这类“Harness 决定体感 / 存记录不等于会记”的叙事在大众端热度很高，但因无公开字幕，平台不引用视频里未经文字核验的跑分数字。
+- **X 与小红书（本次未核到原文）**：X 直连超时、小红书游客态无数据、浏览器自动化通道被当前工具策略禁用。两者在本批中只记录“未达”边界，不列具体帖子观点。
+
+## 九、增补：三巨头 2025–2026 工程路线全文回源与 REA 拆解（2026-12-29）
+
+针对本表第一章此前仅有一行摘要的缺口，已对 Anthropic（8 篇工程文 + `anthropics/skills`）、OpenAI（34 页官方 PDF + 3 篇 2026 Codex/Harness 工程文 + `openai-agents-python` 源码）、Google（ADK 上下文工程博 + `adk-python` 2.0 源码 + Gemini Interactions API 官方文档 + `a2aproject/A2A`）完成全文回源与 REA 六层拆解，详见 [`research/bigtech_agent_architecture_1229/`](../research/bigtech_agent_architecture_1229/README.md)。
+
+- **三层运行时格局**：底层 API（OpenAI Responses / Google Interactions）→ 代码优先 SDK（Agents SDK / ADK 2.0）→ 托管 Meta-Harness（Claude Managed Agents / Codex App Server & Agents API）。
+- **四条硬共识**：Session ≠ 上下文窗口（编译视图/切片投影）；前缀缓存为一阶约束（尾追加不改前缀、`static_instruction`、工具确定性排序）；最小常驻目录 + 渐进披露（100 行 `AGENTS.md`、Code-mode MCP、Artifact 句柄）；机械化约束与 Outcome 评测优先于散文规则。
+- **配套离线复现**：[三巨头核心原语离线复现脚本](../research/bigtech_agent_architecture_1229/repro_bigtech_primitives.py)（纯标准库，`--selftest` 13 项全过）。
+
+---
+
 作者：池鱼cy · 让AI更会用AI

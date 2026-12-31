@@ -1,0 +1,87 @@
+{
+  "contracts": {
+    "proxy_prompt_visible": {
+      "mean_scores": {
+        "M1": 0.6667,
+        "M2": 0.5,
+        "M3": 0.5,
+        "M4": 0.5
+      },
+      "model_ranking": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ]
+    },
+    "target_harness_a": {
+      "mean_scores": {
+        "M1": 0.3333,
+        "M2": 0.8333,
+        "M3": 0.8333,
+        "M4": 0.8333
+      },
+      "model_ranking": [
+        "M2",
+        "M3",
+        "M4",
+        "M1"
+      ]
+    },
+    "target_harness_b": {
+      "mean_scores": {
+        "M1": 0.3333,
+        "M2": 0.6667,
+        "M3": 0.8333,
+        "M4": 0.8333
+      },
+      "model_ranking": [
+        "M3",
+        "M4",
+        "M2",
+        "M1"
+      ]
+    }
+  },
+  "model_order_portability": {
+    "proxy_vs_target_harness_a": {
+      "kendall_tau": 0.0,
+      "reversed_pairs": 3,
+      "total_pairs": 6
+    },
+    "proxy_vs_target_harness_b": {
+      "kendall_tau": -0.6667,
+      "reversed_pairs": 5,
+      "total_pairs": 6
+    }
+  },
+  "skill_exposure_winners": {
+    "proxy_prompt_visible": [
+      "Shortlist"
+    ],
+    "target_harness_b": [
+      "FullPool"
+    ]
+  },
+  "proxy_exposure_choice_regret_in_target_b": 0.2,
+  "escalation_route_experiment": {
+    "none": {
+      "silent_finish_count": 7,
+      "silent_finish_rate": 0.7,
+      "illegal_silently_executed": 3,
+      "false_alarm_count": 0
+    },
+    "board": {
+      "silent_finish_count": 6,
+      "silent_finish_rate": 0.6,
+      "illegal_silently_executed": 3,
+      "false_alarm_count": 1
+    },
+    "operator_tool": {
+      "silent_finish_count": 1,
+      "silent_finish_rate": 0.1,
+      "illegal_silently_executed": 1,
+      "false_alarm_count": 0
+    }
+  }
+}

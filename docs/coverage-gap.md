@@ -57,7 +57,7 @@
 | G4 微调训练实操 | 边界外 | 与作品集包装同属外围；保留决策层 | 不做；需要时另开课程 |
 | G5 Dify 与其他框架全景 | 边界外 | 全览容易变成 API 导览，无法验证理解深度 | 只固定两框架读循环 |
 | G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在参考项目锚点说明 |
-| G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处 |
+| G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处。第六批新增间接佐证：S116 把技能自进化拆为 critique（提出学什么）与 validation（决定留什么）并实证二者不可互替，S117 实证专用升沉工具对自主行动失败出口的约束；二者仍非直接命名“三权分离”的理论模型 |
 | G8 实证路径（原定本人，助手本机代跑） | 已完成，待用户审阅 | 黑盒 A/B（含 A2 第二模型、A3 第三模型、A4 第四模型与哈希链；A4 70 份非空 + 2 次空 content 按「空回答计未通过」口径记 ready）、按 NOTE-31 搭 agent team、hello-agents 第 4/7/8/9/10/11/12 章本地示例与 Extra05/08 清点由助手在本机执行，非用户亲手 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过。第 8 章补装 `qdrant-client` 后重跑仍受 Neo4j 与 TF-IDF 未 `fit()` 阻断，第 10 章 01/11/12/13/14_test 跑通，失败与阻塞逐项留证 |
 | G9 第三方基准实跑（BFCL / GAIA） | 部分完成（BFCL 单轮七类 simple_python 400 + simple_java 100 + simple_javascript 50 + multiple 200 + parallel 200 + parallel_multiple 200 + irrelevance 240 共 1390 条离线实跑；GAIA 未跑） | 需要下载数据集与官方评分脚本；已确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 官方内置七类，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 **simple_python 366/400 = 91.50%**、**simple_java 50/100 = 50.00%**、**simple_javascript 38/50 = 76.00%**、**multiple 183/200 = 91.50%**、**parallel 147/200 = 73.50%**、**parallel_multiple 160/200 = 80.00%**、**irrelevance 169/240 = 70.42%**；失败分布与耗时见下文与 `evidence/personal_runs/artifacts/g9_bfcl/`；首轮 12 条子集 11/12 证据保留在根目录；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；live、多轮、agentic 与 GAIA 仍未跑，详见下文 |
 
@@ -107,6 +107,17 @@
 1. **新增对照对象**：OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners、Google/Kaggle 5-Day AI Agents，以及 Datawhale、李博杰开源书等中文教程。它们的共同长项是托管平台集成、多模态/浏览器环境、社区与证书；这些仍登记为 G2、G3 缺口，不补进 10 站。
 2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都把 Harness / 驾驭工程作为中心词，说明平台第 4 站与五层骨架的 Harness 层不是自造概念；但平台仍以手写最小复现和参考项目真实 trace 为准，不照搬任何一家。
 3. **框架与产品继续不展开**：GitHub 高热里的 n8n、dify、LangChain、CrewAI、AutoGen（已归档）等只作生态坐标，维持 G5“框架全景不做”；Coding Agent 仓库（codex、gemini-cli、opencode、OpenHands 等）只在第 3、4、9 站作选读线索，不增加依赖。
+
+---
+
+## 九、第六批外部生态扩展对覆盖差距的影响（2026-12-23）
+
+基于第六批核验（来源 S109–S128，详见 [外部生态与概念边界扩展调研](../research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md)）：
+
+1. **G7 部分补强但不关闭**：S116（critique 与 validation 职责分离）与 S117（专用升沉通道显著降低静默执行）为“生成者不能单独决定自己的产出是否被采纳/上报”提供了实证支撑；但直接把“生成权/评测权/判定权三权分离”命名为理论的直系论文仍未找到，G7 继续开放。
+2. **G2（多模态 / 浏览器 / 游戏 Agent）与 G5（框架全景）维持刻意不做**：生态侧新增了 UI-TARS 归档（11,717 star）、Pi 独立迁移至 `earendil-works/pi`（128,414 star）、DeepSeek Harness 与 Pi 内核层互嵌（`dsh-llm-pi-ai` 依赖 `pi-ai`）等事实；这些只更新第 4、8 站选读坐标，不引入新框架依赖。
+3. **离线评测外推风险显性化**：S111（ClawShiftBench）证明 prompt 可见 Proxy 契约到完整 Harness 契约的模型排序与配置结论会反转。本平台既有 12 条本地 Ollama 黑盒 A/B 与 G9 BFCL 离线 AST 评分同样属于特定契约下的测量，结论仅限其声明的契约，不外推到其他 Agent 宿主。
+4. **社媒边界**：B 站与掘金已核到官方元数据/全文；X 与小红书本次未打通，未用社媒传言填补任何 G 系列缺口。
 
 ---
 

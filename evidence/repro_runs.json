@@ -55,6 +55,32 @@
       "stdout_path": "evidence/runs/02_context_rag__gssc.stdout.txt",
       "stderr_tail": ""
     },
+    "02_context_rag__state_check": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/02_context_rag/repro/state_check.py\"",
+      "selftest_command": "python -X utf8 \"stations/02_context_rag/repro/state_check.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/02_context_rag/repro/state_check_expected.txt",
+      "expected_sha256": "06680cbf57a5be04",
+      "stdout_path": "evidence/runs/02_context_rag__state_check.stdout.txt",
+      "stderr_tail": ""
+    },
+    "02_context_rag__lazy_sweep": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/02_context_rag/repro/lazy_sweep.py\"",
+      "selftest_command": "python -X utf8 \"stations/02_context_rag/repro/lazy_sweep.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/02_context_rag/repro/lazy_sweep_expected.txt",
+      "expected_sha256": "995ca1fdc8572ff9",
+      "stdout_path": "evidence/runs/02_context_rag__lazy_sweep.stdout.txt",
+      "stderr_tail": ""
+    },
     "03_tools_interfaces": {
       "status": "pass",
       "command": "python -X utf8 \"stations/03_tools_interfaces/repro/mini_tool_loop.py\"",
@@ -107,6 +133,19 @@
       "stdout_path": "evidence/runs/05_memory_state.stdout.txt",
       "stderr_tail": ""
     },
+    "05_memory_state__ops": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/05_memory_state/repro/memory_ops_hallucination.py\"",
+      "selftest_command": "python -X utf8 \"stations/05_memory_state/repro/memory_ops_hallucination.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/05_memory_state/repro/memory_ops_hallucination_expected.txt",
+      "expected_sha256": "dc7f4fa33e2a37c8",
+      "stdout_path": "evidence/runs/05_memory_state__ops.stdout.txt",
+      "stderr_tail": ""
+    },
     "06_multi_agent_graph": {
       "status": "pass",
       "command": "python -X utf8 \"stations/06_multi_agent_graph/repro/mini_graph.py\"",
@@ -131,6 +170,19 @@
       "expected_path": "stations/07_eval_evidence/repro/expected.txt",
       "expected_sha256": "e7b56e29c41ffcd9",
       "stdout_path": "evidence/runs/07_eval_evidence.stdout.txt",
+      "stderr_tail": ""
+    },
+    "07_eval_evidence__contract": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/07_eval_evidence/repro/eval_contract_portability.py\"",
+      "selftest_command": "python -X utf8 \"stations/07_eval_evidence/repro/eval_contract_portability.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/07_eval_evidence/repro/eval_contract_portability_expected.txt",
+      "expected_sha256": "d76f149c130d819e",
+      "stdout_path": "evidence/runs/07_eval_evidence__contract.stdout.txt",
       "stderr_tail": ""
     },
     "08_frameworks_finetune": {

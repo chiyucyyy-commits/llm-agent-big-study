@@ -1,6 +1,6 @@
 # 第 5 站诊断题
 
-共 4 题。第 4 题是“先预测再运行”题。
+共 5 题。第 4 题是“先预测再运行”题。
 
 ## S5-Q1（单选）
 
@@ -47,6 +47,15 @@ python -X utf8 stations/05_memory_state/repro/memory_lifecycle.py --selftest
 
 与 `repro/expected.txt` 对照，并解释：为什么模型不能自己把 MEMORY 升格成 AGENTS？
 
+## S5-Q5（单选）
+
+某团队只用“给记忆库提问、看最终回答准确率”来验收记忆系统，且入库前按文本字符串去重。按 HaluMem（S113）与发生次数契约（S115），这种验收漏掉了什么？
+
+A. 什么都没有漏，问答准确率就是唯一正确的指标
+B. 漏掉了抽取、更新、问答三段各自的责任（尤其是更新遗漏与假记忆抵抗 FMR）；而且按文本去重会把不同 occurrence 的相同发言合并丢失，按宿主重放合并又会制造多余副本
+C. 只要换成向量数据库，抽取和更新就不会出错
+D. 应该把 agent 自己的推断也当作高置信事实直接更新记忆
+
 ---
 
 ## 答案与解析
@@ -55,6 +64,7 @@ python -X utf8 stations/05_memory_state/repro/memory_lifecycle.py --selftest
 - **S5-Q2：B**。无限追加会导致上下文熵增、旧口径回流与隐私风险；对应误区 M12；来源：S04、S05、`REF:ai/memory.py:15-206`。
 - **S5-Q3：C**。无证据的模型推断只能留在候选或拒绝，不能直接确认或升格；来源：`REF:ai/memory_candidates.py:122-242`、`REF:ai/memory.py:15-206`。
 - **S5-Q4 参考预测**：`c1_model_confirm` 为 `{"ok": false, "reason": "human_only"}`，`c1_human_confirm` 为 `{"ok": true, "memory_id": "c1"}`；`c2`、`c3` 均为 `rejected`（原因 `no_evidence`、`sensitive_blocked`）；`conflicts` 为 1 条（slot `work_mode`，旧 `c1` 远程 → 新 `c4` 线下，`c1` 标 `superseded`）；第 5 天检索返回 `c4`（0.4767）与 `c5`（0.4411），`c1` 不出现；模型升格返回 `human_only` 失败，人工升格成功并生成 `rp-001`，restore 后 `rule_count=0`。模型不能自升格：升格改变未来所有会话的主动规则，影响面不可逆，必须由人确认并留回滚点。对应误区 M13；来源：`stations/05_memory_state/repro/memory_lifecycle.py`。
+- **S5-Q5：B**。S113 把幻觉拆到抽取（Recall/Target P/FMR）、更新（C/H/O）与问答（C/H/O）：论文实验中多数系统抽取 Recall 低于 60%、准确率低于 62%，长对话更新遗漏率高达 82%–98%，单看端到端问答或低幻觉率（样本几乎没进入更新阶段）会误判；S115 的 occurrence 契约规定重放不产生新行、相同文本的新 occurrence 不算重放。对应误区 M24；本平台复现 `stations/05_memory_state/repro/memory_ops_hallucination.py`，来源 S113、S115。
 
 ---
 

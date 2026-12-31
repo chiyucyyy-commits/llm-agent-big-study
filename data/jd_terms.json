@@ -1,0 +1,3267 @@
+{
+ "schema": "jd_terms/v1",
+ "note": "岗位术语词表：由站点术语词典骨架生成，patterns 为大小写不敏感正则（ASCII 边界），用于岗位 JD 的文档级提及统计；同一 term 的多个 pattern 取并集。",
+ "cohorts": {
+  "all": {
+   "label": "全量在库岗位",
+   "patterns": []
+  },
+  "ai": {
+   "label": "AI 相关岗位",
+   "patterns": [
+    "(?<![A-Za-z0-9_])AI(?![A-Za-z0-9_])",
+    "(?<![A-Za-z0-9_])AIGC(?![A-Za-z0-9_])",
+    "(?<![A-Za-z0-9_])LLMs?(?![A-Za-z0-9_])",
+    "大模型",
+    "大语言模型",
+    "语言模型",
+    "人工智能",
+    "机器学习",
+    "深度学习",
+    "强化学习",
+    "神经网络",
+    "自然语言处理",
+    "(?<![A-Za-z0-9_])NLP(?![A-Za-z0-9_])",
+    "计算机视觉",
+    "语音识别",
+    "推荐算法",
+    "算法工程师",
+    "算法实习",
+    "模型训练",
+    "模型微调",
+    "提示词",
+    "生成式",
+    "智能体",
+    "(?<![A-Za-z0-9_])Agents?(?![A-Za-z0-9_])",
+    "(?<![A-Za-z0-9_])RAG(?![A-Za-z0-9_])",
+    "检索增强",
+    "多模态",
+    "知识图谱",
+    "具身智能",
+    "世界模型",
+    "向量数据库",
+    "(?<![A-Za-z0-9_])MCP(?![A-Za-z0-9_])",
+    "LangChain",
+    "LangGraph",
+    "Dify",
+    "Coze",
+    "数据标注",
+    "模型部署",
+    "模型压缩",
+    "语义模型"
+   ]
+  },
+  "agent": {
+   "label": "大模型与 Agent 岗",
+   "patterns": [
+    "智能体",
+    "(?<![A-Za-z0-9_])Agents?(?![A-Za-z0-9_])",
+    "大模型",
+    "大语言模型",
+    "(?<![A-Za-z0-9_])LLMs?(?![A-Za-z0-9_])",
+    "(?<![A-Za-z0-9_])RAG(?![A-Za-z0-9_])",
+    "检索增强",
+    "提示词",
+    "(?<![A-Za-z0-9_])Prompt(?![A-Za-z0-9_])",
+    "工具调用",
+    "函数调用",
+    "Function\\s*Call",
+    "(?<![A-Za-z0-9_])MCP(?![A-Za-z0-9_])",
+    "多智能体",
+    "LangGraph",
+    "LangChain",
+    "微调",
+    "上下文工程",
+    "AI\\s*应用",
+    "AI\\s*Agent",
+    "智能化应用"
+   ]
+  }
+ },
+ "terms": [
+  {
+   "id": "L0-01",
+   "zh": "大语言模型",
+   "en": "Large Language Model",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "大语言模型",
+    "大模型",
+    "Large\\s+Language\\s+Model"
+   ]
+  },
+  {
+   "id": "L0-02",
+   "zh": "词元",
+   "en": "Token",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "词元",
+    "(?<![A-Za-z0-9_])tokens?(?![A-Za-z0-9_])"
+   ]
+  },
+  {
+   "id": "L0-03",
+   "zh": "上下文窗口",
+   "en": "Context Window",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "上下文窗口",
+    "context\\s+window"
+   ]
+  },
+  {
+   "id": "L0-04",
+   "zh": "分词器",
+   "en": "Tokenizer",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "分词器"
+   ]
+  },
+  {
+   "id": "L0-05",
+   "zh": "自回归生成",
+   "en": "Autoregressive Generation",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "自回归",
+    "autoregressive"
+   ]
+  },
+  {
+   "id": "L0-06",
+   "zh": "注意力机制",
+   "en": "Attention Mechanism",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "注意力机制",
+    "Self[\\s-]?Attention",
+    "Transformer"
+   ]
+  },
+  {
+   "id": "L0-07",
+   "zh": "二次复杂度",
+   "en": "Quadratic Complexity",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "二次复杂度",
+    "quadratic"
+   ]
+  },
+  {
+   "id": "L0-08",
+   "zh": "KV 缓存",
+   "en": "KV Cache",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "KV\\s*缓存",
+    "KV\\s*Cache",
+    "KV\\s*cache"
+   ]
+  },
+  {
+   "id": "L0-09",
+   "zh": "采样温度",
+   "en": "Temperature",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "采样温度"
+   ]
+  },
+  {
+   "id": "L0-10",
+   "zh": "核采样",
+   "en": "Top-p Sampling",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "核采样",
+    "Top[\\s-]?p"
+   ]
+  },
+  {
+   "id": "L0-11",
+   "zh": "最大输出长度",
+   "en": "Max Tokens",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "max[_\\s-]?tokens?",
+    "最大输出长度",
+    "最大长度限制"
+   ]
+  },
+  {
+   "id": "L0-12",
+   "zh": "停止序列",
+   "en": "Stop Sequence",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "停止序列"
+   ]
+  },
+  {
+   "id": "L0-13",
+   "zh": "流式输出",
+   "en": "Streaming",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "流式输出"
+   ]
+  },
+  {
+   "id": "L0-14",
+   "zh": "预填充与解码",
+   "en": "Prefill and Decode",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "预填充与解码"
+   ]
+  },
+  {
+   "id": "L0-15",
+   "zh": "思维链",
+   "en": "Chain-of-Thought",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "思维链"
+   ]
+  },
+  {
+   "id": "L0-16",
+   "zh": "推理模型",
+   "en": "Reasoning Model",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "推理模型",
+    "Reasoning\\s+Model",
+    "思维模型",
+    "深度思考"
+   ]
+  },
+  {
+   "id": "L0-17",
+   "zh": "测试时计算",
+   "en": "Test-Time Compute",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "测试时计算",
+    "test[\\s-]*time\\s+compute",
+    "推理时计算",
+    "思考时长"
+   ]
+  },
+  {
+   "id": "L0-18",
+   "zh": "幻觉",
+   "en": "Hallucination",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "幻觉"
+   ]
+  },
+  {
+   "id": "L0-19",
+   "zh": "上下文腐烂",
+   "en": "Context Rot",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "上下文腐烂"
+   ]
+  },
+  {
+   "id": "L0-20",
+   "zh": "嵌入",
+   "en": "Embedding",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "Embedding",
+    "嵌入向量",
+    "词嵌入",
+    "文本嵌入"
+   ]
+  },
+  {
+   "id": "L0-21",
+   "zh": "参数记忆",
+   "en": "Parametric Memory",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "参数记忆"
+   ]
+  },
+  {
+   "id": "L0-22",
+   "zh": "模型量化",
+   "en": "Quantization",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "模型量化",
+    "量化(?:加速|训练|推理|部署|感知|压缩)",
+    "低比特",
+    "INT8",
+    "INT4",
+    "FP8",
+    "W8A8",
+    "量化策略",
+    "模型压缩"
+   ]
+  },
+  {
+   "id": "L0-23",
+   "zh": "知识蒸馏",
+   "en": "Knowledge Distillation",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "蒸馏",
+    "Distillation"
+   ]
+  },
+  {
+   "id": "L0-24",
+   "zh": "混合专家",
+   "en": "Mixture of Experts",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "混合专家"
+   ]
+  },
+  {
+   "id": "L0-25",
+   "zh": "监督微调",
+   "en": "Supervised Fine-Tuning",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "指令微调",
+    "监督微调",
+    "SFT",
+    "Supervised\\s+Fine[\\s-]*Tuning"
+   ]
+  },
+  {
+   "id": "L0-26",
+   "zh": "偏好对齐",
+   "en": "Preference Alignment",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "偏好对齐",
+    "RLHF",
+    "DPO",
+    "偏好学习"
+   ]
+  },
+  {
+   "id": "L0-27",
+   "zh": "低秩适配",
+   "en": "LoRA",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "LoRA",
+    "低秩适配"
+   ]
+  },
+  {
+   "id": "L0-28",
+   "zh": "灾难性遗忘",
+   "en": "Catastrophic Forgetting",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "灾难性遗忘"
+   ]
+  },
+  {
+   "id": "L0-29",
+   "zh": "推理延迟与吞吐",
+   "en": "Inference Latency and Throughput",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "推理延迟与吞吐"
+   ]
+  },
+  {
+   "id": "L0-30",
+   "zh": "提示缓存",
+   "en": "Prompt Caching",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "提示缓存",
+    "前缀缓存",
+    "Prompt\\s+Caching",
+    "KV\\s*Cache"
+   ]
+  },
+  {
+   "id": "L1-01",
+   "zh": "系统提示",
+   "en": "System Prompt",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "系统提示"
+   ]
+  },
+  {
+   "id": "L1-02",
+   "zh": "开发者指令",
+   "en": "Developer Message",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "开发者指令"
+   ]
+  },
+  {
+   "id": "L1-03",
+   "zh": "用户消息",
+   "en": "User Message",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "用户消息"
+   ]
+  },
+  {
+   "id": "L1-04",
+   "zh": "少样本提示",
+   "en": "Few-shot Prompting",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "少样本提示"
+   ]
+  },
+  {
+   "id": "L1-05",
+   "zh": "零样本提示",
+   "en": "Zero-shot Prompting",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "零样本提示"
+   ]
+  },
+  {
+   "id": "L1-06",
+   "zh": "指令层级",
+   "en": "Instruction Hierarchy",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "指令层级"
+   ]
+  },
+  {
+   "id": "L1-07",
+   "zh": "提示注入",
+   "en": "Prompt Injection",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示(词)?注入",
+    "Prompt\\s+Injection",
+    "提示词攻击"
+   ]
+  },
+  {
+   "id": "L1-08",
+   "zh": "越狱",
+   "en": "Jailbreak",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "越狱"
+   ]
+  },
+  {
+   "id": "L1-09",
+   "zh": "提示契约",
+   "en": "Prompt Contract",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示契约"
+   ]
+  },
+  {
+   "id": "L1-10",
+   "zh": "输出格式契约",
+   "en": "Output Format Contract",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "输出格式契约"
+   ]
+  },
+  {
+   "id": "L1-11",
+   "zh": "JSON Schema",
+   "en": "JSON Schema",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "JSON\\s*Schema",
+    "JSON\\s*格式"
+   ]
+  },
+  {
+   "id": "L1-12",
+   "zh": "拒答条件",
+   "en": "Refusal Condition",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "拒答条件"
+   ]
+  },
+  {
+   "id": "L1-13",
+   "zh": "反例与边界样例",
+   "en": "Counterexamples and Boundary Cases",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "反例与边界样例"
+   ]
+  },
+  {
+   "id": "L1-14",
+   "zh": "提示模板",
+   "en": "Prompt Template",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示模板"
+   ]
+  },
+  {
+   "id": "L1-15",
+   "zh": "占位符参数化",
+   "en": "Slot Filling",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "占位符参数化"
+   ]
+  },
+  {
+   "id": "L1-16",
+   "zh": "提示词版本化",
+   "en": "Prompt Versioning",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示词版本化"
+   ]
+  },
+  {
+   "id": "L1-17",
+   "zh": "角色设定",
+   "en": "Persona Prompting",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "角色设定"
+   ]
+  },
+  {
+   "id": "L1-18",
+   "zh": "否定指令",
+   "en": "Negative Prompting",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "否定指令"
+   ]
+  },
+  {
+   "id": "L1-19",
+   "zh": "提示链",
+   "en": "Prompt Chaining",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示链"
+   ]
+  },
+  {
+   "id": "L1-20",
+   "zh": "自一致性",
+   "en": "Self-Consistency",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "自一致性"
+   ]
+  },
+  {
+   "id": "L1-21",
+   "zh": "提示压缩",
+   "en": "Prompt Compression",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示压缩"
+   ]
+  },
+  {
+   "id": "L1-22",
+   "zh": "提示漂移",
+   "en": "Prompt Drift",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示漂移"
+   ]
+  },
+  {
+   "id": "L1-23",
+   "zh": "格式敏感性",
+   "en": "Format Sensitivity",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "格式敏感性"
+   ]
+  },
+  {
+   "id": "L1-24",
+   "zh": "提示优化",
+   "en": "Prompt Optimization",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示优化"
+   ]
+  },
+  {
+   "id": "L1-25",
+   "zh": "指令遵循",
+   "en": "Instruction Following",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "指令遵循"
+   ]
+  },
+  {
+   "id": "L1-26",
+   "zh": "结构化输出",
+   "en": "Structured Output",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "结构化输出"
+   ]
+  },
+  {
+   "id": "L1-27",
+   "zh": "受约束解码",
+   "en": "Constrained Decoding",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "受约束解码"
+   ]
+  },
+  {
+   "id": "L1-28",
+   "zh": "提示工程",
+   "en": "Prompt Engineering",
+   "layer": "L1",
+   "station": "第 1 站",
+   "patterns": [
+    "提示词工程",
+    "Prompt\\s*Engineering",
+    "提示工程",
+    "提示词",
+    "Prompt\\s*工程",
+    "提示词设计"
+   ]
+  },
+  {
+   "id": "L2-01",
+   "zh": "上下文工程",
+   "en": "Context Engineering",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文工程"
+   ]
+  },
+  {
+   "id": "L2-02",
+   "zh": "上下文装配",
+   "en": "Context Assembly",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文装配"
+   ]
+  },
+  {
+   "id": "L2-03",
+   "zh": "上下文预算",
+   "en": "Context Budget",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文预算"
+   ]
+  },
+  {
+   "id": "L2-04",
+   "zh": "上下文锚点",
+   "en": "Context Anchor",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文锚点"
+   ]
+  },
+  {
+   "id": "L2-05",
+   "zh": "工具输出裁剪",
+   "en": "Tool Output Truncation",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "工具输出裁剪"
+   ]
+  },
+  {
+   "id": "L2-06",
+   "zh": "上下文压缩",
+   "en": "Context Compaction",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文压缩"
+   ]
+  },
+  {
+   "id": "L2-07",
+   "zh": "上下文重置",
+   "en": "Context Reset",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文重置"
+   ]
+  },
+  {
+   "id": "L2-08",
+   "zh": "上下文隔离",
+   "en": "Context Isolation",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "上下文隔离"
+   ]
+  },
+  {
+   "id": "L2-09",
+   "zh": "长上下文",
+   "en": "Long Context",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "长上下文"
+   ]
+  },
+  {
+   "id": "L2-10",
+   "zh": "中间迷失",
+   "en": "Lost in the Middle",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "中间迷失"
+   ]
+  },
+  {
+   "id": "L2-11",
+   "zh": "惰性清扫",
+   "en": "Lazy Sweep",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "惰性清扫"
+   ]
+  },
+  {
+   "id": "L2-12",
+   "zh": "语义缓存",
+   "en": "Semantic Cache",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "语义缓存"
+   ]
+  },
+  {
+   "id": "L2-13",
+   "zh": "检索增强生成",
+   "en": "Retrieval-Augmented Generation",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "RAG",
+    "检索增强",
+    "Retrieval[\\s-]*Augmented",
+    "知识库检索问答"
+   ]
+  },
+  {
+   "id": "L2-14",
+   "zh": "切块",
+   "en": "Chunking",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "切块"
+   ]
+  },
+  {
+   "id": "L2-15",
+   "zh": "块重叠",
+   "en": "Chunk Overlap",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "块重叠"
+   ]
+  },
+  {
+   "id": "L2-16",
+   "zh": "元数据过滤",
+   "en": "Metadata Filtering",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "元数据过滤"
+   ]
+  },
+  {
+   "id": "L2-17",
+   "zh": "BM25",
+   "en": "BM25",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "BM25"
+   ]
+  },
+  {
+   "id": "L2-18",
+   "zh": "稀疏检索",
+   "en": "Sparse Retrieval",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "稀疏检索"
+   ]
+  },
+  {
+   "id": "L2-19",
+   "zh": "稠密检索",
+   "en": "Dense Retrieval",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "稠密检索"
+   ]
+  },
+  {
+   "id": "L2-20",
+   "zh": "双塔编码器",
+   "en": "Bi-Encoder",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "双塔编码器"
+   ]
+  },
+  {
+   "id": "L2-21",
+   "zh": "交叉编码器",
+   "en": "Cross-Encoder",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "交叉编码器"
+   ]
+  },
+  {
+   "id": "L2-22",
+   "zh": "向量数据库",
+   "en": "Vector Database",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "向量数据库"
+   ]
+  },
+  {
+   "id": "L2-23",
+   "zh": "近似最近邻",
+   "en": "Approximate Nearest Neighbor",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "近似最近邻"
+   ]
+  },
+  {
+   "id": "L2-24",
+   "zh": "HNSW 索引",
+   "en": "HNSW",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "HNSW"
+   ]
+  },
+  {
+   "id": "L2-25",
+   "zh": "混合检索",
+   "en": "Hybrid Retrieval",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "混合检索"
+   ]
+  },
+  {
+   "id": "L2-26",
+   "zh": "倒数排名融合",
+   "en": "Reciprocal Rank Fusion",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "倒数排名融合"
+   ]
+  },
+  {
+   "id": "L2-27",
+   "zh": "重排",
+   "en": "Rerank",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "重排"
+   ]
+  },
+  {
+   "id": "L2-28",
+   "zh": "查询改写",
+   "en": "Query Rewriting",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "查询改写"
+   ]
+  },
+  {
+   "id": "L2-29",
+   "zh": "假设文档嵌入",
+   "en": "HyDE",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "假设文档嵌入"
+   ]
+  },
+  {
+   "id": "L2-30",
+   "zh": "多跳检索",
+   "en": "Multi-hop Retrieval",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "多跳检索"
+   ]
+  },
+  {
+   "id": "L2-31",
+   "zh": "检索评估",
+   "en": "Retrieval Evaluation",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "检索评估"
+   ]
+  },
+  {
+   "id": "L2-32",
+   "zh": "图检索增强",
+   "en": "GraphRAG",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "图检索增强"
+   ]
+  },
+  {
+   "id": "L2-33",
+   "zh": "知识图谱",
+   "en": "Knowledge Graph",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "知识图谱"
+   ]
+  },
+  {
+   "id": "L2-34",
+   "zh": "来源分层",
+   "en": "Source Tiering",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "来源分层"
+   ]
+  },
+  {
+   "id": "L2-35",
+   "zh": "来源冲突",
+   "en": "Source Conflict",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "来源冲突"
+   ]
+  },
+  {
+   "id": "L2-36",
+   "zh": "引用归因",
+   "en": "Citation Attribution",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "引用归因"
+   ]
+  },
+  {
+   "id": "L2-37",
+   "zh": "知识库",
+   "en": "Knowledge Base",
+   "layer": "L2",
+   "station": "第 2 站",
+   "patterns": [
+    "知识库",
+    "Knowledge\\s*Base",
+    "私域知识",
+    "语料库"
+   ]
+  },
+  {
+   "id": "L3-01",
+   "zh": "函数调用",
+   "en": "Function Calling",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "Function\\s*Call(?:ing)?",
+    "函数调用",
+    "工具调用"
+   ]
+  },
+  {
+   "id": "L3-02",
+   "zh": "工具 Schema",
+   "en": "Tool Schema",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具\\ Schema",
+    "工具Schema"
+   ]
+  },
+  {
+   "id": "L3-03",
+   "zh": "工具描述",
+   "en": "Tool Description",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具描述"
+   ]
+  },
+  {
+   "id": "L3-04",
+   "zh": "参数校验",
+   "en": "Argument Validation",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "参数校验"
+   ]
+  },
+  {
+   "id": "L3-05",
+   "zh": "工具选择",
+   "en": "Tool Selection",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具选择"
+   ]
+  },
+  {
+   "id": "L3-06",
+   "zh": "并行工具调用",
+   "en": "Parallel Tool Calling",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "并行工具调用"
+   ]
+  },
+  {
+   "id": "L3-07",
+   "zh": "工具结果回传",
+   "en": "Tool Result",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具结果回传"
+   ]
+  },
+  {
+   "id": "L3-08",
+   "zh": "工具调用配对",
+   "en": "Tool Call Pairing",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具调用配对"
+   ]
+  },
+  {
+   "id": "L3-09",
+   "zh": "工具错误反馈",
+   "en": "Tool Error Feedback",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具错误反馈"
+   ]
+  },
+  {
+   "id": "L3-10",
+   "zh": "工具超时",
+   "en": "Tool Timeout",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具超时"
+   ]
+  },
+  {
+   "id": "L3-11",
+   "zh": "指数退避",
+   "en": "Exponential Backoff",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "指数退避"
+   ]
+  },
+  {
+   "id": "L3-12",
+   "zh": "幂等键",
+   "en": "Idempotency Key",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "幂等键"
+   ]
+  },
+  {
+   "id": "L3-13",
+   "zh": "熔断与降级",
+   "en": "Circuit Breaker and Fallback",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "熔断与降级"
+   ]
+  },
+  {
+   "id": "L3-14",
+   "zh": "结构化错误",
+   "en": "Structured Error",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "结构化错误"
+   ]
+  },
+  {
+   "id": "L3-15",
+   "zh": "工具审计日志",
+   "en": "Tool Audit Log",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具审计日志"
+   ]
+  },
+  {
+   "id": "L3-16",
+   "zh": "钩子",
+   "en": "Hooks",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "钩子"
+   ]
+  },
+  {
+   "id": "L3-17",
+   "zh": "权限审批闸",
+   "en": "Approval Gate",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "权限审批闸"
+   ]
+  },
+  {
+   "id": "L3-18",
+   "zh": "模型上下文协议",
+   "en": "Model Context Protocol",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "MCP",
+    "Model\\s+Context\\s+Protocol"
+   ]
+  },
+  {
+   "id": "L3-19",
+   "zh": "MCP 服务器与客户端",
+   "en": "MCP Server and Client",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "MCP\\s*(?:Server|Client|服务)",
+    "MCP"
+   ]
+  },
+  {
+   "id": "L3-20",
+   "zh": "MCP 传输方式",
+   "en": "MCP Transport",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "stdio",
+    "Streamable\\s+HTTP",
+    "MCP\\s*(?:SSE|传输)"
+   ]
+  },
+  {
+   "id": "L3-21",
+   "zh": "工具投毒",
+   "en": "Tool Poisoning",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "工具投毒",
+    "Tool\\s+Poison",
+    "MCP\\s+安全",
+    "工具下毒"
+   ]
+  },
+  {
+   "id": "L3-22",
+   "zh": "过度代理",
+   "en": "Excessive Agency",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "过度代理",
+    "Excessive\\s+Agency"
+   ]
+  },
+  {
+   "id": "L3-23",
+   "zh": "混淆代理",
+   "en": "Confused Deputy",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "混淆代理",
+    "Confused\\s+Deputy"
+   ]
+  },
+  {
+   "id": "L3-24",
+   "zh": "沙箱执行",
+   "en": "Sandboxed Execution",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "沙箱",
+    "Sandbox",
+    "容器隔离"
+   ]
+  },
+  {
+   "id": "L3-25",
+   "zh": "代码解释器",
+   "en": "Code Interpreter",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "代码解释器",
+    "Code\\s+Interpreter",
+    "代码执行器",
+    "代码执行工具"
+   ]
+  },
+  {
+   "id": "L3-26",
+   "zh": "计算机操作",
+   "en": "Computer Use",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "计算机操作",
+    "Computer\\s+Use",
+    "GUI\\s*Agent",
+    "浏览器自动化",
+    "Browser\\s+Agent"
+   ]
+  },
+  {
+   "id": "L3-27",
+   "zh": "代理间协议",
+   "en": "Agent2Agent Protocol",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "A2A",
+    "Agent2Agent"
+   ]
+  },
+  {
+   "id": "L3-28",
+   "zh": "技能",
+   "en": "Agent Skill",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "SKILL\\.md",
+    "Agent\\s+Skill",
+    "技能(?:包|库|体系|系统)"
+   ]
+  },
+  {
+   "id": "L3-29",
+   "zh": "渐进披露",
+   "en": "Progressive Disclosure",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "渐进披露",
+    "渐进式披露",
+    "Progressive\\s+Disclosure",
+    "按需加载"
+   ]
+  },
+  {
+   "id": "L3-30",
+   "zh": "命令行接口",
+   "en": "CLI Interface",
+   "layer": "L3",
+   "station": "第 3 站",
+   "patterns": [
+    "命令行",
+    "CLI"
+   ]
+  },
+  {
+   "id": "L4-01",
+   "zh": "ReAct 循环",
+   "en": "ReAct Loop",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "(?-i:ReAct)",
+    "ReAct\\s*框架",
+    "推理与行动"
+   ]
+  },
+  {
+   "id": "L4-02",
+   "zh": "智能体循环",
+   "en": "Agent Loop",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "智能体循环"
+   ]
+  },
+  {
+   "id": "L4-03",
+   "zh": "规划执行",
+   "en": "Plan-and-Execute",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "规划执行"
+   ]
+  },
+  {
+   "id": "L4-04",
+   "zh": "反思",
+   "en": "Reflection",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "反思"
+   ]
+  },
+  {
+   "id": "L4-05",
+   "zh": "自我修正",
+   "en": "Self-Refine",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "自我修正"
+   ]
+  },
+  {
+   "id": "L4-06",
+   "zh": "停止条件",
+   "en": "Stopping Condition",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "停止条件"
+   ]
+  },
+  {
+   "id": "L4-07",
+   "zh": "最大步数",
+   "en": "Max Steps",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "最大步数"
+   ]
+  },
+  {
+   "id": "L4-08",
+   "zh": "预算控制",
+   "en": "Budget Control",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "预算控制"
+   ]
+  },
+  {
+   "id": "L4-09",
+   "zh": "检查点",
+   "en": "Checkpoint",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "检查点"
+   ]
+  },
+  {
+   "id": "L4-10",
+   "zh": "状态机",
+   "en": "State Machine",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "状态机"
+   ]
+  },
+  {
+   "id": "L4-11",
+   "zh": "错误级联",
+   "en": "Error Cascade",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "错误级联"
+   ]
+  },
+  {
+   "id": "L4-12",
+   "zh": "驾驭层",
+   "en": "Harness",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "Harness",
+    "驾驭工程",
+    "智能体框架"
+   ]
+  },
+  {
+   "id": "L4-13",
+   "zh": "脚手架",
+   "en": "Scaffolding",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "Agent\\s*Scaffolding",
+    "智能体脚手架",
+    "Scaffolding"
+   ]
+  },
+  {
+   "id": "L4-14",
+   "zh": "工作流",
+   "en": "Workflow",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "工作流",
+    "workflow"
+   ]
+  },
+  {
+   "id": "L4-15",
+   "zh": "路由",
+   "en": "Routing",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "路由",
+    "Routing"
+   ]
+  },
+  {
+   "id": "L4-16",
+   "zh": "编排者-工人",
+   "en": "Orchestrator-Workers",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "Orchestrator[\\s-]*Worker",
+    "编排者",
+    "主从编排"
+   ]
+  },
+  {
+   "id": "L4-17",
+   "zh": "评估者-优化者",
+   "en": "Evaluator-Optimizer",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "Evaluator[\\s-]*Optimizer",
+    "评估者.{0,3}优化者",
+    "生成.{0,4}评估"
+   ]
+  },
+  {
+   "id": "L4-18",
+   "zh": "并行化",
+   "en": "Parallelization",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "并行(?:化|执行|调用|处理)"
+   ]
+  },
+  {
+   "id": "L4-19",
+   "zh": "人在回路",
+   "en": "Human-in-the-Loop",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "人在回路",
+    "Human[\\s-]*in[\\s-]*the[\\s-]*loop",
+    "人工审核",
+    "人工确认",
+    "人工审批"
+   ]
+  },
+  {
+   "id": "L4-20",
+   "zh": "升沉通道",
+   "en": "Escalation Channel",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "升沉",
+    "升级通道",
+    "上报通道",
+    "人工介入"
+   ]
+  },
+  {
+   "id": "L4-21",
+   "zh": "子代理",
+   "en": "Subagent",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "子代理",
+    "子\\s*Agent",
+    "Subagent",
+    "Sub-agent"
+   ]
+  },
+  {
+   "id": "L4-22",
+   "zh": "任务分解",
+   "en": "Task Decomposition",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "任务分解",
+    "任务拆解",
+    "任务规划",
+    "Task\\s+Decomposition"
+   ]
+  },
+  {
+   "id": "L4-23",
+   "zh": "待办清单",
+   "en": "Todo Artifact",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "待办",
+    "Todo",
+    "TODO"
+   ]
+  },
+  {
+   "id": "L4-24",
+   "zh": "取消与中断",
+   "en": "Cancellation",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "取消",
+    "中断恢复",
+    "取消机制",
+    "Cancellation"
+   ]
+  },
+  {
+   "id": "L4-25",
+   "zh": "坏轮恢复",
+   "en": "Bad-Turn Recovery",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "断点续跑",
+    "坏轮",
+    "异常恢复",
+    "失败恢复",
+    "恢复机制"
+   ]
+  },
+  {
+   "id": "L4-26",
+   "zh": "事件源会话",
+   "en": "Event-Sourced Session",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "事件源",
+    "Event[\\s-]*sourc",
+    "会话状态"
+   ]
+  },
+  {
+   "id": "L4-27",
+   "zh": "循环检测",
+   "en": "Loop Detection",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "循环检测",
+    "死循环",
+    "重复调用"
+   ]
+  },
+  {
+   "id": "L4-28",
+   "zh": "护栏",
+   "en": "Guardrail",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "护栏",
+    "Guardrail",
+    "内容安全",
+    "安全对齐"
+   ]
+  },
+  {
+   "id": "L4-29",
+   "zh": "轨迹",
+   "en": "Trajectory",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "轨迹",
+    "Trajectory",
+    "执行轨迹",
+    "推理轨迹",
+    "运行轨迹"
+   ]
+  },
+  {
+   "id": "L4-30",
+   "zh": "长程运行",
+   "en": "Long-Running Agent",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "长程",
+    "长时任务",
+    "长时间运行",
+    "Long[\\s-]*running"
+   ]
+  },
+  {
+   "id": "L4-31",
+   "zh": "智能体",
+   "en": "Agent",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "智能体",
+    "(?<![A-Za-z0-9_])Agents?(?![A-Za-z0-9_])"
+   ]
+  },
+  {
+   "id": "L4-32",
+   "zh": "编排",
+   "en": "Orchestration",
+   "layer": "L4",
+   "station": "第 4 站",
+   "patterns": [
+    "编排",
+    "Orchestration",
+    "任务调度"
+   ]
+  },
+  {
+   "id": "L5-01",
+   "zh": "短期记忆",
+   "en": "Short-Term Memory",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "短期记忆"
+   ]
+  },
+  {
+   "id": "L5-02",
+   "zh": "长期记忆",
+   "en": "Long-Term Memory",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "长期记忆"
+   ]
+  },
+  {
+   "id": "L5-03",
+   "zh": "工作记忆",
+   "en": "Working Memory",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "工作记忆"
+   ]
+  },
+  {
+   "id": "L5-04",
+   "zh": "情景记忆",
+   "en": "Episodic Memory",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "情景记忆"
+   ]
+  },
+  {
+   "id": "L5-05",
+   "zh": "语义记忆",
+   "en": "Semantic Memory",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "语义记忆"
+   ]
+  },
+  {
+   "id": "L5-06",
+   "zh": "程序性记忆",
+   "en": "Procedural Memory",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "程序性记忆"
+   ]
+  },
+  {
+   "id": "L5-07",
+   "zh": "记忆流",
+   "en": "Memory Stream",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆流",
+    "Memory\\s+Stream"
+   ]
+  },
+  {
+   "id": "L5-08",
+   "zh": "记忆准入",
+   "en": "Memory Admission",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆准入",
+    "记忆抽取",
+    "记忆提取",
+    "记忆写入"
+   ]
+  },
+  {
+   "id": "L5-09",
+   "zh": "记忆检索",
+   "en": "Memory Retrieval",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆检索",
+    "记忆召回",
+    "Memory\\s+Retrieval"
+   ]
+  },
+  {
+   "id": "L5-10",
+   "zh": "记忆更新",
+   "en": "Memory Update",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆更新"
+   ]
+  },
+  {
+   "id": "L5-11",
+   "zh": "记忆冲突",
+   "en": "Memory Conflict",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆冲突",
+    "记忆一致性"
+   ]
+  },
+  {
+   "id": "L5-12",
+   "zh": "记忆遗忘",
+   "en": "Forgetting",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆遗忘",
+    "遗忘曲线",
+    "记忆清理",
+    "记忆过期",
+    "记忆淘汰",
+    "记忆衰减"
+   ]
+  },
+  {
+   "id": "L5-13",
+   "zh": "记忆巩固",
+   "en": "Memory Consolidation",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆巩固",
+    "consolidation"
+   ]
+  },
+  {
+   "id": "L5-14",
+   "zh": "记忆分层",
+   "en": "Memory Hierarchy",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "分层记忆",
+    "记忆分层",
+    "Memory\\s+Hierarchy"
+   ]
+  },
+  {
+   "id": "L5-15",
+   "zh": "记忆幻觉",
+   "en": "Memory Hallucination",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "记忆幻觉",
+    "记忆错误",
+    "幻觉"
+   ]
+  },
+  {
+   "id": "L5-16",
+   "zh": "升格门",
+   "en": "Promotion Gate",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "升格",
+    "审批门",
+    "人工审核"
+   ]
+  },
+  {
+   "id": "L5-17",
+   "zh": "三文件意识层",
+   "en": "Three-File Awareness",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "三文件",
+    "AGENTS\\.md",
+    "记忆文件"
+   ]
+  },
+  {
+   "id": "L5-18",
+   "zh": "用户画像",
+   "en": "User Profile",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "用户画像",
+    "User\\s+Profile",
+    "个人画像"
+   ]
+  },
+  {
+   "id": "L5-19",
+   "zh": "会话状态",
+   "en": "Session State",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "会话状态",
+    "多轮对话状态",
+    "Session\\s+State"
+   ]
+  },
+  {
+   "id": "L5-20",
+   "zh": "源真相核查",
+   "en": "Source-of-Truth Verification",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "源真相",
+    "状态核查",
+    "对账"
+   ]
+  },
+  {
+   "id": "L5-21",
+   "zh": "状态持有",
+   "en": "State Holding",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "状态管理",
+    "状态保持",
+    "State\\s+Management"
+   ]
+  },
+  {
+   "id": "L5-22",
+   "zh": "经验沉淀",
+   "en": "Lessons Learned",
+   "layer": "L5",
+   "station": "第 5 站",
+   "patterns": [
+    "经验沉淀",
+    "经验库",
+    "经验复用",
+    "Lessons\\s*Learned",
+    "反思记忆"
+   ]
+  },
+  {
+   "id": "L6-01",
+   "zh": "多智能体系统",
+   "en": "Multi-Agent System",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "多智能体",
+    "多\\s*Agent",
+    "Multi[\\s-]*Agent",
+    "MAS"
+   ]
+  },
+  {
+   "id": "L6-02",
+   "zh": "角色分工",
+   "en": "Role Division",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "角色分工",
+    "多角色",
+    "角色协作",
+    "Role\\s+Division"
+   ]
+  },
+  {
+   "id": "L6-03",
+   "zh": "角色卡",
+   "en": "Role Card",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "角色卡",
+    "Role\\s*Card",
+    "角色提示",
+    "Role\\s*Prompt"
+   ]
+  },
+  {
+   "id": "L6-04",
+   "zh": "交接",
+   "en": "Handoff",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "交接",
+    "Handoff",
+    "任务移交"
+   ]
+  },
+  {
+   "id": "L6-05",
+   "zh": "共享上下文",
+   "en": "Shared Context",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "共享上下文",
+    "共享记忆",
+    "Shared\\s+Context"
+   ]
+  },
+  {
+   "id": "L6-06",
+   "zh": "共享工作区",
+   "en": "Shared Workspace",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "共享工作区",
+    "共享文件",
+    "Shared\\s+Workspace"
+   ]
+  },
+  {
+   "id": "L6-07",
+   "zh": "黑板模式",
+   "en": "Blackboard",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "黑板",
+    "Blackboard"
+   ]
+  },
+  {
+   "id": "L6-08",
+   "zh": "主管模式",
+   "en": "Supervisor",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "主管",
+    "Supervisor",
+    "管理者模式"
+   ]
+  },
+  {
+   "id": "L6-09",
+   "zh": "群集模式",
+   "en": "Swarm",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "群集",
+    "Swarm"
+   ]
+  },
+  {
+   "id": "L6-10",
+   "zh": "层级编排",
+   "en": "Hierarchical Orchestration",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "层级编排",
+    "分层编排",
+    "Hierarchical"
+   ]
+  },
+  {
+   "id": "L6-11",
+   "zh": "群聊编排",
+   "en": "Group Chat Orchestration",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "群聊",
+    "Group\\s*Chat"
+   ]
+  },
+  {
+   "id": "L6-12",
+   "zh": "子图",
+   "en": "Subgraph",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "子图",
+    "Subgraph"
+   ]
+  },
+  {
+   "id": "L6-13",
+   "zh": "图状态",
+   "en": "Graph State",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "图状态",
+    "Graph\\s+State",
+    "共享状态"
+   ]
+  },
+  {
+   "id": "L6-14",
+   "zh": "条件边",
+   "en": "Conditional Edge",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "条件边",
+    "条件路由",
+    "Conditional\\s+Edge"
+   ]
+  },
+  {
+   "id": "L6-15",
+   "zh": "生成权",
+   "en": "Generation Right",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "生成权",
+    "生成者"
+   ]
+  },
+  {
+   "id": "L6-16",
+   "zh": "评测权",
+   "en": "Evaluation Right",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "评测权",
+    "评测者"
+   ]
+  },
+  {
+   "id": "L6-17",
+   "zh": "判定权",
+   "en": "Adjudication Right",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "判定权",
+    "裁决权",
+    "拍板"
+   ]
+  },
+  {
+   "id": "L6-18",
+   "zh": "自评偏差",
+   "en": "Self-Preference Bias",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "自评偏差",
+    "自我偏好",
+    "Self[\\s-]*Preference",
+    "自评"
+   ]
+  },
+  {
+   "id": "L6-19",
+   "zh": "讨好型评测",
+   "en": "Reward Hacking",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "讨好型",
+    "奖励黑客",
+    "Reward\\s+Hacking",
+    "刷分",
+    "过拟合评测"
+   ]
+  },
+  {
+   "id": "L6-20",
+   "zh": "冲突裁决",
+   "en": "Conflict Adjudication",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "冲突裁决",
+    "冲突判定",
+    "分歧裁决"
+   ]
+  },
+  {
+   "id": "L6-21",
+   "zh": "独立复核",
+   "en": "Independent Review",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "独立复核",
+    "交叉复核",
+    "交叉验证",
+    "双人复核"
+   ]
+  },
+  {
+   "id": "L6-22",
+   "zh": "权限矩阵",
+   "en": "Permission Matrix",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "权限矩阵",
+    "权限分离",
+    "Permission\\s+Matrix"
+   ]
+  },
+  {
+   "id": "L6-23",
+   "zh": "委派",
+   "en": "Delegation",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "委派",
+    "任务分发",
+    "Delegation"
+   ]
+  },
+  {
+   "id": "L6-24",
+   "zh": "共识与投票",
+   "en": "Voting and Debate",
+   "layer": "L6",
+   "station": "第 6 站",
+   "patterns": [
+    "投票",
+    "辩论",
+    "共识",
+    "Debate",
+    "Voting"
+   ]
+  },
+  {
+   "id": "L7-01",
+   "zh": "离线评测",
+   "en": "Offline Evaluation",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "离线评测",
+    "离线评估",
+    "Offline\\s+Eval"
+   ]
+  },
+  {
+   "id": "L7-02",
+   "zh": "在线评测",
+   "en": "Online Evaluation",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "在线评测",
+    "在线评估",
+    "线上评测",
+    "Online\\s+Eval"
+   ]
+  },
+  {
+   "id": "L7-03",
+   "zh": "黄金集",
+   "en": "Golden Set",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "黄金集",
+    "黄金测试",
+    "标注集",
+    "评测集",
+    "测试集",
+    "Golden\\s+Set"
+   ]
+  },
+  {
+   "id": "L7-04",
+   "zh": "评测 Rubric",
+   "en": "Evaluation Rubric",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "Rubric",
+    "评分标准",
+    "评分量表",
+    "评审标准"
+   ]
+  },
+  {
+   "id": "L7-05",
+   "zh": "规则判分",
+   "en": "Rule-Based Grading",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "规则判分",
+    "规则校验",
+    "规则评分",
+    "自动判分",
+    "规则匹配"
+   ]
+  },
+  {
+   "id": "L7-06",
+   "zh": "LLM 裁判",
+   "en": "LLM-as-a-Judge",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "LLM[\\s-]*as[\\s-]*a[\\s-]*Judge",
+    "LLM\\s*Judge",
+    "大模型裁判",
+    "LLM\\s*裁判"
+   ]
+  },
+  {
+   "id": "L7-07",
+   "zh": "裁判偏差",
+   "en": "Judge Bias",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "裁判偏差",
+    "位置偏差",
+    "长度偏差",
+    "Judge\\s+Bias"
+   ]
+  },
+  {
+   "id": "L7-08",
+   "zh": "pass@k",
+   "en": "pass@k",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "pass@k",
+    "pass@\\d"
+   ]
+  },
+  {
+   "id": "L7-09",
+   "zh": "pass^k",
+   "en": "pass^k",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "pass\\^k",
+    "pass\\^\\{?k\\}?"
+   ]
+  },
+  {
+   "id": "L7-10",
+   "zh": "四层观测",
+   "en": "Turn-Session-Trace-Outcome",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "四层观测",
+    "Turn.{0,4}Session.{0,4}Trace.{0,4}Outcome",
+    "分段观测"
+   ]
+  },
+  {
+   "id": "L7-11",
+   "zh": "轨迹评测",
+   "en": "Trace Evaluation",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "轨迹评测",
+    "过程评测",
+    "过程评估",
+    "Trace\\s+Eval"
+   ]
+  },
+  {
+   "id": "L7-12",
+   "zh": "终态评测",
+   "en": "Outcome Evaluation",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "终态",
+    "结果评测",
+    "结果评估",
+    "Outcome\\s+Eval"
+   ]
+  },
+  {
+   "id": "L7-13",
+   "zh": "BFCL",
+   "en": "Berkeley Function Calling Leaderboard",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "BFCL",
+    "Berkeley\\s+Function\\s+Calling"
+   ]
+  },
+  {
+   "id": "L7-14",
+   "zh": "GAIA",
+   "en": "GAIA",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "GAIA"
+   ]
+  },
+  {
+   "id": "L7-15",
+   "zh": "SWE-bench",
+   "en": "SWE-bench",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "SWE[\\s-]?bench"
+   ]
+  },
+  {
+   "id": "L7-16",
+   "zh": "τ-bench",
+   "en": "tau-bench",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "tau[\\s-]?bench",
+    "τ[\\s-]?bench"
+   ]
+  },
+  {
+   "id": "L7-17",
+   "zh": "WebArena",
+   "en": "WebArena",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "WebArena"
+   ]
+  },
+  {
+   "id": "L7-18",
+   "zh": "AgentBench",
+   "en": "AgentBench",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "AgentBench"
+   ]
+  },
+  {
+   "id": "L7-19",
+   "zh": "预注册",
+   "en": "Preregistration",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "预注册",
+    "预先注册",
+    "Preregistration"
+   ]
+  },
+  {
+   "id": "L7-20",
+   "zh": "盲评",
+   "en": "Blind Review",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "盲评",
+    "盲测",
+    "双盲",
+    "Blind\\s+Review"
+   ]
+  },
+  {
+   "id": "L7-21",
+   "zh": "冻结基线",
+   "en": "Frozen Baseline",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "冻结基线",
+    "基线冻结",
+    "Frozen\\s+Baseline",
+    "回归基线"
+   ]
+  },
+  {
+   "id": "L7-22",
+   "zh": "回归对账",
+   "en": "Regression Reconciliation",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "回归对账",
+    "回归测试",
+    "回归验证",
+    "对账"
+   ]
+  },
+  {
+   "id": "L7-23",
+   "zh": "根因分析",
+   "en": "Root Cause Analysis",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "根因",
+    "RCA",
+    "归因分析"
+   ]
+  },
+  {
+   "id": "L7-24",
+   "zh": "证据等级",
+   "en": "Evidence Grade",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "证据等级",
+    "证据分级",
+    "证据强度"
+   ]
+  },
+  {
+   "id": "L7-25",
+   "zh": "置信区间",
+   "en": "Confidence Interval",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "置信区间",
+    "Confidence\\s+Interval"
+   ]
+  },
+  {
+   "id": "L7-26",
+   "zh": "显著性检验",
+   "en": "Significance Test",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "显著性",
+    "假设检验",
+    "Significance"
+   ]
+  },
+  {
+   "id": "L7-27",
+   "zh": "肯德尔秩相关",
+   "en": "Kendall's tau",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "Kendall",
+    "秩相关",
+    "排序一致性"
+   ]
+  },
+  {
+   "id": "L7-28",
+   "zh": "跨契约可移植性",
+   "en": "Cross-Contract Portability",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "可移植性",
+    "跨契约",
+    "跨环境泛化"
+   ]
+  },
+  {
+   "id": "L7-29",
+   "zh": "忠实度",
+   "en": "Faithfulness",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "忠实度",
+    "Faithfulness",
+    "幻觉率",
+    "事实一致性"
+   ]
+  },
+  {
+   "id": "L7-30",
+   "zh": "红队测试",
+   "en": "Red Teaming",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "红队",
+    "Red\\s+Team",
+    "对抗测试",
+    "安全评测"
+   ]
+  },
+  {
+   "id": "L7-31",
+   "zh": "基准泄漏",
+   "en": "Benchmark Leakage",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "基准泄漏",
+    "数据泄漏",
+    "Benchmark\\s+Leak",
+    "训练数据污染"
+   ]
+  },
+  {
+   "id": "L7-32",
+   "zh": "抽样方差",
+   "en": "Sampling Variance",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "抽样方差",
+    "方差",
+    "多次采样",
+    "波动"
+   ]
+  },
+  {
+   "id": "L7-33",
+   "zh": "A/B 实验",
+   "en": "A/B Test",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "A/B\\s*(?:测试|实验|test|Test)",
+    "A/B\\s*对照"
+   ]
+  },
+  {
+   "id": "L7-34",
+   "zh": "覆盖率",
+   "en": "Coverage",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "覆盖率",
+    "覆盖度",
+    "Coverage"
+   ]
+  },
+  {
+   "id": "L7-35",
+   "zh": "模型评测",
+   "en": "Model Evaluation",
+   "layer": "L7",
+   "station": "第 7 站",
+   "patterns": [
+    "模型评测",
+    "模型评估",
+    "效果评测",
+    "效果评估",
+    "评测体系",
+    "评估体系"
+   ]
+  },
+  {
+   "id": "L8-01",
+   "zh": "LangGraph",
+   "en": "LangGraph",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "LangGraph",
+    "Langgraph"
+   ]
+  },
+  {
+   "id": "L8-02",
+   "zh": "状态图",
+   "en": "StateGraph",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "StateGraph",
+    "状态图"
+   ]
+  },
+  {
+   "id": "L8-03",
+   "zh": "smolagents",
+   "en": "smolagents",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "smolagents",
+    "smol-agent"
+   ]
+  },
+  {
+   "id": "L8-04",
+   "zh": "LangChain",
+   "en": "LangChain",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "LangChain",
+    "Langchain"
+   ]
+  },
+  {
+   "id": "L8-05",
+   "zh": "LlamaIndex",
+   "en": "LlamaIndex",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "LlamaIndex",
+    "Llama[\\s-]?index",
+    "Llamalndex"
+   ]
+  },
+  {
+   "id": "L8-06",
+   "zh": "CrewAI",
+   "en": "CrewAI",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "CrewAI",
+    "Crew\\s*AI"
+   ]
+  },
+  {
+   "id": "L8-07",
+   "zh": "AutoGen",
+   "en": "AutoGen",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "AutoGen"
+   ]
+  },
+  {
+   "id": "L8-08",
+   "zh": "Dify",
+   "en": "Dify",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "Dify"
+   ]
+  },
+  {
+   "id": "L8-09",
+   "zh": "扣子",
+   "en": "Coze",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "扣子",
+    "Coze"
+   ]
+  },
+  {
+   "id": "L8-10",
+   "zh": "n8n",
+   "en": "n8n",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "n8n"
+   ]
+  },
+  {
+   "id": "L8-11",
+   "zh": "版本锚点",
+   "en": "Version Pinning",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "版本锚点",
+    "固定版本",
+    "锁版本",
+    "版本锁定"
+   ]
+  },
+  {
+   "id": "L8-12",
+   "zh": "框架抽象代价",
+   "en": "Abstraction Cost",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "抽象代价",
+    "框架抽象",
+    "封装代价"
+   ]
+  },
+  {
+   "id": "L8-13",
+   "zh": "模型路由与级联",
+   "en": "Model Routing and Cascade",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "模型路由",
+    "模型级联",
+    "路由策略",
+    "模型选择",
+    "Model\\s+Router"
+   ]
+  },
+  {
+   "id": "L8-14",
+   "zh": "可观测性",
+   "en": "Observability",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "可观测",
+    "Observability",
+    "监控告警",
+    "链路监控"
+   ]
+  },
+  {
+   "id": "L8-15",
+   "zh": "OpenTelemetry",
+   "en": "OpenTelemetry",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "OpenTelemetry",
+    "OTel"
+   ]
+  },
+  {
+   "id": "L8-16",
+   "zh": "链路追踪",
+   "en": "Trace and Span",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "链路追踪",
+    "Trace",
+    "Span",
+    "调用链"
+   ]
+  },
+  {
+   "id": "L8-17",
+   "zh": "Token 成本核算",
+   "en": "Token Cost Accounting",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "成本核算",
+    "Token\\s*(?:成本|计费|消耗)",
+    "计费",
+    "成本优化",
+    "tokenizer?\\s*计费"
+   ]
+  },
+  {
+   "id": "L8-18",
+   "zh": "限流",
+   "en": "Rate Limiting",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "限流",
+    "Rate\\s+Limit",
+    "配额",
+    "速率限制"
+   ]
+  },
+  {
+   "id": "L8-19",
+   "zh": "密钥管理",
+   "en": "Secret Management",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "密钥管理",
+    "API\\s*Key",
+    "BYOK",
+    "凭证管理",
+    "Secret"
+   ]
+  },
+  {
+   "id": "L8-20",
+   "zh": "灰度发布",
+   "en": "Canary Release",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "灰度",
+    "Canary",
+    "分批次发布",
+    "蓝绿"
+   ]
+  },
+  {
+   "id": "L8-21",
+   "zh": "数据飞轮",
+   "en": "Data Flywheel",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "数据飞轮",
+    "Data\\s+Flywheel",
+    "数据闭环"
+   ]
+  },
+  {
+   "id": "L8-22",
+   "zh": "合成数据",
+   "en": "Synthetic Data",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "合成数据",
+    "Synthetic\\s+Data",
+    "数据合成"
+   ]
+  },
+  {
+   "id": "L8-23",
+   "zh": "指令微调数据",
+   "en": "Instruction Tuning Data",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "指令微调",
+    "指令数据",
+    "SFT\\s*数据",
+    "Instruction\\s+Tuning"
+   ]
+  },
+  {
+   "id": "L8-24",
+   "zh": "偏好数据",
+   "en": "Preference Data",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "偏好数据",
+    "Pairwise",
+    "偏好标注",
+    "Preference\\s+Data"
+   ]
+  },
+  {
+   "id": "L8-25",
+   "zh": "评测框架",
+   "en": "Eval Harness",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "评测框架",
+    "评测平台",
+    "评测工具",
+    "Eval\\s+Harness",
+    "promptfoo",
+    "deepeval"
+   ]
+  },
+  {
+   "id": "L8-26",
+   "zh": "Agentic RAG",
+   "en": "Agentic RAG",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "Agentic\\s+RAG",
+    "智能体检索",
+    "多步检索",
+    "迭代检索"
+   ]
+  },
+  {
+   "id": "L8-27",
+   "zh": "模型能力边界",
+   "en": "Model Capability Boundary",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "能力边界",
+    "模型能力",
+    "能力上限"
+   ]
+  },
+  {
+   "id": "L8-28",
+   "zh": "自主性等级",
+   "en": "Autonomy Level",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "自主性",
+    "自主等级",
+    "自动化等级",
+    "Autonomy"
+   ]
+  },
+  {
+   "id": "L8-29",
+   "zh": "人工兜底",
+   "en": "Human Fallback",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "人工兜底",
+    "人工接管",
+    "人工介入",
+    "Human\\s+Fallback"
+   ]
+  },
+  {
+   "id": "L8-30",
+   "zh": "多模态",
+   "en": "Multimodal",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "多模态",
+    "Multimodal",
+    "VLM"
+   ]
+  },
+  {
+   "id": "L8-31",
+   "zh": "世界模型",
+   "en": "World Model",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "世界模型",
+    "World\\s+Model"
+   ]
+  },
+  {
+   "id": "L8-32",
+   "zh": "生活世界引擎",
+   "en": "Lifeworld Engine",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "生活世界",
+    "Lifeworld",
+    "世界引擎"
+   ]
+  },
+  {
+   "id": "L8-33",
+   "zh": "模型部署",
+   "en": "Model Serving",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "模型部署",
+    "推理部署",
+    "服务化部署",
+    "模型服务",
+    "vLLM",
+    "TensorRT",
+    "模型上线",
+    "推理服务"
+   ]
+  },
+  {
+   "id": "L8-34",
+   "zh": "数据标注与清洗",
+   "en": "Data Labeling and Cleaning",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "数据标注",
+    "数据清洗",
+    "数据预处理",
+    "数据工程",
+    "语料清洗",
+    "数据治理"
+   ]
+  },
+  {
+   "id": "L0-31",
+   "zh": "内存墙",
+   "en": "Memory Wall",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "内存墙",
+    "Memory\\s*Wall"
+   ]
+  },
+  {
+   "id": "L0-32",
+   "zh": "Roofline 模型",
+   "en": "Roofline Model",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "Roofline"
+   ]
+  },
+  {
+   "id": "L0-33",
+   "zh": "分页注意力",
+   "en": "PagedAttention",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "PagedAttention",
+    "分页注意力"
+   ]
+  },
+  {
+   "id": "L0-34",
+   "zh": "多头潜在注意力",
+   "en": "Multi-Head Latent Attention (MLA)",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "Multi-?Head\\s+Latent\\s+Attention",
+    "多头潜在注意力",
+    "(?<![A-Za-z0-9_])MLA(?![A-Za-z0-9_])"
+   ]
+  },
+  {
+   "id": "L0-35",
+   "zh": "DeepSeek 稀疏注意力",
+   "en": "DeepSeek Sparse Attention (DSA)",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "DeepSeek\\s+Sparse\\s+Attention",
+    "DeepSeek\\s*稀疏注意力"
+   ]
+  },
+  {
+   "id": "L0-36",
+   "zh": "核化增量注意力",
+   "en": "Kimi Delta Attention (KDA)",
+   "layer": "L0",
+   "station": "第 0 站",
+   "patterns": [
+    "Kimi\\s+Delta\\s+Attention",
+    "核化增量注意力"
+   ]
+  },
+  {
+   "id": "L8-35",
+   "zh": "追踪父标识",
+   "en": "traceparent",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "(?<![A-Za-z0-9_])traceparent(?![A-Za-z0-9_])",
+    "W3C\\s+Trace\\s+Context"
+   ]
+  },
+  {
+   "id": "L8-36",
+   "zh": "后训练",
+   "en": "Post-Training",
+   "layer": "L8",
+   "station": "第 8 站",
+   "patterns": [
+    "后训练",
+    "Post-?Training"
+   ]
+  }
+ ]
+}

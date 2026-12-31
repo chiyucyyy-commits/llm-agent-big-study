@@ -1,0 +1,125 @@
+{
+  "eager_masking": {
+    "policy": "eager_masking",
+    "total_cost_units": 4512.4,
+    "sweep_count": 7,
+    "sweeps": [
+      {
+        "call": 3,
+        "swept": [
+          "t1"
+        ],
+        "recomputed_suffix_tokens": 348,
+        "prompt_tokens_after": 388
+      },
+      {
+        "call": 5,
+        "swept": [
+          "t2"
+        ],
+        "recomputed_suffix_tokens": 668,
+        "prompt_tokens_after": 756
+      },
+      {
+        "call": 6,
+        "swept": [
+          "t3"
+        ],
+        "recomputed_suffix_tokens": 268,
+        "prompt_tokens_after": 444
+      },
+      {
+        "call": 8,
+        "swept": [
+          "t4"
+        ],
+        "recomputed_suffix_tokens": 368,
+        "prompt_tokens_after": 592
+      },
+      {
+        "call": 9,
+        "swept": [
+          "t5"
+        ],
+        "recomputed_suffix_tokens": 288,
+        "prompt_tokens_after": 600
+      },
+      {
+        "call": 12,
+        "swept": [
+          "t6"
+        ],
+        "recomputed_suffix_tokens": 278,
+        "prompt_tokens_after": 678
+      },
+      {
+        "call": 13,
+        "swept": [
+          "t7"
+        ],
+        "recomputed_suffix_tokens": 88,
+        "prompt_tokens_after": 576
+      }
+    ],
+    "dead_tokens_left_at_end": 0,
+    "final_prompt_tokens": 776
+  },
+  "lazy_sweep": {
+    "policy": "lazy_sweep",
+    "total_cost_units": 4425.6,
+    "sweep_count": 2,
+    "sweeps": [
+      {
+        "call": 8,
+        "swept": [
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ],
+        "recomputed_suffix_tokens": 552,
+        "prompt_tokens_after": 592
+      },
+      {
+        "call": 15,
+        "swept": [
+          "t5",
+          "t6",
+          "t7"
+        ],
+        "recomputed_suffix_tokens": 344,
+        "prompt_tokens_after": 656
+      }
+    ],
+    "dead_tokens_left_at_end": 0,
+    "final_prompt_tokens": 776
+  },
+  "overflow_only": {
+    "policy": "overflow_only",
+    "total_cost_units": 4164.4,
+    "sweep_count": 2,
+    "sweeps": [
+      {
+        "call": 5,
+        "swept": [
+          "t1",
+          "t2"
+        ],
+        "recomputed_suffix_tokens": 716,
+        "prompt_tokens_after": 756
+      },
+      {
+        "call": 9,
+        "swept": [
+          "t3",
+          "t4",
+          "t5"
+        ],
+        "recomputed_suffix_tokens": 424,
+        "prompt_tokens_after": 600
+      }
+    ],
+    "dead_tokens_left_at_end": 350,
+    "final_prompt_tokens": 1110
+  }
+}

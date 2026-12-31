@@ -1,0 +1,884 @@
+{
+  "schema": "concept_extraction_research/v1",
+  "run_on": "2026-12-24",
+  "note": "三源抽取·调研文章源；口径：只记录调研包与来源清单可回溯的术语与主张，未核实项标 boundary",
+  "items": [
+    {
+      "id": "RS-01",
+      "term": "Keep/Carry/Decide/Emit 状态四环节",
+      "glossary_ids": [
+        "L5-21",
+        "L2-06"
+      ],
+      "source_refs": [
+        "S109"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "长程任务失败归因到漏办、错值传递、错误决策、错误发出四个最早断点，不只看最终答对率；论文在 22,448 个必需动作、16 个模型×Harness 组合上做归因，人工篡改 record 后 23/30 次后续动作照搬篡改值。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-02",
+      "term": "状态核查预算",
+      "glossary_ids": [
+        "L2-03",
+        "L5-21"
+      ],
+      "source_refs": [
+        "S109"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "核查状态需要回读源系统，而回读占用上下文；须先靠压缩腾出预算再回读，否则漏动作飙升。S109 报告每日压缩后准确率 42.4%→75.9%，压缩加回读源重建建议后 84.8%。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-03",
+      "term": "决策载体：显式陈述与隐含后果",
+      "glossary_ids": [
+        "L2-06",
+        "L5-19"
+      ],
+      "source_refs": [
+        "S110"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "压缩前决策既靠显式陈述保留，也靠按它展开的行动序列保留；默认摘要常把未决疑问重写成否定结论。S110 透明压缩保持任务方向 24/35，默认摘要 13/35、pi-vcc 12/35。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-04",
+      "term": "前缀缓存租金与清扫价（LazySweep）",
+      "glossary_ids": [
+        "L2-11",
+        "L0-30"
+      ],
+      "source_refs": [
+        "S112"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "删死 token 不重算被删段，但要全价重算切点后保留的活后缀；命中价常便宜 10–50 倍。S112 给出清扫价公式与 LazySweep 盈亏平衡规则，对 eager masking 稳定降本，对 overflow-only 的差距未稳定复现。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-05",
+      "term": "记忆操作级幻觉与 FMR",
+      "glossary_ids": [
+        "L5-15",
+        "L5-08"
+      ],
+      "source_refs": [
+        "S113"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "记忆分抽取、更新、问答三段做操作级评测，专门抵抗模型自提、用户未确认选项的假记忆（FMR）。HaluMemo-Long 多数系统抽取 Recall <60%、Acc <62%，更新遗漏率 O 达 34.47%–98.51%。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-06",
+      "term": "发生次数（occurrence）契约",
+      "glossary_ids": [
+        "L5-09",
+        "L5-10"
+      ],
+      "source_refs": [
+        "S115"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "记忆去重要按发生次数身份而非文本内容身份：重放不产生新 occurrence，相同文本的新 occurrence 不算重放；存证与证据送达分离测量。S115 另用 A/A′ 安慰剂对抓评测器静默失败。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-07",
+      "term": "升沉通道与静默收尾",
+      "glossary_ids": [
+        "L4-20",
+        "L4-19"
+      ],
+      "source_refs": [
+        "S117"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "给不给专用上报工具、找谁上报，决定模型遇到风险时开口还是默默交差；专用工具优于公共公告板，但仍需外部状态机兜底。S117 静默收尾从 none 63% 降到专用 operator tool 32%，上报率从 board 44% 升到 tool 68%。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-08",
+      "term": "跨契约评测可移植性",
+      "glossary_ids": [
+        "L7-28",
+        "L7-27"
+      ],
+      "source_refs": [
+        "S111"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "prompt 可见的 Proxy 契约模型排序与技能暴露赢家，换到完整 Harness 契约后可能反转，必须用目标契约 regret 与 Kendall tau 检验。S111 在 12,600 条 episode 上观测到 8/21、6/21、7/21 的排序反转。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-09",
+      "term": "拐杖到牢笼反转",
+      "glossary_ids": [
+        "L4-12",
+        "L8-27"
+      ],
+      "source_refs": [
+        "S118"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "预置工作流、工具与阈值压缩在弱模型上是拐杖，在前沿模型上可能变成牢笼；净收益等于拦下的错误损失减去阻断的更优决策与额外开销。S118 报告预置策略在前沿模型呈负收益，低档模型上第一方 Harness 高 5.1–6.7pp。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-10",
+      "term": "不可逆语义优先与 default-deny",
+      "glossary_ids": [
+        "L3-17",
+        "L4-12"
+      ],
+      "source_refs": [
+        "S119"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "权限方向、金额精度、失败分类、磁盘格式等不可回退语义先锁死；原则含 default-deny、record-before-execute、unknown-is-not-zero。构建顺序按不可逆性、恢复成本、依赖 DAG 排序。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-11",
+      "term": "MCP 现代安全威胁",
+      "glossary_ids": [
+        "L3-23",
+        "L3-18"
+      ],
+      "source_refs": [
+        "S120"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "规范禁止 token 透传，要求 per-client consent 防混淆代理，状态句柄每次校验归属（句柄非能力），并约束本地 MCP 预同意、OAuth URL scheme、SSRF 与渐进最小权限。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-12",
+      "term": "A2A 代理间协议",
+      "glossary_ids": [
+        "L3-27"
+      ],
+      "source_refs": [
+        "S128"
+      ],
+      "research_packs": [
+        "agent_ecosystem_2026"
+      ],
+      "claim": "A2A 定义 opaque agent 间协议（Agent Card、JSON-RPC 2.0），与面向工具接入的 MCP 互补；仓库快照 27,048 star。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-13",
+      "term": "开源 Agent 框架生态坐标",
+      "glossary_ids": [
+        "L8-04",
+        "L8-06",
+        "L8-08"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "GitHub API 复核：n8n、Dify、langflow、LangChain、DeerFlow、CrewAI、LangGraph 等未归档；microsoft/autogen 已归档并指向 Microsoft Agent Framework。star 与许可证为 2026-12-24 快照值，会随时间变化。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-14",
+      "term": "DeerFlow super-agent harness 拓扑",
+      "glossary_ids": [
+        "L4-16",
+        "L4-21"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "DeerFlow 建立在 LangGraph 上，单个 lead agent 编排子代理，带持久记忆、沙箱代码执行与可扩展 skills/tools，按会话线程隔离；IM 渠道经 Gateway 接入同一个 agent。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-15",
+      "term": "循环检测中间件",
+      "glossary_ids": [
+        "L4-27"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "DeerFlow 按工具名加参数指纹滑动窗口检测重复：达 warn 阈值在下一次模型调用注入提醒，达 hard_limit 剥掉该轮所有 tool_calls，强制模型给最终文本。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-16",
+      "term": "子代理隔离：继承 scope 不继承 state",
+      "glossary_ids": [
+        "L2-08",
+        "L4-21"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "子代理拿到父级身份、技能存储、执行范围与上传文件列表的深拷贝，不共享父级消息历史，思考参数也不继承；lead 提供验收标准，由验收脚本对记录的工具结果评估。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-17",
+      "term": "技能三级按需加载",
+      "glossary_ids": [
+        "L3-29",
+        "L3-28"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "技能目录先只列名称，describe_skill 返回结构化元数据（描述、允许工具、文件位置），模型再决定是否读取完整 SKILL.md；该仓库内置 public skill 23 个。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-18",
+      "term": "沙箱身份租约与凭证清除",
+      "glossary_ids": [
+        "L3-24"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "DeerFlow 沙箱只暴露虚拟路径，经 provider 挂载表映射；沙箱身份为 (user_id, thread_id) 并有租约，构建环境时清除继承的凭证环境变量，网络审批需人工、无交互运行自动拒绝。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-19",
+      "term": "框架版本锚点与运行时约束",
+      "glossary_ids": [
+        "L8-11"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_frameworks_top10_1224"
+      ],
+      "claim": "本站隔离 venv 用 Python 3.10.2 固定 langgraph 1.2.25；PyPI 最新 langgraph 1.3.6 已要求 Python ≥3.11，升级需另开 3.11+ 环境。此为本机只读清点结论。",
+      "status": "local-measure"
+    },
+    {
+      "id": "RS-20",
+      "term": "append-only 事件会话",
+      "glossary_ids": [
+        "L4-26",
+        "L5-19"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "最小 harness 会话文件为 append-only jsonl，事件类型含 user_message、assistant_message、tool_result、turn_cancelled、max_rounds_reached、compacted；compacted 事件后紧跟一条摘要消息。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-21",
+      "term": "触发式上下文压缩",
+      "glossary_ids": [
+        "L2-06",
+        "L2-07"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "文章 demo 超 12000 tokens 触发压缩、尾部保留 2000 tokens，摘要提示词禁止调工具，落 compacted 事件并用摘要替换历史；token 估算为 CJK 字符计 1、其余 4 字符计 1 向上取整。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-22",
+      "term": "坏轮恢复",
+      "glossary_ids": [
+        "L4-25",
+        "L4-24"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "恢复时用 Set 记 pending 的 toolCallId，遇 tool_result 按 id 销账；出现未结清的新轮或多余 tool_result 判为坏轮，追加 turn_cancelled，读取时截回轮首。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-23",
+      "term": "工具错误统一文本返回",
+      "glossary_ids": [
+        "L3-09",
+        "L3-14"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "工具注册表对未知工具、参数非法 JSON、schema 校验失败与超时统一返回 error 字符串而非抛出，未知工具错误附 available 工具列表。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-24",
+      "term": "子代理独立会话",
+      "glossary_ids": [
+        "L4-21",
+        "L6-04"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "subagent 工具在 run 中创建子工具注册表、子系统提示词与子 session 并调用主循环，只把最终文本作为工具结果回传；子 agent 看不到主对话历史，demo 限制最多 1 层。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-25",
+      "term": "MCP 生命周期与取消规范",
+      "glossary_ids": [
+        "L3-19",
+        "L3-20"
+      ],
+      "source_refs": [
+        "S20"
+      ],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "回源 MCP 规范：initialize 带 protocolVersion、capabilities、clientInfo，tools list 返回 name/description/inputSchema，tools call 返回 content[] 与 isError；notifications/cancelled 带 requestId，MUST NOT 取消 initialize。文章所读为 2025-06-18 旧版，最新版为 2026-07-28。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-26",
+      "term": "函数调用配对回传",
+      "glossary_ids": [
+        "L3-08",
+        "L3-07"
+      ],
+      "source_refs": [
+        "S19"
+      ],
+      "research_packs": [
+        "agent_harness_minimal_1224"
+      ],
+      "claim": "每个 tool_call 都需由一条 role=tool、带同一 tool_call_id 的消息回应，遗漏会被服务端拒绝；此条为 OpenAI 指南与第三方 SDK 文档的二手口径。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-27",
+      "term": "多路召回与精读漏斗",
+      "glossary_ids": [
+        "L2-13",
+        "L2-25"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_practices_1223"
+      ],
+      "claim": "编辑部四路召回把收藏论文召回率从 50% 提到 97.4%（334/343），漏斗为 1585 候选→353 相关→84 精读→10 精读+20 速览，不足 10 篇触发 30 天内高评分未读历史补读。数字为文章自报口径。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-28",
+      "term": "多代理编制与质检角色",
+      "glossary_ids": [
+        "L6-02",
+        "L6-17"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_practices_1223"
+      ],
+      "claim": "编辑部编制为 1 主控 + 5 精读子代理 + 4 速览子代理 + 1 插图 + 1 质检；质检要求文献编号必须在候选清单、机构冲突写“—”、每维至少两句、发布后核对图位。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-29",
+      "term": "评测泄漏反例与防泄漏",
+      "glossary_ids": [
+        "L7-31"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_practices_1223"
+      ],
+      "claim": "记录反例：红包客服搜索集 6–8 轮从 0/3 升到 2/3，留出集从 64/75 降到 60/75；数据飞轮防泄漏用相似度去重、近邻同集、金标防覆盖三招。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-30",
+      "term": "过度代理与不可逆事故复盘",
+      "glossary_ids": [
+        "L3-22",
+        "L4-28"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_practices_1223"
+      ],
+      "claim": "事故中 agent 建 NTFS junction 后执行 git worktree remove --force 删穿链接、清空另一仓库文件，返回码 0、检查全绿；复盘给出完全可逆/有成本/部分不可逆/完全不可逆四级判据，并引 Excessive Agency 与 Complete Mediation。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-31",
+      "term": "许可类记忆过度泛化",
+      "glossary_ids": [
+        "L5-11",
+        "L5-15"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_practices_1223"
+      ],
+      "claim": "The Memory Trap 研究：良性低风险交互写下的许可类记忆，把高 stakes 场景不安全操作率从不到 1% 提到 Sonnet-4.6 的 66%–81%、Opus-4.7 的 35%–58%；原始对话记录也会被过度泛化。论文为一手摘要与正文核对。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-32",
+      "term": "SuperAgent 出口治理与 Worker 池",
+      "glossary_ids": [
+        "L6-08",
+        "L4-31"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_practices_1223"
+      ],
+      "claim": "OpenViking SuperAgent 拓扑为 Connector 子进程→Core 守护进程（入站账本、门控、收件箱、Router、ActionService 唯一出口）→后台 Worker 池（默认 3 常规槽+1 追问预留槽）；每条消息三选一：回复、派任务、stay_silent，只有 Router 能对外发言。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-33",
+      "term": "上下文文件对照研究",
+      "glossary_ids": [
+        "L1-02",
+        "L2-01"
+      ],
+      "source_refs": [
+        "S64"
+      ],
+      "research_packs": [
+        "agent_surface_and_rea"
+      ],
+      "claim": "arXiv 2602.11988v3 对照研究：上下文文件普遍不提分，平均推理成本 +20% 以上；指令被遵循但仓库概览无帮助，适合表达非标准编码实践，部署前需严格评测。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-34",
+      "term": "可机检进代码、判断性留文本",
+      "glossary_ids": [
+        "L1-06",
+        "L4-28"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "agent_surface_and_rea"
+      ],
+      "claim": "本站指令面治理口径：能用单测、类型约束、linter、Hook 或 CI 拦的错误补硬检查，下次再犯直接报错；属于偏好或约定的才写进指令文件或按需技能。本站只读清点为 local-measure。",
+      "status": "local-measure"
+    },
+    {
+      "id": "RS-35",
+      "term": "信任倒金字塔：纠错落进 lint 与测试",
+      "glossary_ids": [
+        "L7-23",
+        "L4-28"
+      ],
+      "source_refs": [
+        "S65"
+      ],
+      "research_packs": [
+        "agent_surface_and_rea"
+      ],
+      "claim": "演讲主张把纠错沉淀进 lint 与测试等可执行机制，避免继续往提示词堆规则；所引 11,000 PR、0.5% 回退率为团队自报，非对照实验。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-36",
+      "term": "四步审计提示词与盲法分组",
+      "glossary_ids": [
+        "L7-19",
+        "L7-20"
+      ],
+      "source_refs": [
+        "S67"
+      ],
+      "research_packs": [
+        "agent_surface_and_rea"
+      ],
+      "claim": "审计提示词预注册规则示例（中位数差至少 2 分），A/B/C 三组各 3 次，只用盲化 diff 与构建产物评分；执行报告中规则压缩比例与通过率为执行者自报。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-37",
+      "term": "创造力任务集与人类盲评",
+      "glossary_ids": [
+        "L7-03",
+        "L7-12"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "dots_lifearena_lifeworld_1224"
+      ],
+      "claim": "LifeArena 共 336 题、6 赛道、21,593 票，86 位人类评委累计约 129,000 次盲评；匿名并排、评语必填，配对与左右顺序由固定种子预生成，重复评审至少间隔 15 分钟与 15 场对局，重复一致率 84.0%。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-38",
+      "term": "跨 harness 模型胜率相关",
+      "glossary_ids": [
+        "L7-28"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "dots_lifearena_lifeworld_1224"
+      ],
+      "claim": "跨 harness 补充比较：模型级胜率相关 r=0.82；同模型盲比 Claude Code 产物总胜率 61.3% 对 Codex 38.7%，说明 harness 选择对产物排名有可见影响。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-39",
+      "term": "生活世界引擎",
+      "glossary_ids": [
+        "L8-32",
+        "L3-26"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "dots_lifearena_lifeworld_1224"
+      ],
+      "claim": "LifeWorld 为打过补丁的 Linux 6.16 UML 内核加 Ubuntu 22.04 桌面，虚拟时钟与 guest 时钟同步、空闲时引擎自动快进；提供六个 harness 适配器，墙钟上限 12 小时，初始状态经真实接口回放并记录只读快照，任务后由独立只读核验模块检查业务记录与轨迹。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-40",
+      "term": "开放范围与仓库口径冲突",
+      "glossary_ids": [
+        "L2-35"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "dots_lifearena_lifeworld_1224"
+      ],
+      "claim": "文章称本次发布同步开放评测框架、运行环境和 Dockerfile；但仓库 README 写明 release 不含沙箱镜像、镜像构建文件、私有服务与基准数据，仓库树中无 Dockerfile。两处口径冲突，未强行统一。",
+      "status": "boundary"
+    },
+    {
+      "id": "RS-41",
+      "term": "科学语言与自然语言共享词表",
+      "glossary_ids": [
+        "L0-01",
+        "L0-21"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "foundation_spatial_1223"
+      ],
+      "claim": "LOGOS v1.5 把科学语言与自然语言纳入共享离散词表与共享参数，推理三段式：自然语言指令→科学语言推理→自然语言答案；基座为 Qwen3.5-35B-A3B，语料 394.38B token。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-42",
+      "term": "领域后训练的通用能力代价",
+      "glossary_ids": [
+        "L0-25",
+        "L8-27"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "foundation_spatial_1223"
+      ],
+      "claim": "同基座相比，LOGOS 八项通用等权均分 81.50 对 87.91，平均低 6.41 分；科学域强化伴随通用能力回退，继续预训练科学:通用配比与后训练混合比均有最优区间。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-43",
+      "term": "MoE 共享访存与读写门控",
+      "glossary_ids": [
+        "L0-24"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "foundation_spatial_1223"
+      ],
+      "claim": "SimpleHC 在 MoE 中按子层组共享访存、压缩读写权重；消融显示学习读写门控与无约束混合各自可追平 mHC，Sinkhorn 约束反而抹掉混合收益；PyTorch 实现训练时间增加 59%–99%，瓶颈是残差状态访存。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-44",
+      "term": "二手转述与一手读数冲突",
+      "glossary_ids": [
+        "L2-35"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "foundation_spatial_1223"
+      ],
+      "claim": "公众号文章给出的基座通用均分、代码生成与指令遵循差值，以及 CDR-H3/CDR-L3 数值标注，与论文摘要表不一致；冲突处在调研中并列保留，采用论文读数，文章转述不升级为事实。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-45",
+      "term": "ReAct 与反思循环成本",
+      "glossary_ids": [
+        "L4-01",
+        "L4-04"
+      ],
+      "source_refs": [
+        "S79"
+      ],
+      "research_packs": [
+        "hello_agents"
+      ],
+      "claim": "教程第 4 章给出 ReAct 与 Reflection 范式，并记录反思成本：每轮至少多两次 LLM 调用、串行延迟、提示工程更复杂；示例默认 Reflection 最多 3 轮、ReAct 最多 5 步。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-46",
+      "term": "四类记忆与巩固",
+      "glossary_ids": [
+        "L5-03",
+        "L5-13"
+      ],
+      "source_refs": [
+        "S79"
+      ],
+      "research_packs": [
+        "hello_agents"
+      ],
+      "claim": "第 8 章把记忆分为工作、情景、语义、感知四类，工作记忆示例默认 TTL 60 分钟，并演示记忆巩固；本站未安装运行其示例代码。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-47",
+      "term": "GSSC 上下文装配四步",
+      "glossary_ids": [
+        "L2-02",
+        "L2-06"
+      ],
+      "source_refs": [
+        "S79"
+      ],
+      "research_packs": [
+        "hello_agents"
+      ],
+      "claim": "第 9 章上下文工程给出 Gather、Select、Structure、Compress 四步与压缩环节；示例脚本设 max_tokens=3000 并开启压缩。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-48",
+      "term": "公开基准与 LLM 裁判",
+      "glossary_ids": [
+        "L7-13",
+        "L7-14",
+        "L7-06"
+      ],
+      "source_refs": [
+        "S79"
+      ],
+      "research_packs": [
+        "hello_agents"
+      ],
+      "claim": "第 12 章介绍 BFCL、GAIA 基准与 LLM Judge、Win Rate、人工验证；Win Rate 理想值约 50%，教程同时记录 LLM 评估局限与裁判偏见。本站未下载数据集、未跑分。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-49",
+      "term": "技能渐进披露三层",
+      "glossary_ids": [
+        "L3-29"
+      ],
+      "source_refs": [
+        "S79"
+      ],
+      "research_packs": [
+        "hello_agents"
+      ],
+      "claim": "Extra05 讲 Agent Skills 渐进式披露三层，Extra08 讲 Skill 文档 frontmatter 与正文；技能按需加载不能替代权限与审计。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-50",
+      "term": "教程未跑通部分登记为缺口",
+      "glossary_ids": [
+        "L7-34"
+      ],
+      "source_refs": [
+        "S79"
+      ],
+      "research_packs": [
+        "hello_agents"
+      ],
+      "claim": "第 8 章部分示例受 Neo4j、TF-IDF 未 fit() 与超时阻断，第 11 章 Agentic RL 脚本依赖 TRL/torch 未运行；这些只登记为覆盖缺口，不写成已完成复现。",
+      "status": "boundary"
+    },
+    {
+      "id": "RS-51",
+      "term": "视频剪辑 Agent 基准三级判定",
+      "glossary_ids": [
+        "L7-03",
+        "L7-12"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "qoder_video_agent_1224"
+      ],
+      "claim": "FrontierCutBench 含 225 个真实任务、9 类场景，判定分 L1 确定性、L2 参考引导、L3 开放三级；13 个参评系统无一达到 60/100，榜首 56.82。论文为一手 HTML 核对。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-52",
+      "term": "裁判一致性与自偏好检查",
+      "glossary_ids": [
+        "L7-07",
+        "L7-06"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "qoder_video_agent_1224"
+      ],
+      "claim": "论文报告 benchmark 与人类偏好一致 70.8%（78 任务、234 份提交、212 次排序），评分员之间一致 72.7%；L2/L3 盲评剥离模型与系统标识并按内容哈希缓存，另用纯程序判定的 L1 排名对照裁判自偏好。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-53",
+      "term": "成本-分数 Pareto 与缓存命中",
+      "glossary_ids": [
+        "L8-17",
+        "L0-30"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "qoder_video_agent_1224"
+      ],
+      "claim": "论文按每任务美元成本对综合分做 Pareto 分析：最便宜的 Flash 档 0.52 美元/任务得 38.24，旗舰档 10.34 美元得 56.79；Claude Opus 5.5 记录 97.0% 缓存命中率。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-54",
+      "term": "托管 Agent 会话与预算检查点",
+      "glossary_ids": [
+        "L4-08",
+        "L5-19"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "qoder_video_agent_1224"
+      ],
+      "claim": "托管平台核心概念为 Agent、Environment、Session、Event；Session budget 为上限型预算，CAS 在收到新用户消息时检查预算，执行中的轮次即使超限也继续完成，下一条用户消息才被拒绝。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-55",
+      "term": "厂商自报稳定性数字待审计",
+      "glossary_ids": [
+        "L7-24"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "qoder_video_agent_1224"
+      ],
+      "claim": "文章第 06 节的单日峰值任务数、压测 QPS、P99 启动延迟、错误率与跨周末任务沙箱暂停时长均为厂商自报，未见第三方审计；成本三笔样本也属文章口径。",
+      "status": "boundary"
+    },
+    {
+      "id": "RS-56",
+      "term": "自测帧数字段未独立复现",
+      "glossary_ids": [
+        "L7-24",
+        "L7-34"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "qoder_video_agent_1224"
+      ],
+      "claim": "8,709 帧、77 帧/12 帧吻合、14 vs 15、27 帧等数字出自文章自测，未用官方题包或评分，A/B 两组均未调用视频生成，无第三方复现；论文 HTML 全文检索无 8709。",
+      "status": "boundary"
+    },
+    {
+      "id": "RS-57",
+      "term": "Workflow 与 Agent 区分",
+      "glossary_ids": [
+        "L4-14",
+        "L4-31"
+      ],
+      "source_refs": [
+        "S16"
+      ],
+      "research_packs": [],
+      "claim": "官方指南主张最简方案优先，先区分固定流程的 workflow 与需要自主决策的 agent；组合模式含提示链、路由、并行化、编排者-工人、评估者-优化者。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-58",
+      "term": "Harness 三层口径",
+      "glossary_ids": [
+        "L4-12"
+      ],
+      "source_refs": [
+        "S63",
+        "S59"
+      ],
+      "research_packs": [],
+      "claim": "外部材料把 Harness 拆成约束定义、输出校验、反馈闭环；信通院报告定义驾驭工程为智能体构建运行环境、约束规则与反馈闭环的系统工程方法，并给 L1–L5 成熟度。产业数字为报告口径。",
+      "status": "primary"
+    },
+    {
+      "id": "RS-59",
+      "term": "事件日志记忆与自查查询",
+      "glossary_ids": [
+        "L5-02",
+        "L5-09"
+      ],
+      "source_refs": [
+        "S94"
+      ],
+      "research_packs": [],
+      "claim": "外部博客主张让 Agent 直接对自有事件日志做 SQL/FTS5 查询，在多个记忆基准上达到或超过专用记忆系统，提出 L0 热缓存/L1 索引/L2 事件日志三层；作者自述未独立复现。",
+      "status": "secondary"
+    },
+    {
+      "id": "RS-60",
+      "term": "Agent 生产侧全景（可观测 / 成本账 / 内存墙 / 领域后训练）",
+      "glossary_ids": [
+        "L0-31",
+        "L8-35",
+        "L8-36"
+      ],
+      "source_refs": [],
+      "research_packs": [
+        "five_articles_1230"
+      ],
+      "claim": "五篇 2026-12-30 文章拼出生产侧全景：traceparent 串起三层代理 trace 树与按 span 类型归因 token（OTel GenAI semconv 已迁独立仓库）；输出仅占 0.3% 决定成本大头在输入与缓存命中（90% 命中折后 21.5%，RTK 有反证）；内存墙拆四层（Roofline 脊点 H800 295 / H20 37 / L40S 419、PagedAttention、MLA/DSA/KDA、MFlashKV −99.4%）；开放权重配合小规模真实任务两周后训练可显著抬升科研基准（Benchling 46.9%→71.8%、Periodic Labs 2.7%→55.3%）。",
+      "status": "primary"
+    }
+  ]
+}

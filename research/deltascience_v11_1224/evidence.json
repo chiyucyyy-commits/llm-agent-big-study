@@ -1,0 +1,322 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-24 深势科技《DeltaScience v1.1正式发布》全文调研：文章拆解、一手回源（官方平台内嵌数据、GitHub 仓库与题包、v1.0 技术报告、arXiv 2611.35868）、逐项复算（13 套配置、120 题、8 道退役、7 个多模态模型）、对账本站与用户态 harness/主工程/场景工程",
+  "items": [
+    {
+      "id": "EV-DS-01",
+      "claim": "深势科技 DP Technology 公众号 2026-12-24 19:31:05 CST 发布《DeltaScience v1.1正式发布：学科星图扩容与科学多模态上线，实测新一代大模型科研代际提升》；正文 3,656 字符、11 张配图；结构为引题 + 5 节 + 关于深势科技。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "文章 HTML（var ct=1798111865）；article_plain.txt 3,656 字符；article_imgs/img_01..img_11.png",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-DS-02",
+      "claim": "文章口径：v1.1 新增 55 道前沿科研任务，合并 120 题 / 88 个独立题族、53 个官方二级学科；开放退役 8 道老题后社区题集 15 道；13 套主力 Model+Harness 完成全量 120 题 × 5 轮（7,700+ 有效试次）；v1.0→v1.1 落差 14.8–29.8 分。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "引题段",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-DS-03",
+      "claim": "平台 https://deltascience.bohrium.com/ 为 SPA，前端脚本 assets/index-HujrnHtQ.js 内嵌全部榜单数据：13 套 v1.1 配置（scores / records / passed / frozenSummary / costMeta / status）、18 套 v1.0 旧配置、120 题标签（v / id / title / subs / caps）、120 题元数据（group / discipline / author / organization / focus / title / position）、87 条 ANZSRC 二级学科。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_js.js（已拆为 platform_v11_leaderboard.json / platform_v10_leaderboard.json / platform_capabilities.json / platform_tasks_meta.json / platform_disciplines.json）",
+      "status": "verified_primary_platform_data"
+    },
+    {
+      "id": "EV-DS-04",
+      "claim": "120 题 = v1.0 65 题 + v1.1 55 题；二级学科覆盖 53/87（覆盖扎实 17、初步覆盖 10、少量试水 26，按「≥5 题且 ≥3 族 / ≥3 题且 ≥2 族」分档；重算一致）；题族 88 为平台口径（未公开逐题映射）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_capabilities.json（v=1 65 条、v=2 55 条）；platform_disciplines.json（tt 计数 deep 17 / medium 10 / light 26 / blank 34）；平台学科星盘文案",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-05",
+      "claim": "横切结构：60 道题横跨 ≥2 个一级学科（v1 37 + v2 23）；60 道复合多能力题（caps≥2，v1 12 + v2 48）；31 道反演重建题（caps 含「反演重建」，v1 2 + v2 29）；100 道题带 ≥2 个二级学科标签。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_capabilities.json + platform_disciplines.json（d 为一级学科）",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-06",
+      "claim": "科研能力 4 组 15 项覆盖 11 项：提出假说 2 题 / 3 族、设计实验 20/18、采集观测 10/8、整理证据 12/12、建模与仿真 23/20、反演重建 31/29、预测未知 41/39、分析解释 42/41、设计优化 47/23、数学证明 6/6、复核结果 5/5；4 项 0 题：提出问题、检索评议、制备与操作、沟通成果。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "文章配图 img_04（能力图谱）；platform_capabilities.json 重算一致",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DS-07",
+      "claim": "13 套 v1.1 配置 120 题五轮均分与 95% CI：GPT-6.3 Astra+Codex 57.83 [50.16,65.48]；GPT-6.2 Astra+Codex 52.92 [45.56,60.34]；GPT-6.2 Sol+Codex 47.05 [39.81,54.08]；Kimi K3.2 Flash+Kimi Code 38.42 [31.57,45.26]；DeepSeek V4.1 Flash 1214+DSH 32.48 [26.10,39.16]；Qwen4-Max+Qoder 30.33 [24.07,36.92]；Kimi K3.1 Pro+Kimi Code 30.18 [24.18,36.40]；HY4+DSH 27.87 [21.92,33.97]；GLM-5.4+ZCode 27.77 [21.99,33.82]；Coze 2.2 Turbo+TRAE 27.38 [22.01,33.05]；Doubao Seed 2.2 Turbo+TRAE 18.72 [14.17,23.78]；MiMo V2.6 Pro+MiMo Code 12.94 [9.16,17.08]；Doubao Seed 2.1 Pro+TRAE 12.38 [8.83,16.19]。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json frozenSummary；与 gh_readme_zh.md 表、img_02 一致",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-08",
+      "claim": "用 120 题逐题五轮记录重算 13 套均分与 CI 与公布值一致（误差 ≤0.01）；pass 指标按「已完成轮次为分母」口径复算，12/13 套完全一致，HY4 pass@1 20.34 vs 公布 20.17（差 0.17pt）；若把 pending 记 0 则仅 8/13 完全一致（Kimi 35.33 vs 35.81、pow⁵ 21.7 vs 22.5）。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json（scores / passed / frozenSummary）",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-09",
+      "claim": "13 套 v1.0 均分（v10Mean）→ v1.1 均分（v11Mean）落差 14.79–29.79：14.79 / 18.23 / 19.63 / 26.06 / 27.73 / 29.79 / 22.59 / 22.68 / 27.29 / 20.31 / 18.93 / 16.45 / 16.15；文章写 14.8–29.8。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json；img_02 右图",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-10",
+      "claim": "跨代与执行框架净增（图 06 左）：GLM 5.3→5.4 +16.39（23.9→40.3）、字节 Seed 2.1→Coze 2.2 +15.00（12.4→27.4）、DeepSeek 1017→1214 +12.88（32.3→45.2）、HY4 CodeBuddy→DSH（同模型换框架）+10.99（27.3→38.3）、Kimi K3.1 Pro→K3.2 Flash +8.24、MiniMax M3.1→M4 +7.90、Seed 2.1 Pro→2.2 Turbo +6.34、GPT-6.2 Sol→6.2 Astra +5.87、GPT-6.2 Astra→6.3 Astra +4.91。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "img_06（图 06 左表）；与平台 v10Mean / 均分可对上相邻几项",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DS-11",
+      "claim": "第二梯队 7 家国产（Kimi K3.2、DeepSeek 1214、Qwen4-Max、Kimi K3.1 Pro、HY4、GLM-5.4、Coze 2.2）pass@5 38.3–51.7、pass⁵ 7.5–22.5；文章称 Kimi K3.2 pass@5 51.7 追平 GPT-6.2 Sol，pass⁵ 22.5 vs Sol 32.5。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "img_02 右表；img_06 右表；platform_v11_leaderboard.json",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-12",
+      "claim": "状态总量 7,800 = positive 3,626 + zero 3,786 + timeout 244 + failed 44 + pending 100（有效 7,700）；pending 分布：Kimi K3.2 33、HY4 15、Coze 11、Qwen 10、GPT-6.3 10、Seed 2.2 8、Seed 2.1 7、MiMo 4、DeepSeek 1、Sol 1。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json status 字段逐套求和",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-13",
+      "claim": "学科热力图重算一致（13 套 × 120 题，按 subs 前两位）：化学 34.4、工程 34.6、物理 32.1、生物 29.7、生物医学 31.8、地球 11.9、数学 57.1、信息计算 47.1，全榜 32.0；数学国产 58.2–67.3；Kimi K3.2 生物 39.5 全榜第一。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json scores + platform_capabilities.json subs；与 img_08 逐格一致",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-14",
+      "claim": "热力图题数 6/8 个一级学科与多标签重算一致；数学（热力图 9 题，重算 10）与信息计算（热力图 12，重算 9）口径不同，原因未公开；8 个一级学科题数和 182 题次（多标签）。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "img_08 列头 vs platform_capabilities.json subs 重算",
+      "status": "discrepancy_recorded"
+    },
+    {
+      "id": "EV-DS-15",
+      "claim": "地球科学 10 题全榜均分 11.9；9 道新题国产 7 套全 0；8.1–9.9 的国产均分全部来自 v1.0 老题 Science-043（Kimi 81.35 等）；GPT-6.3 地球 34.0 = (100+80+100+60)/10，来自 v1.0 老题。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json scores + platform_capabilities.json subs；img_08",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-16",
+      "claim": "14 道 v1.1 新题在 13 套 × 5 轮全部零分：CHEM-009、CHEM-041、ENG-018、GEO-003、GEO-020、GEO-025、GEO-026、GEO-034、MAT-032、MAT-041、MAT-042、PHYS-014、PHYS-021、PHYS-039。另有 7 道 v1.0 老题也全员零分（文章未提）。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json scores / records 逐题求和；platform_tasks_meta.json 题名",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-17",
+      "claim": "v1.1 新增 55 题按平台 group：化学 16、材料 11、地球 9、物理 7、生命 5、工程 4、数学与计算机 3；能力分布：预测未知 39、反演重建 29、分析解释 28、设计实验 19、设计优化 14、采集观测 10、整理证据 7、建模与仿真 7、数学证明 4、提出假说 1、复核结果 1。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_tasks_meta.json + platform_capabilities.json 按 v=2 过滤",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-18",
+      "claim": "文章称「14 道新题要求模型跨容器调用专业仿真器或虚拟反应器并读取实时反馈，连前沿冠军也从单容器近 50–58 分直坠至 10 分左右」；平台 JS、README、v1.0 技术报告、GitHub 题包 README 均无「容器数 / 多容器」字段（检索「容器」0 命中）；tasks README 只提 R.DAN.12 有 docker-compose；文章所举「带预算约束的虚拟疲劳试验台」≈ MAT-041（14 道全员零分题之一，0 分）。",
+      "confidence": "inferred",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng ; https://github.com/deepmodeling/DeltaScience",
+      "location": "文章第 3 节；gh_tasks_readme_zh.md；platform_tasks_meta.json MAT-041 题名",
+      "status": "article_only_unverified"
+    },
+    {
+      "id": "EV-DS-19",
+      "claim": "8 道退役题与首期 45 试次实通过率：BioMaster-q04 100.0%（45/45）、BioMaster-q06 91.1%（41/45）、Science-053 82.2%（37/45）、Science-023 80.0%（36/45）、LKM-0006 80.0%（36/45）、Science-017 77.8%（35/45）、C-01 73.3%（33/45）、CWQ-3 73.3%（33/45）；下期退出闭源计分池，历史 v1.0 成绩保留。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng ; https://deltascience.bohrium.com/",
+      "location": "img_05 退役清单；QuestionDetail.js 的 Q 数组（passRate9Series / passCount9Series）",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DS-20",
+      "claim": "「首期 9 大模型系列 × 5 轮 = 45 次」没有名单；用 18 套 v1.0 或 13 套 v1.1 的 passed 记录穷举 / 拟合都不能精确复现 8 个通过数（差 1–3 次，最接近子集总差 5），只能说明方向一致。",
+      "confidence": "inferred",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json / platform_v10_leaderboard.json passed 数组分析（analyze5–analyze9）",
+      "status": "not_reproducible_from_public_data"
+    },
+    {
+      "id": "EV-DS-21",
+      "claim": "v1.0 首批 7 道开源题（CSTR 尾号 V1.C.03、V1.R.DAN.12、V1.O03、V1.QI.0002、V1.FUS.0001、V1.T14、V1.LH.1；前缀 31254.49.DELTASCIENCE.）；v1.1 退役 8 题完成作者终版确认后开源，社区题集 15 道。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng ; https://deltascience.bohrium.com/",
+      "location": "文章第 1 节与图 05；QuestionDetail.js dt 列表",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DS-22",
+      "claim": "GitHub deepmodeling/DeltaScience：created 2026-11-25T10:44:08Z，pushed 2026-12-24T11:42:59Z，11 star，license=null；commits：2026-12-24T09:24:48Z「DeltaScience v1.1: open-source representative tasks and bilingual documentation」（已含 15 个 CSTR 题包目录）、11:42:41Z 双语文档更新；比文章发布（19:31 CST）早约 2 小时上架，与文章「待上架」表述不符。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/deepmodeling/DeltaScience",
+      "location": "gh_repo.json / gh_commits.json / gh_tree.json（GitHub API）",
+      "status": "verified_primary_repo"
+    },
+    {
+      "id": "EV-DS-23",
+      "claim": "15 个题包为标准 Harbor 格式：instruction.md / task.toml / environment / tests / solution；schema_version 1.4；task.toml 含 cstr、anzsrc 字段；verifier environment_mode=separate（12 题），共用环境（CWQ.3、T14），多容器 compose 仅 R.DAN.12；附 SHA256SUMS。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/deepmodeling/DeltaScience/tree/main/tasks",
+      "location": "gh_tasks_readme_zh.md；gh_tasks_sha256.txt；gh_tree.json",
+      "status": "verified_primary_repo"
+    },
+    {
+      "id": "EV-DS-24",
+      "claim": "仓库合规声明：禁止把评测集题目（含开源代表题、题面、参考方案、评分脚本）及改写、翻译、变体用于训练、微调、蒸馏或合成训练数据；禁止批量爬取、商业销售、营利。非公开评测集不对外销售、不用于模型训练；项目自称公益、非营利。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/deepmodeling/DeltaScience",
+      "location": "gh_readme_zh.md「合规与防污染声明」",
+      "status": "verified_primary_repo"
+    },
+    {
+      "id": "EV-DS-25",
+      "claim": "科学多模态榜 T1（电镜颗粒分割）：400 张真实材料 SEM 图、逾 14.5 万专家标注颗粒；7 个图像模型得分 Nano-Banana-2.1 28.16 / mIoU 81.7 / 轮廓 41.0% / 低 80.9% 中 61.9% 超密 49.4%；Nano-Banana-2 24.84 / 78.0 / 39.7% / 77.9% / 52.0% / 41.1%；Qwen Image 3.0 Pro 22.61 / 73.8 / 37.3% / 80.9% / 58.0% / 34.2%；Seedream 5.0 Pro 20.28 / 71.0 / 36.0% / 74.7% / 45.9% / 34.5%；GPT-Image-2.5-sunburst 18.07 / 72.8 / 29.5% / 71.7% / 58.8% / 35.9%；GPT-Image-2.5-flare 17.13 / 72.8 / 28.5% / 73.4% / 58.3% / 37.4%；GPT-Image-2 14.36 / 70.7 / 26.4% / 67.7% / 53.8% / 22.1%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/deepmodeling/DeltaScience ; https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "gh_readme_zh.md 多模态表；img_09；平台 JS 数组一致",
+      "status": "verified_primary_repo"
+    },
+    {
+      "id": "EV-DS-26",
+      "claim": "多模态 T1 指标定义：实例分割主分 100×Mask AP50:95，附语义 mIoU、轮廓贴合度、密度分桶召回（低 ≤100 颗、中 101–999 颗、超密集 ≥1,000 颗）；超密集（≥1,000 颗）召回全员 <50%，最高 49.4%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "img_09 标题与注释；文章第 4 节",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DS-27",
+      "claim": "文章称「在一张 129 颗的沸石电镜图上，榜首模型标出 130 颗、漏标 8 颗、多标 9 颗」；平台 JS 检索「沸石」「129」0 命中，多模态榜无逐图数据，仅文章口径。",
+      "confidence": "inferred",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/BYBuolw18_PkJ6VL8w8Gng",
+      "location": "文章第 4 节；platform_js.js 检索",
+      "status": "article_only_unverified"
+    },
+    {
+      "id": "EV-DS-28",
+      "claim": "成本：13 套含缓存单题中位 $0.60（DeepSeek 1214）–$10.94（GPT-6.3 Astra）；缓存命中率 93.66%–99.41%；GPT-6.3 未缓存中位 $103.79 vs 含缓存 $10.94（≈9.5×）；平台 costMeta 与 README 表逐行一致。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/",
+      "location": "platform_v11_leaderboard.json costMeta；gh_readme_zh.md；img_07",
+      "status": "recomputed_from_platform_data"
+    },
+    {
+      "id": "EV-DS-29",
+      "claim": "平台 /report 页挂的 PDF 是 DeltaScience-v1.0-Technical-Report.pdf（26 页，65 题口径）；README 徽标写「技术报告 · DeltaScience v1.1」并链向该页；arXiv 2611.35868 v1（11-26）/ v2（12-01）/ v3（12-09）最新仍是 v1.0 内容，v1.1 技术报告未发布。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/reports/DeltaScience-v1.0-Technical-Report.pdf ; https://arxiv.org/abs/2611.35868",
+      "location": "report_v10_text.txt（26 页）；arXiv 元数据 arxiv_meta.xml / arxiv_abs.html；gh_readme_zh.md 徽标链接",
+      "status": "discrepancy_recorded"
+    },
+    {
+      "id": "EV-DS-30",
+      "claim": "v1.0 技术报告：65 题、7 学科组、35 子域、4 类任务（23/16/15/11）、11 套 Model+Harness 配置 × 5 轮 × 65 题 = 3,575 次；五轮等权均值、pass@1 / pass@5 / pass⁵ 定义、按题 bootstrap 5,000 次 95% CI、两向方差分解；时限 1–48 小时（中位 8 小时）；timeout / refusal / harness error 记 0 且保留在均值。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/reports/DeltaScience-v1.0-Technical-Report.pdf",
+      "location": "report_v10_text.txt 摘要与 3.1 节",
+      "status": "verified_primary_report"
+    },
+    {
+      "id": "EV-DS-31",
+      "claim": "v1.0 报告六条发现：GPT-6.2 Astra+Codex 61.3 [51.3,70.6]；#1 pass@5 60.0% → pass⁵ 49.2%，61.1% 单元五轮全不过；任务难度解释 52.3% 方差、HY4 换 Harness +11.0 [+6.7,+15.4]；11 套互相相关均值 0.60、Best-of-11 Oracle 69.6（+8.4）、6 道全员未解前沿题；长跑不等于高分（Spearman −0.56）、timeout 集中在开放式搜索；Qwen4-Max+Qoder 在 Tool-Use & Planning 41.8 高于 GPT-6.2 的 34.5–36.4。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/reports/DeltaScience-v1.0-Technical-Report.pdf",
+      "location": "report_v10_text.txt 摘要六条",
+      "status": "verified_primary_report"
+    },
+    {
+      "id": "EV-DS-32",
+      "claim": "v1.0 报告口径「35 subfields」与 README「较 v1.0 的 33 个二级学科」及平台 v1 标签 33 个二级学科有小差；图 02 副题写「按题 4,000 次重采样 95% 置信区间」与 v1.0 报告 3.1 的 5,000 次不一致；v1.0 旧榜 2 处小差：GPT-6.3 64.77→64.61（−0.16）、Kimi K3.2 50.03→50.36（+0.33）。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/ ; https://deltascience.bohrium.com/reports/DeltaScience-v1.0-Technical-Report.pdf",
+      "location": "report_v10_text.txt 摘要；img_02 副题；platform_v10_leaderboard.json vs platform_v11_leaderboard.json v10Mean",
+      "status": "discrepancy_recorded"
+    },
+    {
+      "id": "EV-DS-33",
+      "claim": "平台三层解耦治理：DeltaScience Benchmark（北京科学智能研究院牵头）→ Playground（社区征题 / 竞赛）→ Bohrium（算力与隔离沙箱）；基础设施 Flywheel（ID@vN 不可变题包）、EvalWheel（峰值 12,375 沙箱并发槽，10,000+ 并发调度）、Wenyon（全量产物与 Trace 不可变归档）、Trisol（GPU 算力 + 权重固定自托管模型）；三层父子沙箱；评测记录绑定任务快照、容器镜像 digest、产物 content hash。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/deepmodeling/DeltaScience ; https://deltascience.bohrium.com/reports/DeltaScience-v1.0-Technical-Report.pdf",
+      "location": "gh_readme_zh.md 三层治理段；report_v10_text.txt 3.1 / Table 4 / Figure 5",
+      "status": "verified_primary_report"
+    },
+    {
+      "id": "EV-DS-34",
+      "claim": "v1.0 报告参考文献含 Terminal-Bench、Terminal-Bench-Science、AstaBench、SPU、PaperBench 等；本站 docs/sources.md、external_landscape.md、第 7 站讲义 0 处提 DeltaScience / 科学 Agent 评测 / Terminal-Bench-Science / AstaBench，记为缺口。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://deltascience.bohrium.com/reports/DeltaScience-v1.0-Technical-Report.pdf ; 本站仓库检索",
+      "location": "report_v10_text.txt 参考文献；本站 Grep 检索结果",
+      "status": "verified_primary_report"
+    },
+    {
+      "id": "EV-DS-35",
+      "claim": "本站对账：第 7 站 §4 讲 pass@N 与 pass^N、§6 预注册与尺子冻结、§2 规则主判 + 硬门禁、§10 外部基准（BFCL / GAIA / Win Rate）；第 4 站 §3 Harness 工作面、§8 成本与路由；docs/capabilities.md C4 明写「pass@N 与 pass^N 分开」，后测否决项含「把 pass@N 与 pass^N 混为一谈」。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "本站仓库 docs/ 与 stations/ 讲义",
+      "location": "stations 第 7 站 / 第 4 站讲义；docs/capabilities.md",
+      "status": "verified_internal_docs"
+    }
+  ]
+}

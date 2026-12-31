@@ -9,7 +9,7 @@ import tempfile
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_MD_ALLOW = {"README.md", "CHANGELOG.md"}
+ROOT_MD_ALLOW = {"README.md", "CHANGELOG.md", "AGENTS.md"}
 AUDIT_MD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*\.md$")
 TEXT_SUFFIXES = {
     ".md", ".py", ".ps1", ".json", ".jsonl", ".txt", ".yml", ".yaml",

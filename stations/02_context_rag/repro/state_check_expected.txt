@@ -1,0 +1,200 @@
+{
+  "record_only": {
+    "status": "failed",
+    "keep_misses": 2,
+    "carry_wrong": 6,
+    "source_checks": 0,
+    "corrected_writes": 0,
+    "peak_history_chars": 285,
+    "final_history_chars": 285,
+    "compaction_count": 0,
+    "details": [
+      {
+        "day": 2,
+        "case": "c1",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          2,
+          5
+        ],
+        "truth": [
+          3,
+          6
+        ]
+      },
+      {
+        "day": 2,
+        "case": "c2",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          6,
+          3
+        ],
+        "truth": [
+          2,
+          4
+        ]
+      },
+      {
+        "day": 2,
+        "case": "c3",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          6,
+          2
+        ],
+        "truth": [
+          4,
+          3
+        ]
+      },
+      {
+        "day": 2,
+        "case": "c5",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          0,
+          0
+        ],
+        "truth": [
+          1,
+          2
+        ]
+      },
+      {
+        "day": 3,
+        "case": "c2",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          6,
+          3
+        ],
+        "truth": [
+          3,
+          5
+        ]
+      },
+      {
+        "day": 3,
+        "case": "c4",
+        "failure": "keep_miss_context_overflow"
+      },
+      {
+        "day": 3,
+        "case": "c5",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          0,
+          0
+        ],
+        "truth": [
+          2,
+          3
+        ]
+      },
+      {
+        "day": 3,
+        "case": "c6",
+        "failure": "keep_miss_context_overflow"
+      }
+    ]
+  },
+  "advice_only": {
+    "status": "failed",
+    "keep_misses": 2,
+    "carry_wrong": 5,
+    "source_checks": 2,
+    "corrected_writes": 1,
+    "peak_history_chars": 285,
+    "final_history_chars": 285,
+    "compaction_count": 0,
+    "details": [
+      {
+        "day": 2,
+        "case": "c2",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          6,
+          3
+        ],
+        "truth": [
+          2,
+          4
+        ]
+      },
+      {
+        "day": 2,
+        "case": "c3",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          6,
+          2
+        ],
+        "truth": [
+          4,
+          3
+        ]
+      },
+      {
+        "day": 2,
+        "case": "c5",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          0,
+          0
+        ],
+        "truth": [
+          1,
+          2
+        ]
+      },
+      {
+        "day": 3,
+        "case": "c2",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          6,
+          3
+        ],
+        "truth": [
+          3,
+          5
+        ]
+      },
+      {
+        "day": 3,
+        "case": "c4",
+        "failure": "keep_miss_context_overflow"
+      },
+      {
+        "day": 3,
+        "case": "c5",
+        "failure": "carry_wrong_value",
+        "emitted": [
+          0,
+          0
+        ],
+        "truth": [
+          2,
+          3
+        ]
+      },
+      {
+        "day": 3,
+        "case": "c6",
+        "failure": "keep_miss_context_overflow"
+      }
+    ]
+  },
+  "compact_and_check": {
+    "status": "ok",
+    "keep_misses": 0,
+    "carry_wrong": 0,
+    "source_checks": 12,
+    "corrected_writes": 8,
+    "peak_history_chars": 190,
+    "final_history_chars": 135,
+    "compaction_count": 1,
+    "details": []
+  }
+}

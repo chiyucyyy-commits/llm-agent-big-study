@@ -1,0 +1,151 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-23 外部生态、arXiv 预印本、MCP 安全规范与社区公开内容增补核验",
+  "items": [
+    {
+      "id": "EV-B6-01",
+      "claim": "S109 在 22,448 个必需动作、16 个模型×Harness 组合上将必需动作失败归因到 keep/carry/decide/emit；人工篡改 record 计数后 23/30 次后续动作照搬篡改值，仅提示核查只纠正 1/30；每日压缩后准确率 42.4%→75.9%，压缩+回读源重建建议后 84.8%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S109",
+      "location": "arXiv:2612.11030v1 §2.5, §3, §4.1–4.3",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-02",
+      "claim": "S110 在分叉会话预注册多臂实验中，透明压缩（逐字记录+指引+可检索推理原文）保持压缩前任务方向 24/35 次，默认摘要 13/35、pi-vcc 12/35，不压缩 15/15；带方向重读代码方向保持 86% vs 无方向 44%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S110",
+      "location": "arXiv:2611.38421v2 §5.1, §6",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-03",
+      "claim": "S111 ClawShiftBench 在 12,600 条匹配 episode 中，prompt 可见 proxy 契约相对目标契约反转模型对排序 8/21、6/21、7/21（Kendall tau 0.238–0.429），配置赢家 regret 均值 0.048/0.047/0.017。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S111",
+      "location": "arXiv:2611.35510v1 §5.3, Table 3-4, §6-7",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-04",
+      "claim": "S112 给出前缀缓存价差 10–50 倍、清扫价 K_t(c)=(w-r)·A_t(c)（只按清扫后保留的后缀 token 计）与 LazySweep 盈亏平衡规则；实跑确认 LazySweep 对 eager masking 稳定降本，对 overflow-only 的差距未稳定复现。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S112",
+      "location": "arXiv:2612.28038v1 §1, Eq.(1), §3.2–3.5, §5.4",
+      "status": "verified_html_formula_and_text"
+    },
+    {
+      "id": "EV-B6-05",
+      "claim": "HaluMem（arXiv:2511.03506v3，EMNLP 2026 Main）把记忆分为抽取、更新、问答三段操作级评测；HaluMem-Long 中多数系统抽取 Recall <60%、Acc <62%，更新幻觉率 H 低（0.03%–0.58%）但更新遗漏率 O 达 34.47%–98.51%。代码仓库许可证为 CC BY-NC-ND 4.0。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S113",
+      "location": "arXiv:2511.03506v3 §3, §5.1–5.3, Table 3, §6.2.1；GitHub README 许可证徽章",
+      "status": "verified_html_and_repo"
+    },
+    {
+      "id": "EV-B6-06",
+      "claim": "TokenEconomizer（S114）识别三类可去成本：23 个工具 schema 中 3 个占 98% 调用；10/60 失败任务占 32% 开销、51% 花费发生在首次重复错误签名之后（但 50 个成功任务也有 36 个出现重复签名）；机制含 micro-skill 三次确认、工具裁剪、失败循环先改向后终止；报告平均成本降 18.4–30.9%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S114",
+      "location": "arXiv:2610.22732v1 §2.2, §3, §4, §6；microsoft/TokenEconomizer README",
+      "status": "verified_html_and_readme"
+    },
+    {
+      "id": "EV-B6-07",
+      "claim": "S115 提出消息发生次数（occurrence）契约：重放不产生新 occurrence、相同文本的新 occurrence 不算重放、存证与证据送达分离测量、用 A/A′ 安慰剂对抓评测器静默失败。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S115",
+      "location": "arXiv:2612.25039v1 §1, §3, §7",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-08",
+      "claim": "S116 在无外部验证器任务上做 reference-free 技能自进化：critique 决定能学到什么（质量指标为 recall/precision/contradiction 与 NGC），validation 决定保留什么；不可靠 validation 会抹掉有效增益。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S116",
+      "location": "arXiv:2612.13587v1 §1, §5.3, §6",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-09",
+      "claim": "S117 显示升沉通道显著影响静默收尾：三类合并理由静默收尾从 none 63% 降到专用 operator tool 32%（board 约 46%、email 40%），向操作员上报从 44%（board）升至 68%（tool）；专用工具并非在所有模型上归零静默。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S117",
+      "location": "arXiv:2612.18640v1 §1, §4 Results",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-10",
+      "claim": "Freehand（S118, arXiv:2612.02442v2）报告预置工作流/工具/阈值压缩在前沿模型上呈负收益（11 设置对比第一方 Harness 平均 +5.1 分、成本 -45%），而在较低档模型上第一方 Harness 高 5.1–6.7pp（crutch-to-cage）；仓库 README 标注 Alpha、无沙箱。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S118",
+      "location": "arXiv:2612.02442v2 Abstract, §5.2, Table 8, Appendix G；microsoft/FreeHand README",
+      "status": "verified_html_and_readme"
+    },
+    {
+      "id": "EV-B6-11",
+      "claim": "S119 提出构建顺序三准则：不可逆性（权限方向、金额精度、失败分类、磁盘格式先锁）、恢复成本、依赖 DAG；原则含 default-deny（黑名单 fail toward allow 不可逆）、record-before-execute、unknown-is-not-zero。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S119",
+      "location": "arXiv:2612.24511v1 §4.2, §5.1",
+      "status": "verified_html_fulltext"
+    },
+    {
+      "id": "EV-B6-12",
+      "claim": "MCP 2026-07-28 Security Best Practices 禁止 token passthrough，要求 per-client consent、状态句柄每次校验归属（state handle ≠ capability）、本地 MCP 预配置完整命令同意、OAuth URL 仅 http/https 且不通过 shell 打开、SSRF 防护、scope 渐进最小权限；Tools 页建议工具确定性排序以提高 prompt cache 命中并规范 x-mcp-header。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S120",
+      "location": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices 与 /server/tools",
+      "status": "verified_official_spec"
+    },
+    {
+      "id": "EV-B6-13",
+      "claim": "SkillSpector 仓库固定 commit c41a67a6 提供 17 类 71 模式技能扫描与两段分析；README 自述 31,132 样本中 26.1% 含漏洞、5.2% 疑似恶意，并明确扫描不替代运行时隔离沙箱。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S121",
+      "location": "NVIDIA/SkillSpector README Overview, Features, Limitations",
+      "status": "verified_readme_and_commit"
+    },
+    {
+      "id": "EV-B6-14",
+      "claim": "earendil-works/pi（原 badlogic/pi-mono）README 声明默认不带子代理与 plan mode、不内置权限沙箱；掘金 S124 对比源码快照指出 DeepSeek Harness 的 Turn 包含多个 Step 与 Pi 的 turn 同名不同义、Model-visible means logged，且 dsh-llm-pi-ai 依赖 pi-ai。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "S124",
+      "location": "S123 README + S124 掘金全文（原文给出 commit b150a551b8d4 与 ccfe79ed2386）",
+      "status": "verified_readme_and_article"
+    },
+    {
+      "id": "EV-B6-15",
+      "claim": "B 站官方 API 核对：BV1btH36uEru 播放 1,745,982、点赞 37,365（同模型七工具实测）；BV1hitC61ELN 播放 15,478、点赞 215（六维横评 8 个记忆系统）。两者均未返回公开字幕文本，故不作为机制数值证据。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "S125",
+      "location": "https://api.bilibili.com/x/web-interface/view 接口（BV1btH36uEru 与 BV1hitC61ELN）",
+      "status": "verified_api_metadata_only"
+    },
+    {
+      "id": "EV-B6-16",
+      "claim": "本次无法核验 X（Twitter）与小红书笔记原文：x.com 直连与 oEmbed 超时、常见公开镜像/代理均失败；小红书游客态 __INITIAL_STATE__ loggedIn=false 且 feeds 为空；浏览器 MCP 与内置浏览器被当前工具策略禁用。因此平台未收录任何未核实的 X/小红书言论为事实。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "local connectivity probe (2026-12-23)",
+      "location": "curl HTTP 000 / __INITIAL_STATE__ JSON / subagent tool policy result",
+      "status": "verified_negative_finding"
+    }
+  ]
+}

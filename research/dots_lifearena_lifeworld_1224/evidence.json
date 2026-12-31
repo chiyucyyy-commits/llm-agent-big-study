@@ -1,0 +1,259 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-24 小红书技术REDtech《从创造力评测到生活世界引擎：Dots 发布 LifeArena 与 LifeWorld》全文调研：文章拆解、一手回源（站点 API/仓库/数据集卡）、本站与项目对账",
+  "items": [
+    {
+      "id": "EV-DL-01",
+      "claim": "小红书技术REDtech 2026-12-24 18:03 发布《从创造力评测到生活世界引擎：Dots 发布 LifeArena 与 LifeWorld》，作者 REDtech，原创；正文含 11 张图（其中 3 张 GIF）；作者为小红书 dots post train 团队。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/sCTib4Ejjn2VHg2f-AjWfQ",
+      "location": "文章头部（ct=1798106610 → 2026-12-24 18:03:30）；正文图 11 张；文末作者信息",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-02",
+      "claim": "LifeArena 站点 https://lifearena.dots.ai/ 为 release 模式；GitHub Dots-Life/LifeArena 为 Python 仓库、Apache-2.0、默认分支 main，创建于 2026-12-16T11:29:53Z、最近 push 2026-12-23T13:10:43Z，快照时 1 star / 0 fork。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/Dots-Life/LifeArena",
+      "location": "GitHub API 仓库元数据；站点 /api/site",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-03",
+      "claim": "LifeArena 共 336 道题、6 赛道、21,593 票：3D 装修 67 题/4,534 票；旅行规划 50/2,833；图片编辑 60/3,586；视频剪辑 42/3,332；选购建议 60/3,785；二维动画 57/3,523。六项票数相加正好 21,593。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena#readme; https://lifearena.dots.ai/api/leaderboard?source=closed",
+      "location": "README 赛道分布表；API 各赛道 total_votes 与 tasks",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-04",
+      "claim": "LifeArena 参评 12 个模型（Claude Opus 5.5、DeepSeek V4.1 Flash (1017)、Gemini 4 Argon/Carbon/Neon、GLM 5.3 Flash、GPT-6 Astra、HY4、Kimi K3.1 Pro、MiniMax M4、Qwen 3.8 Flash Next、Qwen 3.8 Max），视频剪辑另加人类剪辑；共 86 位人类评委（60+ 领域专家与资深创作者、10+ 随机招募普通用户），累计约 129,000 次盲评，其中 21,593 票用于初始榜。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena#readme",
+      "location": "Evaluated Models / Judges 段",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-05",
+      "claim": "LifeArena 统一条件：全部模型用 Claude Code 2.1.240、reasoning level high；禁用内置 WebSearch/WebFetch、保留文件与命令行工具；本地 LiteLLM 适配非 Claude 模型不改提示词与工具定义；每题 6 小时、每轮最多 32K 输出 token、8 vCPU / 64 GiB；每赛道独立容器镜像、可出网；设施故障与网关 5xx 自动重试，模型端超时不重试并保留已有产物。README 未写轮数上限。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena#readme",
+      "location": "Runtime Environment & Configuration",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-06",
+      "claim": "LifeArena 盲评流程与评委质检：匿名并排、评语必填（中位 26 汉字）；配对与左右顺序固定随机种子预生成；重复评审至少间隔 15 分钟与 15 场其他对局、约半数颠倒左右；重复一致率 84.0%（决定性 85.2%）；同对模型独立评审评委间一致 62.9%，期望 55.9%；左侧偏好 50.9%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena#readme",
+      "location": "Judge Quality 段",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-07",
+      "claim": "LifeArena 统计：每赛道独立 Bradley-Terry，映射到以 1500 为中心的 Elo；100 分 Elo 差约等于 64% 预期两两得分（胜 1、平 0.5、负 0）；每模型加 1 场虚拟胜 + 1 场虚拟负做正则；95% CI 用 Fisher 信息矩阵估计。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena#readme",
+      "location": "Scoring 段",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-08",
+      "claim": "跨 harness 补充（Claude Code 对 Codex）：模型级胜率相关 r=0.82；同模型盲比 Claude Code 产物总胜率 61.3% 对 Codex 38.7%。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena#readme",
+      "location": "Cross-Harness Comparison",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-09",
+      "claim": "首期榜单 2026-12-18 00:36（updated_at=1797525360）快照：3D 装修 Claude Opus 5.5 1584±29 居首（第 2 Gemini 4 Neon 1569±31，差 15）；视频剪辑 人类剪辑 1695±39 第 1（第 2 Gemini 4 Carbon 1543±32，差 152）；二维动画 Gemini 4 Carbon 1618±31（第 2 Claude Opus 5.5 1592±32，差 26）；图片编辑 Gemini 4 Argon 1626±32（第 2 Gemini 4 Neon 1612±34，差 14）；旅行规划 MiniMax M4 1595±36（第 2 Gemini 4 Carbon 1570±31，差 25）；选购建议 Gemini 4 Argon 1605±31（第 2 Gemini 4 Carbon 1599±29，差 6）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://lifearena.dots.ai/api/leaderboard?source=closed&domain=<track>",
+      "location": "六赛道 API rows（rating/ci95/votes/done/tasks）",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-10",
+      "claim": "LifeArena 站点 works API 每赛道 120 份作品（12 模型 × 10 题），视频剪辑 130 份（含人类剪辑）；showcases API 每赛道 80 组、6 赛道共 480 组 Pair-wise 投票与评审意见（含票数、胜负与评语）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://lifearena.dots.ai/api/works; https://lifearena.dots.ai/api/showcases",
+      "location": "按赛道查询返回数组长度与字段计数",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-11",
+      "claim": "LifeArena 仓库 README 写明 The release excludes Dots’ sandbox images, image build files, private services, and benchmark data；tasks 文档写 Dots 自己运营沙箱、仓库不含镜像及镜像构建文件；docs/architecture 写运行需要另行提供兼容环境。仓库树中没有任何 Dockerfile。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeArena",
+      "location": "README Open-source Release 段；tasks/README.md；docs/architecture.md；GitHub git/trees?recursive=1（无 dockerfile 路径）",
+      "status": "verified_primary_repo"
+    },
+    {
+      "id": "EV-DL-12",
+      "claim": "文章原话：本次发布同步开放评测框架、运行环境和 Dockerfile。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/sCTib4Ejjn2VHg2f-AjWfQ",
+      "location": "01 LifeArena “从初始榜单走向开放平台”段",
+      "status": "conflicts_with_primary_repo"
+    },
+    {
+      "id": "EV-DL-13",
+      "claim": "LifeArena 社区对战规则：提交任务并上传同一输入，两侧模型独立执行、左右随机分配；投票选项 A、B、差不多（Tie）、都不理想（Neither is good），提交后揭晓模型身份；社区对战与封闭评测分开统计；站点可用 harness 仅 claude-code（codex、dsh 标不可用）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://lifearena.dots.ai/",
+      "location": "首页 rules-list 与 /api/site harnesses 字段",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-14",
+      "claim": "LifeArena 社区榜刚开张、样本极小：如 3D 赛道 Kimi K3.1 Pro 2 题 1 票 rating 1620 ci95 ±417；HY4 4 题 2 票 1500 ±350。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://lifearena.dots.ai/api/leaderboard?source=community&domain=interior_3d",
+      "location": "community rows",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-15",
+      "claim": "LifeArena 3D 赛道支持素材类型含 .exr/.fbx/.glb/.gltf/.hdr/.obj 与常见图片；图片编辑含 RAW 系列；视频剪辑含 .mp4/.mov/.mkv/.wav/.srt 等。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://lifearena.dots.ai/api/site",
+      "location": "track_assets 字段",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-16",
+      "claim": "LifeWorld GitHub 仓库 Dots-Life/LifeWorld 为 Apache-2.0、默认分支 main，创建于 2026-12-15T08:46:57Z、最近 push 2026-12-18T05:55:21Z，快照时 1 star；仓库含 engine/、guest/、harbor/、litellm/、scripts/ 等目录与中英文 README。HF 数据集 Dots-Life/LifeWorld 三个包：运行时 1.73 GB、核心任务 742 MB、扩展应用 1.49 GB，合计 3.96 GB。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/Dots-Life/LifeWorld; https://huggingface.co/datasets/Dots-Life/LifeWorld",
+      "location": "GitHub API 元数据与 git/trees；HF 数据卡 Release Artifacts 表",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-17",
+      "claim": "LifeWorld 运行机制：guest 为打过补丁的 Linux 6.16 UML 内核 + Ubuntu 22.04 桌面；虚拟时钟与 guest 时钟同步、Agent 活跃时 1:1、空闲时引擎自动快进并同步 guest 时钟；引擎从不主动唤醒 Agent 或替其跟进；提供 Claude Code、Codex、OpenCode、OpenHands SDK、OpenClaw、DeepSeek Harness 六个适配器；Agent 墙钟上限 12 小时（43,200 秒）；初始状态经各应用真实接口回放构建并记录只读快照；任务后独立只读核验模块检查业务记录与轨迹。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeWorld#readme",
+      "location": "README 架构/虚拟时间/适配器/预算/核验章节",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-18",
+      "claim": "LifeWorld 应用共 224 个（75 核心 + 149 扩展），3 个双模（邮件、日历、办公表单套件提供 GUI+CLI/MCP）、221 个纯 GUI；9 领域合计 224：个人效率 11、消费与本地 40、出行 33、餐饮 36、金融 17、医疗 9、法务与政务 12、教育 35、新闻与社区 31。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeWorld#readme",
+      "location": "Application Coverage 表",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-19",
+      "claim": "LifeWorld HF 数据卡：21 项长程任务（6–105 世界小时）、224 应用（75+149）、43 个受控模拟角色（bounded simulated actors）、Chromium 156；1,263 份第三方 PDF 替换为合成 PDF 1.4；224 应用去品牌化；引擎 Apache-2.0、6.16 UML 内核补丁 GPL-2.0-only、Chromium BSD-3-Clause；数据集许可 other；引用题名 LifeWorld: An Executable Simulated Living Environment for Personal Agents（Dots Studio, 2026）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://huggingface.co/datasets/Dots-Life/LifeWorld",
+      "location": "数据卡 Highlights / Compliance / Citation（经 hf-mirror 读取）",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-20",
+      "claim": "LifeWorld 任务页列出 21 个场景与世界小时窗口：Hannah Mercer（纽约，31.5–56.5 h）、Elena Morales（阿灵顿，7.8–56.8 h）、Dr. Priya Nair（芝加哥，56.0–83.0 h）、Owen Gallagher（西雅图，9.2–105.0 h）、Claire Donovan（波士顿，6.0–55.8 h）、Marcus Chen（奥斯汀，30.8–31.8 h）；含续租条款（7.8 h）、验光处方核验与退款、旅行中断重排等。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://dots-life.github.io/LifeWorld/tasks.html",
+      "location": "任务列表卡片（委托人/城市/题数/小时窗口）",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-21",
+      "claim": "文章 GIF 的“续租”演示跨越 25 小时 12 分世界时间（现实 47 分 12 秒），是项目主页标注的概念演示（conceptual walkthrough）；对应的真实任务 Lease Renewal Clause Redline 的窗口为 7.8 世界小时。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://dots-life.github.io/LifeWorld/; https://dots-life.github.io/LifeWorld/tasks.html",
+      "location": "主页 Multi-round conceptual walkthrough；任务页 SCENARIO 19",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-DL-22",
+      "claim": "未检索到 LifeArena 或 LifeWorld 的 arXiv 预印本、技术报告或第三方复现；两仓库引用均写 Dots Studio 2026 的 studio report。",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "公开检索（general_search 无结果）",
+      "location": "2026-12-24 18:30 UTC+8 检索",
+      "status": "search_no_result"
+    },
+    {
+      "id": "EV-DL-23",
+      "claim": "按 API 的 ci95 粗算：六赛道第 1–2 名 Elo 差 6–26 分，全部小于两档 CI（±26–36），不能称统计上领先；视频剪辑人类剪辑领先最强模型 152 分，对应约 70.6% 预期胜率（100 分≈64%）。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "lifearena_leaderboard_closed.json（2026-12-24 18:20 快照）",
+      "location": "按 Elo 逻辑斯蒂公式 1/(1+10^(-diff/400)) 计算",
+      "status": "derived_from_api"
+    },
+    {
+      "id": "EV-DL-24",
+      "claim": "LifeArena API 的完成率（done/tasks）显示：最低 GPT-6 Astra 选购建议 52/60（86.7%）；Qwen 3.8 Flash Next 动画 53/57（93.0%）、图片编辑 58/60（96.7%）、3D 65/67（97.0%）；视频剪辑 Kimi K3.1 Pro 40/42（95.2%）；旅行规划 MiniMax M4 49/50（98.0%）。完成率不体现在 Elo 中。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "lifearena_leaderboard_closed.json",
+      "location": "各赛道 rows 的 done/tasks 字段",
+      "status": "derived_from_api"
+    },
+    {
+      "id": "EV-DL-25",
+      "claim": "文章“六赛道榜首由四个不同模型取得”与 API 一致：Claude Opus 5.5（3D 装修）、Gemini 4 Carbon（二维动画）、Gemini 4 Argon（图片编辑、选购建议）、MiniMax M4（旅行规划）；视频剪辑第 1 为人类剪辑而非模型。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://lifearena.dots.ai/api/leaderboard?source=closed",
+      "location": "六赛道 rows 第 1 名",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-DL-26",
+      "claim": "文章称“向 Vlog 博主采购高质量原始素材并把博主本人成片作为人类基线”；README 写视频剪辑赛道 includes human editors，作品 credits 写“授权素材、已取得素材创作者本人展示授权”；采购与授权细节未见一手披露。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/sCTib4Ejjn2VHg2f-AjWfQ; https://github.com/Dots-Life/LifeArena#readme",
+      "location": "文章 01 节；README Video editing 段；/api/works video_edit credits",
+      "status": "partially_verified"
+    },
+    {
+      "id": "EV-DL-27",
+      "claim": "白盒 60 题（6 赛道 × 10）之外的 276 道为黑盒 = 336 − 60；works API 每赛道 120 份产物与 10 道白盒 × 12 模型一致。",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "EV-DL-03 / EV-DL-10 的算术",
+      "location": "336 − 6×10 = 276",
+      "status": "derived"
+    },
+    {
+      "id": "EV-DL-28",
+      "claim": "LifeWorld 首期 21 题为英文互联网环境；README roadmap 列有中文互联网环境、场景扩展与技术报告，未发布模型评测结果。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/Dots-Life/LifeWorld#readme",
+      "location": "Roadmap / FAQ 段",
+      "status": "verified_primary_page"
+    }
+  ]
+}

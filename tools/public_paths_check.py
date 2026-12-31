@@ -4,6 +4,7 @@
 - 围栏代码块、链接目标、HTML 属性与 URL 不检查；
 - 内联代码若是命令（python/pip/npm/git 等开头）不检查，其余按正文检查；
 - 命中任一本仓库真实存在的文件名，或命中本仓库目录前缀，即判失败；
+- 通用约定文件名（如 AGENTS.md）不算内部路径；
 - 外部来源项目的文件名（如 smolagents 的 agents.py）与本仓库文件不重名，允许出现。
 """
 import json
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_PARTS = {".git", ".ctx", ".venv", "__pycache__", "node_modules"}
 ALLOW_DIR = {"tools/resources/prompts"}
+GENERIC_NAMES = {"AGENTS.md"}
 INTERNAL_PREFIX = re.compile(
     r"(?<![A-Za-z0-9_./-])(?:stations|prompt_lab|evidence|eval|tools|research|data|docs|skills_hub|assets)/[A-Za-z0-9_./<>{}\u4e00-\u9fff|-]*"
 )
@@ -45,7 +47,7 @@ def clean(text):
 def hits(text, names):
     found = []
     for m in FILE_RE.finditer(text):
-        if m.group(0) in names:
+        if m.group(0) in names and m.group(0) not in GENERIC_NAMES:
             found.append(m.group(0))
     for m in INTERNAL_PREFIX.finditer(text):
         if m.group(0) not in ALLOW_DIR:

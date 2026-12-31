@@ -1,6 +1,6 @@
 # 第 9 站诊断题
 
-共 4 题。第 4 题是“先预测再运行”题。
+共 5 题。第 4、5 题是“先预测再运行”题。
 
 ## S9-Q1（单选）
 
@@ -51,12 +51,31 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\dry_run.ps1
 
 ---
 
+## S9-Q5（先预测再运行）
+
+不运行代码，先预测 `stations/07_eval_evidence/repro/eval_contract_portability.py` 中“同一批任务、只换执行契约”的实验输出：
+
+1. `proxy_prompt_visible` 下的模型排序是什么？换到 `target_harness_a` 与 `target_harness_b` 后，模型顺序相对 proxy 的逆序对数分别是多少（共 6 对）？
+2. skill 暴露配置在 proxy 与 `target_harness_b` 下的赢家各是什么？把 proxy 赢家搬到 `target_b` 的 regret 是多少？
+3. 升沉通道为 `none`、`board`、`operator_tool` 时的 `silent_finish_count` 各是多少？
+
+写完再运行：
+
+```powershell
+python -X utf8 stations/07_eval_evidence/repro/eval_contract_portability.py
+python -X utf8 stations/07_eval_evidence/repro/eval_contract_portability.py --selftest
+```
+
+---
+
 ## 答案与解析
 
 - **S9-Q1：C**。改动必须落在副本，原仓库只读；来源：`eval/rubric_capstone.md:10,12-18`。
 - **S9-Q2：B**。副本纪律要求路径、基线、回退点与前后状态可查；来源：`eval/rubric_capstone.md:14,24`。
 - **S9-Q3：B**。黄金集四类来源要标明比例、覆盖边界/反例，不能挑软题；来源：`eval/rubric_capstone.md:8,26`。
 - **S9-Q4 参考预测**：`candidate_good`：`pass@3=0.96`、`pass^3=0.94`；`candidate_hack`：`pass@3=0.52`、`pass^3=0.0`；失败计数 `missing_evidence=52`、`hallucinated_certainty=36`、`trap_hit=36`（三轮累计）。它说明至少一次碰对（`pass@N`）不等于每轮都守住（`pass^N`），后者为 0 表示不可靠。`dry_run.ps1` 输出 `head_unchanged=true` 且前后一致，原仓库 HEAD 前后未变。参考实现仍缺“真实业务黄金集”：当前 50 条是合成夹具，真实业务的综合实战需用 真实项目语料/线上 badcase 构建并标注来源比例。来源：`stations/09_capstone/repro/expected.txt`、`dry_run.ps1`。
+
+- **S9-Q5 参考预测**：proxy 排序为 `["M1", "M2", "M3", "M4"]`；相对 proxy 的逆序对在 `target_harness_a` 为 3/6（Kendall tau=0.0），在 `target_harness_b` 为 5/6（Kendall tau=-0.6667）；skill 暴露赢家 proxy 为 列表 `Shortlist`，`target_harness_b` 为 列表 `FullPool`，把 proxy 选择搬到 `target_b` 的 regret 为 `0.2`；升沉通道 `none`、`board`、`operator_tool` 的 `silent_finish_count` 分别为 7、6、1。解释：Prompt 可见的离线契约只是完整运行契约的代理（proxy），模型相对强弱与配置结论都可能不随环境迁移；验收要在目标契约上复核，并为升沉配专用通道。对应误区 M25；来源 S111、S117，`stations/07_eval_evidence/repro/eval_contract_portability_expected.txt`。
 
 ---
 

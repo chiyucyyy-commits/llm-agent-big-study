@@ -1,52 +1,60 @@
 {
   "schema": "agent_surface_report/v1",
-  "run_on": "2026-12-22",
+  "run_on": "2026-12-31",
   "summary": {
-    "markdown_files": 85,
-    "markdown_bytes": 1054977,
+    "markdown_files": 143,
+    "markdown_bytes": 2099121,
     "by_category": {
+      "其他": {
+        "files": 23,
+        "bytes": 514766
+      },
+      "调研": {
+        "files": 34,
+        "bytes": 488535
+      },
       "提示词库": {
-        "files": 12,
-        "bytes": 469090
+        "files": 15,
+        "bytes": 485011
       },
       "十站讲义与题库": {
         "files": 40,
-        "bytes": 172232
+        "bytes": 235689
       },
       "核心导航文档": {
         "files": 8,
-        "bytes": 171672
-      },
-      "其他": {
-        "files": 13,
-        "bytes": 72060
-      },
-      "调研": {
-        "files": 5,
-        "bytes": 64680
-      },
-      "评测": {
-        "files": 6,
-        "bytes": 58724
+        "bytes": 192296
       },
       "更新记录": {
         "files": 1,
-        "bytes": 46519
+        "bytes": 76967
+      },
+      "评测": {
+        "files": 6,
+        "bytes": 59600
+      },
+      "双轨入口与示例": {
+        "files": 10,
+        "bytes": 34807
+      },
+      "Agent 轨道契约": {
+        "files": 5,
+        "bytes": 9678
+      },
+      "Agent 规则": {
+        "files": 1,
+        "bytes": 1772
       }
     },
-    "agent_rules": {},
+    "agent_rules": {
+      "AGENTS.md": 1772
+    },
     "unbudgeted_agent_dirs": {},
-    "registered_docs": 82,
-    "path_refs_checked": 67,
-    "evidence_items": 44,
+    "registered_docs": 140,
+    "path_refs_checked": 76,
+    "evidence_items": 331,
+    "agent_eval_cases": 10,
     "claim_checks": [
-      {
-        "where": "README.md",
-        "claim": "README 提示词条数",
-        "expected": 64,
-        "actual": "64",
-        "ok": true
-      },
       {
         "where": "README.md",
         "claim": "README 提示词条数",
@@ -123,44 +131,30 @@
         "expected": 64,
         "actual": 64,
         "ok": true
-      },
-      {
-        "where": "README.md",
-        "claim": "概念节点数",
-        "expected": 21,
-        "actual": "21",
-        "ok": true
-      },
-      {
-        "where": "README.md",
-        "claim": "关系数",
-        "expected": 43,
-        "actual": "43",
-        "ok": true
       }
     ],
     "budgets": [
       {
         "label": "常驻 Agent 规则文件合计",
-        "bytes": 0,
+        "bytes": 1772,
         "limit": 2048,
         "ok": true
       },
       {
         "label": "README.md",
-        "bytes": 14338,
+        "bytes": 15439,
         "limit": 16384,
         "ok": true
       },
       {
         "label": "docs/sources.md",
-        "bytes": 33366,
+        "bytes": 40313,
         "limit": 40960,
         "ok": true
       },
       {
         "label": "docs/external_landscape.md",
-        "bytes": 34271,
+        "bytes": 39245,
         "limit": 40960,
         "ok": true
       },
@@ -172,8 +166,68 @@
       },
       {
         "label": "全部 Markdown 合计",
-        "bytes": 1054977,
-        "limit": 1200000,
+        "bytes": 2099121,
+        "limit": 2100000,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_ecosystem_2026/README.md",
+        "bytes": 775,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md",
+        "bytes": 10839,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_frameworks_top10_1224/README.md",
+        "bytes": 1369,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_frameworks_top10_1224/调研报告_Agent框架TOP10复核与DeerFlow拆解.md",
+        "bytes": 24495,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_harness_minimal_1224/REA_逆向拆解_最小AgentHarness.md",
+        "bytes": 4402,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_harness_minimal_1224/README.md",
+        "bytes": 1003,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_harness_minimal_1224/调研报告_从0到1手搓AgentHarness.md",
+        "bytes": 14790,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+        "bytes": 20007,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_practices_1223/README.md",
+        "bytes": 3402,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+        "bytes": 48559,
+        "limit": 65536,
         "ok": true
       },
       {
@@ -201,8 +255,122 @@
         "ok": true
       },
       {
+        "label": "research research/bigtech_agent_architecture_1229/REA_逆向拆解_三巨头Agent体系.md",
+        "bytes": 15263,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/bigtech_agent_architecture_1229/README.md",
+        "bytes": 2618,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+        "bytes": 33333,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/concept_expansion_1224/README.md",
+        "bytes": 10060,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/deltascience_v11_1224/REA_逆向拆解_DeltaScience_v1.1.md",
+        "bytes": 11199,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/deltascience_v11_1224/README.md",
+        "bytes": 1493,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/deltascience_v11_1224/调研报告_DeltaScience_v1.1.md",
+        "bytes": 40620,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/dots_lifearena_lifeworld_1224/REA_逆向拆解_LifeArena与LifeWorld.md",
+        "bytes": 7895,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/dots_lifearena_lifeworld_1224/README.md",
+        "bytes": 1083,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/dots_lifearena_lifeworld_1224/调研报告_Dots_LifeArena与LifeWorld.md",
+        "bytes": 25993,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/five_articles_1230/REA_逆向拆解_五篇文章.md",
+        "bytes": 17219,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/five_articles_1230/README.md",
+        "bytes": 3045,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/five_articles_1230/调研报告_五篇文章全文深读与回源.md",
+        "bytes": 38668,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md",
+        "bytes": 10364,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/foundation_spatial_1223/README.md",
+        "bytes": 1603,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md",
+        "bytes": 32828,
+        "limit": 65536,
+        "ok": true
+      },
+      {
         "label": "research research/hello_agents/拆解报告.md",
         "bytes": 12508,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/qoder_video_agent_1224/REA_逆向拆解_Qoder视频Agent.md",
+        "bytes": 10385,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/qoder_video_agent_1224/README.md",
+        "bytes": 1209,
+        "limit": 65536,
+        "ok": true
+      },
+      {
+        "label": "research research/qoder_video_agent_1224/调研报告_Qoder视频Agent工程实践.md",
+        "bytes": 29336,
         "limit": 65536,
         "ok": true
       }
@@ -210,8 +378,13 @@
   },
   "files": [
     {
+      "path": ".github/CODE_OF_CONDUCT.md",
+      "bytes": 4849,
+      "category": "其他"
+    },
+    {
       "path": ".github/CONTRIBUTING.md",
-      "bytes": 4567,
+      "bytes": 5348,
       "category": "其他"
     },
     {
@@ -225,8 +398,38 @@
       "category": "其他"
     },
     {
+      "path": "agent/capabilities/memory-and-state.md",
+      "bytes": 1762,
+      "category": "Agent 轨道契约"
+    },
+    {
+      "path": "agent/capabilities/reasoning.md",
+      "bytes": 1716,
+      "category": "Agent 轨道契约"
+    },
+    {
+      "path": "agent/capabilities/tool-use.md",
+      "bytes": 2036,
+      "category": "Agent 轨道契约"
+    },
+    {
+      "path": "agent/protocols/error-handling.md",
+      "bytes": 1702,
+      "category": "Agent 轨道契约"
+    },
+    {
+      "path": "agent/protocols/io-schema.md",
+      "bytes": 2462,
+      "category": "Agent 轨道契约"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1772,
+      "category": "Agent 规则"
+    },
+    {
       "path": "CHANGELOG.md",
-      "bytes": 46519,
+      "bytes": 76967,
       "category": "更新记录"
     },
     {
@@ -236,18 +439,33 @@
     },
     {
       "path": "docs/capabilities.md",
-      "bytes": 4356,
+      "bytes": 4341,
       "category": "核心导航文档"
     },
     {
+      "path": "docs/concept-glossary.md",
+      "bytes": 307204,
+      "category": "其他"
+    },
+    {
+      "path": "docs/concept-reconciliation.md",
+      "bytes": 53918,
+      "category": "其他"
+    },
+    {
       "path": "docs/coverage-gap.md",
-      "bytes": 20407,
+      "bytes": 22422,
       "category": "核心导航文档"
     },
     {
       "path": "docs/external_landscape.md",
-      "bytes": 34271,
+      "bytes": 39245,
       "category": "核心导航文档"
+    },
+    {
+      "path": "docs/job-market-terms.md",
+      "bytes": 12661,
+      "category": "其他"
     },
     {
       "path": "docs/known_uncertainties.md",
@@ -256,23 +474,53 @@
     },
     {
       "path": "docs/misconceptions.md",
-      "bytes": 4376,
+      "bytes": 6360,
       "category": "核心导航文档"
     },
     {
+      "path": "docs/open_source_prototypes.md",
+      "bytes": 11255,
+      "category": "其他"
+    },
+    {
       "path": "docs/README.md",
-      "bytes": 3079,
+      "bytes": 7424,
       "category": "其他"
     },
     {
       "path": "docs/roadmap.md",
-      "bytes": 9885,
+      "bytes": 13503,
       "category": "核心导航文档"
     },
     {
       "path": "docs/sources.md",
-      "bytes": 33366,
+      "bytes": 40313,
       "category": "核心导航文档"
+    },
+    {
+      "path": "docs/每日认知拓展/2026-12-23_必要多样性.md",
+      "bytes": 9494,
+      "category": "其他"
+    },
+    {
+      "path": "docs/每日认知拓展/2026-12-24_上下文位置效应.md",
+      "bytes": 11120,
+      "category": "其他"
+    },
+    {
+      "path": "docs/每日认知拓展/2026-12-27_率失真.md",
+      "bytes": 8901,
+      "category": "其他"
+    },
+    {
+      "path": "docs/每日认知拓展/2026-12-31_链接腐烂.md",
+      "bytes": 10138,
+      "category": "其他"
+    },
+    {
+      "path": "docs/每日认知拓展/index.md",
+      "bytes": 8040,
+      "category": "其他"
     },
     {
       "path": "eval/criteria.md",
@@ -301,7 +549,7 @@
     },
     {
       "path": "eval/rubric_capstone.md",
-      "bytes": 2411,
+      "bytes": 3287,
       "category": "评测"
     },
     {
@@ -345,6 +593,56 @@
       "category": "其他"
     },
     {
+      "path": "examples/01-hello-agent/README.md",
+      "bytes": 1241,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "examples/02-tool-calling/README.md",
+      "bytes": 1240,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/00-roadmap.md",
+      "bytes": 4742,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/01-concepts/01-agent-vs-chat.md",
+      "bytes": 3828,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/01-concepts/02-context-engineering.md",
+      "bytes": 4287,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/01-concepts/03-tool-use.md",
+      "bytes": 4200,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/01-concepts/04-memory-and-state.md",
+      "bytes": 4124,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/01-concepts/05-harness-and-eval.md",
+      "bytes": 3945,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/02-tutorials/01-hello-agent.md",
+      "bytes": 3532,
+      "category": "双轨入口与示例"
+    },
+    {
+      "path": "human/02-tutorials/02-tool-calling.md",
+      "bytes": 3668,
+      "category": "双轨入口与示例"
+    },
+    {
       "path": "prompt_lab/batches/closure_batch4.md",
       "bytes": 10526,
       "category": "提示词库"
@@ -362,6 +660,21 @@
     {
       "path": "prompt_lab/batches/notes_batch5.md",
       "bytes": 2395,
+      "category": "提示词库"
+    },
+    {
+      "path": "prompt_lab/batches/notes_batch6.md",
+      "bytes": 6416,
+      "category": "提示词库"
+    },
+    {
+      "path": "prompt_lab/batches/notes_batch7.md",
+      "bytes": 2968,
+      "category": "提示词库"
+    },
+    {
+      "path": "prompt_lab/batches/notes_batch8.md",
+      "bytes": 2625,
       "category": "提示词库"
     },
     {
@@ -386,7 +699,7 @@
     },
     {
       "path": "prompt_lab/notes/notes_ideas.md",
-      "bytes": 28856,
+      "bytes": 32768,
       "category": "提示词库"
     },
     {
@@ -406,8 +719,58 @@
     },
     {
       "path": "README.md",
-      "bytes": 14338,
+      "bytes": 15439,
       "category": "核心导航文档"
+    },
+    {
+      "path": "research/agent_ecosystem_2026/README.md",
+      "bytes": 775,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md",
+      "bytes": 10839,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_frameworks_top10_1224/README.md",
+      "bytes": 1369,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_frameworks_top10_1224/调研报告_Agent框架TOP10复核与DeerFlow拆解.md",
+      "bytes": 24495,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_harness_minimal_1224/REA_逆向拆解_最小AgentHarness.md",
+      "bytes": 4402,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_harness_minimal_1224/README.md",
+      "bytes": 1003,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_harness_minimal_1224/调研报告_从0到1手搓AgentHarness.md",
+      "bytes": 14790,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_practices_1223/REA_逆向拆解_11篇系统.md",
+      "bytes": 20007,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_practices_1223/README.md",
+      "bytes": 3402,
+      "category": "调研"
+    },
+    {
+      "path": "research/agent_practices_1223/调研报告_Agent工程实践11篇.md",
+      "bytes": 48559,
+      "category": "调研"
     },
     {
       "path": "research/agent_surface_and_rea/85个界面交互术语.md",
@@ -430,8 +793,103 @@
       "category": "调研"
     },
     {
+      "path": "research/bigtech_agent_architecture_1229/REA_逆向拆解_三巨头Agent体系.md",
+      "bytes": 15263,
+      "category": "调研"
+    },
+    {
+      "path": "research/bigtech_agent_architecture_1229/README.md",
+      "bytes": 2618,
+      "category": "调研"
+    },
+    {
+      "path": "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+      "bytes": 33333,
+      "category": "调研"
+    },
+    {
+      "path": "research/concept_expansion_1224/README.md",
+      "bytes": 10060,
+      "category": "调研"
+    },
+    {
+      "path": "research/deltascience_v11_1224/REA_逆向拆解_DeltaScience_v1.1.md",
+      "bytes": 11199,
+      "category": "调研"
+    },
+    {
+      "path": "research/deltascience_v11_1224/README.md",
+      "bytes": 1493,
+      "category": "调研"
+    },
+    {
+      "path": "research/deltascience_v11_1224/调研报告_DeltaScience_v1.1.md",
+      "bytes": 40620,
+      "category": "调研"
+    },
+    {
+      "path": "research/dots_lifearena_lifeworld_1224/REA_逆向拆解_LifeArena与LifeWorld.md",
+      "bytes": 7895,
+      "category": "调研"
+    },
+    {
+      "path": "research/dots_lifearena_lifeworld_1224/README.md",
+      "bytes": 1083,
+      "category": "调研"
+    },
+    {
+      "path": "research/dots_lifearena_lifeworld_1224/调研报告_Dots_LifeArena与LifeWorld.md",
+      "bytes": 25993,
+      "category": "调研"
+    },
+    {
+      "path": "research/five_articles_1230/REA_逆向拆解_五篇文章.md",
+      "bytes": 17219,
+      "category": "调研"
+    },
+    {
+      "path": "research/five_articles_1230/README.md",
+      "bytes": 3045,
+      "category": "调研"
+    },
+    {
+      "path": "research/five_articles_1230/调研报告_五篇文章全文深读与回源.md",
+      "bytes": 38668,
+      "category": "调研"
+    },
+    {
+      "path": "research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md",
+      "bytes": 10364,
+      "category": "调研"
+    },
+    {
+      "path": "research/foundation_spatial_1223/README.md",
+      "bytes": 1603,
+      "category": "调研"
+    },
+    {
+      "path": "research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md",
+      "bytes": 32828,
+      "category": "调研"
+    },
+    {
       "path": "research/hello_agents/拆解报告.md",
       "bytes": 12508,
+      "category": "调研"
+    },
+    {
+      "path": "research/qoder_video_agent_1224/REA_逆向拆解_Qoder视频Agent.md",
+      "bytes": 10385,
+      "category": "调研"
+    },
+    {
+      "path": "research/qoder_video_agent_1224/README.md",
+      "bytes": 1209,
+      "category": "调研"
+    },
+    {
+      "path": "research/qoder_video_agent_1224/调研报告_Qoder视频Agent工程实践.md",
+      "bytes": 29336,
       "category": "调研"
     },
     {
@@ -446,12 +904,12 @@
     },
     {
       "path": "stations/00_baseline/quiz.md",
-      "bytes": 2795,
+      "bytes": 3601,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/00_baseline/讲义.md",
-      "bytes": 5439,
+      "bytes": 6732,
       "category": "十站讲义与题库"
     },
     {
@@ -471,7 +929,7 @@
     },
     {
       "path": "stations/01_prompt/讲义.md",
-      "bytes": 12409,
+      "bytes": 13002,
       "category": "十站讲义与题库"
     },
     {
@@ -486,12 +944,12 @@
     },
     {
       "path": "stations/02_context_rag/quiz.md",
-      "bytes": 3102,
+      "bytes": 4269,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/02_context_rag/讲义.md",
-      "bytes": 8377,
+      "bytes": 16640,
       "category": "十站讲义与题库"
     },
     {
@@ -506,12 +964,12 @@
     },
     {
       "path": "stations/03_tools_interfaces/quiz.md",
-      "bytes": 2954,
+      "bytes": 4226,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/03_tools_interfaces/讲义.md",
-      "bytes": 6726,
+      "bytes": 11365,
       "category": "十站讲义与题库"
     },
     {
@@ -526,12 +984,12 @@
     },
     {
       "path": "stations/04_loop_harness/quiz.md",
-      "bytes": 2930,
+      "bytes": 4514,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/04_loop_harness/讲义.md",
-      "bytes": 7954,
+      "bytes": 22304,
       "category": "十站讲义与题库"
     },
     {
@@ -546,12 +1004,12 @@
     },
     {
       "path": "stations/05_memory_state/quiz.md",
-      "bytes": 3463,
+      "bytes": 4750,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/05_memory_state/讲义.md",
-      "bytes": 6915,
+      "bytes": 11668,
       "category": "十站讲义与题库"
     },
     {
@@ -566,12 +1024,12 @@
     },
     {
       "path": "stations/06_multi_agent_graph/quiz.md",
-      "bytes": 3513,
+      "bytes": 4820,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/06_multi_agent_graph/讲义.md",
-      "bytes": 7061,
+      "bytes": 9911,
       "category": "十站讲义与题库"
     },
     {
@@ -591,7 +1049,7 @@
     },
     {
       "path": "stations/07_eval_evidence/讲义.md",
-      "bytes": 10185,
+      "bytes": 16531,
       "category": "十站讲义与题库"
     },
     {
@@ -606,12 +1064,12 @@
     },
     {
       "path": "stations/08_frameworks_finetune/quiz.md",
-      "bytes": 3414,
+      "bytes": 4748,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/08_frameworks_finetune/讲义.md",
-      "bytes": 7437,
+      "bytes": 11608,
       "category": "十站讲义与题库"
     },
     {
@@ -626,12 +1084,12 @@
     },
     {
       "path": "stations/09_capstone/quiz.md",
-      "bytes": 3430,
+      "bytes": 5122,
       "category": "十站讲义与题库"
     },
     {
       "path": "stations/09_capstone/讲义.md",
-      "bytes": 7360,
+      "bytes": 13110,
       "category": "十站讲义与题库"
     }
   ],

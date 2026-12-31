@@ -1,0 +1,259 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "scope": "2026-12-24 阿里技术《Qoder 工程实践：视频 AI 正站在 Coding Agent 曾经的十字路口》全文调研：文章拆解、一手回源（FrontierCutBench 论文、Qoder Cloud Agents 文档、HyperFrames 与 LinkUTM 仓库）、对账本站与用户态 harness/主工程",
+  "items": [
+    {
+      "id": "EV-QV-01",
+      "claim": "阿里技术公众号 2026-12-24 18:01 发布原创文章《Qoder 工程实践：视频 AI 正站在 Coding Agent 曾经的十字路口》，作者泮圣伟；正文 7 节（01–07）+ 参考资料 9 条；阅读器 total_length=7,706，分 2 次分页读完，未截断。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/30fhMxd9uP8D4QMNKeFfVw",
+      "location": "标题行、作者行；web 阅读器分页 total_length=7706",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-02",
+      "claim": "文章开篇称 FrontierCutBench 由 13 个系统完成同一套 9 类场景、225 个真实任务（10 个编程与多模态命令行 Agent、2 款专用剪辑应用和 Manus 2.0）；两款专用剪辑应用综合得分 32.48 和 4.03，10 个命令行 Agent 得分在 32.69 到 56.79 之间，榜首 56.82；没有一个系统超过 60 分。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 1 节开篇",
+      "location": "引题段与第 01 节",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-QV-03",
+      "claim": "FrontierCutBench（arXiv:2612.29424）2026-12-17 提交，26 页 9 图 7 表，CC BY 4.0；225 个真实任务、9 类（P01–P09）、三级判定：L1 确定性（P01–P03）、L2 参考引导（P04–P06）、L3 开放（P07–P09）；13 个参评系统无一达到 60/100；项目页 lab.einsia.ai/frontiercutbench。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2612.29424 ; https://arxiv.org/html/2612.29424v1",
+      "location": "摘要、第 2 节 Benchmark Composition、Table 1、Appendix A Task taxonomy",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-04",
+      "claim": "论文 Table 2 综合分（9 类宏平均）：Manus 2.0 56.82、GPT-6.3-astra 56.79、Gemini 4 Neon 55.87、GPT-6.2-astra 48.41、Claude Opus 5.5 47.14、GPT-6.2-sol 46.92、GLM-5.4 40.49、Kimi-K3.1-Pro 40.45、Qwen4-Max 39.57、DeepSeek-v4.1-Flash 38.24、Hunyuan-4 32.69、ChatCut 32.48、CapCut EditPilot 4.03。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "Figure 1 排行榜；Table 2 Performance of 13 autonomous agents",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-05",
+      "claim": "论文口径：10 个 API 计费的 CLI 编码 Agent 在隔离容器中运行（Codex、Antigravity、Claude Code、ZCode、DSH、Kimi CLI、Qwen Code、CodeBuddy 等各自原生 harness），3 个商业原生应用为 Manus 2.0、ChatCut、CapCut EditPilot；文章把它们表述为 10 个命令行 Agent + 2 款专用剪辑应用 + Manus 2.0，数量等价但分组不同。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "3.5 Cost Efficiency 段；Appendix C.1 Isolated coding-agent environments / Commercial native applications",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-06",
+      "claim": "论文 3.2 节原文：seven of the thirteen score below 41/100；领跑三强 56.82/56.79/55.87 与第四名 GPT-6.2-astra（48.41）拉开约 7.5 分。文章未写「7/13 低于 41」，本报告补记。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "3.2 Overall Performance",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-07",
+      "claim": "论文 P04 Motion Replication 最高分 GPT-6.3-astra 94.61；P04 中位动态保真度 0.688，中位视觉保真度 0.866（median dynamic fidelity 0.688 vs. visual fidelity 0.866）。与文章「最高 94.61、视觉还原度中位数 0.866、动态只有 0.688」一致。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "3.3 Model Capabilities across Tasks；3.4 Dynamic timing lags sharply",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-08",
+      "claim": "文章「9 类各取单项最高再等权平均得 59.35，比榜首 Manus 2.0 高 2.53」可复算：各类最高分 P01 37.51、P02 48.41、P03 73.47、P04 94.61、P05 57.25、P06 52.05、P07 54.84、P08 52.18、P09 63.87，合计 534.19，÷9 = 59.354；59.35 − 56.82 = 2.53。",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "由 https://arxiv.org/html/2612.29424v1 Table 2 与 3.3 节各类最高分计算",
+      "location": "Table 2 各类最高分；本报告 §2 复算行",
+      "status": "derived_from_primary_table"
+    },
+    {
+      "id": "EV-QV-09",
+      "claim": "论文 3.7 节人机一致性：benchmark 与人类偏好一致 70.8%（78 任务、234 份提交、212 次排序），评分员之间一致 72.7%。文章未提，本报告补记。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "3.7 Agreement with Human Judgments；Table Agreement (%)",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-10",
+      "claim": "论文 C.1 节评审独立性与自偏好检查：L2/L3 盲评调用 Gemini 4 Neon（medium thinking），模型与系统标识全部剥离并按内容哈希缓存；因 Gemini 4 Neon 也是参评系统，用纯程序判定的 L1 排名对照（Gemini 4 Neon 49.57 排第二，位于 GPT-6.3-astra 51.94 与 Manus 2.0 48.71 之间）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "Appendix C.1 Blinded judge independence and self-preference check",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-11",
+      "claim": "论文 3.5 节成本-分数 Pareto：DeepSeek-v4.1-Flash 0.52 美元/任务→38.24；Qwen4-Max 2.16→39.57；GPT-6.2-sol 2.34→46.92；Claude Opus 5.5 2.96→47.14（97.0% 缓存命中）；Gemini 4 Neon 5.43→55.87；GPT-6.3-astra 10.34→56.79；Manus 2.0 / ChatCut / CapCut EditPilot 按订阅计费，单列为水平参考线。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1",
+      "location": "3.5 Cost Efficiency and Pareto Analysis；Figure 5",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-12",
+      "claim": "文章第 02 节：四类工作与分工表——Screenwriter 用 Qwen4-Max；Visual Designer 用 DeepSeek-Flash 做视觉编排并调 ImageGen 批量出三视图；VideoGen 按镜头调 HappyWan-Prime/HappyWan/Wan 3.0/Wan 3.0-Prime；剪辑判断与后期用旗舰代码和多模态模型。作者自注 59.35 是事后选最高分、非多模型协作实测，榜单未列 QCA，评测未控制界面形态、无纯视频 API 对照组。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 02 节",
+      "location": "分工表与「需要说明的是」段",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-QV-13",
+      "claim": "文章第 03 节：工具三块（非编工程结构与基本操作含时间轴/多轨/入出点/余量 Handles、在线多轨工作台、FFmpeg+HyperFrames+Chromium）；HyperFrames 集成层封装 studio_read_file、studio_write_file、studio_seek、studio_frame、studio_set_text、studio_add_animation、studio_render 等 studio_* 工具；输出加 -movflags +faststart；成片 15–600 秒；局部改片四例（第三幕调亮、加长 1 秒两种约束、换主角造型）；渲染中 busy_mode steer 插话；成片后四轨精修台。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 03 节",
+      "location": "四块工作编号段与《Q达鸭探索世界》表格",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-QV-14",
+      "claim": "文章第 04 节实验：33 秒 992 帧无声 LinkUTM 演示片；A 组（文件读写/命令/交付工具）与 B 组（+VideoGen）均用代码渲染、均未调用 VideoGen；15.5 秒两组成片与参考片同为 8,709；帧 440–516 A 组 77 帧全部吻合、B 组 12 帧；A 组三次缓出公式 p=min(1,max(0,(frame-440)/76))、clicks=round(12481*(1-(1-p)**3))，帧 465 得 8,709；B 组采样点线性插值；拿走参考片离线重渲染 992 帧全部生成。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 04 节实验一与实验二",
+      "location": "「15.5 秒那一帧，为什么是 8,709？」与「再往前退一帧」小节",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-QV-15",
+      "claim": "文章第 04 节实验二、三：21.6 秒参考片与复刻片同为 16/100，前退一帧参考 14、复刻 15，断言 progress(648)==16 过、progress(647)==14 报错（实际 15）；音频 15 秒分 4 段每段 3.75 秒中间放脉冲，acrossfade=d=0.30:c1=tri:c2=tri 三接缝各重叠 0.30 秒使音轨缩到 14.10 秒，片尾补 0.90 秒静音，后三下拍手提前 0.30/0.60/0.90 秒，第四下早 27 帧；每切点两侧各留 0.15 秒环境声、以切点为中心 0.30 秒交叉淡化后回到原位。作者自注实验说明：未用官方题包或评分、77 帧只是计数片段、两组都没调 VideoGen 无法归因。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 04 节实验二、三与「实验说明」",
+      "location": "「再往前退一帧」「音轨补到 15 秒」与文末实验说明段",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-QV-16",
+      "claim": "文章第 05 节：并发合格概率 1-(1-p)^n，n=3、p=0.5 约 83.19%，串行见好即停平均 2.77 次，五路并发全跑完 5 次且耗时≈最慢一路 + 评审；单镜头 1–4 版本；模板/Skill + JSONL 批量；四类 Agent 错批流水线（t1–t5 表）；容量估算单版本无重拍至少 18 路、每镜 2–4 版本 + 25% 重拍按算例 45–90 路；一致性四步（锁关键帧后再并发拍动态、带版本号共享资产 Files、共享场记 Memory Stores、生成完成与已选定分开记并统一色温音量）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 05 节",
+      "location": "第 05 节 1–3 小节与错批表",
+      "status": "verified_article_text"
+    },
+    {
+      "id": "EV-QV-17",
+      "claim": "文章第 06 节自报数字：全平台单日峰值任务超 2,000 万；企业专项压测 300–1,000 请求/分钟、会话启动 P99 < 500 毫秒、端到端错误率 < 0.1%；一条跨周末任务 73 小时其中 66 小时（约 90%）沙箱暂停，恢复不到 1 秒；断线每用户轮次最多自动续跑 2 次。均为厂商自报，未见第三方审计。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 06 节",
+      "location": "「1. 稳定性」小节",
+      "status": "reported_by_vendor_in_article"
+    },
+    {
+      "id": "EV-QV-18",
+      "claim": "文章第 06 节成本：单条合格成片成本 =（模型+工具+沙箱+人工复核）/ 验收通过成片数；三笔样本 5 秒文生视频 65.63 Credits（视频 64.28、沙箱 0、模型图片 1.35、90.7 秒）、15 秒多镜头宣传片 262.17（视频 210.00、沙箱 2.50 占 0.95%、模型图片 49.67）、5 秒 Code2Video 19.87（沙箱 0.59 占 2.97%、模型图片 19.28、196.8 秒含 3 次看图）；直调 108 秒 vs 经 QCA 138 秒（+30 秒 27.8%）；视频生成以外 Credits 占 2.06% 与 2.25%；目标 Agent 额外成本 ≤1%（计划）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "文章第 06 节",
+      "location": "「2. 成本」小节三行表与对照段",
+      "status": "reported_by_vendor_in_article"
+    },
+    {
+      "id": "EV-QV-19",
+      "claim": "Qoder Cloud Agents 是阿里 Qoder 的全托管 AI Agent 运行平台，官方文档核心概念为 Agent、Environment、Session、Event；API base 为 https://api.qoder.com/api/v1/cloud；鉴权用 PAT 或 SAT（Authorization: Bearer）；事件可经 SSE 流或轮询接收；接入方式含 Plugin、Skill、MCP、SDK。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://docs.qoder.com/zh/cloud-agents/overview",
+      "location": "概览页「核心概念」「工作流程」「认证方式」",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-20",
+      "claim": "Qoder Cloud Agents Session 数据结构：budget 为 {type:'limit', max_credit_cost:'100.00'}（正十进制字符串，默认不设上限）；CAS 在收到新用户消息时检查预算，执行中的轮次即使超限也会继续完成，下一条用户消息被拒绝；usage 含 model_credits、sandbox_runtime_credits、tool_credits、total_credits。与文章「预算上限在收到新用户消息时才检查」一致。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://docs.qoder.com/zh/cloud-agents/api/sessions/schemas",
+      "location": "Session budget 与 Session usage 小节",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-21",
+      "claim": "npm 包 qca-sdk 读我示例显示 agent_toolset_20260401 的 configs 支持 ImageGen、VideoGen、DeliverArtifacts、ImageSearch 及 permission_policy；与文章 Python 示例的 tools 配置（agent_toolset_20260401，enabled_tools 含 VideoGen、ImageGen、Bash、Read、DeliverArtifacts）一致。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.npmjs.com/package/qca-sdk",
+      "location": "ManagedClient agents.update 示例",
+      "status": "verified_primary_package"
+    },
+    {
+      "id": "EV-QV-22",
+      "claim": "Qoder Video 为 Qoder 桌面扩展：2026-12-08 宣布接入 HappyWan 并支持 Wan 3.0，含导演工作台、分镜预览、四轨编辑，直连 Qoder Cloud Agents；QCA 更新日志 2026-11-22 记录运行中追加指令（Beta）、子代理配置更新、VideoGen 支持文本/首帧图/参考图。",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://www.uied.cn/posts/922509 ; https://changelog.qoder.com/cloudagents",
+      "location": "UIED 转载文首段与「HappyWan 接入」段；QCA changelog November 22, 2026 条目",
+      "status": "verified_secondary_report_plus_official_changelog"
+    },
+    {
+      "id": "EV-QV-23",
+      "claim": "HyperFrames（HeyGen 开源）：github.com/heygen-com/hyperframes，Apache-2.0，约 113.2k star / 10.7k fork，9,648 commits；定位「Write HTML. Render video. Built for agents.」，HTML/CSS/JS + 可寻址动画渲染确定性 MP4；10 个 skills；npx hyperframes init / preview / render；Node 22.19+ 与 FFmpeg；可云渲染或 AWS Lambda。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/heygen-com/hyperframes",
+      "location": "仓库首页 About、License、README Quick start 与 Skills 表",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-24",
+      "claim": "LinkUTM 公开演示片来自 github.com/smit-vanani/claude-promo-video（MIT，18 star，9 commits）：33 秒 Remotion 节拍锁定产品宣传片 demo（仓库 assets 目录下 demo.mp4），README 称从 URL 端到端生成 16:9 + 9:16 + 封面；FrontierCutBench 论文 P04 画面素材出处注明该仓库与 MIT 许可。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/smit-vanani/claude-promo-video ; https://arxiv.org/html/2612.29424v1",
+      "location": "仓库首页、README；论文 Frame credits（P04）",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-QV-25",
+      "claim": "论文 HTML 片段未出现 8,709 这一数字；8,709、77 帧、12 帧、14 vs 15、27 帧均出自文章第 04 节 Qoder 自测（未用官方题包/评分，A/B 两组均未调用 VideoGen），无第三方复现。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1 检索与文章第 04 节实验说明",
+      "location": "论文全文检索无 8709；文章「实验说明」段",
+      "status": "not_independently_reproduced"
+    },
+    {
+      "id": "EV-QV-26",
+      "claim": "本站概念图谱（data/roadmap.json）当前 28 节点 62 关系，含 C08 工具契约、C09 工具循环与韧性、C10 接口三层、C11 Agent Loop、C12 Harness 与 Loop Engineering、C15 多角色分工与 handoff、C17 四层评测与 Rubric、C18 证据体系与基线对账、C22 状态持有与源真相核查、C26 跨契约评测可移植性，可承接本文机制对账。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本站 data/roadmap.json 只读统计",
+      "location": "nodes 列表；relations 计数 62",
+      "status": "measured_local"
+    },
+    {
+      "id": "EV-QV-27",
+      "claim": "本站第 3/4/6/7 站讲义章节可承接对账：第 3 站有「模型只发请求，不执行函数」「一个合格的工具契约」「Hooks 与 fail-closed」「工具注解不是权限边界」；第 4 站有「停止条件不能由模型口头决定」「Harness：在什么环境里干，干完怎么验」「错误级联与状态机」「成本与路由也是 Loop 的一部分」；第 6 站有「多角色不是人多力量大」「共享上下文与 handoff」；第 7 站有「四层观测」「规则主判、LLM 辅助、人工兜底」「硬门禁先于平均分」「预注册、盲法、尺子指纹冻结」「外部基准与 LLM Judge」。",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "本站 stations/ 讲义标题只读提取",
+      "location": "03_tools_interfaces、04_loop_harness、06_multi_agent_graph、07_eval_evidence 的讲义二级/三级标题",
+      "status": "measured_local"
+    },
+    {
+      "id": "EV-QV-28",
+      "claim": "文章边界两处需标注：① 论文将 Manus 2.0、ChatCut、CapCut EditPilot 统称三个商业 native apps，文章表述为「2 款专用剪辑应用 + Manus 2.0」；② 正文第 5 节公式符号在公众号阅读器中丢失，仅存文字结论（83.19%、2.77 次、18 路、45–90 路）。",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/html/2612.29424v1 Appendix C.1 ; 文章第 05 节",
+      "location": "C.1 小节；第 05 节公式段",
+      "status": "verified_primary_page"
+    }
+  ]
+}

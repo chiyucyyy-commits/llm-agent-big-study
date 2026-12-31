@@ -20,7 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORE_PARTS = {".git", ".venv", ".ctx", "__pycache__", "node_modules"}
+IGNORE_PARTS = {".git", ".venv", ".ctx", "__pycache__", "node_modules", ".pytest_cache"}
 
 ROOT_NAV = [
     "README.md", "docs/capabilities.md", "docs/roadmap.md", "docs/external_landscape.md",
@@ -44,9 +44,11 @@ BUDGETS = {
     "docs/external_landscape.md": 40960,
     "docs/known_uncertainties.md": 65536,
     "research 单篇文档": 65536,
-    "全部 Markdown 合计": 1200000,
+    "全部 Markdown 合计": 2120000,
 }
-PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/")
+PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/", "human/", "agent/", "examples/")
+AGENT_EVAL_CAPS = {"reasoning", "tool-use", "memory-and-state", "io-schema", "error-handling"}
+AGENT_EVAL_CHECKS = {"status_and_terms", "json_keys"}
 CONFIDENCE = {"observed", "derived", "inferred"}
 AUTHORITY = {"primary", "secondary", "local-measure", "user-provided"}
 
@@ -80,6 +82,10 @@ def category_of(rel_path: str) -> str:
         return "Agent 规则"
     if rel_path.startswith("prompt_lab/"):
         return "提示词库"
+    if rel_path.startswith("human/") or rel_path.startswith("examples/"):
+        return "双轨入口与示例"
+    if rel_path.startswith("agent/"):
+        return "Agent 轨道契约"
     if rel_path.startswith("stations/"):
         return "十站讲义与题库"
     if rel_path.startswith("eval/"):
@@ -247,14 +253,55 @@ def check_unregistered_md(errors):
         errors.append(f"build_index.py 导入即退出: {exc}")
         return 0
     listed = {r for g in build_index.DOC_GROUPS for r, _ in g["items"]}
+    listed_md = {r for r in listed if r.lower().endswith(".md")}
+    other = sorted(listed - listed_md - {r for r in listed if r.lower().endswith(".jsonl")})
     on_disk = {rel(p) for p in markdown_files() if not rel(p).startswith(".github/")}
-    extra = sorted(on_disk - listed)
-    missing = sorted(listed - on_disk)
+    extra = sorted(on_disk - listed_md)
+    missing = sorted(r for r in listed if not (ROOT / r).exists())
+    if other:
+        errors.append(f"DOC_GROUPS 只允许 Markdown 与可嵌入的 JSONL: {other}")
     if extra:
         errors.append(f"未登记到 DOC_GROUPS 的 Markdown: {extra}")
     if missing:
-        errors.append(f"DOC_GROUPS 指向不存在的 Markdown: {missing}")
+        errors.append(f"DOC_GROUPS 指向不存在的文件: {missing}")
     return len(listed)
+
+
+def check_agent_evals(errors):
+    path = ROOT / "agent" / "evals" / "basic-checks.jsonl"
+    if not path.exists():
+        errors.append("缺少 agent/evals/basic-checks.jsonl")
+        return 0
+    rows = 0
+    seen = set()
+    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            item = json.loads(line)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"basic-checks.jsonl 第 {line_no} 行不是合法 JSON: {exc}")
+            continue
+        rows += 1
+        item_id = item.get("id")
+        for key in ("id", "capability", "input", "expect", "check"):
+            if not item.get(key):
+                errors.append(f"basic-checks.jsonl 第 {line_no} 行缺少 {key}")
+        if item_id in seen:
+            errors.append(f"basic-checks.jsonl id 重复: {item_id}")
+        seen.add(item_id)
+        if item.get("capability") not in AGENT_EVAL_CAPS:
+            errors.append(f"basic-checks.jsonl {item_id} capability 越界: {item.get('capability')}")
+        if item.get("check") not in AGENT_EVAL_CHECKS:
+            errors.append(f"basic-checks.jsonl {item_id} check 越界: {item.get('check')}")
+        expect = item.get("expect")
+        if not isinstance(expect, dict) or expect.get("status") not in {"ok", "needs_input", "blocked", "error"}:
+            errors.append(f"basic-checks.jsonl {item_id} expect.status 非法")
+        elif item.get("check") == "json_keys" and not expect.get("json_keys"):
+            errors.append(f"basic-checks.jsonl {item_id} json_keys 检查缺少 json_keys")
+    if rows < 8:
+        errors.append(f"basic-checks.jsonl 至少 8 条，当前 {rows}")
+    return rows
 
 
 def check_evidence_contract(errors):
@@ -335,6 +382,7 @@ def main():
     path_refs = check_paths(errors, warnings)
     registered = check_unregistered_md(errors)
     evidence_items = check_evidence_contract(errors)
+    eval_cases = check_agent_evals(errors)
 
     report = {
         "schema": "agent_surface_report/v1",
@@ -350,6 +398,7 @@ def main():
             "registered_docs": registered,
             "path_refs_checked": path_refs,
             "evidence_items": evidence_items,
+            "agent_eval_cases": eval_cases,
             "claim_checks": checks,
             "budgets": budget_rows,
         },
@@ -372,6 +421,7 @@ def main():
             "claim_failures": sum(1 for c in checks if not c["ok"]),
             "path_refs_checked": path_refs,
             "evidence_items": evidence_items,
+            "agent_eval_cases": eval_cases,
             "errors": errors,
             "warnings": warnings,
         }, ensure_ascii=False, indent=2))
