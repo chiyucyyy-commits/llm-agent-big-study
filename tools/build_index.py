@@ -121,6 +121,7 @@ EXTRA_DOC_GROUPS = [
         ("prompt_lab/benchmarks.md", "评测基准说明"),
         ("examples/01-hello-agent/README.md", "示例 01 · 代码说明"),
         ("examples/02-tool-calling/README.md", "示例 02 · 代码说明"),
+        ("examples/03-context-and-tools/README.md", "示例 03 · 上下文配对与卸载"),
         ("docs/coverage-gap.md", "覆盖差距说明"),
     ]},
     {"label": "给 Agent 的规范", "desc": "给编码 Agent 读取的能力边界与契约", "items": [
@@ -302,11 +303,9 @@ def render_prompt_counts(data):
     src = " · ".join(f"{source_labels[k]} <b>{by_source.get(k, 0)}</b>" for k in source_labels if by_source.get(k, 0))
     act = "、".join(f"{by_action.get(k, 0)} 条{action_labels[k]}" for k in ("revise", "keep", "new"))
     return (
-        f'<p class="sec-lead pl-lead">{total} 条提示词来自参考项目、对话记录、随手记与独立调研，按 {len(tax["categories"])} 类整理，先清洗再评测。'
-        "每条优化版都有中文与 English 两版，卡片里【】与 [] 中是可直接替换的待填字段，切换右上角语言即可对照；"
-        "静态契约分只查要素齐不齐，评测 rubric、12 条黑盒用例与静态评测报告都是给 AI 用的判据和数据；"
-        "真实模型黑盒 A/B 由助手在本地 Ollama 上代跑，结果见《三条实证路径》。</p>\n"
-        f'          <p class="pl-counts">{src}，合计 <b>{total}</b> 条；{act}。每条保留来源、原版、问题、优化版与改动理由。</p>'
+        f'<p class="sec-lead pl-lead">{total} 条提示词来自参考项目、对话记录、随手记与独立调研，按 {len(tax["categories"])} 类整理。'
+        "每张卡片可切换中 / 英版本，【】与 [] 内为待填字段，可直接替换使用。</p>\n"
+        f'          <p class="pl-counts">{src}，合计 <b>{total}</b> 条（{act}）；每条附原版、问题、优化版与改动理由。</p>'
     )
 
 
@@ -408,6 +407,13 @@ def main():
     html, n_docs, n_groups, n_prompts = build_html()
     (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
     print(f"index.html written: {len(html)} chars, {n_docs} docs embedded, {n_groups} groups, {n_prompts} prompts")
+    wb_script = ROOT / "studio" / "build_workbench.py"
+    if wb_script.exists():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_workbench", wb_script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.main()
 
 
 if __name__ == "__main__":

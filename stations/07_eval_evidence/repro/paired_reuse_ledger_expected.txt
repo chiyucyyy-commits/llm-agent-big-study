@@ -1,0 +1,145 @@
+{
+  "cost_basis": "整轮总 Token（Tokens 列），不是文章写的执行阶段 Token",
+  "paired_total": 1478,
+  "suite_rows": [
+    {
+      "suite": "AppWorld",
+      "paired": 585,
+      "pass_before_after": [
+        427,
+        448
+      ],
+      "pass_delta_pp": 3.59,
+      "total_token_m": [
+        81.77,
+        64.04
+      ],
+      "request_delta_pct": -16.8
+    },
+    {
+      "suite": "tau2-bench",
+      "paired": 279,
+      "pass_before_after": [
+        189,
+        201
+      ],
+      "pass_delta_pp": 4.3,
+      "total_token_m": "see_report",
+      "request_delta_pct": -23.4
+    },
+    {
+      "suite": "InfoOrgBench",
+      "paired": 147,
+      "pass_before_after": [
+        144,
+        147
+      ],
+      "pass_delta_pp": 2.04,
+      "total_token_m": "see_report",
+      "request_delta_pct": -9.4
+    },
+    {
+      "suite": "ChartMimic",
+      "paired": 162,
+      "pass_before_after": [
+        155,
+        159
+      ],
+      "pass_delta_pp": 2.47,
+      "total_token_m": [
+        11.0,
+        5.32
+      ],
+      "request_delta_pct": -43.4
+    },
+    {
+      "suite": "PresentBench",
+      "paired": 110,
+      "pass_before_after": [
+        101,
+        103
+      ],
+      "pass_delta_pp": 1.82,
+      "total_token_m": "see_report",
+      "request_delta_pct": -24.6
+    },
+    {
+      "suite": "bibliography",
+      "paired": 50,
+      "pass_before_after": [
+        31,
+        36
+      ],
+      "pass_delta_pp": 10.0,
+      "total_token_m": "see_report",
+      "request_delta_pct": -33.8
+    },
+    {
+      "suite": "video",
+      "paired": 45,
+      "pass_before_after": [
+        38,
+        45
+      ],
+      "pass_delta_pp": 15.56,
+      "total_token_m": "see_report",
+      "request_delta_pct": -21.1
+    }
+  ],
+  "pass_delta_pp_range": [
+    1.82,
+    15.56
+  ],
+  "request_delta_pct_range": [
+    -43.4,
+    -9.4
+  ],
+  "request_delta_pct_exact_bounds": [
+    -43.35,
+    -9.36
+  ],
+  "negative_subgroups": [
+    {
+      "name": "AgenticVBench/Repair",
+      "metric": "pass_strict_judge",
+      "before": "1/18",
+      "after": "0/18",
+      "regressed": true
+    },
+    {
+      "name": "AgenticVBench/Repurpose",
+      "metric": "total_token_pct",
+      "delta_pct": 7.7,
+      "requests_delta_pct": 6.2,
+      "regressed": true
+    },
+    {
+      "name": "tau2-bench/Airline",
+      "metric": "pass_and_token",
+      "before": "25/50, 2.26M",
+      "after": "25/50, 2.75M",
+      "regressed": true
+    }
+  ],
+  "verification_overhead_seconds": {
+    "tau2-bench": 20.5,
+    "AgenticVBench": 231.1,
+    "AppWorld": 1070.6,
+    "InfoOrgBench": 3217.2
+  },
+  "total_wall_time_delta_pct_including_learning_and_verification": "−5.8% 至 −13.6%（7 套件自报）",
+  "separate_cases_not_to_mix": {
+    "Results video-02-06": {
+      "before_s": 201.7,
+      "after_s": 90.6,
+      "speedup_x": 2.226
+    },
+    "homepage four-shot case": {
+      "before_s": 208.8,
+      "after_s": 67.9,
+      "time_delta_pct": -67.48
+    }
+  },
+  "partial_folding_ablation_note": "90 题消融：同通过率 Token −57.0%、成本 −50.7%；另 270 对不计入 1,478 主表",
+  "offline_fee_note": "离线模型费 $0 不等于零成本：仍有本地算力、认证与验证时间"
+}

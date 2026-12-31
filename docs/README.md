@@ -14,18 +14,21 @@
 | [来源清单](./sources.md) | 一手来源编号、固定版本、行号与 `REF:` 定位规则 |
 | [误区清单](./misconceptions.md) | 27 条常见误区及对应诊断题 |
 | [术语与概念词典](./concept-glossary.md) | 280 条 LLM Agent 术语，按 L0–L8 九层分组：中英名、定义、阐述、易混、关联、来源、对应站点与岗位语料提及数 |
+| [核心概念精讲](./agent-concepts-deep-dive.md) | 基于 47 篇新回源一手文献（S129–S175）与 6 组离线复算的机制深讲：缓存层级、上下文失效与修复、ACE 增量演化、工具代码化、防注入安全专章、Harness 工程、奖励黑客与裁判校准，附 32 个新术语速查 |
 | [岗位招聘术语提及分析](./job-market-terms.md) | 11,238 条岗位（AI 相关 6,309 条）上的文档级提及统计、分层曲线、零提及清单与口径边界 |
-| [跨项目与调研文章概念对账](./concept-reconciliation.md) | 39 条项目工程实践 + 59 条调研文章抽取与岗位语料的三源对账：一致区、岗位沉默区与待补面 |
-| [已知不确定](./known_uncertainties.md) | 继承自参考项目调研的边界与未核实项 |
+| [跨项目与调研文章概念对账](./concept-reconciliation.md) | 39 条项目工程实践 + 60 条调研文章抽取与岗位语料的三源对账：一致区、岗位沉默区与待补面 |
+| [已知不确定](./known_uncertainties.md) | 参考项目调研边界（R01–R16）与近期五包未核实项、口径纠偏汇总（R17） |
 | [覆盖差距](./coverage-gap.md) | 对外部路线与框架文档的差距检查（G 系列缺口） |
 | [开源发布参考原型对照](./open_source_prototypes.md) | 许可证、社区规范、README、网站外链、公开靶子与 CI 整改的原型出处、取舍与实测 |
 | [外部生态与概念边界扩展](../research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md) | 2026-12-23 论文、MCP 安全规范、GitHub 高热与社媒核验（含 X/小红书未达边界）|
 | [手搓 Agent Harness 文章调研](../research/agent_harness_minimal_1224/调研报告_从0到1手搓AgentHarness.md) | 2026-12-24 全文深读《从 0 到 1 手搓一个 Agent Harness》：12 节逐节拆解、回源 MCP 规范与 SDK、与第 3/4/6 站对账 |
 | [Qoder 视频 Agent 工程实践调研](../research/qoder_video_agent_1224/调研报告_Qoder视频Agent工程实践.md) | 2026-12-24 全文深读《Qoder 工程实践：视频 AI 正站在 Coding Agent 曾经的十字路口》：回源 FrontierCutBench 论文、QCA 文档与 HyperFrames 仓库，与第 3/4/6/7 站及用户态 harness 对账 |
 | [DeltaScience v1.1 科研评测系统调研](../research/deltascience_v11_1224/调研报告_DeltaScience_v1.1.md) | 2026-12-24 全文深读深势科技《DeltaScience v1.1正式发布》：回源官方平台内嵌数据（13 套配置 × 120 题 × 5 轮）、15 个 Harbor 题包、v1.0 技术报告与 arXiv，复算均分 / CI / pass 指标 / 学科热力 / 退役清单 / 多模态表，与第 4/7 站及用户态 harness 对账 |
-| [三巨头 Agent 工程路线与 REA 拆解](../research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md) | 2026-12-29 全文回源 Anthropic / OpenAI / Google 20 份一手工程文、34 页 PDF、ADK 2.0 & Agents SDK 源码与 Interactions API / A2A 规范：10 维对比、同名异义词表、REA 六层拆解与 4 项离线原语复现 |
+| [三巨头 Agent 工程路线与 REA 拆解](../research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md) | 2026-12-29 全文回源 Anthropic / OpenAI / Google 20 份一手工程文、34 页 PDF、ADK 2.0 & Agents SDK 源码与 Interactions API / A2A 规范：10 维对比、同名异义词表、REA 六层拆解与 4 项离线原语复现（2026-12-31 已落地第 2–8 站正文、S176–S181 与台账 B10） |
 | [2026-12-30 五篇文章全文深读与回源](../research/five_articles_1230/调研报告_五篇文章全文深读与回源.md) | 2026-12-31 对 2026-12-30 五篇公众号文章（DataWorks DataAgent 可观测 / Kimi for Science / Agent 成本优化 / 腾讯云开发者年终盘点 / AI Infra 与内存墙）全文深读：34 条回源核验、四条共识 + 三条反证、十站与概念词典对账、REA 六层拆解与 1 处数字勘误 |
-| [2026-12-31 两篇文章全文深读与回源](../research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md) | 2026-12-31 对机器之心 GeneLoop 效率自进化与 AI科技评论 罗平 GAIR 2026 演讲全文深读：56 行回源核验、52 条证据台账、六处口径纠偏（总 Token、两组视频案例、10 万小时 vs EgoWild 538.9 h、MM-Hand 成本等）、REA 六层拆解与离线复算 |
+| [2026-12-31 两篇文章全文深读与回源](../research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md) | 2026-12-31 对机器之心 GeneLoop 效率自进化与 AI科技评论 罗平 GAIR 2026 演讲全文深读：56 行回源核验、52 条证据台账、六处口径纠偏（总 Token、两组视频案例、10 万小时 vs EgoWild 538.9 h、MM-Hand 成本等）、REA 六层拆解与离线复算（已落地第 3/4/5/7/8/9 站正文、S182–S186、台账 B12 与配对账本复现） |
+| [核心概念补全与全文回源调研（47 篇新一手源）](../research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md) | 2026-12-31 深读 Manus、Breunig、LangChain、ACE、Cognition、Cursor、Anthropic 工具与评测、OpenAI Codex 与 Harness 工程、Stripe Minions、Cloudflare、Willison 六模式与 CaMeL、Armin Ronacher、Huyen、Lilian Weng、PRM、Hamel 等一手文献：回源纠偏清单、跨篇张力、REA 六层拆解与离线机制复算 |
+| [2026-12-31 京东技术《配置即架构：Agent Harness 的装配式哲学》全文深读与回源](../research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md) | 2026-12-31 全文深读京东技术「灵境 Agent」配置化方法论：五问题→五部件、四层配置（runtime/sandbox/spec/governance）、切换三步与安全三条；33 行回源核验、40 条证据台账、4 处纠偏（Anthropc 拼写、灵境 Agent 同名不同物、JoyAgent SDK 名、四底座宽口径），与 DSH「一切皆插件」对照及离线复算（已落地第 4 站 §12 等正文、Agent 契约、S187–S189、台账 B13 与配置装配回滚复现） |
 
 ## 双轨入口
 

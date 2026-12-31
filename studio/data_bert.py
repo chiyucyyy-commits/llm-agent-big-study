@@ -1,0 +1,293 @@
+# -*- coding: utf-8 -*-
+# BERT 工作站 — Devlin et al. 2018/NAACL 2019 "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (arXiv:1810.04805)
+
+META = {
+    "name": "BERT",
+    "en": "Bidirectional Encoder Representations from Transformers",
+    "paper": "Devlin et al. · NAACL 2019 · arXiv:1810.04805",
+    "theme": "双向编码器 · MLM + NSP · 预训练微调范式",
+    "summary_pro": "用多层双向 Transformer Encoder 做掩码语言模型（MLM）与下一句预测（NSP）预训练，再以统一预训练权重端到端微调下游任务；BERT-Base 为 12 层、768 维、12 头（110M 参数），BERT-Large 为 24 层、1024 维、16 头（340M 参数）。",
+    "summary_teach": "先做海量完形填空，再进专业补习班——BERT 把一句话里 15% 的词遮住让模型根据左右两边语境猜回来，练就双向理解力；换任务时不用重造网络，只换一个输出头微调即可。",
+}
+
+NODES = [
+    {"id": "input", "label": "输入句子对", "en": "Sentence A / B", "shape": "[B, L≤512]",
+     "x": 20, "y": 180, "w": 140, "h": 90, "color": "#334155", "kind": "io"},
+    {"id": "tok", "label": "WordPiece 分词", "en": "[CLS] ... [SEP] ... [SEP]", "shape": "Token IDs [B, 512]",
+     "x": 200, "y": 180, "w": 160, "h": 90, "color": "#475569", "kind": "io"},
+    {"id": "emb", "label": "三层嵌入求和", "en": "Token + Segment + Pos", "shape": "[B, 512, 768]",
+     "x": 400, "y": 170, "w": 180, "h": 110, "color": "#0369a1", "kind": "enc"},
+    {"id": "enc", "label": "双向 Encoder ×12", "en": "Bidirectional Transformer", "shape": "[B, 512, 768]",
+     "x": 630, "y": 155, "w": 200, "h": 140, "color": "#1d4ed8", "kind": "stage", "badge": "×12 / ×24"},
+    {"id": "mlm", "label": "MLM 掩码头", "en": "Dense + GELU + LM Head", "shape": "[B, 512, 30522]",
+     "x": 890, "y": 50, "w": 170, "h": 100, "color": "#d97706", "kind": "dec", "badge": "15% 遮蔽"},
+    {"id": "mlm_out", "label": "被遮词分布", "en": "MLM Softmax", "shape": "P(token | context)",
+     "x": 1100, "y": 50, "w": 150, "h": 100, "color": "#16a34a", "kind": "io"},
+    {"id": "pool", "label": "[CLS] 池化", "en": "Dense + Tanh", "shape": "[B, 768]",
+     "x": 890, "y": 280, "w": 170, "h": 100, "color": "#7c3aed", "kind": "mid"},
+    {"id": "nsp_out", "label": "NSP 二分类", "en": "IsNext / NotNext", "shape": "2 类 logits",
+     "x": 1100, "y": 280, "w": 150, "h": 100, "color": "#9f1239", "kind": "io"},
+]
+
+EDGES = [
+    {"src": "input", "dst": "tok", "label": "原始文本", "anchor": ["r", "l"]},
+    {"src": "tok", "dst": "emb", "label": "Token IDs", "anchor": ["r", "l"]},
+    {"src": "emb", "dst": "enc", "label": "融合向量", "anchor": ["r", "l"]},
+    {"src": "enc", "dst": "mlm", "label": "遮蔽位隐状态", "anchor": ["r", "l"]},
+    {"src": "mlm", "dst": "mlm_out", "label": "logits", "anchor": ["r", "l"]},
+    {"src": "enc", "dst": "pool", "label": "首位置向量", "anchor": ["r", "l"]},
+    {"src": "pool", "dst": "nsp_out", "label": "句对特征", "anchor": ["r", "l"]},
+]
+
+MODULES = {
+    "input": {
+        "title": "输入句子对", "en": "Input Sentence Pair",
+        "shape": "原始文本（单句或句对），最大序列长度 512",
+        "pro": {
+            "one": "预训练语料为 BooksCorpus（约 8 亿词）与英文维基百科（约 25 亿词），任务输入是单句或一对句子。",
+            "mech": "单句任务（如情感分类）只填 Sentence A；句对任务（如 NLI 自然语言推理、问答）同时输入 Sentence A 与 Sentence B。训练 NSP 时，50% 样本中 B 是 A 的真实下一句（IsNext），另外 50% 从语料随机采样作为负例（NotNext）。所有样本统一截断或填充到最大长度 512。",
+            "facts": ["BooksCorpus + Wikipedia", "最大序列长度 512", "50% 正例句对 / 50% 随机负例", "句对用 [SEP] 分隔"],
+            "quote": "通用的句子级表示，必须既能读懂单句，也能判断两句之间的关系。",
+        },
+        "teach": {
+            "one": "喂给 BERT 的原料可以是一句话，也可以是两句话组成的一对。",
+            "mech": "如果任务是判断一句话的情绪，只给一句就行；如果任务是判断两句话是不是一问一答、或者后一句是不是前一句的合理下文，就同时给两句。为了防止模型死记硬背，训练里一半的两句是真的连着，另一半是随机凑对的。",
+            "facts": ["支持单句和句对", "最长 512 个词片", "真假句对各占一半"],
+            "quote": "一句能读懂意思，两句能判断关系。",
+        },
+        "graph": None,
+    },
+    "tok": {
+        "title": "WordPiece 分词与特殊符号", "en": "WordPiece Tokenization",
+        "shape": "Vocab ≈ 30,522 · 序列头加 [CLS]，句间/句尾加 [SEP]",
+        "pro": {
+            "one": "用 WordPiece 子词切分文本（词表 30,522），序列开头插入 [CLS]，每句末尾插入 [SEP]。",
+            "mech": "WordPiece 把罕见词拆成常见子词片段（用 ## 标记非首片段），显著缓解未登录词（OOV）问题。[CLS] 是序列第一个 token，其最终层隐状态被设计为聚合整句信息，供分类/NSP 使用；[SEP] 显式标出句子边界，让自注意力能区分 A/B 两段。",
+            "facts": ["词表 30,522", "## 子词续接符", "[CLS] 句首聚合位", "[SEP] 句界标记"],
+            "quote": "[CLS] 是 BERT 给每句话预留的『班长座位』，专门替全班发言。",
+        },
+        "teach": {
+            "one": "把句子切成小积木块，并在最前面放一个特殊标记 [CLS] 当代表。",
+            "mech": "遇到不认识的生僻词不用慌，BERT 把它拆成见过的词根词缀（子词）。另外它会在每句话前放个 [CLS] 小旗子、句子之间插个 [SEP] 栏杆，让模型分得清哪里是一句的开头、哪里是两句的分界。",
+            "facts": ["生僻词拆小词", "[CLS] 当全班代表", "[SEP] 当分界线"],
+            "quote": "把长句拆成熟悉的小零件，再挂好起点和分界牌。",
+        },
+        "graph": None,
+    },
+    "emb": {
+        "title": "三层嵌入求和", "en": "Token + Segment + Position Embeddings",
+        "shape": "E_tok + E_seg + E_pos → [B, L, H]，H=768 (Base) / 1024 (Large)",
+        "pro": {
+            "one": "最终输入嵌入 = Token 嵌入 + 句段（Segment）嵌入 + 绝对位置嵌入，经 LayerNorm 与 Dropout 后送入编码器。",
+            "mech": "三项嵌入均为可学习参数表：Token Embedding 把离散 ID 映射到 H 维向量；Segment Embedding 只有 A/B 两个取值，告诉模型每个 token 属于第一句还是第二句（单句输入全用 A）；Position Embedding 是可学习的绝对位置向量（0..511），注入顺序信息。三者逐元素相加后做 LayerNorm 与 Dropout（p=0.1）。",
+            "facts": ["三种嵌入逐元素相加", "Segment 区分句子 A / B", "可学习绝对位置编码 0..511", "LayerNorm + Dropout 0.1"],
+            "quote": "词本身是什么、属于哪一句、排在第几个位置，三种信息缺一不可。",
+        },
+        "teach": {
+            "one": "每个词的初始向量由三张小卡片叠出来：词义卡、分组卡、座位号卡。",
+            "mech": "模型看到的不是文字，而是一串数字坐标。词义卡记录这个词大概什么意思；分组卡标红或标蓝表示它属于第一句还是第二句；座位号卡写明它坐第几排（第几个位置）。三张卡片上的数字相加，这个词就同时知道了自己是谁、跟谁一队、坐在哪里。",
+            "facts": ["词义 + 分组 + 位置", "相加成一个向量", "位置信息靠位置卡给"],
+            "quote": "知道你是谁、哪一组、坐哪排，模型才算拿到了完整的入场信息。",
+        },
+        "graph": {
+            "nodes": [
+                {"id": "ids", "label": "Token IDs", "en": "离散索引", "x": 20, "y": 130, "w": 120, "h": 70, "color": "#334155"},
+                {"id": "te", "label": "Token Emb", "en": "词表嵌入表", "x": 185, "y": 20, "w": 150, "h": 70, "color": "#0369a1"},
+                {"id": "se", "label": "Segment Emb", "en": "A / B 两组", "x": 185, "y": 130, "w": 150, "h": 70, "color": "#0284c7"},
+                {"id": "pe", "label": "Position Emb", "en": "位置 0..511", "x": 185, "y": 240, "w": 150, "h": 70, "color": "#0e7490"},
+                {"id": "add", "label": "+ LayerNorm", "en": "求和与归一化", "x": 380, "y": 130, "w": 160, "h": 70, "color": "#7c3aed"},
+                {"id": "out", "label": "输入表示 X", "en": "[B, L, 768]", "x": 590, "y": 130, "w": 140, "h": 70, "color": "#16a34a"},
+            ],
+            "edges": [
+                {"src": "ids", "dst": "te", "anchor": ["r", "l"]},
+                {"src": "ids", "dst": "se", "anchor": ["r", "l"]},
+                {"src": "ids", "dst": "pe", "anchor": ["r", "l"]},
+                {"src": "te", "dst": "add", "anchor": ["r", "l"]},
+                {"src": "se", "dst": "add", "anchor": ["r", "l"]},
+                {"src": "pe", "dst": "add", "anchor": ["r", "l"]},
+                {"src": "add", "dst": "out", "anchor": ["r", "l"]},
+            ],
+        },
+    },
+    "enc": {
+        "title": "双向 Transformer 编码器堆叠", "en": "Bidirectional Transformer Encoder Stack",
+        "shape": "L=12, H=768, A=12 (Base, 110M) ｜ L=24, H=1024, A=16 (Large, 340M)",
+        "pro": {
+            "one": "堆叠 12（Base）或 24（Large）层双向 Transformer Encoder，自注意力不施加未来掩码，任意位置可同时 attend 左右全部上下文。",
+            "mech": "每层包含多头自注意力（Multi-Head Self-Attention）与逐位置前馈网络 FFN（中间维 4H = 3072 / 4096，激活 GELU）。所谓『双向』是指自注意力矩阵没有任何上三角 -∞ 掩码：第 t 个位置的 query 同时与左侧和右侧所有 token 的 key 计算点积注意力，信息双向流动。这是 BERT 相对单向 GPT 的核心结构差异，也是它必须用 MLM 而非直接预测下一词的原因——若直接预测下一词，双向注意力会让模型直接看到答案。",
+            "facts": ["自注意力无因果掩码", "FFN 中间层 4H", "残差连接 + Post-LayerNorm", "BERT-Base 110M / Large 340M"],
+            "quote": "左边和右边的词一起看，词义才不容易看走眼——但代价是必须把要猜的词遮住。",
+        },
+        "teach": {
+            "one": "每一层里的每个词都能同时转头看左边、看右边，12 层叠起来理解非常深。",
+            "mech": "想象你在读苹果发布了新手机，苹果是水果还是公司？看右边有手机就明白了。BERT 的每一层都允许所有词互相交流信息（自注意力），前馈网络再逐个消化这些信息，重复 12 层（大版 24 层），每个词的位置上都凝聚了整句话的上下文含义。",
+            "facts": ["左右信息都能看到", "多头注意力多角度理解", "12 层（大版 24 层）"],
+            "quote": "前后文一起看，所以叫双向编码器；也正因为全看得见，猜词训练时必须先把答案捂住。",
+        },
+        "graph": {
+            "nodes": [
+                {"id": "x", "label": "输入 x", "en": "Hidden States", "x": 20, "y": 120, "w": 110, "h": 72, "color": "#334155"},
+                {"id": "mha", "label": "Multi-Head Self-Attn", "en": "12 / 16 头双向", "x": 180, "y": 40, "w": 180, "h": 72, "color": "#1d4ed8"},
+                {"id": "ln1", "label": "Add & LayerNorm", "en": "残差 + 归一化", "x": 410, "y": 40, "w": 170, "h": 72, "color": "#64748b"},
+                {"id": "ffn", "label": "FFN (4H, GELU)", "en": "768→3072→768", "x": 180, "y": 210, "w": 180, "h": 72, "color": "#0369a1"},
+                {"id": "ln2", "label": "Add & LayerNorm", "en": "残差 + 归一化", "x": 410, "y": 210, "w": 170, "h": 72, "color": "#64748b"},
+                {"id": "out", "label": "输出到下一层", "en": "Encoder h+1", "x": 640, "y": 125, "w": 150, "h": 72, "color": "#16a34a"},
+            ],
+            "edges": [
+                {"src": "x", "dst": "mha", "anchor": ["r", "l"]},
+                {"src": "mha", "dst": "ln1", "anchor": ["r", "l"]},
+                {"src": "ln1", "dst": "ffn", "anchor": ["b", "t"]},
+                {"src": "ffn", "dst": "ln2", "anchor": ["r", "l"]},
+                {"src": "ln2", "dst": "out", "anchor": ["r", "l"]},
+            ],
+        },
+    },
+    "mlm": {
+        "title": "MLM 掩码语言模型头", "en": "Masked Language Model Head (15% Masking, 80/10/10)",
+        "shape": "选中位置隐状态 [B, N_mask, H] → 词表 logits [B, N_mask, V]",
+        "pro": {
+            "one": "随机选中 15% 的 token 位置参与预测，其中 80% 替换为 [MASK]、10% 换成随机词、10% 保持原词，训练模型还原真实词。",
+            "mech": "若 100% 直接替换成 [MASK]，预训练阶段见过大量 [MASK] 而微调阶段一个都没有，会造成 pretrain–finetune mismatch；若全部替换，模型又可能依赖原词偷懒。80/10/10 规则让模型对每一个输入位置都不能掉以轻心：被 [MASK] 的必须猜，是原词的也可能是干扰项。计算交叉熵损失时只对这 15% 被选中的位置计损失，其余位置不计 loss。",
+            "facts": ["随机选 15% token", "80% 换 [MASK]", "10% 换随机词 / 10% 不变", "仅对被选中位置算交叉熵"],
+            "quote": "只遮不提示会训推不一致，只换真词会偷懒——80/10/10 是兼顾两者的折中。",
+        },
+        "teach": {
+            "one": "玩蒙词游戏：一句话里随机挑 15% 的词考模型，但题目不全写____。",
+            "mech": "挑出来的词里，80% 直接换成 [MASK]（明明白白的填空题）；10% 偷偷换成别的词、10% 保留原样，但不告诉模型哪道是哪类。这样模型不敢只盯着 [MASK] 看，每个词都得认真读上下文，而且到了真正考试（下游微调）没有 [MASK] 时也不慌。",
+            "facts": ["15% 的词被抽考", "80% 真遮住", "20% 换假词或不换防偷懒"],
+            "quote": "考试题型混着出，模型才不会只会一种套路。",
+        },
+        "graph": {
+            "nodes": [
+                {"id": "sel", "label": "随机抽取 15%", "en": "Select Positions", "x": 20, "y": 130, "w": 140, "h": 70, "color": "#334155"},
+                {"id": "p80", "label": "80% → [MASK]", "en": "替换为掩码符", "x": 220, "y": 20, "w": 160, "h": 70, "color": "#d97706"},
+                {"id": "p10r", "label": "10% → 随机词", "en": "随机替换", "x": 220, "y": 130, "w": 160, "h": 70, "color": "#b45309"},
+                {"id": "p10k", "label": "10% → 原词", "en": "保持不变", "x": 220, "y": 240, "w": 160, "h": 70, "color": "#92400e"},
+                {"id": "loss", "label": "交叉熵 Loss", "en": "仅 15% 位置计损", "x": 450, "y": 130, "w": 170, "h": 70, "color": "#16a34a"},
+            ],
+            "edges": [
+                {"src": "sel", "dst": "p80", "anchor": ["r", "l"]},
+                {"src": "sel", "dst": "p10r", "anchor": ["r", "l"]},
+                {"src": "sel", "dst": "p10k", "anchor": ["r", "l"]},
+                {"src": "p80", "dst": "loss", "anchor": ["r", "l"]},
+                {"src": "p10r", "dst": "loss", "anchor": ["r", "l"]},
+                {"src": "p10k", "dst": "loss", "anchor": ["r", "l"]},
+            ],
+        },
+    },
+    "mlm_out": {
+        "title": "被遮词概率分布", "en": "MLM Vocabulary Distribution",
+        "shape": "Softmax over V=30,522 → 每个被遮位置的词概率",
+        "pro": {
+            "one": "MLM 头将隐状态投影回词表大小并做 Softmax，得到真实被遮词的概率分布，构成预训练第一损失 L_MLM。",
+            "mech": "结构为 Hidden(768) → Dense(768, GELU) → LayerNorm → 解码到词表（与输入嵌入矩阵权重共享/transpose，GPT-1 式绑定思路在 BERT 中同样用于压缩输出层参数）。对数几率经 Softmax 得到词表上的概率，最小化 -log P(x_i | x_其余位置) 迫使模型学习深层句法语义表示。",
+            "facts": ["词表大小 30,522", "与输入嵌入共享权重", "只优化被选中 15% 位置", "双向语境还原原词"],
+            "quote": "能把 15% 的空填对，前提是已经把剩下的 85% 读懂了。",
+        },
+        "teach": {
+            "one": "模型给词表里 3 万个词各打一个概率分，分数最高的就是它认为填进去最顺的词。",
+            "mech": "比如句子是今天外面下雪了，好__啊，模型根据下雪这个前文算出冷的概率最高。猜错了就算一笔损失分，反向传播调整网络参数，下次再遇到类似语境就猜得更准。",
+            "facts": ["3 万个词里挑答案", "概率最高即预测词", "猜错就改参数"],
+            "quote": "完形填空做得好，是因为上下文真的读懂了。",
+        },
+        "graph": None,
+    },
+    "pool": {
+        "title": "[CLS] 池化层", "en": "[CLS] Pooling & Dense-Tanh Pooler",
+        "shape": "h_[CLS] ∈ ℝ^768 → Pooler → ℝ^768",
+        "pro": {
+            "one": "取最后一层 [CLS] 位置的隐状态，经一个额外 Dense(H) + Tanh 变换（Pooler）作为整句的聚合表示。",
+            "mech": "虽然 [CLS] 没有直接参与 MLM 的填空预测，但在每一层自注意力中它都能 attend 所有 token，经过 12 层双向信息汇聚，其隐状态可视为全句摘要。原论文加一个带 Tanh 的 Pooler 层专门服务于 NSP 预训练；下游分类微调时，也常直接取 [CLS] 隐状态或再微调 Pooler 参数。",
+            "facts": ["取序列第 0 位隐状态", "Dense + Tanh 变换", "NSP 直接读此向量", "分类微调的核心入口"],
+            "quote": "[CLS] 每轮都跟所有词开过会，最后一句话让它总结再合适不过。",
+        },
+        "teach": {
+            "one": "把队伍最前面的班长[CLS] 脑子里的想法抽出来，当作整句话的总结。",
+            "mech": "因为每层所有词都和 [CLS] 互相交流，到最后 [CLS] 这个位置已经装下了全句的重点。再经过一层小变换压一压，就得到一个代表整句话含义的向量，交给后面的分类器判断。",
+            "facts": ["取 [CLS] 位置向量", "融合全句信息", "供句级任务使用"],
+            "quote": "一句话的中心思想，浓缩进第一个特殊位置里。",
+        },
+        "graph": None,
+    },
+    "nsp_out": {
+        "title": "NSP 下一句预测头", "en": "Next Sentence Prediction Head",
+        "shape": "ℝ^768 → Linear(768, 2) → IsNext / NotNext",
+        "pro": {
+            "one": "在 Pooler 输出上接一个二分类线性层，预测 Sentence B 是否紧接着 Sentence A（IsNext=真 / NotNext=假），损失 L = L_MLM + L_NSP。",
+            "mech": "预训练总目标为两个交叉熵损失之和 L_MLM + L_NSP，多任务同时反向传播更新同一套编码器参数。NSP 的动机是让模型理解句间关系，以支持问答（QA）和自然语言推理（NLI）。后续研究（如 RoBERTa, Liu et al. 2019）发现 NSP 收益有限甚至带来噪声，移除 NSP 改用更长连续文本与动态掩码后效果更强。",
+            "facts": ["二分类交叉熵", "与 MLM 联合训练", "服务 QA 与 NLI 句间任务", "RoBERTa 后续证明可移除"],
+            "quote": "MLM 教它读懂一句话里的词，NSP 试图教它读懂两句话之间的关系。",
+        },
+        "teach": {
+            "one": "让模型判断第二句话是不是第一句话的亲弟弟（真实下一句），不是瞎凑的。",
+            "mech": "预训练时把这两个任务的错题本合在一起改（两个损失相加），编码器被两边一起锻炼。不过后来研究者（比如 RoBERTa）发现，这第二项考试题目太简单、帮助不大，去掉它专心练完形填空反而考得更好。",
+            "facts": ["判断两句是否相连", "和 MLM 一起训练", "后来 RoBERTa 把它去掉了"],
+            "quote": "多一道题不一定多一分本事——NSP 就是个被后来者优化的例子。",
+        },
+        "graph": None,
+    },
+}
+
+FLOW = [
+    {"node": "input", "tag": "Step 1 · 语料采样", "op": "抽取连续句对", "dims": "L ≤ 512",
+     "pro": "从 BooksCorpus / Wikipedia 采样连续两句（50%）或拼接非相邻句（50%）。",
+     "teach": "从书里挑一段话，一半用真连在一起的两句，一半随便拼两句。"},
+    {"node": "tok", "tag": "Step 2 · 分词", "op": "WordPiece 与特殊标记", "dims": "Token IDs [B, L]",
+     "pro": "切分为子词 ID，序列首加 [CLS]，句间与句尾加 [SEP]，填充/截断到统一长度。",
+     "teach": "切成小词块，头尾插上 [CLS] 和 [SEP] 标志牌。"},
+    {"node": "emb", "tag": "Step 3 · 嵌入装配", "op": "Token + Segment + Pos 求和", "dims": "[B, L] → [B, L, 768]",
+     "pro": "三种嵌入表查表后逐元素相加，经 LayerNorm 与 Dropout 得到初始输入序列。",
+     "teach": "把词义、分组、座位号三种信息加成每个词的初始坐标。"},
+    {"node": "enc", "tag": "Step 4 · 双向编码", "op": "12/24 层双向自注意力", "dims": "[B, L, 768] → [B, L, 768]",
+     "activeEdges": [["emb", "enc"]],
+     "pro": "无因果掩码的多头自注意力让任意位置融合左右全文语境，逐层提炼上下文相关表示。",
+     "teach": "每个词同时参考前后左右所有词，一层层把意思琢磨透。"},
+    {"node": "mlm", "tag": "Step 5a · MLM 分支", "op": "15% 位置遮蔽与还原", "dims": "[B, N_mask, 768] → [B, N_mask, 30522]",
+     "activeEdges": [["enc", "mlm"]],
+     "pro": "对被选中位置（80% MASK / 10% 随机 / 10% 原词）的隐状态做变换并投影到词表。",
+     "teach": "把被抽考的那 15% 位置的向量拿出来，猜它们原本是什么词。"},
+    {"node": "mlm_out", "tag": "Step 6a · MLM 损失", "op": "Softmax 与交叉熵", "dims": "词表概率 P(w_i)",
+     "pro": "计算真实被遮词的对数似然损失 L_MLM，仅在被选中的 15% 位置上反向传播。",
+     "teach": "看看猜原词的把握有多大，猜错就顺着错误改参数。"},
+    {"node": "pool", "tag": "Step 5b · 句向量汇聚", "op": "[CLS] Pooler", "dims": "[B, 768] → [B, 768]",
+     "activeEdges": [["enc", "pool"]],
+     "pro": "取首 token 最终隐状态，经 Dense + Tanh 得到句对级表示向量。",
+     "teach": "取出班长[CLS] 脑中的总结向量，再加工一下。"},
+    {"node": "nsp_out", "tag": "Step 6b · NSP 与联合训练", "op": "NSP 二分类与 L_MLM+L_NSP", "dims": "2 类 logits → 联合损失",
+     "activeEdges": [["pool", "nsp_out"]],
+     "pro": "输出 IsNext 概率并计算 L_NSP，与 L_MLM 相加联合更新编码器；下游任务换任务头微调即可。",
+     "teach": "同时判断两句是不是连着，两份错题一起改；以后做别的任务只需微调。"},
+]
+
+PAPER = {
+    "title": "BERT 论文精读：双向预训练如何统一 NLP",
+    "sections": [
+        {"title": "1. 背景：单向语言模型的局限与 ELMo/GPT 路线",
+         "pro": "2018 年前语言模型预训练主要有两条路线：GPT 式单向自回归语言模型（只看左边），以及 ELMo 式两个单向 LSTM 浅层拼接（特征式抽取）。许多语言理解任务（如问答、推理）本质需要同时利用左右上下文；单向模型直接在 token 内双向 attend 会泄露被预测词本身。BERT 提出微调式（Fine-tuning）深度双向表示方案，用同一套预训练参数初始化不同下游架构。",
+         "teach": "以前读文章要么只许从前往后读（GPT），要么两个只懂一半方向的模型各看一边再拼起来（ELMo）。BERT 想让一个模型堂堂正正左右一起看，于是干脆把要考的词遮住，这样就不会偷看答案。"},
+        {"title": "2. 模型结构：堆叠双向 Transformer Encoder",
+         "pro": "沿用 Transformer（Vaswani et al. 2017）Encoder 结构。BERT-Base：L=12 层、隐藏维 H=768、自注意力头数 A=12、总参数 110M；BERT-Large：L=24、H=1024、A=16、总参数 340M。前馈层中间维度为 4H，激活函数为 GELU。Embedding 由 Token、Segment、Position 三部分求和，最大位置长度 512。刻意保持 BERT-Base 规模与 OpenAI GPT 接近以便公平对比。",
+         "teach": "BERT 的主体就是 Transformer 的左半边（编码器）层层叠起来。小杯（Base）12 层 1.1 亿参数，大杯（Large）24 层 3.4 亿参数，故意和当时的 GPT 用差不多的小杯身材比赛，赢了才更有说服力。"},
+        {"title": "3. 预训练任务一：Masked Language Model（MLM）",
+         "pro": "随机选择 15% 的 token 位置作为预测目标：80% 替换为 [MASK]，10% 替换为随机 token，10% 保持不变；输出层预测这些位置的原始 token。损失函数只统计这 15% 位置。15% 的比例与 80/10/10 规则缓解了预训练有 [MASK]、微调无 [MASK]的不一致以及模型忽略非掩码位置两个问题。论文实验（附录 C）表明随机替换策略带来约 1% 左右的微调性能差异，消融显示去掉 NSP 对 NLI 与 QA 影响明显（在原论文设定下）。",
+         "teach": "每句话随机遮住 15% 的词让模型猜。为了不让模型一到没有 [MASK] 的真实考场就发懵，遮住的那批里只有八成真的放 [MASK]，一成换成别的词，一成不动。模型因此每个位置都不敢偷懒。"},
+        {"title": "4. 预训练任务二：Next Sentence Prediction（NSP）与语料",
+         "pro": "为服务 QA、NLI 等句对级任务，设计 NSP 二分类：训练样本一半 B 是 A 的真实下一句（IsNext），一半 B 为随机句子（NotNext）。预训练语料为 BooksCorpus（800M words）与 English Wikipedia（2,500M words）。训练超参：batch size 256（512×512 等效 token 批次）、1,000,000 步（约 40 epochs）、Adam lr=1e-4（warmup 10,000 步）、L2 weight decay 0.01、dropout 0.1、GELU、float16 训练。",
+         "teach": "BERT 认为问答和推理得懂两句之间的关系，所以额外加了判断后一句是不是接前一句的二分类题。它在 33 亿词的书本和维基百科语料上刷了一百万步完形填空加接龙判断题。"},
+        {"title": "5. 微调范式：一套骨架适配 11 项任务",
+         "pro": "微调时加载预训练 BERT 权重，在末端加一个任务特定输出层即可端到端微调：单句/句对分类用 [CLS] Pooler 接线性层；token 级任务（NER）用所有 token 的隐状态接分类层；问答（SQuAD）用每个 token 的表示预测答案起始/结束位置概率。自注意力架构允许同一模型同时处理单句与句对输入。论文在 GLUE 11 项任务、SQuAD v1.1/v2.0、SWAG 上全面刷新当时纪录（如 GLUE 测试集均分 82.1，相比此前最佳提升 7.7 点）。",
+         "teach": "这是 BERT 最大的颠覆：以前每个 NLP 任务都要专门设计一套网络，BERT 说预训练的身体大家都一样，换任务只换顶上的帽子。做分类就接个分类帽子，做问答就接个预测答案位置帽子，然后拿任务数据把全身微调一遍，一口气拿下 11 个任务冠军。"},
+        {"title": "6. 消融、影响与后续演进",
+         "pro": "消融实验表明：双向性（对比 No BiDi / LTR 单向模型）是 BERT 取得大幅提升的最关键因素；深层模型（24 层优于 12 层）在理解任务上持续受益。局限性包括：MLM 引入 [MASK] 带来训推差距、MLM 独立预测各位置忽略被遮词间相关性、NSP 任务过于简单。后续 RoBERTa 用动态掩码、去掉 NSP、更大 batch 和更多数据改进训练配方；DistilBERT/ALBERT 做蒸馏与参数共享压缩；ModernBERT 等延续 Encoder 路线引入 RoPE 等现代组件。",
+         "teach": "作者做了对照实验：把左右都看改成只看左边，成绩立刻大跌，证明双向才是真功臣。当然它也有小毛病（比如被遮的词之间不能互相提醒），后来的 RoBERTa、ALBERT 这些改进版都在此基础上修修补补变得更强。"},
+    ],
+}
+
+ARCH = {
+    "meta": META,
+    "nodes": NODES,
+    "edges": EDGES,
+    "modules": MODULES,
+    "flow": FLOW,
+    "paper": PAPER,
+}

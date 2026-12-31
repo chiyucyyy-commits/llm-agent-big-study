@@ -592,6 +592,17 @@
 > ---
 >
 
+
+## R17 · 2026-12-29～12-31 近期调研包的未核实边界与引用禁区
+
+以下为近期五个调研包自带的 `【缺】` / 自报边界摘要，详细逐条台账见各包 `evidence.json`（正文标签口径：自报产品/基准数字一律标 `【文】`，只有本地离线脚本或本机实跑标 `【验】`）：
+
+1. **三巨头（`bigtech_agent_architecture_1229`）**：闭源托管服务（Claude Managed Agents、[OI] Agents API、Vertex AI Agent Engine）未在本机部署重跑；TTFT p50 −60%/p95 −90%、研究多代理 +90.2%、15× token 均为厂商自报 `【文】`；`openai-agents-python` 与 `adk-python` 取 2026-12-29 `main` 快照，行号随上游漂移（S176–S181）。
+2. **五篇生产侧文章（`five_articles_1230`）**：GPT-6.3 价格、GLM-5.3 层数、1M 上下文 380 GB KV 对应并发假设等 7 项未核实项见该包调研报告 §7；BenchBench 12-30 稿（46.9%/60.5%）与 8 月首版（45.7%/59.2%）是版本差，不混引；DataWorks “50% 时间花在定位问题”无公开报告出处（`article_claim_unverified`）。
+3. **47 篇概念补全（`agent_concepts_1231`）**：18 条回源纠偏（剔除“工具优化缩短 40%”“压缩保留近 50 条工具调用”等二手讹传）与未采信边界见该包报告 §3、§7；`evidence.json` 实际 `items` 为 49 条（README 原写 52 已修正为 49）。
+4. **GeneLoop × 罗平（`geneloop_luoping_1231`）**：6 处口径纠偏——① −11.9%~−51.6% 是整轮总 Token 非执行阶段 Token；② 201.7→90.6 s 与 208.8→67.9 s 是两次不同 run；③ “10 万小时”属超维动力 KAI Halo 众包，非 HKU EgoWild（Stage-1 公开 538.9 h）；④ MM-Hand ~$1,400 约人民币 1 万元，非“四位数人民币”；⑤ KAI Halo 摄数随期从“一芯八摄”变“四摄像头”；⑥ RoboDojo“28 企业/8 高校/3 机构/66 模型”未核到【缺】。PickMan、MMGlove、ContactGlove 指尖 100+ 接触点、LocoMan 47.5%/22.5%/40%/5% 与 MotifAgent 全文/DOI 均未回源【缺】；GeneLoop 的“1,018 次只读 0 误写”为官网自报（部分验证）。
+5. **京东配置即架构（`jd_config_harness_1231`）**：4 处纠偏——“Anthropc”系 Anthropic 拼写错；公开“灵境Agent”是京东云灵境 AIGC 创作助手，与文中 Harness 平台同名不同物；“JoyAgent SDK”无同名公开文档（公开的是 JoyAgent 平台 `app_id`+OpenAPI 与开源 JDGenie）；“支持 DSH/CC/Pi/Codex”中前两者是框架、后两者是产品。灵境 Agent 平台本体、版本哈希、覆写白名单、`budgets`/`hooks` 示例与 8C16G 仅为原文口径【缺】；DSH 默认 `workspace-write` 与插件树补丁层叠引自 openasf.io 二手源码分析（开发者预览快照，S188），引用须带快照限定。
+
 ---
 
 作者：池鱼cy · 让AI更会用AI

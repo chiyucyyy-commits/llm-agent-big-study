@@ -40,11 +40,11 @@ BUDGETS = {
     "常驻 Agent 规则文件合计": 2048,
     "单份 SKILL.md": 32768,
     "README.md": 16384,
-    "docs/sources.md": 57344,
+    "docs/sources.md": 65536,
     "docs/external_landscape.md": 40960,
     "docs/known_uncertainties.md": 65536,
     "research 单篇文档": 65536,
-    "全部 Markdown 合计": 2600000,
+    "全部 Markdown 合计": 2950000,
 }
 PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/", "human/", "agent/", "examples/")
 AGENT_EVAL_CAPS = {"reasoning", "tool-use", "memory-and-state", "io-schema", "error-handling"}
@@ -261,7 +261,7 @@ def check_unregistered_md(errors):
     if other:
         errors.append(f"内嵌文档清单只允许 Markdown 与可嵌入的 JSONL: {other}")
     if extra:
-        errors.append(f"既未内嵌也未登记为非内嵌归档的 Markdown: {extra}")
+        errors.append(f"修复: 在 tools/build_index.py 的 DOC_GROUPS 登记内嵌，或加入非内嵌归档清单 | 既未内嵌也未登记为非内嵌归档的 Markdown: {extra}")
     if missing:
         errors.append(f"内嵌清单指向不存在的文件: {missing}")
     return len(embedded)
@@ -349,7 +349,7 @@ def main():
         ok = actual <= limit
         budget_rows.append({"label": label, "bytes": actual, "limit": limit, "ok": ok})
         if not ok:
-            errors.append(f"预算超限 {label}: {actual} B > {limit} B")
+            errors.append(f"修复: 精简该文件或将细节移入 research 非内嵌归档；确属合理增长时按惯例调整 BUDGETS 并记 CHANGELOG（预算超限 {label}: {actual} B > {limit} B）")
 
     check_budget("常驻 Agent 规则文件合计", sum(agent_rules.values()), BUDGETS["常驻 Agent 规则文件合计"])
     for path, size in agent_rules.items():

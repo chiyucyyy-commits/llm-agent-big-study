@@ -120,6 +120,32 @@
       "stdout_path": "evidence/runs/04_loop_harness__reflection.stdout.txt",
       "stderr_tail": ""
     },
+    "04_loop_harness__config_assembly": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/04_loop_harness/repro/config_assembly.py\"",
+      "selftest_command": "python -X utf8 \"stations/04_loop_harness/repro/config_assembly.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/04_loop_harness/repro/config_assembly_expected.txt",
+      "expected_sha256": "5d7215ea538b71da",
+      "stdout_path": "evidence/runs/04_loop_harness__config_assembly.stdout.txt",
+      "stderr_tail": ""
+    },
+    "04_loop_harness__harness_self_edit": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/04_loop_harness/repro/harness_self_edit.py\"",
+      "selftest_command": "python -X utf8 \"stations/04_loop_harness/repro/harness_self_edit.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/04_loop_harness/repro/harness_self_edit_expected.txt",
+      "expected_sha256": "f8676a1db7305c7a",
+      "stdout_path": "evidence/runs/04_loop_harness__harness_self_edit.stdout.txt",
+      "stderr_tail": ""
+    },
     "05_memory_state": {
       "status": "pass",
       "command": "python -X utf8 \"stations/05_memory_state/repro/memory_lifecycle.py\"",
@@ -183,6 +209,19 @@
       "expected_path": "stations/07_eval_evidence/repro/eval_contract_portability_expected.txt",
       "expected_sha256": "d76f149c130d819e",
       "stdout_path": "evidence/runs/07_eval_evidence__contract.stdout.txt",
+      "stderr_tail": ""
+    },
+    "07_eval_evidence__paired_reuse": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/07_eval_evidence/repro/paired_reuse_ledger.py\"",
+      "selftest_command": "python -X utf8 \"stations/07_eval_evidence/repro/paired_reuse_ledger.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/07_eval_evidence/repro/paired_reuse_ledger_expected.txt",
+      "expected_sha256": "67442b6f292ed303",
+      "stdout_path": "evidence/runs/07_eval_evidence__paired_reuse.stdout.txt",
       "stderr_tail": ""
     },
     "08_frameworks_finetune": {

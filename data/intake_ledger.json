@@ -1386,6 +1386,1343 @@
           "status": "filed"
         }
       ]
+    },
+    {
+      "id": "B9",
+      "report": "research/agent_concepts_1231/README.md",
+      "items": [
+        {
+          "id": "B9-01",
+          "raw": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus",
+          "type": "article",
+          "title": "S129 Yichao 'Peak' Ji, *Context Engineering for AI Agents: Lessons from Building Manus*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S129"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-02",
+          "raw": "https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html",
+          "type": "article",
+          "title": "S130 Drew Breunig, *How Long Contexts Fail*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S130"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-03",
+          "raw": "https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html",
+          "type": "article",
+          "title": "S131 Drew Breunig, *How to Fix Your Context*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S131"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-04",
+          "raw": "https://www.langchain.com/blog/context-engineering-for-agents",
+          "type": "article",
+          "title": "S132 LangChain Team, *Context Engineering*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S132"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-05",
+          "raw": "https://arxiv.org/html/2510.04618v3",
+          "type": "paper",
+          "title": "S133 Qizheng Zhang 等, *Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S133"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-06",
+          "raw": "https://arxiv.org/html/2504.07952v1",
+          "type": "paper",
+          "title": "S134 Mirac Suzgun 等, *Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S134"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-07",
+          "raw": "https://www.langchain.com/blog/deep-agents",
+          "type": "article",
+          "title": "S135 Harrison Chase, *Deep Agents* 与 DeepAgents 官方文档",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S135"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-08",
+          "raw": "https://cognition.com/blog/dont-build-multi-agents",
+          "type": "article",
+          "title": "S136 Walden Yan, *Don’t Build Multi-Agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S136"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-09",
+          "raw": "https://cognition.com/blog/multi-agents-working",
+          "type": "article",
+          "title": "S137 Walden Yan, *Multi-Agents: What’s Actually Working*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S137"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-10",
+          "raw": "https://cursor.com/blog/dynamic-context-discovery",
+          "type": "article",
+          "title": "S138 Jediah Katz, *Dynamic context discovery*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S138"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-11",
+          "raw": "https://www.anthropic.com/research/advanced-tool-use",
+          "type": "article",
+          "title": "S139 Anthropic, *Introducing advanced tool use on the Claude Developer Platform*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S139"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-12",
+          "raw": "https://www.anthropic.com/research/code-execution-with-mcp",
+          "type": "article",
+          "title": "S140 Anthropic, *Code execution with MCP: Building more efficient agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S140"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-13",
+          "raw": "https://blog.cloudflare.com/code-mode-mcp/",
+          "type": "article",
+          "title": "S141 Cloudflare, *Code Mode: give agents an entire API in 1,000 tokens*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S141"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-14",
+          "raw": "https://blog.cloudflare.com/code-mode/",
+          "type": "article",
+          "title": "S142 Cloudflare, *Code Mode: The better way to use MCP*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S142"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-15",
+          "raw": "https://arxiv.org/abs/2506.08837",
+          "type": "paper",
+          "title": "S143 Luca Beurer-Kellner 等, *Design Patterns for Securing LLM Agents against Prompt Injections*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S143"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-16",
+          "raw": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+          "type": "article",
+          "title": "S144 Simon Willison, *The lethal trifecta for AI agents: private data, untrusted content, and external communication*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S144"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-17",
+          "raw": "https://arxiv.org/html/2503.18813",
+          "type": "paper",
+          "title": "S145 Edoardo Debenedetti 等, *Defeating Prompt Injections by Design*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S145"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-18",
+          "raw": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+          "type": "site",
+          "title": "S146 Anthropic 官方文档, *Context editing*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S146"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-19",
+          "raw": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+          "type": "site",
+          "title": "S147 Anthropic 官方文档, *Memory tool*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S147"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-20",
+          "raw": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+          "type": "site",
+          "title": "S148 Anthropic 官方文档, *Compaction*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S148"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-21",
+          "raw": "https://openai.com/index/harness-engineering/",
+          "type": "article",
+          "title": "S149 Ryan Lopopolo, *Harness engineering: leveraging Codex in an agent-first world*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S149"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-22",
+          "raw": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+          "type": "article",
+          "title": "S150 Michael Bolin, *Unrolling the Codex agent loop*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S150"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-23",
+          "raw": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "type": "article",
+          "title": "S151 Mikaela Grace 等, *Demystifying evals for AI agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S151"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-24",
+          "raw": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents",
+          "type": "article",
+          "title": "S152 Alistair Gray, *Minions: Stripe’s one-shot, end-to-end coding agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S152"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-25",
+          "raw": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+          "type": "article",
+          "title": "S153 Alistair Gray, *Minions: Stripe’s one-shot, end-to-end coding agents—Part 2*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S153"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-26",
+          "raw": "https://lucumr.pocoo.org/2025/7/3/tools/",
+          "type": "article",
+          "title": "S154 Armin Ronacher, *Tools: Code Is All You Need*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S154"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-27",
+          "raw": "https://lucumr.pocoo.org/2025/8/18/code-mcps/",
+          "type": "article",
+          "title": "S155 Armin Ronacher, *Your MCP Doesn’t Need 30 Tools: It Needs Code*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S155"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-28",
+          "raw": "https://lucumr.pocoo.org/2025/12/13/skills-vs-mcp/",
+          "type": "article",
+          "title": "S156 Armin Ronacher, *Skills vs Dynamic MCP Loadouts*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S156"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-29",
+          "raw": "https://lucumr.pocoo.org/2025/11/21/agents-are-hard/",
+          "type": "article",
+          "title": "S157 Armin Ronacher, *Agent Design Is Still Hard*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S157"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-30",
+          "raw": "https://huyenchip.com/2025/01/07/agents.html",
+          "type": "article",
+          "title": "S158 Chip Huyen, *Agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S158"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-31",
+          "raw": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+          "type": "article",
+          "title": "S159 Lilian Weng, *LLM Powered Autonomous Agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S159"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-32",
+          "raw": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/",
+          "type": "article",
+          "title": "S160 Lilian Weng, *Reward Hacking in Reinforcement Learning*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S160"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-33",
+          "raw": "https://arxiv.org/abs/2305.20050",
+          "type": "paper",
+          "title": "S161 Hunter Lightman 等, *Let’s Verify Step by Step*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S161"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-34",
+          "raw": "https://arxiv.org/abs/2305.10601",
+          "type": "paper",
+          "title": "S162 Shunyu Yao 等, *Tree of Thoughts: Deliberate Problem Solving with Large Language Models*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S162"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-35",
+          "raw": "https://arxiv.org/abs/2205.10625",
+          "type": "paper",
+          "title": "S163 Denny Zhou 等, *Least-to-Most Prompting Enables Complex Reasoning in Large Language Models*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S163"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-36",
+          "raw": "https://arxiv.org/abs/2308.09687",
+          "type": "paper",
+          "title": "S164 Maciej Besta 等, *Graph of Thoughts: Solving Elaborate Problems with Large Language Models*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S164"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-37",
+          "raw": "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html",
+          "type": "article",
+          "title": "S165 Birgitta Böckeler, *Context Engineering for Coding Agents*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S165"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-38",
+          "raw": "https://hamel.dev/blog/posts/evals/",
+          "type": "article",
+          "title": "S166 Hamel Husain, *Your AI Product Needs Evals*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S166"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-39",
+          "raw": "https://hamel.dev/blog/posts/llm-judge/",
+          "type": "article",
+          "title": "S167 Hamel Husain, *Using LLM-as-a-Judge For Evaluation: A Complete Guide*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S167"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-40",
+          "raw": "https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html",
+          "type": "article",
+          "title": "S168 Hamel Husain、Shreya Shankar, *Why is “error analysis” so important in AI evals, and how is it performed?*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S168"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-41",
+          "raw": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching",
+          "type": "site",
+          "title": "S169 Anthropic 官方文档, *Tool use with prompt caching*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S169"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-42",
+          "raw": "https://code.claude.com/docs/en/memory",
+          "type": "site",
+          "title": "S170 Anthropic 官方文档, *Claude Code memory management*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S170"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-43",
+          "raw": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+          "type": "site",
+          "title": "S171 Anthropic 官方文档, *Tool search tool*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S171"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-44",
+          "raw": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+          "type": "site",
+          "title": "S172 Anthropic 官方文档, *Programmatic tool calling*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S172"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-45",
+          "raw": "https://hamel.dev/blog/posts/field-guide/index.html",
+          "type": "article",
+          "title": "S173 Hamel Husain, *A Field Guide to Rapidly Improving AI Products*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S173"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-46",
+          "raw": "https://hamel.dev/blog/posts/evals-faq/what-is-the-best-approach-for-generating-synthetic-data.html",
+          "type": "article",
+          "title": "S174 Hamel Husain 等, *What is the best approach for generating synthetic data?*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S174"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B9-47",
+          "raw": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
+          "type": "article",
+          "title": "S175 Drew Breunig, *The State of Context Engineering*",
+          "disposition": "source_registration",
+          "placement": [
+            "research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md",
+            "docs/agent-concepts-deep-dive.md",
+            "S175"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "date": "2026-12-31",
+      "label": "三巨头 Agent 工程路线调研包（bigtech_agent_architecture_1229）",
+      "report": "prompt_lab/batches/notes_batch10.md",
+      "items": [
+        {
+          "id": "B10-01",
+          "raw": "https://www.anthropic.com/engineering/building-effective-agents",
+          "type": "article",
+          "title": "EV-BT-01 三巨头一手材料（S16）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/06_multi_agent_graph/讲义.md",
+            "S16"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-02",
+          "raw": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "type": "article",
+          "title": "EV-BT-02 三巨头一手材料（S176）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/06_multi_agent_graph/讲义.md",
+            "S176"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-03",
+          "raw": "https://www.anthropic.com/research/writing-tools-for-agents",
+          "type": "article",
+          "title": "EV-BT-03 三巨头一手材料（S38）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/03_tools_interfaces/讲义.md",
+            "S38"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-04",
+          "raw": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "type": "article",
+          "title": "EV-BT-04 三巨头一手材料（S17）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/02_context_rag/讲义.md",
+            "S17"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-05",
+          "raw": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+          "type": "article",
+          "title": "EV-BT-05 三巨头一手材料（S140）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/03_tools_interfaces/讲义.md",
+            "S140"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-06",
+          "raw": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+          "type": "article",
+          "title": "EV-BT-06 三巨头一手材料（S39）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/05_memory_state/讲义.md",
+            "S39"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-07",
+          "raw": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "type": "article",
+          "title": "EV-BT-07 三巨头一手材料（S151）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/07_eval_evidence/讲义.md",
+            "S151"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-08",
+          "raw": "https://www.anthropic.com/engineering/managed-agents",
+          "type": "article",
+          "title": "EV-BT-08 三巨头一手材料（S177）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/04_loop_harness/讲义.md",
+            "S177"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-09",
+          "raw": "https://raw.githubusercontent.com/anthropics/skills/main/README.md",
+          "type": "article",
+          "title": "EV-BT-09 三巨头一手材料（S122）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/03_tools_interfaces/讲义.md",
+            "S122"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-10",
+          "raw": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+          "type": "article",
+          "title": "EV-BT-10 三巨头一手材料（S18）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/06_multi_agent_graph/讲义.md",
+            "S18"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-11",
+          "raw": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+          "type": "article",
+          "title": "EV-BT-11 三巨头一手材料（S150）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/02_context_rag/讲义.md",
+            "S150"
+          ],
+          "dedupe_of": "B9-22",
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-12",
+          "raw": "https://openai.com/index/unlocking-the-codex-harness/",
+          "type": "article",
+          "title": "EV-BT-12 三巨头一手材料（S178）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/03_tools_interfaces/讲义.md",
+            "S178"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-13",
+          "raw": "https://openai.com/index/harness-engineering/",
+          "type": "article",
+          "title": "EV-BT-13 三巨头一手材料（S149）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/04_loop_harness/讲义.md",
+            "S149"
+          ],
+          "dedupe_of": "B9-21",
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-14",
+          "raw": "https://raw.githubusercontent.com/openai/openai-agents-python/main/src/agents/run.py",
+          "type": "article",
+          "title": "EV-BT-14 三巨头一手材料（S41）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/06_multi_agent_graph/讲义.md",
+            "S41"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-15",
+          "raw": "https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/",
+          "type": "article",
+          "title": "EV-BT-15 三巨头一手材料（S179）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/02_context_rag/讲义.md",
+            "S179"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-16",
+          "raw": "https://raw.githubusercontent.com/google/adk-python/main/src/google/adk/agents/base_agent.py",
+          "type": "article",
+          "title": "EV-BT-16 三巨头一手材料（S180）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/02_context_rag/讲义.md",
+            "S180"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-17",
+          "raw": "gemini-api-docs",
+          "type": "article",
+          "title": "EV-BT-17 三巨头一手材料（S181）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "stations/08_frameworks_finetune/讲义.md",
+            "S181"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B10-18",
+          "raw": "https://raw.githubusercontent.com/a2aproject/A2A/main/README.md",
+          "type": "article",
+          "title": "EV-BT-18 三巨头一手材料（S128）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md",
+            "docs/external_landscape.md",
+            "S128"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "date": "2026-12-31",
+      "label": "五篇生产侧文章调研（five_articles_1230）",
+      "report": "prompt_lab/batches/notes_batch11.md",
+      "items": [
+        {
+          "id": "B11-01",
+          "raw": "https://mp.weixin.qq.com/s/FhyTnCCFyrZpWeBdVuDMPA",
+          "type": "article",
+          "title": "阿里技术《从黑盒到可观测：DataWorks DataAgent 的可观测能力建设》",
+          "disposition": "source_registration",
+          "placement": [
+            "research/five_articles_1230/调研报告_五篇文章全文深读与回源.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B11-02",
+          "raw": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA",
+          "type": "article",
+          "title": "月之暗面 Kimi《开放模型加速科学研究：科研工作者如何使用 Kimi？》",
+          "disposition": "source_registration",
+          "placement": [
+            "research/five_articles_1230/调研报告_五篇文章全文深读与回源.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B11-03",
+          "raw": "https://mp.weixin.qq.com/s/srzbbNPaW7BunMF9dklhvg",
+          "type": "article",
+          "title": "腾讯云开发者《一文讲透Agent成本优化：输出砍掉44%，账单为何几乎没动？》",
+          "disposition": "source_registration",
+          "placement": [
+            "research/five_articles_1230/调研报告_五篇文章全文深读与回源.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B11-04",
+          "raw": "https://mp.weixin.qq.com/s/Zg4_5_C1zDPZILS0dfocJw",
+          "type": "article",
+          "title": "腾讯云开发者《今年就干到这儿了》",
+          "disposition": "source_registration",
+          "placement": [
+            "research/five_articles_1230/调研报告_五篇文章全文深读与回源.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B11-05",
+          "raw": "https://mp.weixin.qq.com/s/YpPQ-BK3cxxqPTZHHBkdHA",
+          "type": "article",
+          "title": "腾讯技术工程《万字长文：AI Infra 与内存墙——从 HBM 瓶颈到注意力架构演进》",
+          "disposition": "source_registration",
+          "placement": [
+            "research/five_articles_1230/调研报告_五篇文章全文深读与回源.md"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "date": "2026-12-31",
+      "label": "GeneLoop 效率自进化与罗平 GAIR 2026 调研（geneloop_luoping_1231）",
+      "report": "prompt_lab/batches/notes_batch12.md",
+      "items": [
+        {
+          "id": "B12-01",
+          "raw": "https://mp.weixin.qq.com/s/UYN29FjoynV6D39NfHjeZQ",
+          "type": "article",
+          "title": "机器之心 GeneLoop 效率自进化文章",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "stations/04_loop_harness/讲义.md",
+            "S182"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-02",
+          "raw": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+          "type": "article",
+          "title": "AI科技评论 罗平 GAIR 2026 演讲实录",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "stations/04_loop_harness/讲义.md",
+            "S184"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-03",
+          "raw": "https://geneloop.ai/geneloop-results-dec2026.html",
+          "type": "site",
+          "title": "GeneLoop Results Dec 2026 报告页",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "stations/07_eval_evidence/讲义.md",
+            "S182"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-04",
+          "raw": "https://atc.sigops.org/2026/accepted.html",
+          "type": "site",
+          "title": "USENIX ATC 2026 录用列表（MotifAgent）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "S183"
+          ],
+          "dedupe_of": null,
+          "verify": "partial",
+          "status": "filed"
+        },
+        {
+          "id": "B12-05",
+          "raw": "https://mmlab.hk/research/PhysicalRSI.html",
+          "type": "site",
+          "title": "PhysicalRSI 官方项目页",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "stations/04_loop_harness/讲义.md",
+            "S185"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-06",
+          "raw": "https://arxiv.org/abs/2611.39194",
+          "type": "paper",
+          "title": "ATLAS（真实人形 loco-manipulation）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "stations/08_frameworks_finetune/讲义.md",
+            "S185"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-07",
+          "raw": "https://arxiv.org/abs/2609.23755",
+          "type": "paper",
+          "title": "EgoWild（Stage-1 538.9h 口径纠偏）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "S186"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-08",
+          "raw": "https://mmlab.hk/research/MM-Hand/",
+          "type": "site",
+          "title": "MM-Hand 项目页（~$1,400 口径纠偏）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "S186"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B12-09",
+          "raw": "https://robodojo-benchmark.com/",
+          "type": "site",
+          "title": "RoboDojo Benchmark（28/8/3/66 未核到）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md",
+            "S185"
+          ],
+          "dedupe_of": null,
+          "verify": "partial",
+          "status": "filed"
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "date": "2026-12-31",
+      "label": "京东技术配置即架构 Harness 调研（jd_config_harness_1231）",
+      "report": "prompt_lab/batches/notes_batch13.md",
+      "items": [
+        {
+          "id": "B13-01",
+          "raw": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+          "type": "article",
+          "title": "京东技术《配置即架构：Agent Harness 的装配式哲学》",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "stations/04_loop_harness/讲义.md",
+            "S187"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-02",
+          "raw": "https://openasf.io/",
+          "type": "site",
+          "title": "OpenASF 源码分析（DSH 补丁层叠与默认 sandbox）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "stations/04_loop_harness/讲义.md",
+            "S188"
+          ],
+          "dedupe_of": null,
+          "verify": "partial",
+          "status": "filed"
+        },
+        {
+          "id": "B13-03",
+          "raw": "https://pi.dev/",
+          "type": "site",
+          "title": "Pi 终端 minimal coding agent 官网",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S123"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-04",
+          "raw": "https://arxiv.org/abs/2610.00917",
+          "type": "paper",
+          "title": "多 harness 对照研究（并列 DSH/PI/Codex/CC/OpenHands）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S187"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-05",
+          "raw": "https://joyagent.jd.com/pl/",
+          "type": "site",
+          "title": "京东 JoyAgent 智能体平台（app_id OpenAPI）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S189"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-06",
+          "raw": "https://kfqgw.beijing.gov.cn/cxyzkfq/cxcg/202612/t20261228_5023591.html",
+          "type": "site",
+          "title": "京东云 AgentGrid 上线报道（2026-12-28）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S189"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-07",
+          "raw": "https://github.com/jd-opensource/joyagent-jdgenie",
+          "type": "repo",
+          "title": "JoyAgent-JDGenie 开源仓库",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S189"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-08",
+          "raw": "https://docs.jdcloud.com/cn/lingjing/Infinite%20Canvas",
+          "type": "site",
+          "title": "京东云灵境 AIGC 无限画布文档（同名不同物核证）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S189"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        },
+        {
+          "id": "B13-09",
+          "raw": "https://github.com/jd-opensource/OxyGent",
+          "type": "repo",
+          "title": "OxyGent 开源框架（ACL 2026）",
+          "disposition": "source_registration",
+          "placement": [
+            "research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md",
+            "S189"
+          ],
+          "dedupe_of": null,
+          "verify": "verified",
+          "status": "filed"
+        }
+      ]
     }
   ]
 }

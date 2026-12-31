@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://chiyucyyy-commits.github.io/llm-agent-big-study/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LLM Agent Big Study · 让AI更会用AI">
-<meta property="og:description" content="五层骨架、学习路线、每站五件套：讲义、可运行复现、锚点、失败样本与诊断题。纯静态单文件，离线可读。">
+<meta property="og:description" content="五层骨架、十站路线：讲义、可运行复现、真实锚点、失败样本与诊断题。">
 <meta property="og:url" content="https://chiyucyyy-commits.github.io/llm-agent-big-study/">
 <meta property="og:image" content="https://chiyucyyy-commits.github.io/llm-agent-big-study/assets/readme/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,14 +47,15 @@
         <p class="side-label">目录</p>
         <ol class="side-links">
           <li><a href="#stations" data-t="学习路线"><i>01</i>学习路线</a></li>
-          <li><a href="#layers" data-t="五层骨架"><i>02</i>五层骨架</a></li>
-          <li><a href="#mindmap" data-t="学习导图"><i>03</i>学习导图</a></li>
-          <li><a href="#concepts" data-t="概念依赖"><i>04</i>概念依赖</a></li>
-          <li><a href="#promptlab" data-t="提示词库与评测"><i>05</i>提示词库与评测</a></li>
-          <li><a href="#landscape" data-t="外部生态调研"><i>06</i>外部生态调研</a></li>
-          <li><a href="#recon" data-t="两条参照线对账"><i>07</i>两条参照线对账</a></li>
-          <li><a href="#testing" data-t="评测 · 为 AI 准备"><i>08</i>评测 · 为 AI 准备</a></li>
-          <li><a href="#docs" data-t="文档索引"><i>09</i>文档索引</a></li>
+          <li><a href="#architectures" data-t="架构工作台"><i>02</i>架构工作台</a></li>
+          <li><a href="#layers" data-t="五层骨架"><i>03</i>五层骨架</a></li>
+          <li><a href="#mindmap" data-t="学习导图"><i>04</i>学习导图</a></li>
+          <li><a href="#concepts" data-t="概念依赖"><i>05</i>概念依赖</a></li>
+          <li><a href="#promptlab" data-t="提示词库与评测"><i>06</i>提示词库与评测</a></li>
+          <li><a href="#landscape" data-t="外部生态调研"><i>07</i>外部生态调研</a></li>
+          <li><a href="#recon" data-t="两条参照线对账"><i>08</i>两条参照线对账</a></li>
+          <li><a href="#testing" data-t="评测 · 为 AI 准备"><i>09</i>评测 · 为 AI 准备</a></li>
+          <li><a href="#docs" data-t="文档索引"><i>10</i>文档索引</a></li>
         </ol>
       </div>
     </nav>
@@ -87,6 +88,7 @@
             <span>Night</span>
           </button>
         </div>
+        <a class="top-gh top-wb" href="workbench.html">工作台</a>
         <a class="top-docs" href="#/doc/README.md">文档库</a>
         <a class="top-gh" href="https://github.com/chiyucyyy-commits/llm-agent-big-study" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看源码仓库（新标签页打开）">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
@@ -101,9 +103,9 @@
         <section class="hero" id="top">
           <div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
           <div class="hero-main">
-            <p class="eyebrow"><b>池鱼cy 著</b><span>让AI更会用AI</span><span>静态学习手册</span></p>
+            <p class="eyebrow"><b>池鱼cy 著</b><span>让AI更会用AI</span></p>
             <h1>从会用大模型，<br>到真正会做 <em>LLM Agent</em></h1>
-            <p class="lede">五层骨架，从第 0 站学到第 9 站。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、真实项目锚点、失败样本与诊断题。综合实战支持无需私有项目的<a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/stations/09_capstone/讲义.md" target="_blank" rel="noopener noreferrer">公开靶子方案</a>。</p>
+            <p class="lede">五层骨架，从第 0 站学到第 9 站。学完能独立写最小实现，也能对别人的实现给出有证据的判断。每一站都有讲义、可运行复现、真实项目锚点、失败样本与诊断题。第 9 站综合实战提供<a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/stations/09_capstone/讲义.md" target="_blank" rel="noopener noreferrer">公开靶子方案</a>。</p>
             <div class="actions">
               <a class="btn solid" href="eval/pre_test.md">先做前测 <span aria-hidden="true">→</span></a>
               <a class="btn" href="#stations">从第 0 站开始</a>
@@ -129,7 +131,6 @@
           <div><dt><!--N_PROMPTS--></dt><dd>条提示词 · 中英双语</dd></div>
           <div><dt><!--N_SOURCES--></dt><dd>条来源 · <!--N_MISCONCEPTIONS--> 条误区</dd></div>
         </dl>
-<p class="footnote">复现实跑 <!--REPRO_OK--> 一致 · Python 3.10+ · Windows / macOS / Linux 标准库离线可跑。框架固定 smolagents 1.26.1 / LangGraph 1.2.25。实证路径与第二模型 A2 已由助手在本机代跑并留证，待用户审阅，详见《三条实证路径》。</p>
 
         <section id="stations" class="sec">
           <div class="sec-head">
@@ -139,9 +140,130 @@
           <div class="stations" id="stationGrid"></div>
         </section>
 
+        <section id="architectures" class="sec" aria-labelledby="architecturesTitle">
+          <div class="sec-head">
+            <h2 id="architecturesTitle"><span class="ch">02</span>架构工作台</h2>
+            <p class="sec-lead">从 LLM Agent 五层骨架出发，对照经典网络、预训练语言/扩散模型与检索/Agent 系统共 21 个交互架构工作台。支持模块悬浮、机理详情、内部结构下钻、数据流演示与专业/教学双模式，无需后端即可探索。</p>
+          </div>
+          <div class="arch-cards">
+            <a class="arch-card arch-card-main" href="workbench.html#/a/llm_agent">
+              <span class="arch-badge">主卡 · 核心主线</span>
+              <h3>LLM Agent 五层架构</h3>
+              <p class="arch-en">Prompt → Context → Harness → Loop → Graph</p>
+              <p class="arch-desc">拆解任务契约、上下文装配、工具执行、循环控制与多角色治理如何逐层嵌套，理解可靠 Agent 的工程全貌。</p>
+              <div class="arch-meta"><span class="arch-topo">五层嵌套</span><span class="arch-time">预计探索 40 分钟</span></div>
+              <span class="arch-go">进入工作台 →</span>
+            </a>
+            <div class="arch-subgrid">
+              <a class="arch-card" href="workbench.html#/a/transformer">
+                <h3>Transformer</h3>
+                <p class="arch-en">Attention Is All You Need</p>
+                <p class="arch-desc">自注意力、多头并行与位置编码如何驱动序列建模。</p>
+                <div class="arch-meta"><span class="arch-topo">Encoder-Decoder</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/resnet">
+                <h3>ResNet</h3>
+                <p class="arch-en">Deep Residual Learning</p>
+                <p class="arch-desc">残差连接为何能让深层网络稳定训练与收敛。</p>
+                <div class="arch-meta"><span class="arch-topo">残差网络</span><span class="arch-time">约 15 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/vit">
+                <h3>Vision Transformer</h3>
+                <p class="arch-en">Vision Transformer (ViT)</p>
+                <p class="arch-desc">把图像切块为 Token 序列，用纯 Transformer 做视觉识别。</p>
+                <div class="arch-meta"><span class="arch-topo">纯编码器</span><span class="arch-time">约 20 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/segformer">
+                <h3>SegFormer</h3>
+                <p class="arch-en">Semantic Segmentation Transformer</p>
+                <p class="arch-desc">层级式 MiT 编码器与轻量 All-MLP 解码器完成语义分割。</p>
+                <div class="arch-meta"><span class="arch-topo">Encoder-Decoder</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/scenet">
+                <h3>SCENet</h3>
+                <p class="arch-en">Semantic-Context Enhancement Network</p>
+                <p class="arch-desc">跨尺度语义增强与上下文一致性如何改善遥感分割。</p>
+                <div class="arch-meta"><span class="arch-topo">跨尺度融合</span><span class="arch-time">约 20 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/bert">
+                <h3>BERT</h3>
+                <p class="arch-en">Bidirectional Encoder Representations</p>
+                <p class="arch-desc">15% 掩码语言模型（80/10/10）与 NSP，12 层双向编码器预训练后统一微调。</p>
+                <div class="arch-meta"><span class="arch-topo">纯编码器</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/gpt">
+                <h3>GPT</h3>
+                <p class="arch-en">Generative Pre-Training</p>
+                <p class="arch-desc">单向因果掩码与自回归解码回喂，从生成式预训练走向上下文学习。</p>
+                <div class="arch-meta"><span class="arch-topo">自回归解码器</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/diffusion">
+                <h3>Diffusion Model</h3>
+                <p class="arch-en">Denoising Diffusion Models</p>
+                <p class="arch-desc">前向加噪与反向去噪马尔可夫链，U-Net 学习预测所加噪声 ε。</p>
+                <div class="arch-meta"><span class="arch-topo">扩散生成</span><span class="arch-time">约 30 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/clip">
+                <h3>CLIP</h3>
+                <p class="arch-en">Contrastive Language-Image Pre-training</p>
+                <p class="arch-desc">图像与文本双编码器对比对齐，对称 InfoNCE 解锁零样本视觉识别。</p>
+                <div class="arch-meta"><span class="arch-topo">双塔对比</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/llama">
+                <h3>Llama</h3>
+                <p class="arch-en">Open Foundation Language Model</p>
+                <p class="arch-desc">Pre-Norm RMSNorm、RoPE 旋转位置编码与 SwiGLU 门控前馈三件套。</p>
+                <div class="arch-meta"><span class="arch-topo">自回归解码器</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/stable_diffusion">
+                <h3>Stable Diffusion</h3>
+                <p class="arch-en">Latent Diffusion Models</p>
+                <p class="arch-desc">VAE 压缩潜空间去噪、CLIP 文本编码与交叉注意力引导图像生成。</p>
+                <div class="arch-meta"><span class="arch-topo">扩散生成</span><span class="arch-time">约 30 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/yolo">
+                <h3>YOLO</h3>
+                <p class="arch-en">You Only Look Once</p>
+                <p class="arch-desc">Backbone 主干、FPN+PAN 颈部与三尺度检测头配合 NMS 实时检测。</p>
+                <div class="arch-meta"><span class="arch-topo">跨尺度融合</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/unet">
+                <h3>U-Net</h3>
+                <p class="arch-en">Biomedical Image Segmentation</p>
+                <p class="arch-desc">对称收缩与扩张路径，跳跃连接把高分辨率边缘细节传给解码器。</p>
+                <div class="arch-meta"><span class="arch-topo">Encoder-Decoder</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/mixtral">
+                <h3>Mixtral</h3>
+                <p class="arch-en">Mixtral 8x7B Sparse MoE</p>
+                <p class="arch-desc">Top-2 门控路由从 8 位专家中选 2 位计算，省算力但全参数仍需装进显存。</p>
+                <div class="arch-meta"><span class="arch-topo">自回归解码器</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/rag">
+                <h3>RAG</h3>
+                <p class="arch-en">Retrieval-Augmented Generation</p>
+                <p class="arch-desc">切片向量化、BM25+向量混合检索、重排精筛与带引用的上下文生成。</p>
+                <div class="arch-meta"><span class="arch-topo">检索与编排</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/langchain">
+                <h3>LangChain</h3>
+                <p class="arch-en">LCEL &amp; Tool Calling Framework</p>
+                <p class="arch-desc">统一 Runnable 接口、LCEL 链式组合与工具调用状态循环编排。</p>
+                <div class="arch-meta"><span class="arch-topo">检索与编排</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+              <a class="arch-card" href="workbench.html#/a/autogpt">
+                <h3>AutoGPT</h3>
+                <p class="arch-en">Autonomous Agent Loop</p>
+                <p class="arch-desc">目标驱动任务拆解、自我批评 JSON、向量记忆与全自主循环护栏。</p>
+                <div class="arch-meta"><span class="arch-topo">检索与编排</span><span class="arch-time">约 25 分钟</span></div>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section id="layers" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">02</span>五层骨架</h2>
+            <h2><span class="ch">03</span>五层骨架</h2>
             <p class="sec-lead">Prompt → Context → Harness → Loop → Graph 是嵌套关系，不是并列的模块。外层不替代内层：没有好的 Context，Harness 只是空壳；没有好的 Harness，Loop 只会放大错误；没有 Graph，Loop 会只讨好评测集。</p>
           </div>
           <div class="layers">
@@ -161,12 +283,25 @@
               </div>
             </div>
           </div>
-          <p class="sec-foot">第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。</p>
+          <p class="sec-foot">第 0 站是前提，第 7 站横切验证每一层，第 8 站回看框架，第 9 站集成。交互式架构工作站已打包为纯静态单文件，无需启动后端即可直接点开体验（含下钻、数据流演示与专业/教学双模式）：</p>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn solid" href="workbench.html#/a/llm_agent">打开架构工作站 <span aria-hidden="true">→</span></a>
+            <a class="btn" href="workbench.html#/a/agent_harness">Agent Harness</a>
+            <a class="btn" href="workbench.html#/a/bigtech_agent">三巨头路线</a>
+            <a class="btn" href="workbench.html#/a/eval_governance">评测与治理</a>
+            <a class="btn" href="workbench.html#/a/transformer">Transformer</a>
+            <a class="btn" href="workbench.html#/a/segformer">SegFormer</a>
+            <a class="btn" href="workbench.html#/a/scenet">SCENet</a>
+            <a class="btn" href="workbench.html#/a/bert">BERT</a>
+            <a class="btn" href="workbench.html#/a/gpt">GPT</a>
+            <a class="btn" href="workbench.html#/a/diffusion">扩散模型</a>
+            <a class="btn" href="workbench.html#/a/clip">CLIP</a>
+          </div>
         </section>
 
         <section id="mindmap" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">03</span>学习导图</h2>
+            <h2><span class="ch">04</span>学习导图</h2>
             <p class="sec-lead">四段十站加工具箱。点节点展开或收起，点 ↗ 打开讲义；搜索直达要点，切到速记卡可以翻面自测。</p>
           </div>
           <div class="learn-tools">
@@ -233,32 +368,87 @@
 
         <section id="concepts" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">04</span>概念依赖</h2>
-            <p class="sec-lead">42 个概念按 9 个领域分组排布，关系分为依赖、验证、产出、治理、修复、映射 6 类。悬停预览，点选锁定后可在右侧直接跳转到关联概念。</p>
+            <h2><span class="ch">05</span>概念依赖</h2>
+            <p class="sec-lead">全部概念按 9 个领域分层排布。连线默认隐藏，悬停淡显、点选高亮上下游关系与标签，或切到独立全屏列表按领域浏览；点"演示链路"逐步走读。</p>
           </div>
-          <div class="graph-layout">
-            <div class="graph-box">
-              <div class="cg-bar">
+          <div class="graph-layout detail-collapsed">
+            <div class="graph-box view-graph" id="conceptGraphView">
+              <div class="cg-bar graph-toolbar">
                 <label class="pl-search cg-search">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
                   <input id="cgSearch" type="search" placeholder="搜索概念名称、编号或领域，如 前缀缓存、C23" autocomplete="off" spellcheck="false" aria-label="搜索概念节点">
                 </label>
-                <div class="pl-lang cg-views" role="group" aria-label="概念图视图">
-                  <button type="button" data-cgview="matrix" aria-pressed="true">分层视图</button>
-                  <button type="button" data-cgview="arc" aria-pressed="false">弧线总览</button>
+                <div class="cg-controls">
+                  <button type="button" class="mm-act cg-play" id="cgPlayBtn"><svg class="cg-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>演示链路</span></button>
+                  <div class="mm-zoom" id="cgZoomGroup" role="group" aria-label="画布缩放">
+                    <button type="button" class="mm-zbtn" id="cgZoomOut" aria-label="缩小">−</button>
+                    <button type="button" class="mm-zbtn mm-zfit" id="cgZoomFit" aria-label="一屏适配">一屏</button>
+                    <button type="button" class="mm-zbtn" id="cgZoomIn" aria-label="放大">＋</button>
+                  </div>
+                  <button type="button" class="mm-act" id="cgDetailToggle" aria-pressed="false" aria-controls="nodeDetail" title="显示或隐藏右侧详情栏">详情</button>
+                  <button type="button" class="mm-act" id="cgFullBtn" aria-pressed="false" title="全屏查看概念依赖">全屏</button>
+                  <div class="pl-lang cg-views view-switcher" role="group" aria-label="概念图视图">
+                    <button type="button" class="view-btn active" data-cgview="dag" data-view="graph" aria-pressed="true">连线画布</button>
+                    <button type="button" class="view-btn" data-cgview="matrix" data-view="list" aria-pressed="false">列表视图</button>
+                  </div>
                 </div>
               </div>
               <div class="legend" id="legend" role="group" aria-label="按关系类型筛选"></div>
-              <div class="cmatrix" id="conceptMatrix" aria-label="按领域分组的概念依赖列表"></div>
-              <div class="graph-scroll" id="graphScroll" tabindex="0" role="region" aria-label="概念依赖弧线图，可横向滚动" hidden><svg id="graph" viewBox="0 0 1040 340" role="img" aria-label="<!--GRAPH_ARIA-->"></svg></div>
+              <div class="dag-wrap graph-container" id="dagWrap">
+                <div class="dag-view" id="dagView" tabindex="0" role="region" aria-label="概念依赖连线画布，可拖拽平移并点选节点查看相关连线">
+                  <div class="dag-stage" id="dagStage">
+                    <div class="dag-canvas" id="dagCanvas">
+                      <svg class="dag-edges" id="graph" aria-label="<!--GRAPH_ARIA-->"></svg>
+                      <div class="dag-lanes" id="dagLanes"></div>
+                      <svg class="dag-active-svg" id="activeGraph" aria-hidden="true"></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="dag-hover" id="cgHoverTip" hidden aria-hidden="true"></div>
+                <div class="dag-flowbar" id="cgFlowBar" hidden>
+                  <span class="dag-flow-step" id="cgFlowStep"></span>
+                  <p class="dag-flow-text" id="cgFlowText"></p>
+                  <div class="dag-flow-acts">
+                    <button type="button" class="mm-act" id="cgFlowPrev">上一步</button>
+                    <button type="button" class="mm-act" id="cgFlowNext">下一步</button>
+                    <button type="button" class="mm-act" id="cgFlowStop">停止</button>
+                  </div>
+                </div>
+              </div>
             </div>
             <aside class="node-detail" id="nodeDetail" aria-live="polite"></aside>
           </div>
+          <dialog class="view-list" id="conceptListView" aria-labelledby="conceptListTitle">
+            <div class="list-header">
+              <div class="list-title-wrap">
+                <h2 id="conceptListTitle">概念列表</h2>
+                <span class="list-sub" id="conceptListCount">按领域分组</span>
+                <button type="button" class="mm-act" id="cgListClearType" hidden>清除关系筛选</button>
+              </div>
+              <div class="list-header-acts">
+                <label class="pl-search list-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input id="cgListSearch" type="search" placeholder="搜索概念名称、编号或领域" autocomplete="off" spellcheck="false" aria-label="搜索列表中的概念" autofocus>
+                </label>
+                <div class="pl-lang cg-views view-switcher" role="group" aria-label="概念图视图切换">
+                  <button type="button" class="view-btn" data-cgview="dag" data-view="graph" aria-pressed="false">连线画布</button>
+                  <button type="button" class="view-btn active" data-cgview="matrix" data-view="list" aria-pressed="true">列表视图</button>
+                </div>
+                <button type="button" class="mm-act close-list" id="cgListClose">返回画布</button>
+              </div>
+            </div>
+            <div class="list-body">
+              <div class="list-content">
+                <div class="cmatrix" id="conceptMatrix" aria-label="按领域分组的概念列表"></div>
+              </div>
+              <aside class="node-detail list-detail" id="listDetail" aria-live="polite" aria-label="概念详情"></aside>
+            </div>
+          </dialog>
         </section>
 
         <section id="promptlab" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">05</span>提示词库与评测</h2>
+            <h2><span class="ch">06</span>提示词库与评测</h2>
           </div>
           <!--PROMPT_COUNTS-->
           <div class="pl-tools">
@@ -305,7 +495,7 @@
             <div>
               <h3>基准、rubric 与对照</h3>
               <p>一手调研 PromptRobust、FormatSpread、MT-Bench / G-Eval、HELM、APE、OPRO、ProTeGi、DSPy、PromptAgent 与 promptfoo；落地为 10 维静态 lint 与 12 条预注册黑盒用例。</p>
-              <p><!--EVAL_CLAIM-->；黑盒 A/B 由助手在本机 Ollama 上代跑（operator=assistant，待用户审阅），属小样本规则断言，不外推为通用质量结论。</p>
+              <p><!--EVAL_CLAIM-->；黑盒 A/B 在本地小样本运行，方法与口径见<a href="eval/personal_paths.md">三条实证路径</a>。</p>
               <ul class="link-list">
                 <li><a href="prompt_lab/benchmarks.md">评测基准调研</a></li>
                 <li><a href="prompt_lab/rubric.md">评测 rubric</a></li>
@@ -321,8 +511,8 @@
 
         <section id="landscape" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">06</span>外部生态调研</h2>
-            <p class="sec-lead">大厂公开实践、GitHub 高热项目、现成教学网站三类材料，只做生态坐标与对照锚点，不替代站内讲义和复现。数字为快照值。</p>
+            <h2><span class="ch">07</span>外部生态调研</h2>
+            <p class="sec-lead">大厂公开实践、GitHub 高热项目与现成教学网站对照；star、课程等数据为检索时点快照。</p>
           </div>
           <div class="entries">
             <article class="entry">
@@ -354,7 +544,7 @@
 
         <section id="recon" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">07</span>两条参照线对账</h2>
+            <h2><span class="ch">08</span>两条参照线对账</h2>
             <p class="sec-lead">外部路线基线用来查漏与划界；参考项目五层地图用来定深度。不照抄外部 9 站，也不让并排的模块替代嵌套的深度。</p>
           </div>
           <div class="recon">
@@ -393,8 +583,8 @@
 
         <section id="testing" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">08</span>评测 · 为 AI 准备</h2>
-            <p class="sec-lead">这一节所有评测内容都是为 AI 准备的：题库、判据、rubric 都是交给 AI 的输入，由 AI 出题、判分、挑错并给出诊断，人只负责作答与决定下一步。评测先于内容：每站先写通过判据，再写讲义；判据与盲评 rubric 在产出前写定。</p>
+            <h2><span class="ch">09</span>评测 · 为 AI 准备</h2>
+            <p class="sec-lead">题库与判据供 AI 使用：把前测、诊断题或后测交给 AI，由它出题、判分并指出薄弱站；你负责作答与决定下一步。</p>
           </div>
           <ol class="steps">
             <li class="step">
@@ -434,8 +624,8 @@
 
         <section id="docs" class="sec">
           <div class="sec-head">
-            <h2><span class="ch">09</span>文档索引</h2>
-            <p class="sec-lead">精选 <span id="docCount"><!--DOC_COUNT--></span> 篇学习文档内嵌于此，点开即在页内阅读；外部调研报告与过程归档已移出本索引（原文件保留在仓库 <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/tree/main/research" target="_blank" rel="noopener noreferrer">research 目录 ↗</a>）。</p>
+            <h2><span class="ch">10</span>文档索引</h2>
+            <p class="sec-lead">共 <span id="docCount"><!--DOC_COUNT--></span> 篇文档可在本页阅读，点任意条目或按 <kbd>/</kbd> 搜索全文；完整外部调研见仓库 <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/tree/main/research" target="_blank" rel="noopener noreferrer">调研目录 ↗</a>。</p>
           </div>
           <div class="doc-index" id="docIndex"></div>
         </section>
@@ -453,16 +643,14 @@
           <a href="roadmap.md">路线与对账</a>
           <a href="sources.md">来源清单</a>
           <a href="prompt_lab/library.md">提示词库</a>
-          <a href="prompt_lab/benchmarks.md">提示词基准</a>
           <a href="external_landscape.md">外部生态调研</a>
           <a href="misconceptions.md">误区清单</a>
           <a href="known_uncertainties.md">已知不确定</a>
           <a href="coverage-gap.md">覆盖差距</a>
           <a href="CHANGELOG.md">变更记录</a>
-          <a href="evidence/environment.json">运行环境</a>
-          <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">开源许可证（MIT / CC BY 4.0）</a>
+          <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可证</a>
         </div>
-        <p class="foot-note">© 池鱼cy · 让AI更会用AI · 纯静态页 · 无后端 · 代码 MIT · 讲义与文档 CC BY 4.0</p>
+        <p class="foot-note">© 池鱼cy · 让AI更会用AI</p>
       </div>
     </footer>
   </div>

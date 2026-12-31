@@ -1035,7 +1035,7 @@
         "拆掉一要素后的工具与权限组合",
         "残余出站通道审计日志"
       ],
-      "evidence": "docs/agent-concepts-deep-dive.md 安全章节 + S144",
+      "evidence": "docs/agent-concepts-deep-dive.md 安全专章第 1、4 节 + S144",
       "status": "核心",
       "source": "S144, S143, S140"
     },
@@ -1056,7 +1056,7 @@
         "工具调用前的放行或拒绝判定",
         "策略确认请求与 token 开销账单"
       ],
-      "evidence": "docs/agent-concepts-deep-dive.md 防注入纵深防御章节 + S145、S143",
+      "evidence": "docs/agent-concepts-deep-dive.md 安全专章第 3、4 节 + S145、S143",
       "status": "认知",
       "source": "S145, S143, S144"
     },

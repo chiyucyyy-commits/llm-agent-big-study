@@ -1,0 +1,49 @@
+{
+  "model_weights_unchanged": true,
+  "blind_reuse_candidate": {
+    "candidate_hash": "c7df0d3c0c282674",
+    "generator_self_report_ignored": {
+      "self_report": "aggregate_pass_up_all_good"
+    },
+    "independent_passed": false,
+    "reasons": [
+      "hard_regression:repair",
+      "cost_regression:airline_token_over_5pct"
+    ],
+    "decision": "rolled_back",
+    "active_hash": "928944d5d4642573"
+  },
+  "verified_candidate": {
+    "candidate_hash": "e1744ea842a28dd5",
+    "generator_self_report_ignored": {
+      "self_report": "untrusted_self_grade"
+    },
+    "independent_passed": true,
+    "reasons": [],
+    "decision": "kept",
+    "previous_hash": "928944d5d4642573"
+  },
+  "bad_followup_candidate": {
+    "candidate_hash": "fb0c9bf3b751027f",
+    "generator_self_report_ignored": {
+      "self_report": "definitely_fine"
+    },
+    "independent_passed": false,
+    "reasons": [
+      "target_suite_not_improved",
+      "hard_regression:repair"
+    ],
+    "decision": "rolled_back",
+    "active_hash": "e1744ea842a28dd5"
+  },
+  "active_hash_matches_good": true,
+  "explicit_rollback_works": true,
+  "physicalrsi_published_ref": {
+    "sr_pct": [
+      22.48,
+      31.38
+    ],
+    "pp": 8.9,
+    "rel_pct": 39.6
+  }
+}

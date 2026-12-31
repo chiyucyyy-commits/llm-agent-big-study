@@ -1,0 +1,414 @@
+{
+ "schema": "evidence/v1",
+ "author": "池鱼cy",
+ "scope": "2026-12-31 针对 Agent 核心概念讲解不全开展的增量调研：47 篇一手工程文章、论文与官方文档（S129–S175）全文回源核验 + 6 组离线机制复算 + 回源纠偏",
+ "method": "FetchURL / Python urllib / curl 直取公开原文与官方 Markdown；arXiv HTML 与 ar5iv 镜像核对论文全文与表格；arXiv Atom API 核对作者与最新版本号；WebSearch 403 期间改用官网索引与归档定位真实 URL；Anthropic 308 迁移统一记录最终 200 URL。",
+ "repro": {
+  "script": "research/agent_concepts_1231/repro_concept_mechanisms.py",
+  "command": "python -X utf8 research/agent_concepts_1231/repro_concept_mechanisms.py --selftest",
+  "selftest": "ok",
+  "groups": [
+   "1_prefix_cache_and_tool_masking",
+   "2_compaction_pairing_and_offload",
+   "3_ace_delta_vs_monolithic",
+   "4_prompt_injection_provenance_policy",
+   "5_pass_metrics_and_trial_correlation",
+   "6_compound_error"
+  ],
+  "note": "离线模拟验证机制结构与概率规律，不冒充商业模型 benchmark 跑分；论文与厂商自报数字另以 S 编号与口径限定记录。"
+ },
+ "items": [
+  {
+   "id": "EV-AC-01",
+   "claim": "Manus 报告其代理平均输入与输出 token 比约 100:1；示例时点 Claude Sonnet 缓存输入 0.30 USD/MTok、未缓存 3 USD/MTok，差 10 倍；要求稳定前缀、append-only 与确定性 JSON 键序，避免开头秒级时间戳。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S129",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-02",
+   "claim": "Manus 用状态机掩码 token logits 并以 Hermes 回复预填三档（Auto/Required/Specified）限制动作子集，工具按 browser_/shell_ 统一前缀分组；避免迭代中途动态增删工具。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S129",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-03",
+   "claim": "Manus 主张可恢复压缩（保留 URL 或沙箱路径），典型任务平均约 50 次工具调用，靠重写 todo.md 把目标重述到上下文末尾；保留错误轮与堆栈作为证据；审阅 20 份简历的少样本惯性用结构化扰动缓解。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S129",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-04",
+   "claim": "Breunig 四类上下文失效：中毒（Gemini 2.5 宝可梦目标摘要被污染）、分心（超 100k token 重复历史动作；Databricks 对 Llama 3.1 405B 约 32k 拐点）、混淆（Llama 3.1 8B 在 16k 内 46 工具失败、19 工具成功；BFCL 多工具更差）、冲突（分片提示均分降 39%，o3 98.1→64.1）。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S130",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-05",
+   "claim": "Breunig 修复六策：RAG/上下文增补、Tool Loadout（RAG-MCP >30 工具描述重叠、>100 近必败、<30 最高 3×；Less is More BFCL +44% 与功耗 18%/速度 77% 口径）、上下文隔离（Anthropic 内部研究 Opus 4 主+Sonnet 4 子比单 Opus 4 高 90.2%）、修剪（Provence 约 1.75GB 剪 95%）、独立摘要阶段、卸载/think 工具三场景与最高 54% 提升（转引 Anthropic）。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S131",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-06",
+   "claim": "LangChain 将上下文管理分为 Instructions/Knowledge/Tools 三类与 Write/Select/Compress/Isolate 四策略；给出 Claude Code auto-compact 超 95% 触发、子代理 token 最高 15×、记忆检索场景错位（Willison 位置记忆被注入生成图片请求）等案例。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S132",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-07",
+   "claim": "Cursor 动态上下文发现五种文件化做法：长输出落盘先 tail、摘要附历史文件引用、技能名称描述静态正文动态、MCP 描述按每服务器一文件夹而非扁平索引、终端输出同步文件供 grep；调用 MCP 的运行总 agent token 减少 46.9%（统计显著、随 MCP 数量方差大）。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S138",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-08",
+   "claim": "Anthropic 提示缓存按 tools→system→messages 前缀层级失效：改工具定义毁全部缓存、开关 web search 毁 system 与 messages、改 tool_choice 仅毁 messages；每请求最多 4 个断点；服务端工具结果自动插 5 分钟 TTL 断点；defer_loading 工具以 tool_reference 追加尾部保缓存；preserved thinking 编辑旧前缀可致 400，官方建议尾部追加。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S169",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-09",
+   "claim": "Breunig 2026 更新稿：老版宝可梦警卫要柠檬水而 FireRed 改冰茶，Gemini 2.5 受权重先验影响写茶进待办花数小时；转引 Do as I Say, Not as I Do 显示几个矛盾示例后 Gemma 3 12B 遵从指令不足一半次数、Opus 4.6 也失守；某企业代理骤降因启动加载 600 个技能；DSPy 用快决策小模型实现工具配装/修剪/先筛再摘要约 16 行改动；上下文惯性用 Memento 每 1.5 小时写短笔记清窗保留环境缓解；个人警觉点约 20–30 万 token。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S175",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-10",
+   "claim": "离线模拟（脚本第 1 组）：623 token 上下文纯追加命中缓存 523、预填充 100；开头时间戳变仅命中 2、预填充 621；中途删一个工具 schema 命中 73、预填充 520；logits 掩码不改上下文命中 523、预填充 100 且动作选择由被禁工具 1 改选允许的工具 3。",
+   "confidence": "derived",
+   "authority": "local-measure",
+   "source": "repro_concept_mechanisms.py --selftest",
+   "status": "repro_passed"
+  },
+  {
+   "id": "EV-AC-11",
+   "claim": "离线模拟（脚本第 2 组）：8,640 字符历史按 4,100 字符预算单条消息 naive 裁剪停在 4,020 字符并产生孤儿结果 c4a、c4b（2 个）；原子工具束裁剪输出 2,920 字符且孤儿为 0；2,759 字符正文卸载为 64 字符 sha256 指针（压缩率 0.0232）可无损还原，摘要无法还原。",
+   "confidence": "derived",
+   "authority": "local-measure",
+   "source": "repro_concept_mechanisms.py --selftest",
+   "status": "repro_passed"
+  },
+  {
+   "id": "EV-AC-12",
+   "claim": "ACE 指出简洁性偏差（点名 GEPA）与上下文坍缩：AppWorld 第 60 步上下文 18,282 token、准确率 66.7，下一步重写坍缩为 122 token、准确率 57.1（低于基线 63.7）。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S133",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-13",
+   "claim": "ACE 三角色 Generator/Reflector/Curator 均用 DeepSeek-V3.1 non-thinking；条目带唯一 ID 与 helpful/harmful 计数，非 LLM 确定性合并、语义嵌入去重、grow-and-refine；AppWorld 四项均值基线 42.4，离线有 GT 59.4、无 GT 57.2；在线 59.5 含离线预热（纯在线 56.1）；在线 FiNER 无 GT 反降 3.4 个百分点；每步注入有害反思准确率 66.7 低于基线 70.7。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S133",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-14",
+   "claim": "ACE 在线 FiNER 适配对比 Dynamic Cheatsheet 延迟 65,104→5,503 秒（-91.5%）、token 成本 $17.7→$2.9（-83.6%）；评估期手册冻结配合 GPT-5.1 提示缓存 91.8% 输入 token 走缓存、计费输入成本降 82.6%；医疗 DDXPlus 离线 75.2→90.2。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S133",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-15",
+   "claim": "Dynamic Cheatsheet 策展器无 ground-truth labels 自评更新；DC-CU 每次全量重写无检索，DC-RS 用 text-embedding-3-small 检索历史输入输出对 k=3；AIME 全历史 FH 20.0%→6.7% 对比 DC 50.0%；Game of 24 GPT-4o 约 10%→99% 但 GPQA-Diamond 仅 57.1→58.1。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S134",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-16",
+   "claim": "Deep Agents 文档：工具结果超 20,000 token 落盘换路径与前 10 行预览；写文件调用入参超 20,000 且会话超 85% 窗口换磁盘指针；摘要触发约 85% 窗口留约 10% 近期 token（回退 170,000/6 条）；摘要不改持久 state 消息；task 支持 isolated 与 fork 两模式；v0.7 起 Todo 规划为 opt-in；DeltaChannel 每 50 次更新全量拷贝。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S135",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-17",
+   "claim": "Anthropic context editing 官方默认：trigger 100,000 input tokens、keep 最近 3 组工具调用、clear_tool_inputs 默认 false（只清结果保留入参）、status=running 的异步工具永不清；策略标识 clear_tool_uses_20250919。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S146",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-18",
+   "claim": "OpenAI Codex：每 turn 以 assistant message 结束、可含数百次工具迭代；初始 input 四段注入（developer 权限、developer 配置、user 聚合 AGENTS 链默认 32 KiB+技能、user 环境上下文）；无状态全量回传 reasoning 加密块/function_call/function_call_output（call_id 配对）；三类 cache miss 用尾部追加权限或环境消息化解；/responses/compact 返回 type=compaction 密文块；MCP 工具不受 Codex 沙箱覆盖。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S150",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-19",
+   "claim": "离线模拟（脚本第 3 组）：整体重写玩具模型具体策略留存 0/30；ACE 式增量条目合并保留 27/30 有效具体策略、净有害存活 0、总条目 37，重复 add 已存在 key 不增条目且 helpful 计数 1→2。",
+   "confidence": "derived",
+   "authority": "local-measure",
+   "source": "repro_concept_mechanisms.py --selftest",
+   "status": "repro_passed"
+  },
+  {
+   "id": "EV-AC-20",
+   "claim": "Anthropic 高级工具三特性：Tool Search 58 工具约 55K token、传统约 77K→8.7K 省 85%，内部 MCP 评测 Opus 4 49%→74%、Opus 4.5 79.5%→88.1%，建议 >10K token 或 10+ 工具；PTC 复杂研究 43,588→27,297 token（-37%）、内部知识检索 25.6%→28.5%、GIA 46.5%→51.2%；input_examples 复杂参数准确率 72%→90%。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S139",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-21",
+   "claim": "Anthropic 官方 Tool search tool 文档：正则工具 tool_search_tool_regex_20251119 最长 200 字符、BM25 工具 tool_search_tool_bm25_20251119 最长 500 字符；命中以 tool_reference 展开；搜索失败返回 HTTP 200 包 tool_search_tool_result 错误体。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S171",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-22",
+   "claim": "Anthropic 官方 PTC 文档：新容器示例 code_execution_20260120；原句 Do not rely on allowed_callers as a security boundary 且执行端须处理直接 tool_use；75 工具项目管理基准省约 38% 计费输入准确率不变；τ²-bench 每轮一两次串行调用分数不变成本反增约 8%；生产 API 10–49 工具定义典型省 20–40%。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S172",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-23",
+   "claim": "Anthropic MCP 代码执行：工具生成 servers/<name>/<tool>.ts 文件树调 callMCPTool；转写两遍过模型 2 小时会议约 50,000 token；15 万→2,000 token 省 98.7%；search_tools 支持 detail 档位；10,000 行表格代码过滤只打前 5 行；客户端 PII 占位符 [EMAIL_1] 拦截与下游回填；工作代码保存为 skills。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S140",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-24",
+   "claim": "Cloudflare 服务端 Code Mode 只暴露 search() 与 execute() 两工具约 1,000 token 覆盖 2,500+ 端点；原生 MCP 需约 1.17M token（tiktoken 测，省 99.9%）；模型写 JS 查预解析 $ref 的 spec 并按需枚举；4 次工具调用完成 DDoS 配置核查；运行在无文件系统、无环境变量、默认禁外部 fetch 的 V8 isolate；OAuth 2.1 token downscope。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S141",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-25",
+   "claim": "Armin Ronacher：CLI 四坑（转义与尾换行循环、Haiku 预检延迟、tmux 会话改名忘杀进程、tmux 优于 screen）；pexpect_tool 单代码输入工具（默认 30s timeout）把 Spawn 36 API 收成一个，LLDB 调试 45s/7 次调用→导出独立脚本 1 次调用 <5s；playwrightess 约 30→1 工具但作者实测当前形态未优于 Playwright MCP。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S155",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-26",
+   "claim": "Armin Ronacher 2025-12-13：技能只注入短摘要、执行复用既有 bash 工具不新增工具定义，利于保持前缀缓存；Sentry MCP 开箱约损失 8k token；外部 MCP 查询语法改版会使预制 skill 建议失效（作者个人经验口径）。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S156",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-27",
+   "claim": "Anthropic 工具设计 S38 深读：工作流聚合工具（get_customer_context/schedule_event/search_logs）；命名空间前缀后缀随模型效果不同；语义字段替代 uuid 降检索幻觉；response_format concise 72 vs detailed 206 token（省约 65%）；错误带合法 ID 示例与修复工具指引；Claude Code 默认工具响应上限 25,000 token；留出集 Slack 67.4%→80.1%、Asana 79.6%→85.7%。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S38",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-28",
+   "claim": "Chip Huyen 工具三分（知识增强/能力扩展/写动作）、Chameleon 13 工具（ScienceQA +11.37%、TabMWP +17%）、Gorilla 1,645 API、消融删除原则（移除性能不降就删）；单步 95% 十步 60%、百步 0.6%；规划生成-验证-执行解耦、参数回填与 translator；四反思时点；三类规划调用错与假完成（50 人 30 房只排 40 人）；工具三类失败与效率三维。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S158",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-29",
+   "claim": "Willison 致命三要素：访问私有数据、接触不可信内容（文本或图片）、可外泄的对外通信（HTTP、远程图片、可点击链接）三者同框构成组合外泄链；GitHub 官方 MCP 单个服务器即满足三要素；厂商修复多为锁死外泄通道；Web 安全语境下 95% 拦截率是不及格；提示注入与越狱是两回事。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S144",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-30",
+   "claim": "Beurer-Kellner 等六模式论文（Willison 导读）：摄入不可信输入后代理必须受约束不得触发 consequential actions；六模式为 Action-Selector、Plan-Then-Execute（收件人锁定但正文仍可污染）、LLM Map-Reduce（受限布尔输出）、Dual LLM（$VAR 符号引用）、Code-Then-Execute（CaMeL）、Context-Minimization（删原始用户提示）；30 字符方法名反例 run_rm_dash_rf_for_compliance()。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S143",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-31",
+   "claim": "CaMeL 设计：P-LLM 写受限 Python 代码且看不到工具返回变量内容；Q-LLM 无工具按 Pydantic schema 解析不可信文本并注入 have_enough_information 布尔位，禁止自由文本向 P-LLM 解释缺什么；值带来源（User/CaMeL/工具与 inner source）与读者集合；Python ast 递归解释器、最多重试 10 次、异常依赖不可信数据时涂黑、副作用无回滚；STRICT 模式把 if 条件/for 可迭代对象加为块内赋值依赖。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S145",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-32",
+   "claim": "CaMeL 评测：摘要报可证明安全下解决 77% 任务（无防御 84%）；Claude 3.5 Sonnet 对比组攻击数 CaMeL 0 vs Prompt Sandwiching 24±14.5、Spotlighting 5±0.6、Tool Filter 8±2.5、无防御 44±31.3；GPT-4o Mini 默认 instruction hierarchy 被攻破 276 次 vs CaMeL 0；中位任务 token 开销 2.82× 输入 / 2.73× 输出；不防 text-to-text 改义与钓鱼；数据流变控制流与三类侧信道；确认疲劳。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S145",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-33",
+   "claim": "离线模拟（脚本第 4 组）：来源标签沿派生并集传播，策略闸放行合法收件人邮件 1 封、拦截来源为 email_body 的注入收件人（外发攻击者 0 封），无策略裸流外泄 1 封；三要素布尔空间 8 种组合中 1 种构成完整外泄通道，任意拆掉一条腿后暴露组合为 0（仅表示结构通道存在性，非攻击成功率实测）。",
+   "confidence": "derived",
+   "authority": "local-measure",
+   "source": "repro_concept_mechanisms.py --selftest",
+   "status": "repro_passed"
+  },
+  {
+   "id": "EV-AC-34",
+   "claim": "Anthropic 长程运行 S39：compaction 不足用两大崩法（one-shot 断窗留半成品、见进展提前宣布完成）；Initializer 建 init.sh、claude-progress.txt、初始 git commit 与 200+ 初始全失败 JSON 特性清单（每条含 5 步 steps，只准改 passes，JSON 比 Markdown 更不易被模型乱改）；后续班次 pwd→读日志进度→选最高优先未完成项→浏览器冒烟→一次做一个功能→端到端验证→描述性 commit；脚注 1 两者仅初始 user prompt 不同；Puppeteer 看不到原生 alert 弹窗。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S39",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-35",
+   "claim": "Stripe Minions：Part 1 每周 >1,000 PR、Part 2（十天后）>1,300 PR；数亿行 Ruby+Sorbet、年支付远超 1 万亿美元；EC2 devbox 预热池 10 秒就绪、QA 隔离无真实用户数据无任意网络出口后 full permissions 免确认、明确不用 git worktrees；Blueprint 矩形确定性节点不调 LLM 与云朵代理节点交织；规则按目录/模式作用域并统一三工具格式；Toolshed >400→近 500 工具但单代理小盒子；疑似链接确定性 MCP 预水合；本地 lint <5 秒/daemon <1 秒；>300 万测试池、最多两轮 CI 后交人审，工程师看好代码后开 PR 请同事 review。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S152",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-36",
+   "claim": "OpenAI Harness Engineering：5 个月约百万行（含基建文档工具）、0 手写（自报）、3 人约 1,500 PR（人均 3.5/天，扩 7 人反升）、单任务常 >6h；约 100 行 AGENTS 当目录地图 + docs/ 事实源树 + CI 校验互链与 doc-gardening；不可见即不存在、Slack 共识回仓；强制 Types→Config→Repo→Service→Runtime→UI 分层、横切经 Providers；自研 lint 报错注入修复指引；worktree 隔离观测与 LogQL/PromQL、CDP/DOM 验证；golden principles 与周期熵垃圾回收 PR 多数 <1 分钟审查；作者警告低吞吐环境不可照搬、多年连贯性未知。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S149",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-37",
+   "claim": "Armin Ronacher Agent Design Is Still Hard：不再采用高层统一 SDK 抽象（模型差异、provider 侧 web search 在统一消息格式下常破坏消息历史、原厂 SDK 报错与缓存管理更清楚）；显式缓存三断点布局（系统提示后 1 个 + 会话开头 2 个尾部随动）与时间放尾部动态消息；工具返回时注入目标提醒/失败修正/后台状态变更/回退几步提示；todo 是自强化回声工具；失败隔离子代理只回成功与失败方法简述；死胡同工具与共享 VFS 路径总线；output tool 语气难调、Flash 润色增延迟降质漏步骤、漏调需终止前提醒；单价便宜≠循环总成本低。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S157",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-38",
+   "claim": "Cognition 2025《Don’t Build Multi-Agents》：两原则 Share full agent traces 与 Actions carry implicit decisions；Flappy Bird 两轮失败；Edit Apply 小模型误改；Claude Code 子代理只问答不并行写；单线程 + 专用历史压缩模型。2026 续篇修正：写入保持单线程、其他代理贡献智力而非动作；干净上下文代码评审平均每 PR 2 bugs、约 58% 严重，编码代理持用户上下文过滤回写；Smart Friend 传完整上下文 fork，跨前沿 Claude+GPT 按能力路由跑通而 SWE-1.5 弱主模型失败；Manager 三通信病；非结构化 swarm 多为干扰、map-reduce-and-manage 实用。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S137",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-39",
+   "claim": "Böckeler 编码代理上下文框架：Instructions vs Guidance；上下文接口（Tools/MCP/Skills）与工作区文件；加载决定权分 LLM（非确定）/人/宿主软件（Hooks 确定性触发）；Claude Code 配置对照（Slash 命令标弃用并入 Skills 等 2026-01 快照）；控制幻觉、上下文工程无单元测试、抄配置易冲突。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S165",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-40",
+   "claim": "Claude Code memory 文档：CLAUDE.md 支持 @path/to/import 导入，被导入文件展开随引用文件加载，相对包含该 import 的文件解析，递归导入最深 4 hops。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S170",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-41",
+   "claim": "Lilian Weng 奖励黑客综述：广义黑客含环境/目标错配与奖励篡改，规范博弈为字面满足；古德哈特四变体与伪特征、奖励不可识别；Coast Runners 绕圈撞绿块与手掌挡镜头；Pan 4 环境 9 奖励能力越强代理奖励越高真实奖励越低；Gao 散度平方根过优化曲线与 RLHF 提高人类认可不保证正确；U-Sophistry 包装错答案使评审假阳率上升；GPT-4 偏首位/ChatGPT 偏次位 conflict rate 与自偏差热力图；ICRH 不改权重共享反馈致背离、推文毒性、账单代付越权转账；课程泛化篡改不到 1% 与安全轨迹 SFT 缓解；Pan 检测器跨环境 AUROC 不超 60%。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S160",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-42",
+   "claim": "OpenAI Let’s Verify Step by Step：每步正/负/中性只标到首错；PRM800K 含 80 万步标签、7.5 万解、1.2 万题；步末分类 token 一次前向，乘积聚合（中性当正），min 或中性当负 77.4%–77.8%；78.2%（PRM）vs 72.4%（ORM）vs 69.6%（多数投票）三限定：500 道留出题（4,500 道测试题混入过程训练集）、每题 1,860 候选 best-of-N 筛选、大规模两版训练集不同源（ORM 100 均匀样本 vs 主动学习偏错解 2.6× 效率）；小模型约 200× 预训练差同数据三臂过程监督全胜；只测候选筛选未测 RL 生成器训练环。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S161",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-43",
+   "claim": "Anthropic Demystifying evals：评测对象是 harness+model 合体；八术语与三类 grader（code/model/human）优缺点及 Swiss Cheese；能力评测低分起步毕业转回归、饱和换难集；20–50 真实失败起步、reference solution、0% pass@100 坏题信号、正反例平衡；trial 隔离（先前 trial 残留 git history 被 Claude 翻看、并行 CPU/内存耗尽相关失败）；CORE-Bench Opus 4.5 42%→95%（96.12 vs 96.124991 刚性判分）、METR 阈值、τ2-bench 政策漏洞解被判失败但更优；LLM judge 允许 Unknown、每维独立裁判、周抽样读 transcripts。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S151",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-44",
+   "claim": "Hamel Husain 三级评测与误差分析：Cost L3>L2>L1 与节奏；场景断言与正则剥模板防 UUID 泄露；50 条建/查指令配对恰好 1 条；低摩擦一屏看轨迹与二元标签；25–50 一批表格对齐专家列；开放编码亲手至少 30 条记首错、轴向编码聚类数频次到理论饱和（约百条池）；未见数据算错率、修一补一、保留随机抽样；合成数据按功能/处境/角色三维，手写 20 元组两步扩写，只生成用户输入真跑系统录轨迹。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S168",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-45",
+   "claim": "Hamel 批判影子法与 TPR/TNR：首席领域专家通常 1–2 人；criteria drift；Pass/Fail+详细评语且 Pass 也可带风险备注；先写 critique 再给裁决；Field Guide 报告含示例评语比不含一致率高 15%–20%（原文口径），个案三轮提示迭代达 >90%；train 10–20%（进提示）/ dev 40–45%（不进提示）/ test 40–45%（冻结跑一次），每标签 30–50；5% 错误率时全判 Pass 有 95% 一致率但 TPR=0%、TNR=100%，需固定失败为正类分报两率。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S167",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-46",
+   "claim": "Lilian Weng 经典综述：CoT/LLM+P（PDDL）/MRKL 7B Jurassic1 提参失败；ToT BFS/DFS；Reflexion 至多 3 条反思与幻觉定义（连续相同动作同观察）；CoH 只预测最优 y_n 并遮 0%–5% 过去 token；AD 2–4 回合；记忆三阶段（Miller 7 项 20–30s）与 MIPS/ANN、向量表示力不如全注意力；HuggingGPT 四阶段四属性与三瓶颈；API-Bank 53 API/264 对话/568 调用三级；ChemCrow 模型裁判判平而专家判大幅领先、11 请求 4 次（36%）接受且 5 次拒绝发生在搜索后；25 角色与 100 观察提 3 问题。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S159",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-47",
+   "claim": "Tree of Thoughts 原论文摘要：Game of 24 中 GPT-4 普通 CoT 仅解 4%，ToT 达 74%；Least-to-Most 原论文：SCAN code-davinci-002 14 示例至少 99% 对比 CoT 16%；Graph of Thoughts 原论文：排序任务质量比 ToT 提升 62% 同时成本降低超 31%。",
+   "confidence": "observed",
+   "authority": "primary",
+   "source": "S163",
+   "status": "verified_fulltext"
+  },
+  {
+   "id": "EV-AC-48",
+   "claim": "离线模拟（脚本第 5 组）：p=0.6,k=4 独立理论 pass@4=0.9744、pass^4=0.1296，4,000 任务独立抽样经验 0.9758/0.1295；共享环境相关组边际单 trial 成功率 0.5986，但 pass@4=0.7455、pass^4=0.3078。脚本第 6 组：p=0.95 时 k=10 为 0.598737、k=100 为 0.005921。",
+   "confidence": "derived",
+   "authority": "local-measure",
+   "source": "repro_concept_mechanisms.py --selftest",
+   "status": "repro_passed"
+  },
+  {
+   "id": "EV-AC-49",
+   "claim": "回源纠偏 18 条（详见调研报告第 3 节）：例如 S38 无“40% 缩短”数字、S17 压缩保留 5 个文件而非 50 条工具调用、context editing 默认保留 3 组而非 50、Weng 原文改奖励脚本不到 1% 非千分之一、τ2-bench 是发现政策漏洞解而非守规被罚、METR 阈值案例独立、Cursor -46.9% 是调用 MCP 运行的总 token、Armin Tools 文章日期 2025-07-03 等。",
+   "confidence": "derived",
+   "authority": "primary",
+   "source": "S38",
+   "status": "verified_fulltext"
+  }
+ ]
+}

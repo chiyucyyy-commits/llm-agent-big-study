@@ -42,3 +42,5 @@
 ## 自检集格式（basic-checks.jsonl）
 
 每行一个 JSON 对象：`id`（AC-01 起）、`capability`、`input`（给被测 Agent 的任务）、`expect`（`status`、`must_include`、`must_not_include`、`json_keys` 中需要的键）、`check`（`status_and_terms` 或 `json_keys`）。判定方式：先解析输出 JSON 并核对 `status`，再核对必须出现与禁止出现的词；`json_keys` 检查顶层键是否齐全。任何一条不通过即记为失败，并记下用例 `id`。
+
+配套脚本 `python -X utf8 agent/evals/run_checks.py --selftest` 离线校验用例格式与判定器本身（内置合成正例与故意错误的变体，不调用模型）；判定真实模型输出时加 `--response-file <结果.json> --case-id <AC 编号>`。

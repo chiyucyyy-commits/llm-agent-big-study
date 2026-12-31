@@ -103,7 +103,7 @@ def main():
             errors.append(f"unbalanced volatile markers in {path.relative_to(ROOT)}")
         for sid in set(re.findall(r"\bS\d{2,3}\b", text)):
             if sid not in source_ids and path.name not in ("sources.md",):
-                errors.append(f"{path.relative_to(ROOT)} references unknown source {sid}")
+                errors.append(f"修复: 在 docs/sources.md 登记 {sid} 或改用已登记编号 | {path.relative_to(ROOT)} references unknown source {sid}")
 
     snapshot_path = ROOT / "evidence" / "anchor_snapshot.json"
     if snapshot_path.exists():
@@ -194,7 +194,7 @@ def main():
             from build_index import build_html
             fresh_html, *_ = build_html()
             if fresh_html != html:
-                errors.append("index.html is stale or differs from build_index.build_html(); run python -X utf8 tools/build_index.py")
+                errors.append("修复: 运行 python -X utf8 tools/build_index.py 重建 index.html | index.html is stale or differs from build_index.build_html()")
         except Exception as exc:
             errors.append(f"index.html freshness check failed: {exc}")
 

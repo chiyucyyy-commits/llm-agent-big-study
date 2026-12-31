@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>架构交互工作站 · LLM Agent Big Study</title>
+<script>
+(function(){
+  try {
+    // 优先级：URL 参数 > localStorage > 系统偏好
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    const storedTheme = localStorage.getItem("llm-agent-big-study-theme");
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light";
+    const theme = urlTheme || storedTheme || systemTheme;
+    document.documentElement.dataset.theme = theme;
+  } catch(e) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<style>
+  :root{--ink:#1f2430;--sub:#5b6472;--line:#e4e7ec;--blue:#0066cc;--blue-soft:#e8f1fb;--bg:#f6f7f9;--card:#ffffff;color-scheme:light}
+  html[data-theme="night"]{--ink:#ece6d7;--sub:#a6a295;--line:#2b3644;--blue:#8ab4f8;--blue-soft:#1b2c45;--bg:#0d1117;--card:#151b24;color-scheme:dark}
+  *{margin:0;box-sizing:border-box}
+  body{font-family:"Segoe UI Variable Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:0 24px 64px;-webkit-font-smoothing:antialiased}
+  .topbar{max-width:1180px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+  .back{color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+  .back:hover{text-decoration:underline}
+  .head{text-align:center;max-width:780px;margin:36px auto 0}
+  .head .kick{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:700;text-transform:uppercase}
+  .head h1{font-family:Georgia,"Noto Serif SC","Songti SC",serif;font-size:clamp(30px,4vw,40px);font-weight:700;margin:10px 0}
+  .head p{color:var(--sub);font-size:15px;line-height:1.75}
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+  .filters button{padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--sub);font-size:13px;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;max-width:1180px;width:100%;margin:28px auto 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;gap:8px}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,36,48,.1);border-color:var(--blue)}
+  .card[hidden]{display:none}
+  .card.is-main{grid-column:span 2;border-color:var(--blue);background:linear-gradient(135deg,var(--blue-soft),var(--card) 70%)}
+  @media(max-width:760px){.card.is-main{grid-column:span 1}}
+  .outline{width:100%;height:130px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+  .card .theme{font-size:11.5px;letter-spacing:.05em;font-weight:600;color:var(--blue);margin-top:4px}
+  .card h2{font-family:Georgia,"Noto Serif SC","Songti SC",serif;font-size:23px;font-weight:700}
+  .card .en{color:var(--sub);font-size:12.5px;font-style:italic}
+  .card .sum{font-size:13.5px;line-height:1.7;color:var(--sub);flex:1;margin-top:2px}
+  .card .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sub);padding-top:10px;border-top:1px solid var(--line)}
+  .card .topo{padding:1px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+  .card .go{font-size:13px;font-weight:600;color:var(--blue);margin-top:4px}
+  .foot{margin-top:40px;color:var(--sub);font-size:12.5px;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../index.html#architectures">← 返回学习手册</a>
+    <span style="font-size:12.5px;color:var(--sub)">Architecture Workbench</span>
+  </header>
+
+  <div class="head">
+    <div class="kick">Interactive Architecture Workbench · LLM Agent Big Study</div>
+    <h1>架构交互工作站</h1>
+    <p>把 LLM Agent 五层骨架与经典网络、预训练语言/扩散模型及检索/Agent 系统共 18 个架构做成统一交互工作台（覆盖 Transformer、ResNet、ViT、BERT、GPT、Diffusion、CLIP、Llama、Stable Diffusion、YOLO、U-Net、Mixtral、RAG、LangChain、AutoGPT 等）：悬浮看功能、单击看机理、模块下钻、数据流动画与整篇精读，全部支持"专业版 / 教学版"双模式切换。</p>
+  </div>
+
+  <div class="filters" id="topoFilters" role="group" aria-label="按拓扑类型筛选">
+    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" data-filter="五层嵌套" aria-pressed="false">五层嵌套</button>
+    <button type="button" data-filter="Encoder-Decoder" aria-pressed="false">Encoder-Decoder</button>
+    <button type="button" data-filter="残差网络" aria-pressed="false">残差网络</button>
+    <button type="button" data-filter="纯编码器" aria-pressed="false">纯编码器</button>
+    <button type="button" data-filter="跨尺度融合" aria-pressed="false">跨尺度融合</button>
+    <button type="button" data-filter="自回归解码器" aria-pressed="false">自回归解码器</button>
+    <button type="button" data-filter="扩散生成" aria-pressed="false">扩散生成</button>
+    <button type="button" data-filter="双塔对比" aria-pressed="false">双塔对比</button>
+    <button type="button" data-filter="检索与编排" aria-pressed="false">检索与编排</button>
+  </div>
+
+  <div class="grid" id="hubGrid">
+    <a class="card is-main" data-topology="五层嵌套" href="/a/llm_agent">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="34" width="44" height="52" rx="6" fill="#e8f1fb" stroke="#0066cc"/><rect x="70" y="28" width="46" height="64" rx="6" fill="#e8f1fb" stroke="#0066cc"/><rect x="130" y="22" width="48" height="76" rx="6" fill="#e8f1fb" stroke="#0066cc"/><rect x="192" y="28" width="46" height="64" rx="6" fill="#e8f1fb" stroke="#0066cc"/><rect x="250" y="34" width="40" height="52" rx="6" fill="#e8f1fb" stroke="#0066cc"/><path d="M56 60h14M116 60h14M178 60h14M238 60h12" stroke="#0066cc" stroke-width="2"/></svg>
+      <div class="theme">核心主站 · 五层嵌套执行流</div>
+      <h2>LLM Agent 五层架构</h2>
+      <div class="en">Prompt → Context → Harness → Loop → Graph</div>
+      <div class="sum">拆解 Prompt 契约、Context 预算装配、Harness 工具沙箱、Loop 外循环与 Graph 三权治理的逐层嵌套关系。</div>
+      <div class="meta"><span class="topo">五层嵌套</span><span>预计 40 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="Encoder-Decoder" href="/a/transformer">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="20" y="34" width="92" height="20" rx="4" fill="#dbeafe" stroke="#2563eb"/><rect x="20" y="62" width="92" height="24" rx="4" fill="#bfdbfe" stroke="#2563eb"/><rect x="188" y="22" width="92" height="20" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="188" y="50" width="92" height="20" rx="4" fill="#fde68a" stroke="#d97706"/><rect x="188" y="78" width="92" height="20" rx="4" fill="#fef3c7" stroke="#d97706"/><path d="M112 50C145 50 155 32 188 32M112 50C145 50 155 60 188 60" fill="none" stroke="#6b7280" stroke-width="1.6"/></svg>
+      <div class="theme">Encoder→Decoder · Self-Attention</div>
+      <h2>Transformer</h2>
+      <div class="en">Attention Is All You Need</div>
+      <div class="sum">自注意力、多头并行与位置编码如何建立任意两个位置之间的依赖关系。</div>
+      <div class="meta"><span class="topo">Encoder-Decoder</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="残差网络" href="/a/resnet">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="18" y="42" width="44" height="36" rx="5" fill="#e2e8f0" stroke="#475569"/><rect x="82" y="42" width="44" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/><rect x="146" y="42" width="44" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/><rect x="218" y="42" width="56" height="36" rx="5" fill="#dcfce7" stroke="#16a34a"/><path d="M62 60h20M126 60h20M190 60h28M40 42C40 14 260 14 260 42" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3"/></svg>
+      <div class="theme">残差学习 · 超深网络</div>
+      <h2>ResNet</h2>
+      <div class="en">Deep Residual Learning</div>
+      <div class="sum">跳跃捷径让网络只学习残差修正，使上百层深网络的稳定训练成为可能。</div>
+      <div class="meta"><span class="topo">残差网络</span><span>预计 15 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="纯编码器" href="/a/vit">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="14" y="36" width="48" height="48" rx="3" fill="#e8f1fb" stroke="#0066cc"/><path d="M30 36v48M46 36v48M14 52h48M14 68h48" stroke="#0066cc" stroke-width="1"/><path d="M68 60h20" stroke="#475569" stroke-width="2"/><rect x="92" y="34" width="12" height="52" fill="#bfdbfe" stroke="#2563eb"/><rect x="108" y="34" width="12" height="52" fill="#bfdbfe" stroke="#2563eb"/><rect x="124" y="34" width="12" height="52" fill="#bfdbfe" stroke="#2563eb"/><rect x="156" y="28" width="74" height="64" rx="6" fill="#e8f1fb" stroke="#0066cc"/><path d="M230 60h24" stroke="#475569" stroke-width="2"/><rect x="258" y="40" width="30" height="40" rx="5" fill="#dcfce7" stroke="#16a34a"/></svg>
+      <div class="theme">纯 Transformer 做视觉</div>
+      <h2>Vision Transformer</h2>
+      <div class="en">Vision Transformer (ViT)</div>
+      <div class="sum">把图像切分为固定大小的 Patch Token，用纯编码器完成图像分类。</div>
+      <div class="meta"><span class="topo">纯编码器</span><span>预计 20 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="Encoder-Decoder" href="/a/segformer">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="24" width="56" height="72" rx="5" fill="#dbeafe" stroke="#2563eb"/><rect x="84" y="34" width="44" height="52" rx="5" fill="#bfdbfe" stroke="#2563eb"/><rect x="144" y="44" width="34" height="32" rx="5" fill="#93c5fd" stroke="#2563eb"/><rect x="196" y="22" width="36" height="76" rx="5" fill="#fef3c7" stroke="#d97706"/><rect x="248" y="30" width="40" height="60" rx="5" fill="#dcfce7" stroke="#16a34a"/><path d="M68 60h16M128 60h16M178 60h18M232 60h16" stroke="#6b7280" stroke-width="1.6"/></svg>
+      <div class="theme">语义分割 · MiT + All-MLP</div>
+      <h2>SegFormer</h2>
+      <div class="en">Simple &amp; Efficient Semantic Segmentation</div>
+      <div class="sum">无位置编码的层级 MiT 编码器搭配轻量 All-MLP 解码器融合多尺度特征。</div>
+      <div class="meta"><span class="topo">Encoder-Decoder</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="跨尺度融合" href="/a/scenet">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="16" y="20" width="52" height="80" rx="5" fill="#e8f1fb" stroke="#0369a1"/><rect x="96" y="30" width="44" height="60" rx="5" fill="#e0f2fe" stroke="#0284c7"/><rect x="168" y="40" width="38" height="40" rx="5" fill="#cffafe" stroke="#0891b2"/><circle cx="242" cy="60" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M68 60h28M140 60h28M206 60h14M42 20C42 4 242 4 242 38" fill="none" stroke="#d97706" stroke-width="1.6"/></svg>
+      <div class="theme">遥感语义分割 · 跨尺度语义一致性</div>
+      <h2>SCENet</h2>
+      <div class="en">Semantic Consistency-Enhanced Decoding</div>
+      <div class="sum">以高层语义为锚点协调多尺度特征冲突，增强遥感影像的分割一致性。</div>
+      <div class="meta"><span class="topo">跨尺度融合</span><span>预计 20 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="纯编码器" href="/a/bert">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="14" y="48" width="34" height="24" rx="4" fill="#e2e8f0" stroke="#475569"/><rect x="52" y="48" width="34" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/><rect x="92" y="40" width="34" height="40" rx="4" fill="#bfdbfe" stroke="#2563eb"/><rect x="140" y="28" width="44" height="64" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><rect x="202" y="14" width="40" height="26" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="202" y="80" width="40" height="26" rx="4" fill="#ede9fe" stroke="#7c3aed"/><rect x="258" y="14" width="28" height="26" rx="4" fill="#dcfce7" stroke="#16a34a"/><rect x="258" y="80" width="28" height="26" rx="4" fill="#fee2e2" stroke="#dc2626"/><path d="M48 60h4M86 60h6M126 60h14M184 60C192 60 194 27 202 27M242 27h16M184 60C192 60 194 93 202 93M242 93h16" fill="none" stroke="#475569" stroke-width="1.5"/></svg>
+      <div class="theme">双向编码器 · MLM + NSP · 预训练微调</div>
+      <h2>BERT</h2>
+      <div class="en">Bidirectional Encoder Representations from Transformers</div>
+      <div class="sum">15% 掩码语言模型、80/10/10 策略与下一句预测，12/24 层双向 Transformer Encoder 一套骨架微调适配 NLP 任务。</div>
+      <div class="meta"><span class="topo">纯编码器</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="自回归解码器" href="/a/gpt">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="44" width="42" height="32" rx="4" fill="#e2e8f0" stroke="#475569"/><rect x="72" y="40" width="54" height="40" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><rect x="144" y="44" width="46" height="32" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="208" y="44" width="40" height="32" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M54 60h18M126 60h18M190 60h18" stroke="#475569" stroke-width="2"/><path d="M228 44C228 14 34 14 34 44" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M84 68h6M96 64h6M108 60h6" stroke="#1d4ed8" stroke-width="3"/></svg>
+      <div class="theme">生成式预训练 · 因果掩码 · 文字接龙</div>
+      <h2>GPT</h2>
+      <div class="en">Generative Pre-Training (Autoregressive Decoder)</div>
+      <div class="sum">单向因果掩码、Teacher Forcing 与自回归回喂解码，从 GPT-1 判别式微调到 GPT-2/3 上下文学习。</div>
+      <div class="meta"><span class="topo">自回归解码器</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="扩散生成" href="/a/diffusion">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="14" y="34" width="44" height="44" rx="5" fill="#dcfce7" stroke="#16a34a"/><rect x="80" y="34" width="44" height="44" rx="5" fill="#e0e7ff" stroke="#6366f1"/><rect x="146" y="34" width="44" height="44" rx="5" fill="#e2e8f0" stroke="#64748b"/><rect x="214" y="28" width="48" height="56" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><rect x="272" y="36" width="24" height="40" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M58 56h22M124 56h22M190 56h24" stroke="#475569" stroke-width="2"/><circle cx="95" cy="48" r="1.5" fill="#64748b"/><circle cx="110" cy="64" r="1.5" fill="#64748b"/><circle cx="158" cy="46" r="1.5" fill="#475569"/><circle cx="175" cy="62" r="1.5" fill="#475569"/><circle cx="166" cy="68" r="1.5" fill="#475569"/></svg>
+      <div class="theme">前向扩散 · 反向去噪 · 噪声预测</div>
+      <h2>Diffusion Model</h2>
+      <div class="en">Denoising Diffusion Probabilistic Models</div>
+      <div class="sum">马尔可夫加噪链、闭式重参数化采样、U-Net 预测噪声 ε 与 L_simple 损失，一步步从雪花噪声擦亮新图。</div>
+      <div class="meta"><span class="topo">扩散生成</span><span>预计 30 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="双塔对比" href="/a/clip">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="14" y="14" width="48" height="38" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><rect x="14" y="68" width="48" height="38" rx="5" fill="#e0f2fe" stroke="#0284c7"/><rect x="86" y="14" width="50" height="38" rx="5" fill="#bfdbfe" stroke="#2563eb"/><rect x="86" y="68" width="50" height="38" rx="5" fill="#bae6fd" stroke="#0284c7"/><rect x="176" y="26" width="48" height="68" rx="5" fill="#fef3c7" stroke="#d97706"/><path d="M136 33C158 33 158 48 176 48M136 87C158 87 158 72 176 72" fill="none" stroke="#475569" stroke-width="2"/><rect x="244" y="38" width="42" height="44" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M262 38v44M244 52h42M244 66h42" stroke="#16a34a" stroke-width="1"/></svg>
+      <div class="theme">双塔编码 · InfoNCE · 零样本识别</div>
+      <h2>CLIP</h2>
+      <div class="en">Contrastive Language-Image Pre-training</div>
+      <div class="sum">图像与文本双编码器映射到同一单位球面，对称 InfoNCE 对齐 4 亿图文对，解锁零样本视觉分类。</div>
+      <div class="meta"><span class="topo">双塔对比</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="自回归解码器" href="/a/llama">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="14" y="44" width="42" height="32" rx="4" fill="#e0f2fe" stroke="#0e7490"/><rect x="68" y="36" width="50" height="48" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><circle cx="93" cy="60" r="14" fill="none" stroke="#7c3aed" stroke-width="2"/><path d="M93 60l9-9" stroke="#7c3aed" stroke-width="2"/><rect x="132" y="44" width="42" height="32" rx="4" fill="#e0f2fe" stroke="#0e7490"/><rect x="188" y="28" width="46" height="20" rx="4" fill="#bae6fd" stroke="#0284c7"/><rect x="188" y="72" width="46" height="20" rx="4" fill="#ddd6fe" stroke="#7c3aed"/><circle cx="244" cy="60" r="7" fill="#fde68a" stroke="#d97706"/><rect x="262" y="44" width="28" height="32" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M56 60h12M118 60h14M174 60l14-22M174 60l14 22M234 40l10 20M234 80l10-20M251 60h11" stroke="#475569" stroke-width="1.5"/></svg>
+      <div class="theme">开源大模型 · RMSNorm · RoPE · SwiGLU</div>
+      <h2>Llama</h2>
+      <div class="en">LLaMA Open Foundation Language Model</div>
+      <div class="sum">拆解开源现代 LLM 三件套：Pre-Norm RMSNorm、旋转位置编码 RoPE 与 SwiGLU 门控前馈网络。</div>
+      <div class="meta"><span class="topo">自回归解码器</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="扩散生成" href="/a/stable_diffusion">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="12" width="48" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7"/><rect x="74" y="12" width="44" height="24" rx="4" fill="#bae6fd" stroke="#0284c7"/><rect x="20" y="64" width="36" height="36" rx="4" fill="#e2e8f0" stroke="#64748b"/><rect x="84" y="54" width="58" height="56" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><rect x="164" y="64" width="32" height="32" rx="4" fill="#ddd6fe" stroke="#7c3aed"/><rect x="214" y="54" width="38" height="50" rx="5" fill="#fef3c7" stroke="#d97706"/><rect x="266" y="46" width="28" height="62" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M60 24h14M118 36C118 46 104 48 104 54M56 82h28M142 82h22M196 80h18M252 80h14" fill="none" stroke="#475569" stroke-width="1.6"/></svg>
+      <div class="theme">潜空间扩散 · VAE · 交叉注意力文本引导</div>
+      <h2>Stable Diffusion</h2>
+      <div class="en">High-Resolution Latent Diffusion Models</div>
+      <div class="sum">VAE 把图像压进 64×64×4 潜空间去噪，CLIP 文本经交叉注意力指挥画面，CFG 引导放大心愿方向。</div>
+      <div class="meta"><span class="topo">扩散生成</span><span>预计 30 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="跨尺度融合" href="/a/yolo">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="38" width="44" height="44" rx="5" fill="#e2e8f0" stroke="#475569"/><rect x="20" y="46" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="1.5"/><rect x="34" y="62" width="16" height="12" fill="none" stroke="#dc2626" stroke-width="1.5"/><rect x="72" y="34" width="48" height="52" rx="5" fill="#dbeafe" stroke="#0369a1"/><path d="M136 24L166 14v92L136 96Z" fill="#e0f2fe" stroke="#0284c7"/><rect x="190" y="14" width="36" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="190" y="46" width="36" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="190" y="78" width="36" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="250" y="38" width="40" height="44" rx="5" fill="#dcfce7" stroke="#16a34a"/><path d="M56 60h16M120 60h16M166 60l24-32M166 60h24M166 60l24 32M226 60h24" fill="none" stroke="#475569" stroke-width="1.5"/></svg>
+      <div class="theme">实时目标检测 · Backbone · Neck · Head</div>
+      <h2>YOLO</h2>
+      <div class="en">You Only Look Once</div>
+      <div class="sum">CSP/C2f 主干、FPN+PAN 颈部三尺度融合、P3/P4/P5 检测头与 NMS 去重，一眼扫全大小目标。</div>
+      <div class="meta"><span class="topo">跨尺度融合</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="Encoder-Decoder" href="/a/unet">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="14" width="40" height="22" rx="3" fill="#bae6fd" stroke="#0369a1"/><rect x="22" y="46" width="40" height="22" rx="3" fill="#93c5fd" stroke="#0369a1"/><rect x="32" y="78" width="40" height="24" rx="3" fill="#60a5fa" stroke="#1d4ed8"/><rect x="88" y="92" width="46" height="22" rx="3" fill="#ddd6fe" stroke="#7c3aed"/><rect x="196" y="78" width="40" height="24" rx="3" fill="#fde68a" stroke="#d97706"/><rect x="206" y="46" width="40" height="22" rx="3" fill="#fcd34d" stroke="#d97706"/><rect x="216" y="14" width="40" height="22" rx="3" fill="#fef08a" stroke="#ca8a04"/><rect x="266" y="14" width="24" height="22" rx="3" fill="#dcfce7" stroke="#16a34a"/><path d="M52 36v10M62 68v10M72 90C82 98 84 100 88 101M134 100l62-10M216 78V68M226 46V36M256 25h10M52 25h164M62 57h144M72 89h124" fill="none" stroke="#475569" stroke-width="1.5"/></svg>
+      <div class="theme">医学图像分割 · U 形编解码 · 跳跃拼接</div>
+      <h2>U-Net</h2>
+      <div class="en">U-Net for Biomedical Image Segmentation</div>
+      <div class="sum">下采样收缩路径配上采样扩张路径，横向 Skip 连接把高清边缘细节原样递给解码器精准定位。</div>
+      <div class="meta"><span class="topo">Encoder-Decoder</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="自回归解码器" href="/a/mixtral">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="46" width="40" height="28" rx="4" fill="#e2e8f0" stroke="#475569"/><polygon points="88,38 108,60 88,82 68,60" fill="#fef3c7" stroke="#d97706"/><rect x="134" y="8" width="40" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/><rect x="134" y="36" width="40" height="20" rx="4" fill="#e2e8f0" stroke="#94a3b8"/><rect x="134" y="64" width="40" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/><rect x="134" y="92" width="40" height="20" rx="4" fill="#e2e8f0" stroke="#94a3b8"/><circle cx="204" cy="60" r="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="204" y="64" font-size="12" text-anchor="middle" fill="#c2410c">Σ</text><rect x="238" y="44" width="48" height="32" rx="4" fill="#dbeafe" stroke="#4338ca"/><path d="M52 60h16M108 54l26-26M108 60h26M108 66l26 8M174 18l26 34M174 74l26-12M218 60h20" fill="none" stroke="#475569" stroke-width="1.5"/></svg>
+      <div class="theme">稀疏混合专家 · Top-2 门控 · 8 专家池</div>
+      <h2>Mixtral</h2>
+      <div class="en">Mixtral of Experts (8x7B Sparse MoE)</div>
+      <div class="sum">8 个专家 FFN 每次只激活 Top-2，共享 GQA/滑窗注意力，总参数 46.7B 而单 token 激活仅约 12.9B。</div>
+      <div class="meta"><span class="topo">自回归解码器</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="检索与编排" href="/a/rag">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="18" width="36" height="30" rx="3" fill="#e2e8f0" stroke="#475569"/><rect x="16" y="14" width="36" height="30" rx="3" fill="#f8fafc" stroke="#475569"/><ellipse cx="76" cy="22" rx="20" ry="7" fill="#bae6fd" stroke="#0369a1"/><path d="M56 22v22c0 4 9 7 20 7s20-3 20-7V22" fill="#e0f2fe" stroke="#0369a1"/><circle cx="112" cy="60" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M126 74l12 12" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><rect x="150" y="42" width="44" height="36" rx="5" fill="#ede9fe" stroke="#7c3aed"/><rect x="212" y="42" width="38" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/><rect x="262" y="34" width="30" height="52" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M96 37l8 8M48 66h46M144 60h6M194 60h18M250 60h12" fill="none" stroke="#475569" stroke-width="1.8"/></svg>
+      <div class="theme">检索增强生成 · 混合检索 · 引用溯源</div>
+      <h2>RAG</h2>
+      <div class="en">Retrieval-Augmented Generation</div>
+      <div class="sum">离线切片向量化双路建索引，在线 BM25+向量混合召回、Reranker 精排，把证据与引用塞进提示词。</div>
+      <div class="meta"><span class="topo">检索与编排</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="检索与编排" href="/a/langchain">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><rect x="12" y="44" width="40" height="30" rx="4" fill="#e2e8f0" stroke="#475569"/><rect x="68" y="40" width="48" height="38" rx="5" fill="#dbeafe" stroke="#2563eb"/><polygon points="150,36 172,59 150,82 128,59" fill="#fef3c7" stroke="#d97706"/><rect x="192" y="12" width="52" height="28" rx="4" fill="#bae6fd" stroke="#0284c7"/><rect x="192" y="80" width="52" height="28" rx="4" fill="#ede9fe" stroke="#7c3aed"/><rect x="256" y="44" width="34" height="30" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M52 59h16M116 59h12M170 52l22-22M150 82v12M192 94h-30c-24 0-34-10-34-26v-14M244 59h12M244 26h20c6 0 8 8 8 18" fill="none" stroke="#475569" stroke-width="1.6"/></svg>
+      <div class="theme">LCEL 组件链 · 工具调用循环 · 状态管理</div>
+      <h2>LangChain</h2>
+      <div class="en">LLM Application Framework · LCEL &amp; Agents</div>
+      <div class="sum">统一 Runnable 接口拼装提示模板、模型与解析器，借 bind_tools 与条件边构建工具调用循环。</div>
+      <div class="meta"><span class="topo">检索与编排</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+    <a class="card" data-topology="检索与编排" href="/a/autogpt">
+      <svg class="outline" viewBox="0 0 300 120" aria-hidden="true"><circle cx="150" cy="60" r="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="150" y="64" font-size="11" text-anchor="middle" fill="#7c3aed">LOOP</text><rect x="20" y="44" width="44" height="30" rx="4" fill="#e2e8f0" stroke="#475569"/><rect x="80" y="14" width="46" height="24" rx="4" fill="#e0f2fe" stroke="#0284c7"/><rect x="132" y="8" width="46" height="22" rx="4" fill="#bae6fd" stroke="#0369a1"/><rect x="190" y="14" width="46" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/><rect x="242" y="44" width="46" height="30" rx="4" fill="#dbeafe" stroke="#2563eb"/><rect x="200" y="88" width="46" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/><path d="M64 59h14M126 44l-24-12M126 20h6M178 20h12M236 36l18 8M242 74l-14 16M200 100H88c-30 0-50-8-50-26" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2"/></svg>
+      <div class="theme">全自主循环 · 自我批评 · 记忆与护栏</div>
+      <h2>AutoGPT</h2>
+      <div class="en">Autonomous Task-Driven Agent Loop</div>
+      <div class="sum">从给定目标自主拆任务、组装向量记忆、输出自我批评 JSON 并执行外部工具；看清死循环与预算熔断。</div>
+      <div class="meta"><span class="topo">检索与编排</span><span>预计 25 分钟</span></div>
+      <div class="go">进入工作台 →</div>
+    </a>
+  </div>
+
+  <div class="foot">悬浮看摘要 · 单击看机理 · 点"下钻"看内部结构 · 点"数据流"逐模块演示 · 零第三方依赖离线可运行</div>
+
+<script>
+(function(){
+  const bar = document.getElementById("topoFilters");
+  const cards = Array.from(document.querySelectorAll("#hubGrid .card"));
+  if (!bar) return;
+  bar.addEventListener("click", function(e){
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    bar.querySelectorAll("button[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    cards.forEach(c => { c.hidden = f !== "all" && c.dataset.topology !== f; });
+  });
+})();
+</script>
+</body>
+</html>

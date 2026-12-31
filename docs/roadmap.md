@@ -5,7 +5,7 @@
 ## 先看结论
 
 - 10 站（第 0–9 站）里 **8 站核心**（第 1–7、9 站），**2 站认知**（第 0、8 站）。深度以 `讲义.md` 顶部标注为准。
-- 概念图共 **42 个节点、102 条关系**：C01–C28 来自十站与历年调研，C29–C42 是 2026-12-24 从岗位语料、其它项目工程实践与调研文章三源补齐的 14 个概念簇；逐条术语与岗位提及数见[《术语与概念词典》](./concept-glossary.md)。
+- 概念图共 **60 个节点、141 条关系**：C01–C28 来自十站与历年调研，C29–C42 来自岗位语料与三源对账，C43–C60 是 2026-12-31 基于 47 篇新回源一手文献（S129–S175）补齐的 18 个概念簇（四失效、动态发现、增量演化、工具代码化、防注入纵深、熵清扫、单线程写入、奖励黑客与裁判校准等）；逐条术语见[《术语与概念词典》](./concept-glossary.md)，机制深读见[《核心概念精讲》](./agent-concepts-deep-dive.md)。
 - 外部 9 站路线经**拆开、重排、降级或砍掉**后落位：
   - 记忆与多 Agent 拆成两站再加治理；
   - 微调降为认知；
@@ -123,7 +123,7 @@ flowchart TD
 
 **C29–C42 是 2026-12-24 的三源扩充节点**：岗位招聘语料、其它项目工程实践、调研文章三路抽取后，把原先缺位的 14 个概念簇补进图谱——注入与工具投毒、沙箱与执行边界、可观测与 Trace、护栏与拒答、推理模型与测试时计算、模型路由与级联、混合检索与重排、检索与生成质量评测、结构化规划与分解、技能与渐进披露、A2A 与 MCP、评测框架与红队、多模态与视频 Agent、岗位语料映射与三源对账。每个条目对应的术语、定义、易混对照与岗位提及数见[《术语与概念词典》](./concept-glossary.md)，三源如何互相印证见[《跨项目与调研文章概念对账》](./concept-reconciliation.md)。
 
-节点字段、每个节点的输入/输出/触发/证据/来源与全部 102 条关系见 `data/roadmap.json`。字段沿用智能体技能图谱的 schema：`id / title / domain / purpose / trigger / inputs / outputs / evidence / status / source`。关系只允许 `depends_on / verifies / produces / governs / repairs / maps_to` 六类。用 `tools/validate_platform.py` 检查节点字段、关系类型、引用存在性与“没有孤立核心节点”。
+节点字段、每个节点的输入/输出/触发/证据/来源与全部 141 条关系见 `data/roadmap.json`。字段沿用智能体技能图谱的 schema：`id / title / domain / purpose / trigger / inputs / outputs / evidence / status / source`。关系只允许 `depends_on / verifies / produces / governs / repairs / maps_to` 六类。用 `tools/validate_platform.py` 检查节点字段、关系类型、引用存在性与“没有孤立核心节点”。
 
 ## 对账一：外部路线基线（黑马 9 站）
 

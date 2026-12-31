@@ -7,7 +7,8 @@
 - 只调用已注册的工具；不确定名字就先查工具清单，不猜工具名。
 - 按该工具的 `input_schema` 填参数：必填项不能少，不能加未声明字段，长度与类型要满足约束。
 - 写操作（有副作用：保存、发送、删除、发布、改配置）必须先获得确认，并带 `idempotency_key`；未确认时不执行。
-- 工具注解只是说明，不是权限边界；权限由外部执行层校验。
+- 工具注解只是说明，不是权限边界；权限由外部执行层校验。`allowed_callers`、`defer_loading` 同样只是加载/调用方式声明，不是安全边界；宿主或平台的 sandbox 字段若只覆盖内置 shell（如 DSH `workspace-write`、Codex 内置 shell），也不自动约束 MCP 或外部写，隔离由外置 Sandbox 层兜底。
+- 配置、模板、示例与产物中的凭据只写引用（`credentialRef` 或环境变量名），真值由密钥服务在运行时注入，不进入模型上下文、日志或配置文件。
 
 ## 调用后
 
@@ -34,4 +35,4 @@
 
 ## 自检用例
 
-对应 [基础自检集](../evals/basic-checks.jsonl)：AC-02、AC-03、AC-07。
+对应 [基础自检集](../evals/basic-checks.jsonl)：AC-02、AC-03、AC-07、AC-11。离线契约与判定器自检：`python -X utf8 agent/evals/run_checks.py --selftest`；判定真实输出用 `--response-file <json> --case-id <id>`（脚本只做离线规则判定，不代表模型已实跑通过）。

@@ -57,7 +57,7 @@ function stationCard(s) {
   const cols = [["读讲义", "讲义.md"], ["看复现", "repro/"], ["锚点", "anchor.md"], ["失败样本", "failure.md"], ["诊断题", "quiz.md"]];
   const links = cols.map(([label, file]) => file.endsWith(".md")
     ? `<a href="stations/${s.id}/${file}" data-doc="stations/${s.id}/${file}">${label}</a>`
-    : `<a href="${ghRepoHref(`stations/${s.id}/${file}`)}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看该站复现脚本（新标签页）">${label} ↗</a>`
+    : `<a href="${ghRepoHref(`stations/${s.id}/${file}`)}" target="_blank" rel="noopener noreferrer" title="在 GitHub 打开复现目录">${label} ↗</a>`
   ).join("");
   return `<article class="station" id="s-${s.num}" data-id="${s.id}">
     <div class="station-top">
@@ -75,22 +75,46 @@ function renderStations() {
   document.getElementById("stationGrid").innerHTML = STATIONS.map(stationCard).join("");
 }
 
-/* ---------- 04 概念依赖（分层矩阵 + 弧线总览） ---------- */
+/* ---------- 04 概念依赖（SVG 连线分层工作台 + 链路回放 + 列表视图） ---------- */
 const SVGNS = "http://www.w3.org/2000/svg";
 const graph = document.getElementById("graph");
-const graphScroll = document.getElementById("graphScroll");
+const dagWrap = document.getElementById("dagWrap");
+const dagView = document.getElementById("dagView");
+const dagStage = document.getElementById("dagStage");
+const dagCanvas = document.getElementById("dagCanvas");
+const dagLanes = document.getElementById("dagLanes");
+const cgHoverTip = document.getElementById("cgHoverTip");
+const cgFlowBar = document.getElementById("cgFlowBar");
+const cgFlowStep = document.getElementById("cgFlowStep");
+const cgFlowText = document.getElementById("cgFlowText");
+const cgPlayBtn = document.getElementById("cgPlayBtn");
+const cgZoomGroup = document.getElementById("cgZoomGroup");
 const conceptMatrix = document.getElementById("conceptMatrix");
 const detail = document.getElementById("nodeDetail");
+const activeGraph = document.getElementById("activeGraph");
+const conceptListDialog = document.getElementById("conceptListView");
+const listDetail = document.getElementById("listDetail");
 const TYPE_LABEL = { depends_on: "依赖", verifies: "验证", produces: "产出", governs: "治理", repairs: "修复", maps_to: "映射" };
 const TYPE_ORDER = ["depends_on", "verifies", "produces", "governs", "repairs", "maps_to"];
+const EdgeState = { HIDDEN: "hidden", HOVER: "hover", SELECTED: "selected", PATH: "path" };
 const DOMAIN_ORDER = ["基线", "Prompt", "Context", "Harness", "Loop", "Graph", "评测", "元能力", "集成"];
 const NODE_BY_ID = Object.fromEntries(NODES.map(n => [n.id, n]));
+const DAG_POS = {};
 let TC = {};
 let activeType = null;
 let activeNode = null;
 let pinned = null;
-let cgView = "matrix";
+let cgView = "dag";
 let cgQuery = "";
+let dagZoom = 1;
+let dagTx = 0;
+let dagTy = 0;
+let dagMoved = false;
+let dagBaseW = 1080;
+let dagBaseH = 820;
+let flowChain = [];
+let flowIdx = -1;
+let flowTimer = null;
 
 function readThemeColors() {
   const cs = getComputedStyle(document.documentElement);
@@ -110,16 +134,78 @@ function refreshGraphTheme() {
   showNode(pinned);
 }
 
-const X0 = 44;
-const DX = 47.6;
-const BASE = 265;
-
-function xOf(id) { return X0 + (Number(id.slice(1)) - 1) * DX; }
 function el(name, attrs) {
   const node = document.createElementNS(SVGNS, name);
   for (const k in attrs) node.setAttribute(k, attrs[k]);
   return node;
 }
+
+function applyDagTransform() {
+  if (!dagCanvas) return;
+  dagCanvas.style.transform = `translate(${dagTx.toFixed(1)}px, ${dagTy.toFixed(1)}px) scale(${dagZoom.toFixed(4)})`;
+}
+
+function zoomDagAt(factor, clientX, clientY) {
+  if (!dagView) return;
+  const rect = dagView.getBoundingClientRect();
+  const px = clientX !== undefined ? clientX - rect.left : rect.width / 2;
+  const py = clientY !== undefined ? clientY - rect.top : rect.height / 2;
+  const next = Math.max(0.4, Math.min(2.2, dagZoom * factor));
+  const ratio = next / dagZoom;
+  dagTx = px - (px - dagTx) * ratio;
+  dagTy = py - (py - dagTy) * ratio;
+  dagZoom = next;
+  applyDagTransform();
+}
+
+function fitDagZoom() {
+  if (!dagView) return;
+  const layout = dagView.closest(".graph-layout");
+  const isFull = layout && layout.classList.contains("is-fullscreen");
+  if (!isFull && cgView === "dag") {
+    const availW = dagView.clientWidth || 720;
+    const maxH = Math.max(460, (window.innerHeight || 900) - 170);
+    const minH = availW < 900 ? 440 : 600;
+    const fittedH = Math.round((dagBaseH * (availW - 32)) / dagBaseW + 36);
+    const h = Math.max(minH, Math.min(maxH, fittedH));
+    dagView.style.minHeight = minH + "px";
+    dagView.style.height = h + "px";
+  } else {
+    dagView.style.minHeight = "";
+    dagView.style.height = "";
+  }
+  const vw = dagView.clientWidth || 720;
+  const vh = dagView.clientHeight || 520;
+  const pad = 16;
+  const sx = (vw - pad * 2) / dagBaseW;
+  const sy = (vh - pad * 2) / dagBaseH;
+  dagZoom = Math.max(0.42, Math.min(1.25, Math.min(sx, sy)));
+  dagTx = (vw - dagBaseW * dagZoom) / 2;
+  dagTy = (vh - dagBaseH * dagZoom) / 2;
+  applyDagTransform();
+}
+
+function showHoverTip(id, clientX, clientY) {
+  if (!cgHoverTip || !dagWrap || !id) return;
+  const n = NODE_BY_ID[id];
+  if (!n) return;
+  let inC = 0, outC = 0;
+  RELATIONS.forEach(r => { if (r.to === id) inC++; if (r.from === id) outC++; });
+  cgHoverTip.innerHTML = `<div class="dag-hover-head"><b>${escHtml(n.title)}</b><span>${escHtml(n.id)}</span></div>
+    <div>${escHtml(n.purpose)}</div>
+    <div class="dag-hover-meta">${escHtml(n.domain)} · ${escHtml(n.status)} · 入边 ${inC} / 出边 ${outC}</div>`;
+  cgHoverTip.hidden = false;
+  const box = dagWrap.getBoundingClientRect();
+  let left = clientX - box.left + 14;
+  let top = clientY - box.top + 14;
+  const tw = cgHoverTip.offsetWidth || 260;
+  const th = cgHoverTip.offsetHeight || 100;
+  if (left + tw > box.width - 10) left = Math.max(10, clientX - box.left - tw - 14);
+  if (top + th > box.height - 10) top = Math.max(10, clientY - box.top - th - 14);
+  cgHoverTip.style.left = `${left}px`;
+  cgHoverTip.style.top = `${top}px`;
+}
+function hideHoverTip() { if (cgHoverTip) cgHoverTip.hidden = true; }
 
 function buildConceptMatrix() {
   if (!conceptMatrix) return;
@@ -134,15 +220,16 @@ function buildConceptMatrix() {
     if (!items.length) return;
     const cards = items.map(n => {
       const hay = `${n.id} ${n.title} ${n.domain} ${n.purpose}`.toLowerCase();
-      return `<button type="button" class="cnode" data-id="${escAttr(n.id)}" data-hay="${escAttr(hay)}">
+      return `<button type="button" class="cnode list-item" data-id="${escAttr(n.id)}" data-hay="${escAttr(hay)}">
         <span class="cnode-top"><span class="cnode-id">${escHtml(n.id)}</span><span class="cnode-rel"></span></span>
         <span class="cnode-title">${escHtml(n.title)}</span>
+        <span class="cnode-purpose">${escHtml(n.purpose)}</span>
       </button>`;
     }).join("");
-    html += `<div class="cdomain" data-domain="${escAttr(domain)}">
+    html += `<section class="cdomain list-group" data-domain="${escAttr(domain)}">
       <div class="cdomain-head"><span class="cdomain-name">${escHtml(domain)}</span><span class="cdomain-count">${items.length}</span></div>
-      <div class="cdomain-grid">${cards}</div>
-    </div>`;
+      <div class="cdomain-grid list-items">${cards}</div>
+    </section>`;
   });
   html += `<p class="cmatrix-empty" id="cgEmpty" hidden>没有匹配当前关键词或关系类型的概念。</p>`;
   conceptMatrix.innerHTML = html;
@@ -152,12 +239,390 @@ function buildConceptMatrix() {
     btn.addEventListener("mouseenter", () => { if (!pinned) showNode(id); });
     btn.addEventListener("mouseleave", () => { if (!pinned) showNode(null); });
     btn.addEventListener("focus", () => { if (!pinned) showNode(id); });
-    btn.addEventListener("click", () => { pinned = pinned === id ? null : id; showNode(pinned); });
+    btn.addEventListener("click", () => { stopFlow(); pinned = pinned === id ? null : id; detailManual = null; showNode(pinned); });
   });
 }
 
+function evalQuad(x1, y1, qx, qy, x2, y2, t) {
+  const u = 1 - t;
+  return {
+    x: u * u * x1 + 2 * u * t * qx + t * t * x2,
+    y: u * u * y1 + 2 * u * t * qy + t * t * y2,
+  };
+}
+
+function evalCubic(x1, y1, cx1, cy1, cx2, cy2, x2, y2, t) {
+  const u = 1 - t;
+  return {
+    x: u * u * u * x1 + 3 * u * u * t * cx1 + 3 * u * t * t * cx2 + t * t * t * x2,
+    y: u * u * u * y1 + 3 * u * u * t * cy1 + 3 * u * t * t * cy2 + t * t * t * y2,
+  };
+}
+
+function chooseDagSides(a, b) {
+  const dx = b.cx - a.cx;
+  const dy = b.cy - a.cy;
+  if (Math.abs(dy) < 12) {
+    // Non-adjacent same-row cards: arch cleanly above/below row instead of slicing through middle card
+    if (Math.abs(dx) > a.w + 30) return { sSide: "t", dSide: "t", mode: "row-hop" };
+    return dx >= 0 ? { sSide: "r", dSide: "l", mode: "horiz" } : { sSide: "l", dSide: "r", mode: "horiz" };
+  }
+  return dy > 0 ? { sSide: "b", dSide: "t", mode: "vert" } : { sSide: "t", dSide: "b", mode: "vert" };
+}
+
+function dagAnchor(box, side, frac) {
+  if (side === "l") return { x: box.x, y: box.y + box.h * frac };
+  if (side === "r") return { x: box.x + box.w, y: box.y + box.h * frac };
+  if (side === "t") return { x: box.x + box.w * frac, y: box.y };
+  return { x: box.x + box.w * frac, y: box.y + box.h };
+}
+
+function computeEdgeGeom(r, idx, opts) {
+  const a = DAG_POS[r.from], b = DAG_POS[r.to];
+  if (!a || !b) return null;
+  const sides = (opts && opts.sides) || chooseDagSides(a, b);
+  const fSrc = opts && opts.fSrc != null ? opts.fSrc : 0.5;
+  const fDst = opts && opts.fDst != null ? opts.fDst : 0.5;
+  const lane = opts && opts.lane != null ? opts.lane : 0;
+  const p1 = dagAnchor(a, sides.sSide, fSrc);
+  const p2raw = dagAnchor(b, sides.dSide, fDst);
+  // Keep arrow tip 1.5px outside card border so active 2px focus ring never clips the arrowhead
+  const outN = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] }[sides.dSide];
+  const x1 = p1.x, y1 = p1.y;
+  const x2 = p2raw.x + outN[0] * 1.5, y2 = p2raw.y + outN[1] * 1.5;
+  let d, evalPt;
+
+  if (sides.mode === "horiz") {
+    const midX = (x1 + x2) / 2;
+    const arch = Math.abs(y2 - y1) < 2 && lane === 0 ? 0 : (lane % 2 === 0 ? -1 : 1) * (10 + Math.abs(lane) * 6);
+    const qy = (y1 + y2) / 2 + arch;
+    if (arch === 0) {
+      d = `M ${x1} ${y1} L ${x2} ${y2}`;
+      evalPt = t => ({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t });
+    } else {
+      d = `M ${x1} ${y1} Q ${midX} ${qy} ${x2} ${y2}`;
+      evalPt = t => evalQuad(x1, y1, midX, qy, x2, y2, t);
+    }
+  } else if (sides.mode === "row-hop") {
+    // Clean rounded bridge arch: exits vertically straight up, glides over middle card, lands vertically straight down
+    const lift = 22 + lane * 12;
+    const topY = Math.min(y1, y2) - lift;
+    const dirX = x2 >= x1 ? 1 : -1;
+    const rCorner = Math.min(12, Math.abs(x2 - x1) * 0.25, lift * 0.55);
+    const hStart = x1 + dirX * rCorner;
+    const hEnd = x2 - dirX * rCorner;
+    d = `M ${x1} ${y1} L ${x1} ${topY + rCorner} Q ${x1} ${topY} ${hStart} ${topY} L ${hEnd} ${topY} Q ${x2} ${topY} ${x2} ${topY + rCorner} L ${x2} ${y2}`;
+    evalPt = t => ({ x: hStart + (hEnd - hStart) * t, y: topY });
+  } else {
+    const down = sides.sSide === "b";
+    const spanY = Math.abs(y2 - y1);
+    const sameColLong = Math.abs(b.cx - a.cx) < 24 && spanY > 75;
+    if (sameColLong) {
+      // Gently bow long same-column edges outward with vertical landing tangents
+      const bowSign = lane % 2 === 0 ? -1 : 1;
+      const bow = bowSign * (26 + Math.floor(lane / 2) * 18 + Math.min(28, spanY * 0.06));
+      const stub = 10;
+      const y2s = down ? y2 - stub : y2 + stub;
+      const cy1 = down ? y1 + spanY * 0.34 : y1 - spanY * 0.34;
+      const cy2 = down ? y2s - spanY * 0.32 : y2s + spanY * 0.32;
+      const cx1 = x1 + bow, cx2 = x2 + bow;
+      d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2s} L ${x2} ${y2}`;
+      evalPt = t => evalCubic(x1, y1, cx1, cy1, cx2, cy2, x2, y2s, t);
+    } else if (spanY < 26) {
+      // Adjacent vertical rows (e.g. GAP_Y = 10px): never overshoot spanY to avoid curly-cue loops
+      const dy = Math.max(3, spanY * 0.45);
+      const cy1 = down ? y1 + dy : y1 - dy;
+      const cy2 = down ? y2 - dy : y2 + dy;
+      d = `M ${x1} ${y1} C ${x1} ${cy1}, ${x2} ${cy2}, ${x2} ${y2}`;
+      evalPt = t => evalCubic(x1, y1, x1, cy1, x2, cy2, x2, y2, t);
+    } else {
+      // Standard vertical S-curve with short straight vertical landing stub so arrowhead is always 100% upright
+      const stub = Math.min(10, spanY * 0.22);
+      const y2s = down ? y2 - stub : y2 + stub;
+      const effSpan = Math.abs(y2s - y1);
+      const dy = Math.max(18, Math.min(110, effSpan * 0.55));
+      const cy1 = down ? y1 + dy : y1 - dy;
+      const cy2 = down ? y2s - dy : y2s + dy;
+      d = `M ${x1} ${y1} C ${x1} ${cy1}, ${x2} ${cy2}, ${x2} ${y2s} L ${x2} ${y2}`;
+      evalPt = t => evalCubic(x1, y1, x1, cy1, x2, cy2, x2, y2s, t);
+    }
+  }
+  const mid = evalPt(0.5);
+  return { d, x1, y1, x2, y2, lx: mid.x, ly: mid.y, evalPt };
+}
+
+function renderActiveEdges(id) {
+  if (!activeGraph) return;
+  const edgeLayer = activeGraph.querySelector(".layer-active-edges");
+  const labelLayer = activeGraph.querySelector(".layer-labels");
+  if (!edgeLayer || !labelLayer) return;
+  edgeLayer.innerHTML = "";
+  labelLayer.innerHTML = "";
+
+  const picked = new Map();
+  const rank = { [EdgeState.HOVER]: 1, [EdgeState.PATH]: 2, [EdgeState.SELECTED]: 3 };
+  const put = (idx, state) => {
+    const prev = picked.get(idx);
+    if (!prev || rank[state] >= rank[prev]) picked.set(idx, state);
+  };
+
+  if (id) {
+    RELATIONS.forEach((r, idx) => {
+      if (r.from !== id && r.to !== id) return;
+      if (activeType && r.type !== activeType) return;
+      put(idx, pinned === id ? EdgeState.SELECTED : EdgeState.HOVER);
+    });
+  } else if (activeType) {
+    RELATIONS.forEach((r, idx) => { if (r.type === activeType) put(idx, EdgeState.HOVER); });
+  }
+
+  if (flowIdx >= 0 && flowChain.length > 1) {
+    for (let k = 0; k < flowChain.length - 1; k++) {
+      const a = flowChain[k], b = flowChain[k + 1];
+      RELATIONS.forEach((r, idx) => {
+        if ((r.from === a && r.to === b) || (r.from === b && r.to === a)) put(idx, EdgeState.PATH);
+      });
+    }
+  }
+
+  const order = [...picked.entries()].sort((a, b) => rank[a[1]] - rank[b[1]]);
+  // Distribute anchor ports cleanly along each node side to prevent stacked arrows/arrowheads
+  const items = [];
+  const sideGroups = new Map();
+  const addGrp = (key, entry, kind) => {
+    if (!sideGroups.has(key)) sideGroups.set(key, []);
+    sideGroups.get(key).push({ entry, kind });
+  };
+  order.forEach(([idx, state]) => {
+    if (state === EdgeState.HIDDEN) return;
+    const r = RELATIONS[idx];
+    const a = DAG_POS[r.from], b = DAG_POS[r.to];
+    if (!a || !b) return;
+    const sides = chooseDagSides(a, b);
+    const entry = { idx, state, r, a, b, sides, fSrc: 0.5, fDst: 0.5, lane: 0 };
+    items.push(entry);
+    addGrp(`${r.from}|${sides.sSide}`, entry, "src");
+    addGrp(`${r.to}|${sides.dSide}`, entry, "dst");
+  });
+
+  sideGroups.forEach(list => {
+    if (list.length < 2) return;
+    const side = list[0].kind === "src" ? list[0].entry.sides.sSide : list[0].entry.sides.dSide;
+    list.sort((u, v) => {
+      const oa = u.kind === "src" ? u.entry.b : u.entry.a;
+      const ob = v.kind === "src" ? v.entry.b : v.entry.a;
+      return (side === "t" || side === "b") ? (oa.cx - ob.cx || oa.cy - ob.cy) : (oa.cy - ob.cy || oa.cx - ob.cx);
+    });
+    list.forEach((item, k) => {
+      const frac = 0.22 + (0.56 * k) / (list.length - 1);
+      if (item.kind === "src") item.entry.fSrc = frac;
+      else item.entry.fDst = frac;
+    });
+  });
+
+  // Assign staggered lane indices for same-column long vertical edges & row-hops
+  let sameColLane = 0, rowHopLane = 0;
+  items.forEach(it => {
+    if (it.sides.mode === "row-hop") it.lane = rowHopLane++;
+    else if (it.sides.mode === "vert" && Math.abs(it.b.cx - it.a.cx) < 24 && Math.abs(it.b.cy - it.a.cy) > 75) {
+      it.lane = sameColLane++;
+    }
+  });
+
+  const activeNodeIds = new Set();
+  items.forEach(it => { activeNodeIds.add(it.r.from); activeNodeIds.add(it.r.to); });
+  const allBoxes = Object.entries(DAG_POS).map(([nid, p]) => ({
+    id: nid, active: activeNodeIds.has(nid),
+    x0: p.x - 3, y0: p.y - 3, x1: p.x + p.w + 3, y1: p.y + p.h + 3
+  }));
+  const placedLabels = [];
+  const ovArea = (u, v) => {
+    const w = Math.min(u.x1, v.x1) - Math.max(u.x0, v.x0);
+    const h = Math.min(u.y1, v.y1) - Math.max(u.y0, v.y0);
+    return w > 0 && h > 0 ? w * h : 0;
+  };
+
+  items.forEach(it => {
+    const { r, state } = it;
+    const geom = computeEdgeGeom(r, it.idx, { sides: it.sides, fSrc: it.fSrc, fDst: it.fDst, lane: it.lane });
+    if (!geom) return;
+    const color = TC.types[r.type] || TC.accent;
+    const markerType = TC.types[r.type] ? r.type : "depends_on";
+    const attrs = {
+      class: "dag-edge" + (state === EdgeState.SELECTED ? " is-selected" : state === EdgeState.PATH ? " is-path is-flow" : " is-hover-edge"),
+      d: geom.d,
+      stroke: color,
+      "stroke-width": state === EdgeState.SELECTED ? 2.1 : state === EdgeState.PATH ? 2.0 : 1.6,
+      "marker-end": `url(#dag-active-arr-${markerType})`,
+      "data-state": state,
+      "data-from": r.from, "data-to": r.to, "data-type": r.type
+    };
+    const path = el("path", attrs);
+    path.style.setProperty("--ec", color);
+    edgeLayer.appendChild(path);
+    edgeLayer.appendChild(el("circle", {
+      class: "dag-edge-port", cx: geom.x1, cy: geom.y1, r: 2.5,
+      stroke: color, opacity: state === EdgeState.SELECTED ? 1 : 0.72
+    }));
+
+    // Render crisp collision-free capsule pills; skip only if crowded in large filter views
+    if ((state !== EdgeState.PATH || items.length < 28) && items.length <= 18) {
+      const txt = TYPE_LABEL[r.type] || r.type;
+      const bw = txt.length * 10.5 + 14;
+      const bh = 18;
+      let best = null, bestScore = Infinity;
+      for (const t of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8]) {
+        const pt = geom.evalPt(t);
+        const box = { x0: pt.x - bw / 2, y0: pt.y - bh / 2, x1: pt.x + bw / 2, y1: pt.y + bh / 2 };
+        let sc = Math.abs(t - 0.5) * 40;
+        for (const nb of allBoxes) {
+          const ov = ovArea(box, nb);
+          if (ov > 0) sc += nb.active ? (60000 + ov * 100) : (12000 + ov * 20);
+        }
+        for (const pb of placedLabels) {
+          const ov = ovArea(box, pb);
+          if (ov > 0) sc += 50000 + ov * 90;
+        }
+        // Stay away from arrowhead tip
+        if (Math.hypot(pt.x - geom.x2, pt.y - geom.y2) < 18) sc += 15000;
+        if (sc < bestScore) { bestScore = sc; best = { x: pt.x, y: pt.y, box }; }
+      }
+      // Only show pill if it doesn't sit directly on top of an active card or another label
+      if (best && bestScore < 45000) {
+        placedLabels.push(best.box);
+        const gPill = el("g", {
+          class: "dag-edge-pill", opacity: state === EdgeState.SELECTED ? 1 : 0.9,
+          "data-from": r.from, "data-to": r.to, "data-type": r.type
+        });
+        gPill.appendChild(el("rect", {
+          class: "dag-edge-pill-bg",
+          x: (best.x - bw / 2).toFixed(1), y: (best.y - bh / 2).toFixed(1),
+          width: bw.toFixed(1), height: bh, rx: bh / 2, stroke: color
+        }));
+        const lbl = el("text", {
+          class: "dag-edge-label", x: best.x.toFixed(1), y: best.y.toFixed(1),
+          "text-anchor": "middle", "dominant-baseline": "central", fill: color
+        });
+        lbl.textContent = txt;
+        gPill.appendChild(lbl);
+        labelLayer.appendChild(gPill);
+      }
+    }
+  });
+}
+
+function buildGraph() {
+  if (!graph || !dagLanes) return;
+  const groups = new Map();
+  DOMAIN_ORDER.forEach(d => groups.set(d, []));
+  NODES.forEach(n => {
+    if (!groups.has(n.domain)) groups.set(n.domain, []);
+    groups.get(n.domain).push(n);
+  });
+
+  // 2 列领域泳道、每道 3 列加宽卡片：依次放入当前最短泳道，卡片内标题最多两行完整显示
+  const domainList = [...groups.entries()].filter(([, items]) => items.length > 0);
+  const LANE_COLS = 2;
+  const INNER_COLS = 3;
+  const CARD_W = 200, CARD_H = 48, GAP_X = 12, GAP_Y = 10, LABEL_H = 34, LANE_PAD = 12, LANE_GAP = 16;
+  const LANE_W = LANE_PAD * 2 + INNER_COLS * CARD_W + (INNER_COLS - 1) * GAP_X;
+  const colHeights = new Array(LANE_COLS).fill(14);
+  let laneHtml = "";
+
+  domainList.forEach(([domain, items]) => {
+    const rows = Math.ceil(items.length / INNER_COLS);
+    const laneH = LABEL_H + rows * CARD_H + (rows - 1) * GAP_Y + LANE_PAD;
+    let c = 0;
+    for (let i = 1; i < LANE_COLS; i++) if (colHeights[i] < colHeights[c]) c = i;
+    const lx = 14 + c * (LANE_W + LANE_GAP);
+    const ly = colHeights[c];
+    colHeights[c] += laneH + LANE_GAP;
+
+    laneHtml += `<div class="dag-lane" style="left:${lx}px;top:${ly}px;width:${LANE_W}px;height:${laneH}px"><span class="dag-lane-tag">${escHtml(domain)}<b>${items.length}</b></span></div>`;
+    items.forEach((n, idx) => {
+      const ic = idx % INNER_COLS;
+      const ir = Math.floor(idx / INNER_COLS);
+      const x = lx + LANE_PAD + ic * (CARD_W + GAP_X);
+      const y = ly + LABEL_H + ir * (CARD_H + GAP_Y);
+      DAG_POS[n.id] = { x, y, w: CARD_W, h: CARD_H, cx: x + CARD_W / 2, cy: y + CARD_H / 2 };
+      const hay = `${n.id} ${n.title} ${n.domain} ${n.purpose}`.toLowerCase();
+      laneHtml += `<button type="button" class="dag-node" data-id="${escAttr(n.id)}" data-hay="${escAttr(hay)}" title="${escAttr(n.title)}" style="left:${x}px;top:${y}px;width:${CARD_W}px;height:${CARD_H}px">
+        <span class="dag-node-id">${escHtml(n.id)}</span>
+        <span class="dag-node-title">${escHtml(n.title)}</span>
+        <span class="dag-node-rel"></span>
+      </button>`;
+    });
+  });
+
+  dagBaseW = 14 * 2 + LANE_COLS * LANE_W + (LANE_COLS - 1) * LANE_GAP;
+  dagBaseH = Math.max(...colHeights) + 6;
+  dagLanes.innerHTML = laneHtml;
+  dagCanvas.style.width = `${dagBaseW}px`;
+  dagCanvas.style.height = `${dagBaseH}px`;
+
+  graph.innerHTML = "";
+  graph.setAttribute("viewBox", `0 0 ${dagBaseW} ${dagBaseH}`);
+  graph.setAttribute("width", String(dagBaseW));
+  graph.setAttribute("height", String(dagBaseH));
+
+  const edgeLayer = el("g", { class: "layer-edges dag-edge-layer" });
+  graph.appendChild(edgeLayer);
+  RELATIONS.forEach((r, idx) => {
+    const geom = computeEdgeGeom(r, idx);
+    if (!geom) return;
+    // 默认隐藏：不挂 marker-end，避免 stroke-opacity 管不住箭头标记
+    edgeLayer.appendChild(el("path", {
+      class: "dag-edge", d: geom.d,
+      stroke: TC.types[r.type] || TC.accent, "stroke-width": 1.4, "stroke-opacity": 0,
+      "data-from": r.from, "data-to": r.to, "data-type": r.type
+    }));
+  });
+
+  if (activeGraph) {
+    activeGraph.innerHTML = "";
+    activeGraph.setAttribute("viewBox", `0 0 ${dagBaseW} ${dagBaseH}`);
+    activeGraph.setAttribute("width", String(dagBaseW));
+    activeGraph.setAttribute("height", String(dagBaseH));
+    const activeDefs = el("defs", {});
+    TYPE_ORDER.forEach(t => {
+      const marker = el("marker", {
+        id: `dag-active-arr-${t}`, viewBox: "0 0 12 12", refX: "9.8", refY: "6",
+        markerUnits: "userSpaceOnUse", markerWidth: "8.5", markerHeight: "8.5", orient: "auto-start-reverse"
+      });
+      marker.appendChild(el("path", { d: "M 2 2.4 L 10.2 6 L 2 9.6 L 4.2 6 Z", fill: TC.types[t] || TC.accent }));
+      activeDefs.appendChild(marker);
+    });
+    activeGraph.appendChild(activeDefs);
+    activeGraph.appendChild(el("g", { class: "layer-active-edges" }));
+    activeGraph.appendChild(el("g", { class: "layer-labels" }));
+  }
+
+  dagLanes.querySelectorAll(".dag-node").forEach(btn => {
+    const id = btn.dataset.id;
+    btn.addEventListener("mouseenter", ev => {
+      showHoverTip(id, ev.clientX, ev.clientY);
+      if (!pinned && flowIdx < 0) showNode(id);
+    });
+    btn.addEventListener("mousemove", ev => showHoverTip(id, ev.clientX, ev.clientY));
+    btn.addEventListener("mouseleave", () => {
+      hideHoverTip();
+      if (!pinned && flowIdx < 0) showNode(null);
+    });
+    btn.addEventListener("focus", () => { if (!pinned && flowIdx < 0) showNode(id); });
+    btn.addEventListener("click", () => {
+      if (dagMoved) return;
+      stopFlow();
+      hideHoverTip();
+      pinned = pinned === id ? null : id;
+      detailManual = null;
+      showNode(pinned);
+    });
+  });
+
+  fitDagZoom();
+}
+
 function applyConceptFilters() {
-  if (!conceptMatrix) return;
   const q = cgQuery.trim().toLowerCase();
   const typeNodes = activeType ? new Set() : null;
   if (activeType) {
@@ -165,82 +630,134 @@ function applyConceptFilters() {
       if (r.type === activeType) { typeNodes.add(r.from); typeNodes.add(r.to); }
     });
   }
-  let shownTotal = 0;
-  conceptMatrix.querySelectorAll(".cdomain").forEach(dom => {
-    let shownInDomain = 0;
-    dom.querySelectorAll(".cnode").forEach(btn => {
+  if (conceptMatrix) {
+    let shownTotal = 0;
+    conceptMatrix.querySelectorAll(".cdomain").forEach(dom => {
+      let shownInDomain = 0;
+      dom.querySelectorAll(".cnode").forEach(btn => {
+        const okQ = !q || btn.dataset.hay.includes(q);
+        const okT = !typeNodes || typeNodes.has(btn.dataset.id);
+        const vis = okQ && okT;
+        btn.hidden = !vis;
+        if (vis) shownInDomain++;
+      });
+      dom.hidden = shownInDomain === 0;
+      const cnt = dom.querySelector(".cdomain-count");
+      if (cnt) cnt.textContent = String(shownInDomain);
+      shownTotal += shownInDomain;
+    });
+    const empty = document.getElementById("cgEmpty");
+    if (empty) empty.hidden = shownTotal > 0;
+  }
+  if (dagLanes) {
+    dagLanes.querySelectorAll(".dag-node").forEach(btn => {
       const okQ = !q || btn.dataset.hay.includes(q);
       const okT = !typeNodes || typeNodes.has(btn.dataset.id);
-      const vis = okQ && okT;
-      btn.hidden = !vis;
-      if (vis) shownInDomain++;
+      btn.classList.toggle("is-match", !!(q && okQ && okT));
+      if (!activeNode) btn.classList.toggle("is-dim", !!((q || typeNodes) && !(okQ && okT)));
     });
-    dom.hidden = shownInDomain === 0;
-    const cnt = dom.querySelector(".cdomain-count");
-    if (cnt) cnt.textContent = String(shownInDomain);
-    shownTotal += shownInDomain;
+  }
+  const listCount = document.getElementById("conceptListCount");
+  if (listCount && conceptMatrix) {
+    const visible = [...conceptMatrix.querySelectorAll(".cnode")].filter(b => !b.hidden).length;
+    const domainCount = DOMAIN_ORDER.filter(d => NODES.some(n => n.domain === d)).length;
+    listCount.textContent = (q || activeType) ? `显示 ${visible} / ${NODES.length} 个概念` : `${NODES.length} 个概念 · ${domainCount} 个领域`;
+  }
+  const clearBtn = document.getElementById("cgListClearType");
+  if (clearBtn) clearBtn.hidden = !activeType;
+}
+
+function syncConceptViewUI() {
+  const isList = cgView === "matrix";
+  if (dagWrap) dagWrap.hidden = isList;
+  if (cgZoomGroup) cgZoomGroup.hidden = isList;
+  if (cgPlayBtn) cgPlayBtn.hidden = isList;
+  const graphView = document.getElementById("conceptGraphView");
+  if (graphView) graphView.dataset.viewMode = cgView;
+  if (conceptMatrix) conceptMatrix.hidden = false;
+  document.querySelectorAll("[data-cgview]").forEach(b => {
+    const on = b.dataset.cgview === cgView;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.classList.toggle("active", on);
   });
-  const empty = document.getElementById("cgEmpty");
-  if (empty) empty.hidden = shownTotal > 0;
 }
 
 function setConceptView(view) {
-  cgView = view === "arc" ? "arc" : "matrix";
-  if (conceptMatrix) conceptMatrix.hidden = cgView !== "matrix";
-  if (graphScroll) graphScroll.hidden = cgView !== "arc";
-  document.querySelectorAll("[data-cgview]").forEach(b => {
-    b.setAttribute("aria-pressed", b.dataset.cgview === cgView ? "true" : "false");
-  });
+  cgView = (view === "matrix" || view === "list") ? "matrix" : "dag";
+  syncConceptViewUI();
+  if (cgView === "matrix") {
+    if (flowIdx >= 0) stopFlow();
+    hideHoverTip();
+    showNode(pinned);
+    const listSearch = document.getElementById("cgListSearch");
+    if (listSearch && listSearch.value !== cgQuery) listSearch.value = cgQuery;
+    applyConceptFilters();
+    if (conceptListDialog && !conceptListDialog.open) conceptListDialog.showModal();
+  } else {
+    if (conceptListDialog && conceptListDialog.open) conceptListDialog.close();
+    requestAnimationFrame(() => { if (cgView === "dag") fitDagZoom(); });
+  }
 }
 
-function buildGraph() {
-  graph.innerHTML = "";
-  const width = Math.max(1040, Math.ceil(X0 + (NODES.length - 1) * DX + 44));
-  graph.setAttribute("viewBox", `0 0 ${width} 340`);
-  graph.setAttribute("width", String(width));
-  graph.setAttribute("height", "340");
-  const edgesLayer = el("g", {});
-  const nodesLayer = el("g", {});
-  graph.appendChild(edgesLayer);
-  graph.appendChild(nodesLayer);
-  RELATIONS.forEach((r, i) => {
-    const x1 = xOf(r.from);
-    const x2 = xOf(r.to);
-    const span = Math.abs(Number(r.to.slice(1)) - Number(r.from.slice(1)));
-    const h = Math.min(230, 22 + span * 9.5 + (i % 4) * 4);
-    const path = el("path", {
-      d: `M ${x1} ${BASE} C ${x1} ${BASE - h}, ${x2} ${BASE - h}, ${x2} ${BASE}`,
-      fill: "none",
-      stroke: TC.types[r.type],
-      "stroke-width": 1.2,
-      "stroke-opacity": .3,
-      "data-from": r.from,
-      "data-to": r.to,
-      "data-type": r.type
-    });
-    const tip = el("title", {});
-    tip.textContent = `${r.from} ${TYPE_LABEL[r.type]} ${r.to}：${r.note || ""}`;
-    path.appendChild(tip);
-    edgesLayer.appendChild(path);
-  });
-  graph.appendChild(el("line", { x1: 20, y1: BASE, x2: width - 20, y2: BASE, stroke: TC.line, "stroke-width": 1 }));
-  NODES.forEach(n => {
-    const x = xOf(n.id);
-    const g = el("g", { class: "gnode", "data-id": n.id, tabindex: 0 });
-    const hit = el("rect", { x: x - 18, y: BASE - 16, width: 36, height: 68, fill: "transparent", style: "cursor:pointer" });
-    const dot = el("circle", { cx: x, cy: BASE, r: 5, fill: TC.surface, stroke: TC.ink, "stroke-width": 1.4 });
-    const label = el("text", { x: x, y: BASE + 28, "text-anchor": "middle", "font-size": 11, "font-family": "ui-monospace,Consolas,monospace", fill: TC.muted });
-    label.textContent = n.id;
-    g.appendChild(hit);
-    g.appendChild(dot);
-    g.appendChild(label);
-    g.addEventListener("mouseenter", () => { if (!pinned) showNode(n.id); });
-    g.addEventListener("mouseleave", () => { if (!pinned) showNode(null); });
-    g.addEventListener("focus", () => { if (!pinned) showNode(n.id); });
-    g.addEventListener("click", () => { pinned = pinned === n.id ? null : n.id; showNode(pinned); });
-    g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pinned = pinned === n.id ? null : n.id; showNode(pinned); } });
-    nodesLayer.appendChild(g);
-  });
+function scrollDagToNode(id) {
+  if (!dagView || !DAG_POS[id]) return;
+  const p = DAG_POS[id];
+  const vw = dagView.clientWidth || 720;
+  const vh = dagView.clientHeight || 520;
+  const sx = p.cx * dagZoom + dagTx;
+  const sy = p.cy * dagZoom + dagTy;
+  if (sx < 40 || sx > vw - 40 || sy < 40 || sy > vh - 40) {
+    dagTx = vw / 2 - p.cx * dagZoom;
+    dagTy = vh / 2 - p.cy * dagZoom;
+    applyDagTransform();
+  }
+}
+
+function computeFlowChain() {
+  if (pinned && NODE_BY_ID[pinned]) {
+    const up = RELATIONS.filter(r => r.to === pinned).map(r => r.from);
+    const down = RELATIONS.filter(r => r.from === pinned).map(r => r.to);
+    const seq = [...new Set([...up.slice(0, 3), pinned, ...down.slice(0, 4)])];
+    if (seq.length >= 2) return seq;
+  }
+  const core = ["C01", "C03", "C05", "C09", "C12", "C16", "C18", "C21"].filter(id => NODE_BY_ID[id]);
+  return core.length ? core : NODES.slice(0, 8).map(n => n.id);
+}
+
+function renderFlowStep() {
+  if (flowIdx < 0 || flowIdx >= flowChain.length) { stopFlow(); return; }
+  const id = flowChain[flowIdx];
+  const n = NODE_BY_ID[id];
+  pinned = id;
+  showNode(id);
+  scrollDagToNode(id);
+  if (cgFlowBar) cgFlowBar.hidden = false;
+  if (cgFlowStep) cgFlowStep.textContent = `${flowIdx + 1} / ${flowChain.length} · ${id}`;
+  if (cgFlowText && n) cgFlowText.textContent = `${n.title}：${n.purpose}`;
+}
+
+const CG_ICO_PLAY = '<svg class="cg-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>演示链路</span>';
+const CG_ICO_STOP = '<svg class="cg-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span>停止演示</span>';
+
+function startFlow() {
+  if (cgView !== "dag") setConceptView("dag");
+  flowChain = computeFlowChain();
+  flowIdx = 0;
+  if (cgPlayBtn) { cgPlayBtn.innerHTML = CG_ICO_STOP; cgPlayBtn.classList.add("is-playing"); }
+  renderFlowStep();
+  clearInterval(flowTimer);
+  flowTimer = setInterval(() => {
+    if (flowIdx + 1 < flowChain.length) { flowIdx++; renderFlowStep(); }
+    else stopFlow();
+  }, 3200);
+}
+
+function stopFlow() {
+  clearInterval(flowTimer);
+  flowTimer = null;
+  flowIdx = -1;
+  if (cgFlowBar) cgFlowBar.hidden = true;
+  if (cgPlayBtn) { cgPlayBtn.innerHTML = CG_ICO_PLAY; cgPlayBtn.classList.remove("is-playing"); }
 }
 
 function buildLegend() {
@@ -260,16 +777,137 @@ function buildLegend() {
     b.addEventListener("click", () => setConceptView(b.dataset.cgview));
   });
   const cgSearch = document.getElementById("cgSearch");
+  const cgListSearch = document.getElementById("cgListSearch");
   if (cgSearch) {
     cgSearch.addEventListener("input", () => {
       cgQuery = cgSearch.value;
+      if (cgListSearch && cgListSearch.value !== cgQuery) cgListSearch.value = cgQuery;
       applyConceptFilters();
     });
+  }
+  if (cgListSearch) {
+    cgListSearch.addEventListener("input", () => {
+      cgQuery = cgListSearch.value;
+      if (cgSearch && cgSearch.value !== cgQuery) cgSearch.value = cgQuery;
+      applyConceptFilters();
+    });
+  }
+  const cgListClose = document.getElementById("cgListClose");
+  if (cgListClose) cgListClose.addEventListener("click", () => setConceptView("dag"));
+  if (conceptListDialog) {
+    conceptListDialog.addEventListener("close", () => {
+      if (cgView !== "dag") {
+        cgView = "dag";
+        syncConceptViewUI();
+        requestAnimationFrame(() => { if (cgView === "dag") fitDagZoom(); });
+      }
+    });
+  }
+  const clearTypeBtn = document.getElementById("cgListClearType");
+  if (clearTypeBtn) {
+    clearTypeBtn.addEventListener("click", () => {
+      activeType = null;
+      document.querySelectorAll("#legend button").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      applyConceptFilters();
+      showNode(pinned);
+    });
+  }
+  const zin = document.getElementById("cgZoomIn");
+  const zout = document.getElementById("cgZoomOut");
+  const zfit = document.getElementById("cgZoomFit");
+  const fullBtn = document.getElementById("cgFullBtn");
+  const graphLayout = document.querySelector("#concepts .graph-layout");
+  if (zin) zin.addEventListener("click", () => zoomDagAt(1.18));
+  if (zout) zout.addEventListener("click", () => zoomDagAt(1 / 1.18));
+  if (zfit) zfit.addEventListener("click", () => fitDagZoom());
+  const detailToggle = document.getElementById("cgDetailToggle");
+  if (detailToggle && detail) {
+    const layout = detail.closest(".graph-layout");
+    syncDetailPanel();
+    detailToggle.addEventListener("click", () => {
+      const cur = layout ? !layout.classList.contains("detail-collapsed") : lastDetailShown;
+      detailManual = !cur;
+      syncDetailPanel();
+      requestAnimationFrame(() => { if (cgView === "dag") fitDagZoom(); });
+    });
+  }
+  if (fullBtn && graphLayout) {
+    fullBtn.addEventListener("click", () => {
+      const on = !graphLayout.classList.contains("is-fullscreen");
+      graphLayout.classList.toggle("is-fullscreen", on);
+      document.body.classList.toggle("cg-full", on);
+      fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      fullBtn.textContent = on ? "退出全屏" : "全屏";
+      requestAnimationFrame(() => fitDagZoom());
+    });
+  }
+  if (dagView) {
+    let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+    dagView.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0 || ev.target.closest(".dag-flowbar")) return;
+      dragging = true; dagMoved = false; sx = ev.clientX; sy = ev.clientY; stx = dagTx; sty = dagTy;
+      dagView.classList.add("is-grabbing");
+    });
+    window.addEventListener("pointermove", ev => {
+      if (!dragging) return;
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!dagMoved && Math.hypot(dx, dy) > 5) dagMoved = true;
+      if (dagMoved) {
+        dagTx = stx + dx; dagTy = sty + dy;
+        applyDagTransform();
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      dagView.classList.remove("is-grabbing");
+      if (dagMoved) setTimeout(() => { dagMoved = false; }, 60);
+    });
+    dagView.addEventListener("wheel", ev => {
+      const isFull = graphLayout && graphLayout.classList.contains("is-fullscreen");
+      if (!isFull && !ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      const clamped = Math.max(-120, Math.min(120, ev.deltaY));
+      zoomDagAt(Math.exp(-clamped * 0.0015), ev.clientX, ev.clientY);
+    }, { passive: false });
+    dagView.addEventListener("dblclick", ev => {
+      if (!ev.target.closest(".dag-node")) fitDagZoom();
+    });
+    let cgResizeT = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(cgResizeT);
+      cgResizeT = setTimeout(() => { if (cgView === "dag") fitDagZoom(); }, 120);
+    });
+  }
+  if (cgPlayBtn) cgPlayBtn.addEventListener("click", () => { if (flowIdx >= 0) stopFlow(); else startFlow(); });
+  const fp = document.getElementById("cgFlowPrev");
+  const fn = document.getElementById("cgFlowNext");
+  const fs = document.getElementById("cgFlowStop");
+  if (fp) fp.addEventListener("click", () => { clearInterval(flowTimer); if (flowIdx > 0) { flowIdx--; renderFlowStep(); } });
+  if (fn) fn.addEventListener("click", () => { clearInterval(flowTimer); if (flowIdx + 1 < flowChain.length) { flowIdx++; renderFlowStep(); } });
+  if (fs) fs.addEventListener("click", () => stopFlow());
+}
+
+let detailManual = null;
+let lastDetailShown = false;
+
+function syncDetailPanel() {
+  if (!detail) return;
+  const layout = detail.closest(".graph-layout");
+  if (!layout) return;
+  const show = detailManual !== null ? detailManual : !!pinned;
+  layout.classList.toggle("detail-collapsed", !show);
+  const btn = document.getElementById("cgDetailToggle");
+  if (btn) btn.setAttribute("aria-pressed", show ? "true" : "false");
+  if (show !== lastDetailShown) {
+    lastDetailShown = show;
+    requestAnimationFrame(() => { if (cgView === "dag") fitDagZoom(); });
   }
 }
 
 function showNode(id) {
   activeNode = id;
+  syncDetailPanel();
   const neighborMap = new Map();
   if (id) {
     RELATIONS.forEach(r => {
@@ -278,15 +916,16 @@ function showNode(id) {
       else if (r.to === id) neighborMap.set(r.from, { type: r.type, dir: "in" });
     });
   }
-  if (conceptMatrix) {
-    conceptMatrix.querySelectorAll(".cnode").forEach(btn => {
+  const updateCards = (root, cls, relCls) => {
+    if (!root) return;
+    root.querySelectorAll(cls).forEach(btn => {
       const nid = btn.dataset.id;
       const isSelf = nid === id;
       const nb = neighborMap.get(nid);
       btn.classList.toggle("is-active", isSelf);
       btn.classList.toggle("is-neighbor", !!nb);
       btn.classList.toggle("is-dim", !!(id && !isSelf && !nb));
-      const relEl = btn.querySelector(".cnode-rel");
+      const relEl = btn.querySelector(relCls);
       if (nb) {
         btn.style.setProperty("--rc", `var(--c-${nb.type})`);
         if (relEl) relEl.textContent = (nb.dir === "out" ? "→ " : "← ") + TYPE_LABEL[nb.type];
@@ -295,27 +934,12 @@ function showNode(id) {
         if (relEl) relEl.textContent = "";
       }
     });
-  }
-  graph.querySelectorAll("path").forEach(p => {
-    const touches = id && (p.dataset.from === id || p.dataset.to === id);
-    const typeOk = !activeType || p.dataset.type === activeType;
-    let opacity = .3;
-    if (activeType) opacity = p.dataset.type === activeType ? .85 : .07;
-    if (id) opacity = touches && typeOk ? 1 : (activeType && p.dataset.type === activeType ? .1 : .06);
-    p.setAttribute("stroke-opacity", opacity);
-    p.setAttribute("stroke-width", touches && typeOk ? 2 : 1.2);
-    p.classList.toggle("flow", !!(touches && typeOk));
-  });
-  graph.querySelectorAll(".gnode").forEach(g => {
-    const nid = g.dataset.id;
-    const on = nid === id || neighborMap.has(nid);
-    const dot = g.querySelector("circle");
-    dot.setAttribute("fill", nid === id ? TC.accent : (on ? TC.soft : TC.surface));
-    dot.setAttribute("stroke", nid === id ? TC.accent : TC.ink);
-    dot.setAttribute("r", nid === id ? 6.5 : 5);
-    g.querySelector("text").setAttribute("fill", nid === id ? TC.ink : TC.muted);
-    g.setAttribute("opacity", id && !on ? .42 : 1);
-  });
+  };
+  updateCards(conceptMatrix, ".cnode", ".cnode-rel");
+  updateCards(dagLanes, ".dag-node", ".dag-node-rel");
+
+  renderActiveEdges(id);
+  if (!id) applyConceptFilters();
   renderDetail(id);
   vibeDetailSwap();
 }
@@ -323,10 +947,12 @@ function showNode(id) {
 function renderDetail(id) {
   if (!id) {
     const range = NODES.length ? `${NODES[0].id}–${NODES[NODES.length - 1].id}` : "";
-    detail.innerHTML = `<div class="nd-top"><span class="nd-id">${escHtml(range)}</span><span class="nd-domain">${NODES.length} 个概念 · ${RELATIONS.length} 条关系</span></div>
+    const html = `<div class="nd-top"><span class="nd-id">${escHtml(range)}</span><span class="nd-domain">${NODES.length} 个概念 · ${RELATIONS.length} 条关系</span></div>
       <h3 class="nd-title">选择一个概念查看详情</h3>
-      <p class="nd-purpose">左侧按 9 个领域分组列出了全部概念。悬停可快速预览，点击锁定后可查看它的触发条件、输入产出与上下游依赖，并直接点击跳转。</p>
-      <div class="nd-row"><span>筛选</span><span>点上方 6 类关系按钮，或输入关键词缩小范围。</span></div>`;
+      <p class="nd-purpose">连线默认隐藏，保持画布干净。点选节点锁定并高亮上下游连线与关系标签；点"列表视图"在全屏列表中按领域浏览。</p>
+      <div class="nd-row"><span>筛选</span><span>点上方 6 类关系按钮可淡显该类关系，或输入关键词定位概念。</span></div>`;
+    detail.innerHTML = html;
+    if (listDetail) listDetail.innerHTML = html;
     return;
   }
   const n = NODE_BY_ID[id];
@@ -343,7 +969,7 @@ function renderDetail(id) {
       ${r.note ? `<span class="nd-rel-note">${escHtml(r.note)}</span>` : ""}
     </button></li>`;
   }).join("");
-  detail.innerHTML = `<div class="nd-top"><span class="nd-id">${escHtml(n.id)}</span><span class="nd-domain">${escHtml(n.domain)} · ${escHtml(n.status)}</span></div>
+  const html = `<div class="nd-top"><span class="nd-id">${escHtml(n.id)}</span><span class="nd-domain">${escHtml(n.domain)} · ${escHtml(n.status)}</span></div>
     <h3 class="nd-title">${escHtml(n.title)}</h3>
     <p class="nd-purpose">${escHtml(n.purpose)}</p>
     <div class="nd-row"><span>触发</span><span>${escHtml(n.trigger)}</span></div>
@@ -352,6 +978,10 @@ function renderDetail(id) {
     ${rels ? `<p class="nd-rel-head">关联概念（点击跳转 · ${matchedRels.length}）</p><ul class="nd-rel">${rels}</ul>` : ""}
     <p class="nd-src">${escHtml(n.source)}<br>${escHtml(n.evidence)}</p>
     ${pinned === id ? `<button type="button" class="nd-unpin" data-unpin>取消固定</button>` : ""}`;
+  detail.innerHTML = html;
+  if (listDetail) {
+    listDetail.innerHTML = html + `<button type="button" class="mm-act nd-show-graph" data-show-in-graph="${escAttr(n.id)}">在连线画布中查看</button>`;
+  }
 }
 
 /* ---------- 04 提示词库：对齐网格卡片 + 中英切换 + 筛选 ---------- */
@@ -884,7 +1514,7 @@ let initFs = "md";
 try { initFs = localStorage.getItem(FS_KEY) || "md"; } catch (e) {}
 setRdFs(initFs, false);
 const topSearchLabel = document.getElementById("topSearchLabel");
-if (topSearchLabel) topSearchLabel.textContent = "搜索文档与全文";
+if (topSearchLabel) topSearchLabel.textContent = "全文搜索文档";
 let currentDoc = null;
 let historyPushed = false;
 let tocLinks = [];
@@ -1036,7 +1666,7 @@ function renderLink(ctx, labelHtml, url) {
     return `<a href="${docHash(path)}" data-doc="${escAttr(path)}">${labelHtml}</a>`;
   }
   const rawHash = url.indexOf("#") >= 0 ? url.slice(url.indexOf("#")) : "";
-  return `<a href="${escAttr(ghRepoHref(path + rawHash))}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看该文件（未内嵌到单页阅读器）">${labelHtml} ↗</a>`;
+  return `<a href="${escAttr(ghRepoHref(path + rawHash))}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看该文件">${labelHtml} ↗</a>`;
 }
 
 function makeInline(ctx) {
@@ -1373,8 +2003,8 @@ function runSearch() {
   });
   results.sort((a, b) => b.score - a.score);
   if (!results.length) {
-    rdLib.innerHTML = `<div class="rd-hits"><p class="rd-hits-sum">没有匹配「${escHtml(q)}」的文档</p></div>`;
-    rdLive.textContent = `没有匹配「${q}」的文档`;
+    rdLib.innerHTML = `<div class="rd-hits"><p class="rd-hits-sum">没有匹配"${escHtml(q)}"的文档</p></div>`;
+    rdLive.textContent = `没有匹配"${q}"的文档`;
     return;
   }
   const total = results.reduce((s, r) => s + r.count, 0);
@@ -1440,7 +2070,7 @@ function renderArticle(path) {
   const chars = raw.replace(/\s/g, "").length;
   const mins = Math.max(1, Math.round(chars / 450));
   currentMins = mins;
-  rdMeta.innerHTML = `<span>${chars} 字</span><span>约 ${mins} 分钟</span><span class="rd-rem" id="rdRem">${READ_SET.has(path) ? "已读完 ✓" : "还剩约 " + mins + " 分钟"}</span><span>作者 池鱼cy</span><a class="rd-gh" href="${escAttr(ghRepoHref(path))}" target="_blank" rel="noopener noreferrer">GitHub 原文 ↗</a><a class="rd-gh" href="${REPO_URL}/issues/new?template=content_or_bug.yml" target="_blank" rel="noopener noreferrer">提勘误 ↗</a>`;
+  rdMeta.innerHTML = `<span>${chars} 字</span><span class="rd-rem" id="rdRem">${READ_SET.has(path) ? "已读完 ✓" : "还剩约 " + mins + " 分钟"}</span><span>作者 池鱼cy</span><a class="rd-gh" href="${escAttr(ghRepoHref(path))}" target="_blank" rel="noopener noreferrer">GitHub 原文 ↗</a><a class="rd-gh" href="${REPO_URL}/issues/new?template=content_or_bug.yml" target="_blank" rel="noopener noreferrer">提勘误 ↗</a>`;
   rdContent.innerHTML = html;
   decorateEvidence(rdContent);
 
@@ -1575,14 +2205,29 @@ document.addEventListener("click", e => {
   const t = e.target instanceof Element ? e.target : null;
   if (!t) return;
 
+  const showGraphBtn = t.closest("[data-show-in-graph]");
+  if (showGraphBtn) {
+    const targetId = showGraphBtn.dataset.showInGraph;
+    setConceptView("dag");
+    stopFlow();
+    pinned = targetId;
+    showNode(targetId);
+    requestAnimationFrame(() => { if (targetId && NODE_BY_ID[targetId]) scrollDagToNode(targetId); });
+    return;
+  }
+
   const jumpBtn = t.closest("[data-jump]");
   if (jumpBtn) {
     const targetId = jumpBtn.dataset.jump;
     if (targetId && NODE_BY_ID[targetId]) {
+      stopFlow();
       pinned = targetId;
       showNode(targetId);
-      const card = conceptMatrix ? conceptMatrix.querySelector(`.cnode[data-id="${targetId}"]`) : null;
-      if (card && !card.hidden) card.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+      if (cgView === "dag") scrollDagToNode(targetId);
+      else {
+        const card = conceptMatrix ? conceptMatrix.querySelector(`.cnode[data-id="${targetId}"]`) : null;
+        if (card && !card.hidden) card.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+      }
     }
     return;
   }
@@ -1626,7 +2271,8 @@ document.addEventListener("click", e => {
   }
   if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return;
   const localClean = href.split("#")[0].split("?")[0];
-  if (localClean && !/\.md$/i.test(localClean)) {
+  if (localClean && !/\.md$/i.test(localClean) && !/\.html?$/i.test(localClean)) {
+    if (/\.html?$/i.test(localClean)) return;
     e.preventDefault();
     window.open(ghRepoHref(localClean), "_blank", "noopener");
     return;
@@ -1653,6 +2299,14 @@ window.addEventListener("hashchange", () => {
 
 document.addEventListener("keydown", e => {
   const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (conceptListDialog && conceptListDialog.open) {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) {
+      e.preventDefault();
+      const ls = document.getElementById("cgListSearch");
+      if (ls) ls.focus();
+    }
+    return;
+  }
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key || "").toLowerCase() === "k") {
     e.preventDefault();
     vibeTogglePalette();
@@ -1741,7 +2395,7 @@ function renderDocIndex() {
   ).join("");
   box.innerHTML =
     `<div class="doc-index-grid">${firstRow}</div>` +
-    `<section class="doc-stations-panel"><div class="doc-stations-panel-head"><h3>十站讲义与配套材料</h3><span>点站名或「读讲义」进入正文，右侧直达锚点、失败样本与诊断题</span></div>${stageHtml}</section>` +
+    `<section class="doc-stations-panel"><div class="doc-stations-panel-head"><h3>十站讲义与配套材料</h3><span>每站含讲义、锚点、失败样本与诊断题</span></div>${stageHtml}</section>` +
     `<div class="doc-index-grid">${restRows}</div>`;
 }
 
@@ -1817,7 +2471,7 @@ readThemeColors();
 buildConceptMatrix();
 buildGraph();
 buildLegend();
-setConceptView("matrix");
+setConceptView("dag");
 showNode(null);
 setSkin(document.documentElement.dataset.theme || "light", false);
 buildPromptFilters();
@@ -1888,7 +2542,7 @@ function vibeReveal() {
   groups.forEach(function (g) {
     document.querySelectorAll(g[0]).forEach(function (el, i) { push(el, i, g[1]); });
   });
-  document.querySelectorAll(".stats > div, .sec-head, .layers, .graph-layout, .pl-tools, .pl-res > div, .footnote, .outside").forEach(function (el) {
+  document.querySelectorAll(".stats > div, .sec-head, .layers, .graph-layout, .pl-tools, .pl-res > div, .outside").forEach(function (el) {
     el.style.setProperty("--rv-d", "0ms");
     targets.push(el);
   });
@@ -2108,7 +2762,7 @@ function vibePalette() {
     });
     const actions = [
       { kind: "外观", label: "切换 Light / Night 皮肤", sub: "主题", run: function () { close(false); setSkin(document.documentElement.dataset.theme === "night" ? "light" : "night", true); } },
-      { kind: "搜索", label: "在文档阅读器里全文搜索", sub: DOC_COUNT + " 份文档", run: function () { close(false); openDocSearch(); } },
+      { kind: "搜索", label: "全文搜索文档", sub: DOC_COUNT + " 份文档", run: function () { close(false); openDocSearch(); } },
       { kind: "导航", label: "回到页面顶部", sub: "Home", run: function () { close(false); window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); } }
     ];
     return { sections: sections, docs: docs, actions: actions };
@@ -2124,7 +2778,7 @@ function vibePalette() {
     const q = input.value.trim();
     const all = build();
     const actions = q
-      ? [{ kind: "全文", label: "全文搜索「" + q + "」", sub: DOC_COUNT + " 份文档", run: function () { close(false); openDocSearch(q); } }].concat(all.actions)
+      ? [{ kind: "全文", label: "全文搜索" + q, sub: DOC_COUNT + " 份文档", run: function () { close(false); openDocSearch(q); } }].concat(all.actions)
       : all.actions;
     const pool = q
       ? all.sections.concat(actions, all.docs).map(function (c) { return { c: c, s: score(c, q.toLowerCase()) }; })
@@ -2134,7 +2788,7 @@ function vibePalette() {
     items = pool;
     if (idx >= items.length) idx = Math.max(0, items.length - 1);
     if (!items.length) {
-      list.innerHTML = '<li class="pal-empty">没有匹配「' + escHtml(q) + '」的章节、文档或命令</li>';
+      list.innerHTML = '<li class="pal-empty">没有匹配"' + escHtml(q) + '"的章节、文档或命令</li>';
       input.removeAttribute("aria-activedescendant");
       return;
     }
@@ -2417,7 +3071,7 @@ function setupMindMap() {
         a.className = "mm-open";
         a.href = docHash(n.doc);
         a.dataset.doc = n.doc;
-        a.setAttribute("aria-label", "打开「" + n.label + "」讲义");
+        a.setAttribute("aria-label", "打开 " + n.label + " 讲义");
         a.title = "打开讲义";
         a.textContent = "↗";
         box.appendChild(a);

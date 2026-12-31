@@ -1,5 +1,39 @@
 # 更新记录
 
+## 2026-12-31 · 并行成果收口：架构交互工作台、概念依赖图升级与安全专章扩充
+
+- **21 站架构交互工作台**：新增 `studio/`（21 套零第三方依赖架构数据、模板与静态资源、可选本地 HTTP 服务 `studio/app.py`、单文件生成器 `studio/build_workbench.py`）与构建产物 `workbench.html`；支持模块详情、内部结构下钻、数据流演示、专业/教学双模式、深浅色皮肤与 `#/a/<id>` 深链切换。`tools/build_index.py` 末尾同步重建 `workbench.html`；首页模板新增「02 架构工作台」区块、顶部「工作台」入口与侧栏锚点。
+- **概念依赖图交互重构**：`tools/index_template/` 重写概念依赖视图为分层 DAG 画布（正交布线、边标签避让、缩放/自适应/全屏、悬停详情、选中与路径高亮、流程分步演示、按领域列表视图），同步更新 `index.html`。
+- **《核心概念精讲》与安全概念图谱**：`docs/agent-concepts-deep-dive.md` 补入完整「提示注入纵深防御」安全专章（致命三要素、六种防注入架构模式、CaMeL 能力标签机制）及 JSON 功能清单 5 步 `steps` 示例、Codex AGENTS 32 KiB 聚合上限说明；`data/roadmap.json` 中 C59/C60 的 `evidence` 指针同步精确到安全专章节号。
+- **工作台设计提案归档**：`research/architecture_workbench_design_proposal.md` 作为非内嵌设计文档保留，记录微交互、动效 token 与画布布局方案。
+- **收口校验**：复现记录 `evidence/repro_runs.json` 为 20/20 pass；离线自检 19 项教学/公开靶子复现 + 3 个示例与 Agent 契约判定器 + 5 个调研包 `--selftest` 全过；Playwright 冒烟 `index.html` 概念图与阅读器、`workbench.html` 深链与 `studio/app.py` 页面零报错；台账批次范围核正为 B9–B13，封面 `hero.svg` 数字同步 83 篇与 20/20。
+
+## 2026-12-31 · 近期调研复盘与未落地部分集中落地（三巨头 / GeneLoop×罗平 / 京东配置化 / Agent 契约与离线门禁）
+
+- **来源与台账补齐**：`docs/sources.md` 新增 S176–S189（Anthropic Multi-agent research / Managed Agents、[OI] Codex App Server、Google ADK 2.0 博客与源码、Gemini Interactions API、GeneLoop 报告与 ATC 2026 MotifAgent 题录、罗平 GAIR 演讲与 PhysicalRSI/RoboDojo/ATLAS/EgoWild/MM-Hand、京东技术配置化文章与 openasf DSH 分析、AgentGrid/JoyAgent/灵境文档）；`data/intake_ledger.json` 新增批次 B10–B13（38 条材料登记与去重），配套批次报告 `prompt_lab/batches/notes_batch10.md`～`notes_batch13.md`；修正 `agent_concepts_1231/README.md` 证据条数 52→49 与磁盘一致。`docs/concept-reconciliation.md` 明确 RS-60 冻结分母与新包承接路径。
+- **巨头包正文落地（此前仅导航+生态综述 4 行）**：第 2 站补编译视图与 `static_instruction` 锁前缀、尾追加（S179–S181）；第 3 站补零凭证沙箱/Vault 与 PII 令牌化边界、MCP 不适合 IDE 富会话（S177、S178）；第 4 站补 Harness 过时律（context anxiety→dead weight）与 Session/Harness/Sandbox 解耦（S177）；第 5 站补 Reactive/Proactive 双路召回与 Artifact 句柄（S179）；第 6 站补叙事转译/动作归因与乐观并行护栏拦截后会话脱敏；第 7 站补 Capability→Regression 毕业漏斗、Outcome>Path 与 `0% pass@100` 判分器启发式；第 8 站补三层运行时格局。
+- **两包正文从零落地**：第 4 站新增 §12「配置即架构」（四层 runtime/sandbox/spec/governance 与 S124 四层边界区分、DSH 插件树补丁层叠 vs 单文件四层、`workspace-write` 不限读与网络需外置 Sandbox 兜底、灵境 Agent 同名不同物、配置即代码）与 §13「Harness 过时与自修改边界」（GenePool 结构蒸馏/Partial Folding、PhysicalRSI 改 harness 不改权重 +8.90 pp 自报与独立验证回滚、ATLAS 25%→63%）；第 7 站新增 §14「配对复用评测与毕业漏斗」（1,478 配对四列账、总 Token 非执行 Token、Repair 1→0/18 等三条负例、认证开销入总账、两组视频案例分开）；第 3 站补只读无环续跑；第 5 站补结构记忆入池先认证；第 8/9 站补“不改参数第二条曲线”与自修改选题三条验收线；`human/01-concepts/05` 增折叠外衔接段。前后测与诊断题冻结分母不变。
+- **可运行复现与 Agent 契约**：新增标准库离线复现 `stations/04_loop_harness/repro/config_assembly.py`（四层校验、credentialRef、覆写白名单、失败回滚保留 active_hash、审计留档）、`harness_self_edit.py`（生成者自报忽略、独立验证+回滚快照、合成 Repair/Airline 退化拒收）与 `stations/07_eval_evidence/repro/paired_reuse_ledger.py`（四列账与负例/认证开销输出，带独立 `*_expected.txt`），并接入 `build_repro_runs.py` 与 `check_repro_offline.py`；`check_repro_offline.py` 另纳入 5 个调研包自带脚本 `--selftest`（CI 同步生效）。新增 `examples/03-context-and-tools/`（原子工具配对、sha256 指针卸载回读、`static_instruction` 与尾追加前缀）并登记 `build_index.py` DOC_GROUPS。`agent/` 规范补凭据引用、覆写白名单、沙箱不等于隔离、原子配对、卸载核哈希与自修改独立验证；`basic-checks.jsonl` 增 AC-11…AC-13（共 13 条），新增离线契约判定器 `agent/evals/run_checks.py`（`--selftest` 自检用例格式并抓出 27 个合成错误变体，不冒充模型实跑）。`eval/rubric_capstone.md` 硬门禁第 4 条明确覆盖自修改候选未经独立验证即保留。
+- **工具报错可修复性、展示与边界文档**：按三巨头调研 REA“Linter 报错直接给修复指令”，给 `validate_platform.py` 与 `audit_agent_surface.py` 的高频错误（index 过期、未知 S 编号、未登记 Markdown、预算超限）加最小修复命令/动作提示；`tools/public_text.py` 补齐 `bigtech`/`five_articles`/`jd` 等 research 复算与目录展示标签；`docs/known_uncertainties.md` 新增 R17 汇总近期五包未核实边界与 10 处口径纠偏，`docs/coverage-gap.md` 新增第十节说明补覆盖面与刻意不做边界；`README.md` 同步 3 个示例与新离线自检口径。
+- **预算按惯例同步**：`docs/sources.md` 上限 57,344→65,536 B（容纳 S176–S189），全部 Markdown 合计上限 2,800,000→2,950,000 B（本轮十站讲义、来源、台账批次、边界与变更记录净增约 80 KB）。该子任务执行时未改动并行会话的 `studio/`、`workbench.html` 与设计提案；这些成果已在下述收口批次统一入库。用户态 harness（外部仓库）对账项不属于本仓，仅留在调研包。
+- **复现与索引实跑**：`python -X utf8 tools/build_repro_runs.py` 全量 20/20 pass（17 项既有 + 3 项本轮新增，含第 8 站框架复现），`index.html` 已重建（内嵌文档 82→83 篇，README 同步）。
+
+## 2026-12-31 · 京东技术《配置即架构：Agent Harness 的装配式哲学》调研包
+
+- **调研包**：新增京东技术《配置即架构：Agent Harness 的装配式哲学》调研包（调研报告 28 KB、REA 六层拆解、40 条证据 JSON、说明、离线复算脚本），全文深读 2026-12-31 18:00 京东技术公众号文章（桂学良，云科技，讲「灵境 Agent」的配置化设计）。
+- **回源与核验**：约 15 次检索/抓取 + 4 次 GitHub API；核过文中四个 harness 底座（DSH 303,211 stars / MIT / 2026-08-13 创建、Pi、Claude Code、Codex，arXiv:2610.00917 并列为被测 harness）、`deepseek-v4`（JoyAgent Hub 明列 V4-pro / V4-Flash）、`context7`（upstash/context7 67,196 stars），以及 DSH 的插件树配置（bundle → profile → home → CLI --patch）、credentials 接缝与默认 workspace-write sandbox；并回源京东侧公开底座（AgentGrid 2026-12-28 上线、JoyAgent 智能体平台、JoyAgent-JDGenie GAIA 75.15/65.12、OxyGent ACL 2026）。
+- **纠偏 4 处**：「Anthropc」应为 Anthropic；公开的「灵境Agent」是京东云灵境 AIGC 的创作助手（同名不同物，本文的灵境 Agent 无公开产品页）；「JoyAgent SDK」名称无公开文档（公开的是 JoyAgent 平台 app_id OpenAPI 与 JDGenie）；「DSH、CC、Pi、Codex」是宽口径（前两者是框架、后两者是产品）。
+- **登记与门禁**：`docs/README.md` 导航表新增一行；调研包属非内嵌归档，不改 `DOC_GROUPS`；重建 `index.html`；不改讲义、题库、提示词与业务代码；未新增来源编号。
+
+## 2026-12-31 · 47 篇一手文献概念补全、《核心概念精讲》与防御性文案清理
+
+- **新调研包与来源**：新增 `research/agent_concepts_1231/` 调研包（说明、调研报告 44 KB、REA 六层拆解 43 KB、49 条结构化证据 JSON、纯标准库离线机制复算脚本）；全文回源 47 篇一手文献（S129–S175：Manus、Breunig 两篇与 2026 更新、LangChain、ACE、Dynamic Cheatsheet、Deep Agents、Cognition 两篇、Cursor、Anthropic 高级工具使用/Code execution with MCP/Context editing/Memory tool/Compaction/工具与提示缓存/记忆导入/Tool Search/PTC 官方文档、Cloudflare 两篇 Code Mode、Willison 六模式与致命三要素、CaMeL、OpenAI Harness engineering 与 Unrolling Codex、Anthropic Demystifying evals、Stripe Minions 两篇、Armin Ronacher 四篇、Chip Huyen、Lilian Weng 两篇、PRM、ToT/L2M/GoT、Böckeler、Hamel 五篇）；整理 18 条回源纠偏表（剔除“工具优化缩短 40%”“压缩保留近 50 条工具调用”“千分之一逃避检测”“τ2-bench 守规被罚”等二手讹传）；台账新增批次 B9（47 条）。
+- **《核心概念精讲》**：新增 `docs/agent-concepts-deep-dive.md`（41 章正文 + 4 节防注入安全专章 + 选型决策表 + 6 组离线复算速查 + 32 个精准新术语分组速查），每章带原文口径限定与 S 编号来源，已登记进 `build_index.py`「概念速通与机制精讲」并内嵌阅读器。
+- **词典、概念图与速记卡**：`data/concept_glossary.json` 保持 280 条与岗位提及快照不变，深化 87 条重点词条 `elaboration` 与 `source`，清除 20 处“岗位语料中该词……”零信息尾句；`data/roadmap.json` 扩至 60 节点 / 141 关系（新增 C43–C60 共 18 个概念簇，全部归入现有 9 领域）；`data/learning_map.json` 工具箱加“核心概念精讲”；`data/flashcards.json` 扩至 28 张（新增 F19–F28）。
+- **十站讲义与人类轨道**：10 站 `讲义.md` 各增一节“外部一手补充”（带精确数字与 S 来源，不冲突既有小节编号）；5 篇概念速通各增一个折叠进阶块；`human/00-roadmap.md`、`docs/README.md`、`docs/roadmap.md` 挂接精讲与调研报告，并修正 `docs/README.md` 调研抽取数 59→60。
+- **防御性与冗余文案清理**：删除首页统计脚注“代跑留证待审阅”段与页脚“纯静态页·无后端·代码 MIT·讲义与文档 CC BY 4.0”段；精简首页 promptlab“代跑不外推”、生态区“只做…不替代”、评测区三重复导语、文档索引“移出索引/共享知识库”自述、概念区 schema 说明；`build_index.py` 提示词区导语去重；`app.js` 精简 7 处界面文案与 tooltip、`style.css` 移除死 `.footnote` 规则；十站讲义、锚点、失败样本与 `human/` 清理 120+ 处防御尾句/重复中心句/过期 `not_run` 状态（同步更新第 1 站 S1-Q5 题面与解析到 64 条与真实本地黑盒结果），4 篇每日认知拓展删“今天为什么挑这个题”选题自述；`prompt_lab/` 与 `eval/personal_paths.md` 去除代跑待审与过期状态文案；`docs/` 导航与说明压缩防御句式。
+- **门禁**：`tools/public_text.py` 补新调研包与复算脚本展示映射；`tools/audit_agent_surface.py` 总 Markdown 预算按惯例 2,180,000→2,800,000 B（本轮新增精讲、词典深化、调研包与讲义增补约 480 KB）；全量重建索引与词典，跑通全部离线门禁与复算自检。
+
 ## 2026-12-31 · 文档索引重排、调研移出网页内嵌与阅读器空白根因修复
 
 - **阅读器空白根因修复**：移除打开文档时对 `.rd-article` 整个正文容器播放的 `opacity:0 → 1` Web Animation；此前页面后台节流或主线程阻塞时动画时钟停住，正文整块卡在透明状态（右侧目录独立列不受影响）。索引卡片也不再套用可能卡在 `opacity:0` 的滚动浮现类。
@@ -12,7 +46,7 @@
 
 - **调研包**：新增研究包 `research/geneloop_luoping_1231/`（调研报告、REA 六层拆解、52 条证据 JSON、说明、离线复算脚本），全文深读 2026-12-31 发布的两篇公众号文章：机器之心《提速2.23倍、Token狂省56%!GeneLoop效率自进化让智能体越用越省》、AI科技评论《通用 AI 能当机器人的「大脑」，但谁来教它真正动手?》（港大罗平 GAIR 2026 演讲实录）。
 - **回源与纠偏**：约 25 次回源（geneloop.ai 首页 / Results Dec 2026 / Launch / Plugin / GenePool / Journal / About、ATC 2026 录用页、GitHub API，以及 arXiv 与官网对罗平团队 20 余个项目的核验）；复算 1,478 组配对求和、201.7÷90.6=2.23×、ChartMimic −51.6%、AppWorld −21.7%、8 项验收增幅 1.8–15.6 pp、PhysicalRSI +8.90 pp / 相对 +39.6% 等；纠偏 6 处（11.9%–51.6% 为总 Token 而非「执行阶段」；官网首页 208.8→67.9 s 与报告 201.7→90.6 s 非同一案例；10 万小时属超维动力 KAI Halo 而非 HKU EgoWild 538.9 h；MM-Hand 成本 ~$1,400 的「四位数人民币」口径；KAI Halo 摄数 8→4；RoboDojo 28/8/3/66 未核到）。
-- **登记与门禁**：`docs/README.md` 导航表新增一行（`research/` 属非内嵌归档，按新规则自动登记，不再进 `DOC_GROUPS`）；`tools/audit_agent_surface.py` 的「全部 Markdown 合计」上限按惯例由 2,120,000 上调至 2,600,000 B（本轮新增约 48 KB 调研包）；重建 `index.html`；不改讲义、题库、提示词与业务代码；未新增来源编号。
+- **登记与门禁**：`docs/README.md` 导航表新增一行（`research/` 属非内嵌归档，按新规则自动登记，不再进 `DOC_GROUPS`）；`tools/audit_agent_surface.py` 的「全部 Markdown 合计」上限按惯例由 2,120,000 上调至 2,180,000 B（本轮新增约 48 KB 调研包）；重建 `index.html`；不改讲义、题库、提示词与业务代码；未新增来源编号。
 
 ## 2026-12-31 · 人类可读性升级与阅读器「专注 / 证据」减负模式（含复盘修正）
 
@@ -20,7 +54,7 @@
 - **十站讲义导读层**：10 站讲义顶部统一补「预计阅读时长 + 15 秒先看懂这站解决什么翻车 + 3 句话带走主线」导读卡，不删减正文证据标签、`REF:` 行号与来源编号。
 - **阅读器减负与进度反馈**：阅读器顶栏新增「专注 / 证据」切换与阅读进度剩余耗时、已读打卡（状态持久化到 `localStorage`）；补 `<details>` 折叠块渲染样式与窄屏工具栏适配。
 - **复盘修正**：专注模式只收起 `【文】【推】【验】【缺】` 标签、顶部「证据标签」图例、`REF:` 括号引用和纯编号/代码路径型引用尾注，不再把「来源：官方文档…」等正文解释一并隐藏；修复左侧文档列表首次渲染不显示历史已读勾的问题；公开标题与插图口径对齐「学习路线」；基于重写后的 `origin/main` 历史快进提交，不重新引入已清理的历史截图。
-- **预算同步**：全量 Markdown 因本轮导读与说明净增约 1.2 KB，超过 2,100,000 B 旧预算，`tools/audit_agent_surface.py` 的「全部 Markdown 合计」上限按惯例上调至 2,600,000 B至 2,120,000 B。
+- **预算同步**：全量 Markdown 因本轮导读与说明净增约 1.2 KB，超过 2,100,000 B 旧预算，`tools/audit_agent_surface.py` 的「全部 Markdown 合计」上限按惯例由 2,100,000 B 上调至 2,120,000 B。
 - **同步基线说明**：本次提交同时收纳工作区自 2026-12-24 以来已记录但未提交的调研包、概念词典扩充、双轨（`human/`、`agent/`、`examples/`）与学习导图/速记卡成果。
 
 ## 2026-12-31 · 五篇生产侧调研包拓展与落地（词典 +8 → 280 / 第 0·2·4·7·8 站讲义 / 三源对账）

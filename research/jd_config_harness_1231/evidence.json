@@ -1,0 +1,468 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "collected_at": "2026-12-31",
+  "scope": "2026-12-31 京东技术《配置即架构：Agent Harness 的装配式哲学》全文深读 + 关键名词与背景回源核验（DSH / Pi / Claude Code / Codex / deepseek-v4 / context7 / JoyAgent / AgentGrid / 灵境）",
+  "articles": [
+    {
+      "id": "A1",
+      "account": "京东技术",
+      "title": "配置即架构：Agent Harness 的装配式哲学",
+      "published": "2026-12-31 18:00",
+      "author": "桂学良（云科技）",
+      "url": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "kind": "团队方法论（内部平台「灵境 Agent」的配置驱动设计）",
+      "sections": [
+        "引言：五个问题 → 五个可替换部件",
+        "一、问题的本质：三组决策被硬编码的三重成本",
+        "二、核心命题：关注点分离 + 声明式表达",
+        "三、配置的四层结构：runtime / sandbox / spec / governance",
+        "四、快速切换：声明变更 → 配置校验 → 自动装配",
+        "五、安全地改变：credentialRef / 覆写白名单 / 版本哈希与回滚",
+        "六、实施路径：单底座跑通 → 配置外部化 → 补齐统一接口 → 多底座路由",
+        "七、生态接入：SDK 为接入层",
+        "八、关键术语（6 条）",
+        "九、结语：底座、能力、边界，都写进配置"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "EV-LJ-01",
+      "article": "A1",
+      "claim": "《配置即架构：Agent Harness 的装配式哲学》2026-12-31 18:00 发布于京东技术公众号，署名「云科技 桂学良」，北京",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "正文头部（原创 云科技 桂学良 · 京东技术 · 2026年12月31日 18:00 · 北京）",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-02",
+      "article": "A1",
+      "claim": "构建一个 Agent 绕不开五个问题（跑在什么框架上、在什么环境里执行、以什么身份说话、会哪些成套的做法、能调用哪些外部能力），灵境 Agent 把五项各做成可替换部件，由同一份配置声明组合",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "引言段",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-03",
+      "article": "A1",
+      "claim": "五类可装配对象：Harness 运行底座（支持 DSH、CC、Pi、Codex 等）、Sandbox 执行沙箱（CPU/内存、网络是否放开、超时）、System Prompt 系统提示词、Skill 技能（可挂载可卸下）、MCP 与工具（含哪些被允许实际调用）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "可装配对象列表 + 配图（agent.yaml / 沙箱 / JoyAgent SDK）",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-04",
+      "article": "A1",
+      "claim": "文章给出一份最小可用配置示例：runtime.harness（DSH）、sandbox（cpu 2 / memory 4Gi / network restricted）、spec（model deepseek-v4、prompt ./prompts/reviewer.md、skills [code-review]、tools [read, write, bash]、mcp [context7]）、governance（budgets 120k、hooks [audit-log]）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "引言段配置块 + 「runtime 决定底座与沙箱，spec 决定模型、系统提示词、技能与工具，governance 决定预算与钩子」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-05",
+      "article": "A1",
+      "claim": "构建并运行 Agent 要就三组事项决策（用什么底座、装配哪些能力、遵守哪些边界）；硬编码在启动脚本/初始化代码/权限判断里，会让每次变更都走「改代码、重测、重部署」，成本在三处：响应延迟、回归风险、知识壁垒",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第一节「问题的本质」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-06",
+      "article": "A1",
+      "claim": "核心命题：把底座选择、能力装配、边界治理从程序代码抽离为声明式配置；两层含义是「关注点分离」（决策性内容易变、实现性内容稳定，可独立演进）与「声明式表达」（描述目标状态而非步骤）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第二节「核心命题」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-07",
+      "article": "A1",
+      "claim": "配置结构分四块：运行时层 runtime（runtime.harness，答「用哪个 Harness」）、基础资源声明 sandbox（CPU/内存/网络/超时）、装配层 spec（模型/提示词/工具白名单/技能/MCP 启用）、治理层 governance（预算上限、钩子、请求级覆写边界）；判据是「改哪块，就变哪块」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第三节 3.1–3.5",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-08",
+      "article": "A1",
+      "claim": "切换 Harness 的链路三步：声明变更 → 配置校验 → 自动装配；使用者只改一行配置，系统重跑装配流程",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第四节「快速切换的实现逻辑」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-09",
+      "article": "A1",
+      "claim": "安全地改变三条：凭证只写引用（credentialRef，真值由密钥服务运行时注入）、覆写只在白名单内（请求级覆写只能做被允许的事）、版本哈希与回滚（校验失败退回上一个有效版本）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第五节「安全地改变」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-10",
+      "article": "A1",
+      "claim": "实施路径四步：单底座跑通 → 配置外部化 → 补齐统一接口 → 多底座路由；原则「先让一份配置跑起来，再谈规模化」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第六节「实施路径」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-11",
+      "article": "A1",
+      "claim": "生态接入：以 SDK 作为接入层，第三方系统（Web/App/数据/云 API）无需了解内部装配细节；「对内以配置声明能力，对外以统一接口输出能力」；配图写「JoyAgent SDK」「一拉就起」「统一接口不用变」「原样接入」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第七节「生态接入」+ 引言配图",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-12",
+      "article": "A1",
+      "claim": "文末术语表 6 条：Agent Harness（承载 Agent 运行的底座，负责模型调用、工具执行与生命周期管理）、配置驱动、MCP（工具连接协议）、credentialRef（凭证引用标识，不含明文）、覆写白名单、版本哈希",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第八节「关键术语」表",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-13",
+      "article": "A1",
+      "claim": "结语与配图：把「可变的部分」与「稳定的部分」分离；配图沙箱上写 agent.yaml「沙箱配置 8C 16G / DeepseekHarness / skill / MCP」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第九节 + 引言配图",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LJ-14",
+      "article": "A1",
+      "claim": "DSH 真实存在且官方口号为「Everything is a plugin」：「Agent = Model + Harness」；官方明说开发者可在配置里选择、替换、扩展任何能力而无需改 DeepSeek Harness 源码；内核为 Cordis；运行时分 Standard / Code / Minimal / Creator 四种模式",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.deepseek.com/harness/en/",
+      "location": "DeepSeek Harness developer preview 官网",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-15",
+      "article": "A1",
+      "claim": "deepseek-ai/deepseek-harness 仓库：303,211 stars / 38,234 forks / MIT / 创建于 2026-08-13 / 描述「DeepSeek Harness: Everything is a Plugin.」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/deepseek-ai/deepseek-harness",
+      "location": "GitHub API（抓取于 2026-12-31）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-16",
+      "article": "A1",
+      "claim": "DeepSeek Harness（DSH）于 2026-08-13 晚发布并开源开发者预览版，可用 npx @deepseek-ai/dsh web 启动；DeepSeek-V4-Pro 支持 1M Token 上下文、最高 384K Token 输出",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://www.mittrchina.com/news/detail/16781",
+      "location": "麻省理工科技评论中文站 2026-08-13 报道",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-17",
+      "article": "A1",
+      "claim": "DSH 仓库「已包含超过 230 个 workspace 成员」，代码分布在 packages/、apps/、examples/、python/、native/、vendor/、website/",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://36kr.com/p/3937964598590855",
+      "location": "36氪 2026-08-14 报道",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-18",
+      "article": "A1",
+      "claim": "DSH 的配置是「插件树 + 补丁层叠」：bundle 的 cordis.patch.yml → profile 自己的 cordis.patch.yml → home 级 cordis.patch.yml → 命令行 --patch；按行 id 整块替换 config，不做深合并；dsh --profile web --dump-config 可打印真实组装出的插件树",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://openasf.io/",
+      "location": "《DeepSeek Harness 源码分析》配置层叠一节（2026-12-29）",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-19",
+      "article": "A1",
+      "claim": "DSH 有 ctx.credentials「凭据引用接缝」（env 优先于 .env）；Settings→Models 填的 API key 存到 $DSH_HOME/.credentials.yaml，只写不读回，页面拿到的是脱敏描述符",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://openasf.io/",
+      "location": "源码分析：子系统表 credentials 行 + Settings 说明",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-20",
+      "article": "A1",
+      "claim": "DSH 新会话默认 sandbox 姿态为 workspace-write：Bash 与文件系统写限制在工作区加平台临时目录，但读、网络访问、进程可见性并不受限；遥测默认关闭",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://openasf.io/",
+      "location": "源码分析：默认姿态一节",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-21",
+      "article": "A1",
+      "claim": "Pi 是真实存在的 agent harness（pi.dev「Pi: the agent harness that's yours」）：终端里的 minimal coding agent，用 extensions / skills / packages 扩展，支持 40+ 模型供应商，开源",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://pi.dev/",
+      "location": "pi.dev 首页",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-22",
+      "article": "A1",
+      "claim": "Pi 作者为 Mario Zechner（libGDX 作者），含四个核心软件包（pi-ai、pi-agent-core 等）；OpenClaw 早期把 Pi 的 SDK 深度嵌入自己的 Runtime",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://www.woshipm.com/ai/6435963.html",
+      "location": "人人都是产品经理 2026-07-27《Pi Agent Harness》",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-23",
+      "article": "A1",
+      "claim": "Pi 被中文技术社区描述为「只带四个工具的编程 agent」，装在终端、支持 skills 与扩展",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://developer.aliyun.com/article/1794569",
+      "location": "阿里云开发者社区 2026-12-06《认识 Pi》",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-24",
+      "article": "A1",
+      "claim": "学术评测把 OpenHands、DSH、PI、openJiuwen、Codex、Claude Code 并列为被评测的 agent harness（Codex 只配 GPT、Claude Code 只配 Claude）——支持「DSH、CC、Pi、Codex 并列」的宽口径",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2610.00917",
+      "location": "Finding the Right Fit: Model–Harness Interactions across Agent Tasks, §3.1（2026-10）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-25",
+      "article": "A1",
+      "claim": "配置示例里的 deepseek-v4 真实存在：JoyAgent Hub 明列 DeepSeek-V4-pro 与 DeepSeek-V4-Flash 两个模型按积分计费",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://joyagent.jd.com/pl/",
+      "location": "JoyAgent Hub 模型列表（DeepSeek-V4-pro / DeepSeek-V4-Flash）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-26",
+      "article": "A1",
+      "claim": "配置示例里的 context7 是真实 MCP 服务：upstash/context7（67,196 stars / 3,448 forks / MIT / 2025-03-26 创建，描述「Context7 Platform -- Up-to-date docs for AI agents」）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/upstash/context7",
+      "location": "GitHub API（抓取于 2026-12-31）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-27",
+      "article": "A1",
+      "claim": "文章发表前 3 天，京东云上线 Agent 云端基础设施平台 AgentGrid（2026-12-28 报道）：启动时延低至百毫秒级、支持万级沙箱并发、Session 级独立可写空间与沙箱隔离、智能体身份权限最小化配置、全生命周期可观测",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://kfqgw.beijing.gov.cn/cxyzkfq/cxcg/202612/t20261228_5023591.html",
+      "location": "北京经济技术开发区·亦城时报 2026-12-28",
+      "status": "verified_external_secondary"
+    },
+    {
+      "id": "EV-LJ-28",
+      "article": "A1",
+      "claim": "京东云 JoyAgent 智能体平台 2025-05-16 上线并商业化，聚合大模型、MCP、知识库、插件、工作流；每个智能体有唯一 app_id，通过 OpenAPI 调用",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://docs.jdcloud.com/cn/agents/product-introduce",
+      "location": "JoyAgent 智能体平台-产品简介（页面更新 2026-08-31）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-29",
+      "article": "A1",
+      "claim": "jd-opensource/joyagent-jdgenie 开源仓库 11,976 stars（2025-07-16 创建）；README 称 GAIA Validation 75.15% / Test 65.12%；配套技术报告 arXiv:2510.00510",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/jd-opensource/joyagent-jdgenie/ ; https://arxiv.org/abs/2510.00510",
+      "location": "GitHub 仓库 + arXiv 摘要",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-30",
+      "article": "A1",
+      "claim": "公开可查的「灵境Agent」是京东云灵境 AIGC 创作平台（无限画布）里的智能创作伙伴：对话生成剧本、分镜图像、分镜视频——与本文的配置化 Agent Harness 平台同名不同物",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://docs.jdcloud.com/cn/lingjing/Infinite%20Canvas",
+      "location": "灵境 AI 创作平台-无限画布-智能Agent 模块（2026-08-07）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-31",
+      "article": "A1",
+      "claim": "京东开源的 OxyGent（jd-opensource/OxyGent，2,081 stars，ACL 2026，arXiv:2604.25602）是京东系多智能体框架的公开代表",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/jd-opensource/OxyGent",
+      "location": "GitHub 仓库（抓取于 2026-12-31）",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-32",
+      "article": "A1",
+      "claim": "JoyAgent Hub（joyagent.jd.com）以统一 API key 提供 DeepSeek-V4-pro / DeepSeek-V4-Flash 等模型，「支持 OpenAI 协议、Anthropic 协议」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://joyagent.jd.com/pl/",
+      "location": "JoyAgent Hub 首页",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-33",
+      "article": "A1",
+      "claim": "DSH 官方声明开发者预览版仍在演化（core plugins and APIs will continue to evolve），原文以「DSH」作为一个可切换 harness 底座与官方现状一致",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.deepseek.com/harness/en/",
+      "location": "官网尾部「Join the DSH plugin ecosystem」",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-34",
+      "article": "A1",
+      "claim": "「JoyAgent SDK」作为接入层名称：JoyAgent 平台（app_id / OpenAPI）与开源 JoyAgent-JDGenie 都存在，但「JoyAgent SDK」这一具体 SDK 名未检索到公开文档",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://docs.jdcloud.com/cn/agents/api-overview ; https://github.com/jd-opensource/joyagent-jdgenie/",
+      "location": "JoyAgent 平台 API 概述 + JDGenie 仓库（均无 SDK 命名）",
+      "status": "partially_verified"
+    },
+    {
+      "id": "EV-LJ-35",
+      "article": "A1",
+      "claim": "「把能力抽离到配置、改配置不改源码」与 DSH 官方「Compose with configuration — select, swap, or extend any capability in configuration without changing the DeepSeek Harness source code」同构",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://www.deepseek.com/harness/en/",
+      "location": "官网 Compose with configuration 段",
+      "status": "verified_external_primary"
+    },
+    {
+      "id": "EV-LJ-36",
+      "article": "A1",
+      "claim": "「灵境 Agent」（配置化 Agent Harness 平台）本体没有公开产品页、文档或发布稿可核（搜索只命中灵境 AIGC 的创作 Agent 与 JoyAgent 平台）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "全文；对外检索无果",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LJ-37",
+      "article": "A1",
+      "claim": "「每份配置带版本哈希，校验失败就退回上一个有效版本」——文章的设计主张，未检索到灵境 Agent 的实现或文档佐证",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第五节「安全地改变」第 3 条",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LJ-38",
+      "article": "A1",
+      "claim": "「覆写白名单」（请求级覆写只能做被允许的事，如临时换模型、临时加预算；关闭已禁用工具、私自接入新协议一律拒绝）——文章的设计主张，无外部实现佐证",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "第五节「安全地改变」第 2 条",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LJ-39",
+      "article": "A1",
+      "claim": "治理层示例字段：governance.budgets 120k、governance.hooks [audit-log]——出自文章示例配置，无公开实现可核",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "引言配置块",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LJ-40",
+      "article": "A1",
+      "claim": "配图里的「沙箱配置 8C 16G」与「一拉就起」「统一接口不用变」「原样接入」均为文章示意，无外部规格页可核",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg",
+      "location": "引言配图（agent.yaml 沙箱配置 8C 16G）",
+      "status": "article_claim_unverified"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "CORR-01",
+      "article": "A1",
+      "wrong": "配置示例注释「支持Anthropc、OpenAI」",
+      "right": "应为 Anthropic（文章拼写漏了 i）",
+      "source": "https://mp.weixin.qq.com/s/psTSQfPfqEUpb9iFJ2YzEg"
+    },
+    {
+      "id": "CORR-02",
+      "article": "A1",
+      "wrong": "把「灵境 Agent」当作一个可查的产品名（公开的「灵境Agent」是京东云灵境 AIGC 里生成剧本/分镜的创作伙伴）",
+      "right": "本文的「灵境 Agent」是配置化 Agent Harness 平台，与灵境 AIGC 的创作 Agent 同名不同物；本体的公开产品页/文档检索不到，引用时要标明出自本文",
+      "source": "https://docs.jdcloud.com/cn/lingjing/Infinite%20Canvas ; https://docs.jdcloud.com/cn/agents/product-introduce"
+    },
+    {
+      "id": "CORR-03",
+      "article": "A1",
+      "wrong": "把「JoyAgent SDK」当作可直接检索到的公开 SDK",
+      "right": "公开可查的是 JoyAgent 智能体平台（app_id + OpenAPI）与开源 JoyAgent-JDGenie；「JoyAgent SDK」这个具体名字未找到公开文档，疑为内部名或未公开组件",
+      "source": "https://docs.jdcloud.com/cn/agents/api-overview ; https://github.com/jd-opensource/joyagent-jdgenie/"
+    },
+    {
+      "id": "CORR-04",
+      "article": "A1",
+      "wrong": "「支持 DSH、CC、Pi、Codex 等」把四者当同一类「Harness 底座」排队",
+      "right": "四者都能叫 agent harness，但定位不同：DSH、Pi 是开源可配置的 harness 框架（可选模型、可装插件），Claude Code、Codex 是产品化 coding agent（官方多为绑定自家模型，评测里 Codex 只配 GPT、Claude Code 只配 Claude）——并列属于宽口径，接入时要按「产品」还是「框架」分别定义适配面",
+      "source": "https://arxiv.org/abs/2610.00917 ; https://pi.dev/ ; https://www.deepseek.com/harness/en/"
+    }
+  ],
+  "counts": {
+    "items": 40,
+    "verified": 34,
+    "partially_verified": 1,
+    "article_only_unverified": 5,
+    "corrections": 4
+  }
+}

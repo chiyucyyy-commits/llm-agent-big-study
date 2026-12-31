@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ meta.name }} 工作站</title>
+<meta name="sum-pro" content="{{ meta.summary_pro }}">
+<meta name="sum-teach" content="{{ meta.summary_teach }}">
+<script>
+(function(){
+  try {
+    // 优先级：URL 参数 > localStorage > 系统偏好
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    const storedTheme = localStorage.getItem("llm-agent-big-study-theme");
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light";
+    const theme = urlTheme || storedTheme || systemTheme;
+    document.documentElement.dataset.theme = theme;
+  } catch(e) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-arch="{{ arch }}">
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <div class="brand">
+    <a href="../index.html#architectures" class="back" title="返回学习手册">← 返回学习手册</a>
+    <div class="brand-txt">
+      <div class="brand-name">{{ meta.name }} <span class="brand-en">{{ meta.en }}</span></div>
+      <div class="brand-paper">{{ meta.paper }}</div>
+    </div>
+  </div>
+
+  <div class="mode-switch" id="mode-switch" title="切换专业版 / 教学版">
+    <div class="mode-pill" id="mode-pill"></div>
+    <button class="mode-opt active" data-mode="pro"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.2 17a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 8.5V3"/></svg><span>专业版</span></button>
+    <button class="mode-opt" data-mode="teach"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 0 2 22V5.5ZM22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 1 2.5 1V5.5Z"/></svg><span>教学版</span></button>
+  </div>
+
+  <div class="top-actions">
+    <button id="btn-paper" class="tbtn" title="打开整篇导读抽屉"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>全文导读</span></button>
+    <button id="btn-play" class="tbtn primary" title="按顺序高亮各模块执行过程"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>播放数据流</span></button>
+    <button id="btn-side" class="tbtn" title="展开/收起详情侧栏" aria-label="展开或收起详情侧栏" aria-expanded="false">详情</button>
+    <button id="btn-theme" class="tbtn" title="切换深色主题" aria-label="切换 Light / Night 主题" aria-pressed="false">主题</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 左：画布 -->
+  <main class="canvas-wrap">
+    <div class="canvas-scroll">
+      <svg id="stage" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 12 12" markerUnits="userSpaceOnUse" refX="9.6" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M1.8,2.2 L10.2,6 L1.8,9.8 L4.0,6 Z" class="arrow-fill"></path>
+          </marker>
+          <marker id="arrow-active" viewBox="0 0 12 12" markerUnits="userSpaceOnUse" refX="9.6" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+            <path d="M1.8,2.2 L10.2,6 L1.8,9.8 L4.0,6 Z" class="arrow-fill-active"></path>
+          </marker>
+        </defs>
+        <g id="edges"></g>
+        <g id="particles"></g>
+        <g id="nodes"></g>
+      </svg>
+    </div>
+
+    <div class="legend" id="legend"></div>
+    <div class="breadcrumb" id="breadcrumb">主架构</div>
+
+    <!-- 播放控制条 -->
+    <div class="flow-controls hidden" id="flow-controls">
+      <button id="fc-play" title="暂停/继续" aria-label="暂停或继续"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+      <button id="fc-next" title="单步" aria-label="单步前进"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+      <div class="fc-speed">
+        <button class="spd active" data-s="1">1×</button>
+        <button class="spd" data-s="2">2×</button>
+        <button class="spd" data-s="0.5">0.5×</button>
+      </div>
+      <div class="fc-track"><div class="fc-bar" id="fc-bar"></div></div>
+      <span class="fc-stepname" id="fc-stepname"></span>
+      <button id="fc-stop" title="停止" aria-label="停止播放"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <!-- 解说条 -->
+    <div class="flow-caption" id="flow-caption">
+      <div class="fcap-head">
+        <span class="fcap-tag" id="fcap-tag"></span>
+        <span class="fcap-op" id="fcap-op"></span>
+        <span class="fcap-dims" id="fcap-dims"></span>
+      </div>
+      <div class="fcap-text" id="fcap-text"></div>
+    </div>
+
+    <div class="hover-tip hidden" id="hover-tip"></div>
+  </main>
+
+  <!-- 右：侧栏 -->
+  <aside class="side">
+    <div class="side-scroll">
+      <div class="mode-desc" id="mode-desc"></div>
+
+      <div class="placeholder" id="placeholder">
+        <div class="ph-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="16" stroke="#cbd5e1"/><polygon points="24.5 15.5 21.8 21.8 15.5 24.5 18.2 18.2 24.5 15.5" fill="#eaf1fd" stroke="#2a6fdb"/><circle cx="20" cy="20" r="1.6" fill="#2a6fdb" stroke="none"/></svg></div>
+        <p>悬停模块看摘要，点击查看机理<br>点击带徽章的模块可展开内部结构</p>
+      </div>
+
+      <div class="detail hidden" id="detail">
+        <h2 id="d-title"></h2>
+        <div class="d-en" id="d-en"></div>
+        <div class="d-shape" id="d-shape"></div>
+        <div class="d-one" id="d-one"></div>
+        <div id="d-facts" class="facts"></div>
+        <div id="d-sections"></div>
+        <button class="drill hidden" id="btn-drill">展开内部结构</button>
+      </div>
+
+      <div class="arch-sum" id="arch-sum">
+        <h3>架构一句话</h3>
+        <p id="arch-summary"></p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- 下钻子图模态 -->
+<div class="submodal hidden" id="submodal">
+  <div class="submodal-box">
+    <div class="submodal-head">
+      <div>
+        <div class="submodal-kicker" id="sub-kicker">内部结构</div>
+        <h3 id="sub-title"></h3>
+      </div>
+      <div class="submodal-actions">
+        <button id="btn-subback" class="tbtn hidden">← 返回</button>
+        <button id="btn-subclose" class="tbtn"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>关闭</span></button>
+      </div>
+    </div>
+    <div class="submodal-canvas">
+      <svg id="substage" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="subarrow" viewBox="0 0 12 12" markerUnits="userSpaceOnUse" refX="9.6" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+            <path d="M1.8,2.2 L10.2,6 L1.8,9.8 L4.0,6 Z" class="arrow-fill"></path>
+          </marker>
+        </defs>
+        <g id="sub-edges"></g>
+        <g id="sub-nodes"></g>
+      </svg>
+    </div>
+    <div class="submodal-tip" id="sub-tip"></div>
+  </div>
+</div>
+
+<!-- 论文精读抽屉 -->
+<div class="paper-drawer" id="paper-drawer">
+  <div class="paper-head">
+    <div>
+      <div class="paper-kicker">论文精读</div>
+      <h2 id="paper-title">{{ meta.name }}</h2>
+    </div>
+    <button id="paper-close" class="tbtn"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>关闭</span></button>
+  </div>
+  <div class="paper-body" id="paper-body"></div>
+</div>
+
+<script src="/static/graph_core.js"></script>
+<script src="/static/station.js"></script>
+</body>
+</html>

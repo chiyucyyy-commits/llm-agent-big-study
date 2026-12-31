@@ -1,0 +1,291 @@
+# -*- coding: utf-8 -*-
+# LangChain 工作站 — LangChain 官方文档架构（LCEL Runnable 组合 + Tool Calling Agent + LangGraph 状态循环）
+
+META = {
+    "name": "LangChain",
+    "en": "LLM Application Framework · LCEL & Agent Loop",
+    "paper": "LangChain 官方文档 (docs.langchain.com) · LCEL / Tool Calling / Agents",
+    "theme": "组件化链式编排 · LCEL · 工具调用 Agent 循环",
+    "summary_pro": "围绕统一的 Runnable 接口（invoke / batch / stream / ainvoke）构建大模型应用：通过 LCEL（LangChain Expression Language）管道符将 PromptTemplate、ChatModel（bind_tools）、OutputParser 组合成 Chain；在 Agent 模式下由模型输出结构化 tool_calls，经条件路由交给 ToolNode 执行工具并把 ToolMessage 追加回状态，循环直至无工具调用后输出最终回复（现代状态循环主要由底层 LangGraph StateGraph 承载）。",
+    "summary_teach": "大模型应用界的乐高积木箱——把写提示词的模板调模型的接口解 JSON 的解析器各种外部工具（搜索/查库/算数）都做成统一插口的积木。你想让模型串成固定流水线就用 LCEL 管子一节接一节；想让模型自己决定下一步用哪个工具，就接上一个看结果再决定的循环开关。",
+}
+
+NODES = [
+    {"id": "input", "label": "用户输入 Input", "en": "Input Dict / Chat Message", "shape": "{'input': ..., 'chat_history': [...]}",
+     "x": 20, "y": 120, "w": 150, "h": 100, "color": "#334155", "kind": "io"},
+    {"id": "prompt", "label": "Prompt 模板组装", "en": "ChatPromptTemplate", "shape": "System + History + Human 模板填充",
+     "x": 215, "y": 120, "w": 170, "h": 100, "color": "#0369a1", "kind": "stage"},
+    {"id": "model", "label": "Chat Model 模型层", "en": "LLM.bind_tools(tools)", "shape": "统一消息接口 · 流式/异步 · 工具绑定",
+     "x": 430, "y": 110, "w": 185, "h": 120, "color": "#1d4ed8", "kind": "stage", "badge": "Tool Calling"},
+    {"id": "cond", "label": "条件路由判断", "en": "Route on tool_calls (conditional edge)", "shape": "检查 AIMessage.tool_calls 是否非空",
+     "x": 665, "y": 110, "w": 180, "h": 120, "color": "#d97706", "kind": "mid", "badge": "分支判断"},
+    {"id": "tools", "label": "工具节点执行", "en": "ToolNode / @tool Functions", "shape": "Schema 参数校验 → 调用外部 API/函数",
+     "x": 920, "y": 20, "w": 185, "h": 100, "color": "#0284c7", "kind": "stage"},
+    {"id": "state", "label": "状态与消息追加", "en": "StateGraph MessagesState", "shape": "追加 ToolMessage / 持久化 Checkpoint",
+     "x": 920, "y": 265, "w": 185, "h": 100, "color": "#7c3aed", "kind": "mid"},
+    {"id": "parser", "label": "输出解析器", "en": "OutputParser (Str / JSON / Pydantic)", "shape": "AIMessage.content → 字符串 / 结构化对象",
+     "x": 1160, "y": 110, "w": 185, "h": 120, "color": "#c2410c", "kind": "dec"},
+    {"id": "output", "label": "最终回复交付", "en": "Final Response / Structured Dict", "shape": "文本答案或校验通过的 Pydantic 对象",
+     "x": 1400, "y": 110, "w": 155, "h": 120, "color": "#16a34a", "kind": "io"},
+]
+
+EDGES = [
+    {"src": "input", "dst": "prompt", "label": "输入变量字典", "anchor": ["r", "l"]},
+    {"src": "prompt", "dst": "model", "label": "Messages 消息列表", "anchor": ["r", "l"]},
+    {"src": "model", "dst": "cond", "label": "AIMessage", "anchor": ["r", "l"]},
+    {"src": "cond", "dst": "tools", "label": "有 tool_calls", "anchor": ["r", "l"]},
+    {"src": "tools", "dst": "state", "label": "ToolMessage 结果", "anchor": ["b", "t"]},
+    {"src": "state", "dst": "model", "label": "携带工具结果再次推理", "anchor": ["l", "b"]},
+    {"src": "cond", "dst": "parser", "label": "无 tool_calls 直接输出", "anchor": ["r", "l"]},
+    {"src": "parser", "dst": "output", "label": "解析后结果", "anchor": ["r", "l"]},
+]
+
+MODULES = {
+    "input": {
+        "title": "输入规范化与调用接口", "en": "Standardized Runnable Input & Invocation API",
+        "shape": "invoke(input) · batch([in1,in2]) · stream(input) · ainvoke(input)",
+        "pro": {
+            "one": "LangChain 所有组件（Prompt、Model、Parser、Tool、Chain）都实现统一的 Runnable 抽象接口，输入以字典或消息序列传入。",
+            "mech": "统一接口是 LangChain 可组合性的根基：任何 Runnable 都支持同步 `invoke`、并发批量 `batch`（底层用线程池并行发起 LLM 请求）、逐 token 流式 `stream`（返回迭代器，配合 `AIMessageChunk` 增量拼接）、异步 `ainvoke`/`astream`。即使外层套了多层管道 `chain_a | chain_b`，上层依然像调用单个模型一样用同样的参数调用，隐藏了内部拓扑复杂度。输入常包含 `input`（当前用户问题）与 `chat_history`（历史消息列表）等键。",
+            "facts": ["统一 Runnable 协议接口", "内置同步/批量/流式/异步四模式", "支持配置 config（callbacks, tags, metadata）", "输入输出格式标准化"],
+            "quote": "统一接口的最大好处，是你可以像换电池一样换模型而不动整条流水线。",
+        },
+        "teach": {
+            "one": "不管是积木盒里的哪一种零件，外面长得插口全都一模一样，拿过来就能插、按一下就跑。",
+            "mech": "LangChain 规定：只要是它的组件，都必须支持单个运行批量并行跑一堆一个字一个字往外蹦（流式）异步跑这四种标准操作。所以你写好的流程今天用 OpenAI，明天换成 Claude 或本地 Llama，调用代码一个字都不用改，换的只是最里面那个零件。",
+            "facts": ["所有零件接口统一", "批量/流式/异步自带", "换模型不改流程代码"],
+            "quote": "接口统一了，积木才拼得起来。",
+        },
+        "graph": None,
+    },
+    "prompt": {
+        "title": "Prompt 模板与上下文消息组装", "en": "PromptTemplate & ChatPromptTemplate",
+        "shape": "ChatPromptTemplate.from_messages([...]) → 输入 dict → PromptValue → List[BaseMessage]",
+        "pro": {
+            "one": "将系统指令（SystemMessage）、历史对话（HumanMessage/AIMessage 交替）与当前用户输入按预定义模板格式化为标准消息列表，支持 few-shot 动态插入与部分变量绑定。",
+            "mech": "提示模板负责把代码里的变量字典变成模型认识的消息序列：支持字符串模板（f-string 占位符如 {context}）与消息占位符 `MessagesPlaceholder('chat_history')` 动态注入可变长度的多轮历史。进阶用法：`partial` 部分绑定（提前把固定的日期、角色设定等参数绑死，运行时只传剩余变量）；FewShotChatMessagePromptTemplate 根据当前输入从 ExampleSelector（如基于向量相似度的语义选择器）动态挑最相关的示例插入上下文。底层 PromptValue 可统一转换为各模型厂商要求的 message 格式或纯字符串。",
+            "facts": ["消息角色 System/Human/AI 结构化", "MessagesPlaceholder 注入多轮历史", "partial 提前绑定固定参数", "支持少样本示例动态挑选"],
+            "quote": "把可变的数据填进固定的模具，每一次产出的提示词格式才可控、可复现。",
+        },
+        "teach": {
+            "one": "一张提前印好空格的填空卡：把用户名字、历史聊天记录、这次的问题填进对应的格子里，变成模型爱看的话。",
+            "mech": "跟模型多轮聊天时，模型自己不记得前面说过啥（API 是无状态的），所以模板里的历史消息插槽会把前面几轮对话一起拼进来塞给模型。你还可以预先规定什么时候填哪几个示例，让每次提问都带最贴题的例子。",
+            "facts": ["提前写好填空模板", "自动带上历史聊天记录", "可预先锁死部分固定内容"],
+            "quote": "模板管格式，变量管这一次说啥。",
+        },
+        "graph": None,
+    },
+    "model": {
+        "title": "Chat Model 与工具绑定", "en": "ChatModel Wrapper & bind_tools",
+        "shape": "统一 BaseChatModel 抽象：OpenAI / Anthropic / Gemini / Ollama 统一输出 AIMessage",
+        "pro": {
+            "one": "通过统一 ChatModel 接口屏蔽不同厂商 API 差异；调用 `llm.bind_tools(tools)` 将工具函数签名转为 JSON Schema 传给模型，引导模型输出结构化 tool_calls。",
+            "mech": "底层模型不直接运行代码，它只是被要求按特定 JSON 格式说出我想调用函数 search(query='天气')。LangChain 的 `bind_tools` 把 Python 函数或 Pydantic 类的名称、docstring 描述、参数类型注解自动提取成 JSON Schema（工具描述），随请求发送给模型；模型在响应的 `AIMessage.additional_kwargs` / 标准属性 `tool_calls` 中返回 `[{'name': 'search', 'args': {'query': '...'}, 'id': 'call_123'}]`。在纯 Chain（非 Agent）场景下，模型后直接接 `StrOutputParser` 提取字符串，`prompt | model | parser` 即构成最小 LCEL 链。",
+            "facts": ["屏蔽厂商 API 差异统一 AIMessage", "bind_tools 自动转换 JSON Schema", "模型只声明调用意图不执行函数", "支持 structured_output 结构化输出"],
+            "quote": "模型只负责说『我要调哪个工具、参数是什么』，真正动手干活的是后面的代码。",
+        },
+        "teach": {
+            "one": "真正动脑子的模型接口：我们可以提前把工具箱清单塞给它，告诉它有什么扳手、什么锤子。",
+            "mech": "模型输出一般是一段话，但绑了工具以后它会说一句标准格式的指令话：比如请帮我调用查天气工具，城市填北京。注意它并没有真的去查天气——它只是写了张工单，交给后面干活的工人去执行！",
+            "facts": ["把工具说明书交给模型", "模型开调用工单 tool_calls", "模型自己不亲手执行工具"],
+            "quote": "模型动嘴下指令，工具动手干实事。",
+        },
+        "graph": {
+            "nodes": [
+                {"id": "t", "label": "@tool Python 函数", "en": "名称+docstring+类型注解", "x": 20, "y": 30, "w": 185, "h": 68, "color": "#334155"},
+                {"id": "sch", "label": "自动提取 JSON Schema", "en": "工具参数说明书", "x": 255, "y": 30, "w": 190, "h": 68, "color": "#0369a1"},
+                {"id": "bind", "label": "随请求发给模型", "en": "bind_tools 工具清单", "x": 495, "y": 30, "w": 175, "h": 68, "color": "#0284c7"},
+                {"id": "msgs", "label": "输入 Messages", "en": "Prompt 消息列表", "x": 20, "y": 195, "w": 185, "h": 68, "color": "#475569"},
+                {"id": "llm", "label": "LLM 推理", "en": "理解上下文与工具说明", "x": 495, "y": 195, "w": 175, "h": 68, "color": "#1d4ed8"},
+                {"id": "tc", "label": "输出 AIMessage.tool_calls", "en": "name + args + tool_call_id", "x": 725, "y": 110, "w": 200, "h": 72, "color": "#16a34a"},
+            ],
+            "edges": [
+                {"src": "t", "dst": "sch", "anchor": ["r", "l"]},
+                {"src": "sch", "dst": "bind", "anchor": ["r", "l"]},
+                {"src": "msgs", "dst": "llm", "anchor": ["r", "l"]},
+                {"src": "bind", "dst": "llm", "label": "工具 Schema", "anchor": ["b", "t"]},
+                {"src": "llm", "dst": "tc", "anchor": ["r", "l"]},
+            ],
+        },
+    },
+    "cond": {
+        "title": "条件路由（Agent 决策分叉）", "en": "Conditional Routing (tools_condition / LCEL RunnableBranch)",
+        "shape": "AIMessage.tool_calls 非空 → 'tools'；为空 → END（结束循环）",
+        "pro": {
+            "one": "检查模型返回的 AIMessage 中是否包含工具调用请求：有则路由到工具执行节点，无则直接通往输出解析与结束节点。",
+            "mech": "在现代 LangChain / LangGraph Agent 中（`create_react_agent` 或自定义 `StateGraph`），条件边（Conditional Edge）是循环控制的核心：LangGraph 内置 `tools_condition` 直接读取状态最后一条消息，若含 tool_calls 则返回 `'tools'` 进入 ToolNode，否则返回 `END` 结束图执行。在纯 LCEL 组合中对应 `RunnableBranch`（按 predicate 函数分流不同子链）。这个分支把固定流水线 Chain与自主循环 Agent区分开来：Chain 路径固定无环，Agent 路径取决于模型中间输出。",
+            "facts": ["依据 tool_calls 字段分流", "tools_condition 内建条件函数", "可自定义最大循环次数防死循环", "Chain 是直线，Agent 是条件循环"],
+            "quote": "有工单就去干活，没工单就收工交卷——Agent 的自主权全在这一条条件边上。",
+        },
+        "teach": {
+            "one": "一个看工单办事的红绿灯：模型如果开了工具工单，绿灯拐去工具间；没开工单，直接绿灯通往终点交答案。",
+            "mech": "这就是链（Chain）和智能体（Agent）的区别：链像工厂流水线，第一步完了永远进第二步，路线写死；Agent 多了这个岔路口，模型想再查一次资料就再绕一圈，觉得够了就直接出来回答你。",
+            "facts": ["看有没有工具工单", "有工单绕去工具间", "没工单去终点"],
+            "quote": "流水线走直线，智能体看情况转弯。",
+        },
+        "graph": {
+            "nodes": [
+                {"id": "m", "label": "收到 AIMessage", "en": "检查消息字段", "x": 20, "y": 110, "w": 150, "h": 70, "color": "#334155"},
+                {"id": "if", "label": "tool_calls 非空?", "en": "len(msg.tool_calls) > 0", "x": 220, "y": 110, "w": 170, "h": 70, "color": "#d97706"},
+                {"id": "yes", "label": "分支 A → ToolNode", "en": "执行模型指定的工具", "x": 455, "y": 25, "w": 180, "h": 68, "color": "#0284c7"},
+                {"id": "no", "label": "分支 B → END / Parser", "en": "提取最终文本内容", "x": 455, "y": 200, "w": 180, "h": 68, "color": "#16a34a"},
+            ],
+            "edges": [
+                {"src": "m", "dst": "if", "anchor": ["r", "l"]},
+                {"src": "if", "dst": "yes", "label": "是", "anchor": ["r", "l"]},
+                {"src": "if", "dst": "no", "label": "否", "anchor": ["r", "l"]},
+            ],
+        },
+    },
+    "tools": {
+        "title": "工具节点执行（ToolNode）", "en": "ToolNode Execution & Error Handling",
+        "shape": "输入 tool_call dict → 参数校验与调用 → 输出 ToolMessage(content, tool_call_id)",
+        "pro": {
+            "one": "ToolNode 按 tool_call 中的 name 查找注册的 Python 函数/工具对象，校验 args 参数并执行（可并行执行同一消息里的多个工具调用），将结果封装为带 tool_call_id 的 ToolMessage。",
+            "mech": "工具定义最简形式是使用 `@tool` 装饰器装饰带类型注解（type hints）和 Google/自定义风格 docstring 的 Python 函数，LangChain 用 Pydantic 自动生成参数 Schema。ToolNode 的工程细节：(1) tool_call_id 必须原样带回给对应的 ToolMessage，模型靠这个 ID 对号入座知道哪个结果是哪张工单的；(2) 工具报错处理：`handle_tool_errors=True` 默认开启，捕获异常后把错误文本（如 'Error: division by zero'）作为 ToolMessage 回传给模型，让模型下一轮自我修正参数重试，而不是让整个 Agent 崩溃抛栈；(3) 支持 InjectedState / InjectedToolCallId 注入图内部状态而不暴露给模型。常见工具：搜索引擎（Tavily）、SQL 查询、代码沙箱执行、企业 REST API、计算器。",
+            "facts": ["Pydantic 自动校验参数类型", "返回带 tool_call_id 的 ToolMessage", "错误转为消息让模型自我纠错", "支持并行调用多个工具"],
+            "quote": "工具报错不一定是大坏事——把报错原因干净地喂回给模型，它常常自己就把参数改对了。",
+        },
+        "teach": {
+            "one": "真正跑腿干活的工人：拿到模型开的工单，按上面的参数去查网页、算数学、读数据库，办完写张回执单。",
+            "mech": "如果模型参数写错导致工具报错（比如除以 0），ToolNode 不会让整个程序直接蓝屏死掉，而是把除以 0 报错啦这句话写在回执单（ToolMessage）上递给模型。模型一看：哦，我参数填错了，下一轮换正确参数重新开张工单。每个回执单上写着工单编号（tool_call_id），防止好几张单子弄混。",
+            "facts": ["按工单参数调真函数", "回执单标工单编号", "出错写原因给模型改"],
+            "quote": "报错了别崩，把原因写成回执递给模型，它自己会想办法。",
+        },
+        "graph": {
+            "nodes": [
+                {"id": "tc", "label": "解析 tool_calls", "en": "name + args + id", "x": 20, "y": 110, "w": 165, "h": 70, "color": "#334155"},
+                {"id": "val", "label": "Schema 参数校验", "en": "类型检查 / 默认值补全", "x": 235, "y": 110, "w": 180, "h": 70, "color": "#d97706"},
+                {"id": "run", "label": "执行工具函数", "en": "搜索 / SQL / API / 代码", "x": 465, "y": 25, "w": 180, "h": 68, "color": "#0284c7"},
+                {"id": "err", "label": "捕获异常格式化", "en": "Error Message 转文本", "x": 465, "y": 200, "w": 180, "h": 68, "color": "#9f1239"},
+                {"id": "tm", "label": "封装 ToolMessage", "en": "content + tool_call_id", "x": 705, "y": 110, "w": 190, "h": 70, "color": "#16a34a"},
+            ],
+            "edges": [
+                {"src": "tc", "dst": "val", "anchor": ["r", "l"]},
+                {"src": "val", "dst": "run", "label": "参数合法", "anchor": ["r", "l"]},
+                {"src": "val", "dst": "err", "label": "校验/执行失败", "anchor": ["r", "l"]},
+                {"src": "run", "dst": "tm", "label": "成功结果", "anchor": ["r", "l"]},
+                {"src": "err", "dst": "tm", "label": "错误文本", "anchor": ["r", "l"]},
+            ],
+        },
+    },
+    "state": {
+        "title": "消息状态管理与短期记忆", "en": "MessagesState & Conversation Memory (Checkpointer)",
+        "shape": "State = {'messages': Annotated[list, add_messages]} —— 状态增量合并而非覆盖",
+        "pro": {
+            "one": "维护共享状态中的消息历史列表（MessagesState），工具结果以追加方式写回状态并持久化检查点（Checkpointer），供下一轮模型读取完整上下文。",
+            "mech": "早期 LangChain 使用 Memory 类（ConversationBufferMemory 全量记忆、ConversationSummaryMemory 摘要记忆、ConversationBufferWindowMemory 滑动窗口记忆）外挂拼接字符串。随着 LangGraph 成为底层运行时，记忆被统一收敛到状态（State）中：messages 字段带有 reducer 注解 `add_messages`，意味着节点返回新消息时是追加到列表末尾并按消息 ID 去重更新，而不是把旧历史覆盖掉。通过配置 `checkpointer`（内存 MemorySaver 或 SQLite/PostgresSaver），每次节点执行后自动保存 Checkpoint，只需传入相同的 `thread_id` 即可跨轮恢复完整对话状态（短期记忆）。",
+            "facts": ["add_messages 追加合并 reducer", "thread_id 标识会话线程", "Checkpointer 持久化崩溃可恢复", "长对话需摘要/裁剪防超窗"],
+            "quote": "模型每次是无脑重启的新人，记忆全靠把之前的聊天记录一并重新塞给它。",
+        },
+        "teach": {
+            "one": "一本流水账记事本，模型每次做完事、工具每次跑完活，都往上添一行新记录，绝不把前面的撕掉。",
+            "mech": "模型自己是记不住上一句话的，全靠每次开工前把记事本递给它看。记事本还支持存档读档（Checkpointer）：给一个会话编号（thread_id），下次同一个用户再来说话，自动把之前存的记事本翻出来接着写。聊得太长记事本太厚时，就要做摘要压缩或裁掉最旧的几页。",
+            "facts": ["历史记录只往后加不覆盖", "会话编号 thread_id 找档案", "记事本太厚要压缩摘要"],
+            "quote": "记事本在，记忆就在；记事本丢了，模型就失忆。",
+        },
+        "graph": None,
+    },
+    "parser": {
+        "title": "输出解析与结构化提取", "en": "OutputParser & Structured Output",
+        "shape": "AIMessage / str → str / dict / Pydantic BaseModel",
+        "pro": {
+            "one": "将模型自然语言或文本输出解析为下游代码需要的格式，如纯字符串 StrOutputParser、JSON JsonOutputParser 或 Pydantic 类 model_validate。",
+            "mech": "LLM 输出本质是不确定的文本流，程序下游要的是结构化数据。`StrOutputParser` 从 AIMessage 中取出 content 字符串（常用于 RAG 问答链末端，便于 `prompt | model | StrOutputParser()` 直接流式输出字符串）；`JsonOutputParser` 提示模型输出 JSON 并支持流式部分解析（Partial JSON Parser）；`PydanticOutputParser` 与 `llm.with_structured_output(MySchema)` 结合模型原生 JSON Mode / Function Calling 约束输出严格符合 Pydantic Schema，解析失败时可接 `OutputFixingParser`（把解析错误和原始输出送回 LLM 自动修正格式）。在 Agent 终态下，最后一条 AIMessage 通常直接用 StrOutputParser 取文本即可。",
+            "facts": ["Str / JSON / Pydantic 三类解析", "支持流式部分解析增量 JSON", "OutputFixingParser 自动重试修复", "with_structured_output 强约束 Schema"],
+            "quote": "模型说的是人话，解析器负责把它变成代码敢用的结构体。",
+        },
+        "teach": {
+            "one": "把模型交上来的一段自由文本翻译成程序能直接读取的整齐数据表（比如一个字典或对象）。",
+            "mech": "你要的是 `{'姓名': '小明', '年龄': 12}`，模型有时候话痨多写一句好的，答案如下：。解析器负责把多余的废话剥掉、把括号里的数据抠出来校验类型；要是格式错得没法看，还能自动退回去让模型重新写一遍正确格式。",
+            "facts": ["去掉废话提取结构", "类型对不上报错", "格式错了可自动重修"],
+            "quote": "把散文变成表格，程序才读得懂。",
+        },
+        "graph": None,
+    },
+    "output": {
+        "title": "最终结果交付与可观测性", "en": "Final Output & Callbacks / LangSmith Tracing",
+        "shape": "str | dict | Pydantic Object，附带 run_id 与完整调用链 Trace",
+        "pro": {
+            "one": "当路由确认无新工具调用且解析通过后，输出最终响应给用户；所有中间步骤通过回调与追踪系统留痕。",
+            "mech": "生产级 LangChain 应用强调可观测性：通过 callbacks（回调管理器）监听 `on_chat_model_start`、`on_llm_new_token`、`on_tool_end` 等生命周期事件，接入 LangSmith（官方观测平台）或开源追踪工具记录每一步的输入 Prompt、Token 消耗、延迟与工具参数返回。一个真实 Agent 任务的 Trace 是树状嵌套的（外层 Chain run 内含 Model run 与多个 Tool run），能清楚定位到底是检索错了、工具参数错了，还是模型推理跑偏了。",
+            "facts": ["树状嵌套 Trace 链路追踪", "记录 Token 用量与延迟", "支持流式回调前端逐字渲染", "Callback 钩子可注入日志监控"],
+            "quote": "Agent 排错不能只看最后答错了什么，要看中间每一步工具到底干了什么。",
+        },
+        "teach": {
+            "one": "把最终答案交给用户，同时手里留一本完整的办案卷宗，记下中间查了什么资料、调了什么工具。",
+            "mech": "等用户抱怨这次怎么答错了时，你不用干瞪眼：打开追踪记录（LangSmith）一翻，就能看到模型第 1 步搜了什么关键词、工具返回了什么内容、第 2 步为什么想歪了——每一步输入输出都有据可查。",
+            "facts": ["最终答案交付", "中间步骤全程留痕", "出错能倒查具体哪步歪了"],
+            "quote": "结果交付出去，过程留在卷宗里。",
+        },
+        "graph": None,
+    },
+}
+
+FLOW = [
+    {"node": "input", "tag": "Step 1 · 输入", "op": "标准化输入调用链/图", "dims": "{'input': ...} Dict",
+     "pro": "用户输入封装为字典，支持 invoke / stream / batch 调用，附带 config（如 thread_id）。",
+     "teach": "把用户说的话装进标准信封递给流水线。"},
+    {"node": "prompt", "tag": "Step 2 · 模板填充", "op": "PromptTemplate 格式化消息", "dims": "Dict → List[BaseMessage]",
+     "pro": "填入系统指令、历史对话与当前输入，生成标准聊天消息列表。",
+     "teach": "把历史聊天和这次的问题一起填进提示词模板里。"},
+    {"node": "model", "tag": "Step 3 · 模型推理", "op": "绑定工具的 ChatModel 推理", "dims": "Messages → AIMessage",
+     "pro": "bind_tools 传入工具 Schema，模型决定直接回复还是发起 tool_calls。",
+     "teach": "模型看着工具说明书思考：自己是直接答，还是叫工具帮忙？"},
+    {"node": "cond", "tag": "Step 4 · 条件路由", "op": "检查 tool_calls 分支", "dims": "有调用 → 工具路；无 → 输出路",
+     "pro": "根据 AIMessage 是否携带 tool_calls 决定流向工具执行还是结束输出。",
+     "teach": "有工单去工具间，没工单去终点。"},
+    {"node": "tools", "tag": "Step 5a · 工具执行", "op": "ToolNode 校验并运行工具", "dims": "args JSON → 结果字符串",
+     "activeEdges": [["cond", "tools"]],
+     "pro": "调用对应 Python 函数/外部 API，异常捕获后封装为结果文本。",
+     "teach": "按工单参数真去查数据、跑代码，出错也记下原因。"},
+    {"node": "state", "tag": "Step 6a · 状态写回", "op": "追加 ToolMessage 与 Checkpoint", "dims": "messages 列表 +1",
+     "activeEdges": [["tools", "state"]],
+     "pro": "将 ToolMessage 追加到消息状态并保存检查点，回流给模型进行下一轮推理。",
+     "teach": "把工具回执单按编号贴进记事本，再递给模型看。"},
+    {"node": "model", "tag": "Step 7a · 带证据再推理", "op": "模型读取工具结果继续思考", "dims": "完整 Messages → 新 AIMessage",
+     "activeEdges": [["state", "model"]],
+     "pro": "模型结合工具返回的数据生成最终回复或发起下一轮工具调用，循环受步数限制保护。",
+     "teach": "模型看着工具给的答案，决定是再查一点还是收工回答。"},
+    {"node": "parser", "tag": "Step 5b · 结果解析", "op": "OutputParser 提取目标格式", "dims": "AIMessage.content → str/dict",
+     "activeEdges": [["cond", "parser"]],
+     "pro": "无工具调用时进入输出解析器，提取文本或校验为结构化对象。",
+     "teach": "把模型最后一句话里的有效内容抠出来整理整齐。"},
+    {"node": "output", "tag": "Step 6b · 交付", "op": "返回最终响应并记录 Trace", "dims": "str / JSON / Pydantic",
+     "activeEdges": [["parser", "output"]],
+     "pro": "输出最终结果至调用方，完整调用轨迹可追踪复盘。",
+     "teach": "把干净漂亮的最终回复交给用户，过程卷宗一并留档！"},
+]
+
+PAPER = {
+    "title": "LangChain 架构演进精读：从组件框架到 LCEL 与 LangGraph",
+    "sections": [
+        {"title": "1. 诞生背景与最初抽象：Chain、Prompt、LLM、Agent",
+         "pro": "LangChain 由 Harrison Chase 于 2022 年 10 月开源，早期围绕四个核心抽象：(1) LLM/ChatModel 封装（统一各家模型调用）；(2) PromptTemplate（提示词模板）；(3) Chain（链：将多个 LLM 调用或工具调用按固定顺序串联，如 LLMChain + SimpleSequentialChain）；(4) Memory（对话记忆）与 Agent（代理：基于 ReAct 提示词让模型生成 'Thought: ... Action: search[...] Action Input: ...' 文本，靠正则解析文本动作调用工具，Observe 结果拼回提示词循环）。",
+         "teach": "LangChain 刚出生那会儿，跟大模型说话全靠猜谜语式文本约定：提示词里教模型按『想法：... 动作：搜索[北京天气]』这样的格式说话，程序员再用正则表达式去猜它写的是不是动作、括号里参数是啥。模型一个标点写错，正则就崩了！"},
+        {"title": "2. LCEL（LangChain Expression Language）：声明式管道组合",
+         "pro": "2023 年中推出 LCEL 统一 `Runnable` 接口，用 Python 管道运算符 `|` 声明式串联组件：`chain = prompt | model | StrOutputParser()`。LCEL 自动为组合后的链生成流式（stream）、异步（ainvoke）、批处理（batch）与并行分支（RunnableParallel，用 `{}` 字典字面量即可并行跑多路取结果）支持。例如 RAG 链可写为：`{'context': retriever, 'question': RunnablePassthrough()} | prompt | model | parser`——字典同时把 question 透传给 prompt 槽位，而 retriever 只跑一遍得到 context，避免重复调用。",
+         "teach": "后来 LangChain 学聪明了，发明了 LCEL 这套拼水管语法：一句 `模板 | 模型 | 解析器` 就像三节水管接起来，水（数据）从左边流到右边自动完成转换。而且接上之后，一个字一个字流出来和同时跑十道题的能力自动就有，不用你自己再写代码！"},
+        {"title": "3. Tool Calling 取代文本 ReAct 解析",
+         "pro": "2023 年 OpenAI 推出 Function Calling（后续演进为并行 Parallel Tool Calling），Anthropic、Google 等厂商随后跟进原生工具调用接口。相比早期靠提示词约束文本格式的 ReAct 正则解析，原生 Tool Calling 由模型 API 服务端保证输出符合 JSON Schema 的 `tool_calls` 数组（名称与参数类型准确率高一个量级），并支持单轮并行发起多个工具调用（模型一次返回 3 个 tool_calls，ToolNode 并行执行 3 个函数后返回 3 条对应 tool_call_id 的 ToolMessage）。LangChain 提供 `@tool` 装饰器与 `llm.bind_tools()` 将这一能力标准化到所有支持的模型上。",
+         "teach": "转机是厂商官方给模型加了工具调用功能：不用再教模型写『动作：搜索[...]』然后去正则猜了，模型直接在 API 字段里吐出标准 JSON 参数，准确率杠杠的！而且还能一口气同时开三张工单（并行工具调用），ToolNode 同时派三个工人去查，回来按工单号各自对上号。"},
+        {"title": "4. AgentExecutor 之痛与 LangGraph 的兴起",
+         "pro": "早期 LangChain Agent 基于黑盒 `AgentExecutor` 循环执行：用户难以精确控制循环内部每一步（如检索后必须先人工确认再执行 SQL这类插入式控制很难写），且多步骤状态管理弱、循环出错难调试。2024 年团队推出 LangGraph：用有状态图（StateGraph）建模 Agent——节点（Node）是任意 Python 函数或 Runnable，边（Edge）是固定或条件转移，状态（State）在节点间通过 reducer 函数累积合并。内置 Checkpointer（存档持久化）、Human-in-the-loop（interrupt_before 中断人工审批后从断点恢复）、Time Travel（回放历史状态分叉调试）。LangChain 的 `create_agent` / `create_react_agent` 现已建立在 LangGraph 之上运行。",
+         "teach": "以前 Agent 是个黑盒跑步机，一旦转起来你插不上手，它跑歪了你也拦不住（用户只能在旁边干着急）。LangGraph 就像把黑盒跑步机改成了透明乐高轨道：你可以规定跑到这一步必须停下来让我按个『同意』才能继续，还能随时存档、读档、回到上一步换个分支重跑。"},
+        {"title": "5. LangChain vs LlamaIndex vs 直接 SDK 选型边界",
+         "pro": "工程选型建议：(1) 简单固定流程（单次 Prompt+模型、简单 RAG 链）：直接用模型厂商 SDK 或极简代码（如本仓库最小实现）往往更透明、依赖更少，LCEL 在需要流式/异步/统一换模型时有中等收益；(2) 需要大量现成集成（数百种文档加载器、向量库、第三方工具封装）与标准化检索/链组件：LangChain 生态集成丰富，但版本迭代快，历史上存在频繁 Breaking Change 与过度抽象（堆栈层级深）争议，生产使用建议锁死依赖版本；(3) 复杂多步骤、有状态、需持久化与人工介入的 Agent 工作流：优先使用 LangGraph 显式建模状态与转移，而非隐式 Prompt Agent。",
+         "teach": "LangChain 最大的优点是啥轮子都有现成的（几百种文档读取器、向量库连接器拿来就用），最大的毛病是更新太快、包得太厚——有时候你想改一点点内部行为，得扒开三层封装才能找到改哪。所以简单调用直接写几行原生代码最清爽；要复杂可控状态循环就用它的底层兄弟 LangGraph，别让模型在黑盒里自由乱飞。"},
+        {"title": "6. 生产可靠性要点（与本站五层骨架对照）",
+         "pro": "将 LangChain 映射回 LLM Agent Big Study 五层骨架：PromptTemplate 属于 Prompt 层（模板版本化、变量校验）；Memory / Retriever / Context 注入属于 Context 层（历史窗口裁剪、上下文预算）；ToolNode / 参数 Schema 校验 / 错误回传属于 Harness 层（工具沙箱、幂等键、超时熔断必须在自定义工具代码中自行实现，LangChain 默认不保证外部工具幂等性）；工具循环与终止条件属于 Loop 层（必须设置 recursion_limit / 最大迭代次数，防止 Agent 陷入无限工具调用耗尽预算）；多 Agent 协作与审核门禁属于 Graph 层（LangGraph 子图、多角色分工与独立评测）。",
+         "teach": "用框架不等于自动化省心：LangChain 给你搭好了链子和工具接口，但这个工具超时要不要停API 调重复了会不会重复扣钱（幂等）Agent 转多少圈必须强制停（recursion_limit）谁敢拍板放行，全得你自己写护栏加上！框架只是骨架的皮肉，安全和确定性才是骨头。"},
+    ],
+}
+
+ARCH = {
+    "meta": META,
+    "nodes": NODES,
+    "edges": EDGES,
+    "modules": MODULES,
+    "flow": FLOW,
+    "paper": PAPER,
+}

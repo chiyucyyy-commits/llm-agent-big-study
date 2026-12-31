@@ -44,7 +44,7 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 
 ![Light 模式文档阅读器](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击即可离线打开（`file://` 可用、无外链 JS）。一页看全 60 个概念节点、141 条关系与 280 条术语词典；交互式学习导图可展开十站要点并导出 SVG，28 张速记卡可翻面自测；皮肤 Light / Night 可切；64 条中英提示词可搜索筛选、一键复制；阅读器内嵌 82 篇精选讲义与概念文档（外部调研报告与过程归档不入索引，保留在仓库 `research/` 目录供核对），支持目录、全文搜索、三档字号、深链 `#/doc/…`、「专注 / 证据」一键切换（专注模式收起 `【文】【推】【验】` 标签、`REF:` 行号与纯引用尾注）以及阅读剩余耗时与已读打卡。
+`index.html` 是单个静态文件：双击即可离线打开（`file://` 可用、无外链 JS）。一页看全 60 个概念节点、141 条关系与 280 条术语词典；交互式学习导图可展开十站要点并导出 SVG，28 张速记卡可翻面自测；皮肤 Light / Night 可切；64 条中英提示词可搜索筛选、一键复制；阅读器内嵌 83 篇精选讲义与概念文档，支持目录、全文搜索、三档字号、深链 `#/doc/…`、「专注 / 证据」一键切换（专注模式收起 `【文】【推】【验】` 标签、`REF:` 行号与纯引用尾注）以及阅读剩余耗时与已读打卡。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -88,6 +88,7 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 - [03. Tool Use 怎么给模型接上手和眼睛？](human/01-concepts/03-tool-use.md)
 - [04. Memory 与 State：长任务为什么容易忘事？](human/01-concepts/04-memory-and-state.md)
 - [05. Harness 与闭环验证：如何让 Agent 越做越稳？](human/01-concepts/05-harness-and-eval.md)
+- 进阶深挖：[《核心概念精讲》](docs/agent-concepts-deep-dive.md)（47 篇新一手文献 + 32 个术语速查）
 
 对应动手实验：[实验 01 · 最小可用 Agent](human/02-tutorials/01-hello-agent.md) · [实验 02 · 工具调用与错误处理](human/02-tutorials/02-tool-calling.md)。Agent 读取规范见 [`AGENTS.md`](AGENTS.md)、[能力清单](agent/capabilities/reasoning.md)、[失败回退契约](agent/protocols/error-handling.md)、[基础自检集格式](agent/protocols/io-schema.md)（用例文件在 `agent/evals/`）。
 
@@ -105,7 +106,7 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 
 1. **先做前测**：[`eval/pre_test.md`](eval/pre_test.md)（20 道单选每题 2 分 + 2 道开放情景题每题 30 分，共 100 分）。按站输出诊断画像；完全没概念就从第 0 站按顺序走。
 2. **逐站按五件套学**：讲义 → 复现 → 锚点 → 失败样本 → 诊断题。
-3. **第 9 站综合实战**：在参考项目副本（仅作者本机可跑）或**公开靶子**（`hello-agents` 第 7 章计算器工具，任何人可 clone、离线无需 API Key）上二选一；用 [`eval/rubric_capstone.md`](eval/rubric_capstone.md) 评，80 分且 5 条硬门禁全过才算完成。
+3. **第 9 站综合实战**：在参考项目副本或**公开靶子**（`hello-agents` 第 7 章计算器工具，离线无需 API Key）上二选一；用 [`eval/rubric_capstone.md`](eval/rubric_capstone.md) 评，80 分且 5 条硬门禁全过才算完成。
 4. **后测**：[`eval/post_test.md`](eval/post_test.md)。80 分及格，另有三条一票否决（混淆 `pass@N`/`pass^N`；认为模型可自动升格 MEMORY→AGENTS 或生成者自任判定；把没有证据/未运行写成已验证）。
 
 ## 目录
@@ -114,9 +115,10 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 |---|---|
 | `human/` | **人类轨道**：学习路线图、5 篇概念速通、2 个 5 分钟教学实验 |
 | `agent/` | **Agent 轨道**：能力清单、IO 与错误回退契约、基础自检集 |
-| `examples/` | 2 个最小可运行示例（纯标准库、离线、带 `--selftest`） |
+| `examples/` | 3 个最小可运行示例（纯标准库、离线、带 `--selftest`） |
 | `stations/00_baseline` … `stations/09_capstone` | 十站五件套（讲义、锚点、失败样本、诊断题、`repro/`） |
 | `index.html`、`docs/` | 单文件阅读器；项目文档总索引（见 [`docs/README.md`](docs/README.md)） |
+| `workbench.html`、`studio/` | 21 站架构交互工作台：静态单文件免后端，或 `python -X utf8 studio/app.py` 本地启动 |
 | `eval/`、`prompt_lab/` | 前后测与 rubric；提示词库（源文件 `prompt_lab/prompts.json`）与评测 |
 | `research/`、`data/`、`evidence/`、`tools/` | 外部拆解、概念图与台账、实跑快照、构建与门禁脚本 |
 
@@ -142,7 +144,7 @@ git -C ha_ch7_target checkout 8e7cfaac1449512e12d85d8bf10271bfa39a8b9e -- code/c
 python -X utf8 stations/09_capstone/repro/calc_bench.py --target ha_ch7_target/code/chapter7/my_calculator_tool.py --out my_baseline.json
 ```
 
-- 实跑结果：`evidence/repro_runs.json` 中 17/17 个复现脚本与预期输出一致，selftest 均退出 0；离线自检 15 个标准库教学复现 + 公开靶子 + 2 个最小示例（见 `tools/check_repro_offline.py`）。第 8 站框架复现需联网装 `smolagents==1.26.1` 与 `langgraph==1.2.25`（步骤见[第 8 站讲义](stations/08_frameworks_finetune/讲义.md)）。环境快照见 `evidence/environment.json` 与 `evidence/framework_runs.json`。
+- 实跑结果：`evidence/repro_runs.json` 中 20/20 个复现脚本与预期输出一致，selftest 均退出 0；离线自检覆盖 18 个标准库教学复现 + 公开靶子 + 3 个最小示例与 Agent 契约自检 + 5 个调研复算 `--selftest`（见 `tools/check_repro_offline.py`）；Agent 自检集 AC-01…AC-13 的离线判定器自检用 `python -X utf8 agent/evals/run_checks.py --selftest`。第 8 站框架复现需联网装 `smolagents==1.26.1` 与 `langgraph==1.2.25`（见[第 8 站讲义](stations/08_frameworks_finetune/讲义.md)）；环境快照见 `evidence/environment.json` 与 `evidence/framework_runs.json`。
 
 ## 测自己与评分
 
@@ -178,7 +180,7 @@ python -X utf8 tools/validate_platform.py
 
 - 证据标签：`【文】` 原文、`【推】` 推断、`【验】` 实跑、`【缺】` 未核实；结论回到一手出处或 `REF:` 行号复核。
 - 参考项目只读、改动只在副本；`evidence/anchor_snapshot.json` 记录哈希与行号范围（设 `REFERENCE_REPO` 可跑 `validate_platform.py` 查漂移）。
-- 写讲义前先冻结判据与盲评 rubric；模型盲评未作为稳定结论发布，引用前建议独立评审者按 `eval/rubric_blind.md` 复核。已知缺口与不做项见[已知不确定](docs/known_uncertainties.md)与[覆盖差距](docs/coverage-gap.md)。
+- 写讲义前先冻结判据与盲评 rubric（见 `eval/rubric_blind.md`）；已知缺口与边界见[已知不确定](docs/known_uncertainties.md)与[覆盖差距](docs/coverage-gap.md)。
 
 ## 问题反馈与参与贡献
 
@@ -203,7 +205,7 @@ python -X utf8 tools/validate_platform.py
 
 ## 开源许可证
 
-代码与内容分离的双许可证：**代码**（Python 脚本、页面模板 JS/CSS/HTML、CI 配置）[MIT](LICENSE)；**讲义、题目与说明文档** [CC BY 4.0](LICENSE-CONTENT)（署名「池鱼cy」并附仓库链接）；第三方材料遵循各自上游许可证，不随仓库分发的「参考项目」不在授权范围内。
+代码与内容分离双许可：**代码** [MIT](LICENSE)；**讲义、题目与文档** [CC BY 4.0](LICENSE-CONTENT)（署名「池鱼cy」并附仓库链接）；第三方材料遵循各自上游许可，参考项目不在授权范围。
 
 ---
 

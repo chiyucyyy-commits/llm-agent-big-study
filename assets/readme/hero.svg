@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">LLM Agent Big Study：从会用大模型，到真正会做 LLM Agent</title>
-  <desc id="hero-desc">本地学习手册。五层骨架由外到内为 Graph、Loop、Harness、Context、Prompt，分别对应 06 · 07 · 09，04 · 09，03 · 04 · 07，02 · 05，01。学习路线，每站五件套：讲义、可运行复现、真实锚点、失败样本、诊断题。内嵌 82 篇精选文档，17/17 复现一致，64 条提示词，60 个概念节点与 141 条关系，280 条术语词典。</desc>
+  <desc id="hero-desc">本地学习手册。五层骨架由外到内为 Graph、Loop、Harness、Context、Prompt，分别对应 06 · 07 · 09，04 · 09，03 · 04 · 07，02 · 05，01。学习路线，每站五件套：讲义、可运行复现、真实锚点、失败样本、诊断题。内嵌 82 篇精选文档，20/20 复现一致，64 条提示词，60 个概念节点与 141 条关系，280 条术语词典。</desc>
 
   <rect x="1" y="1" width="1198" height="438" rx="4" fill="#fcfcfa" stroke="#e4e3dd" stroke-width="1.5"/>
 
@@ -10,7 +10,7 @@
     <text x="60" y="272" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="86" font-weight="900" letter-spacing="-3" fill="#1f3d99">Big Study</text>
     <text x="64" y="322" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" fill="#161616">从会用大模型，到真正会做 LLM Agent</text>
     <text x="64" y="362" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" fill="#57574f">每站五件套：讲义 · 可运行复现 · 真实锚点 · 失败样本 · 诊断题</text>
-    <text x="64" y="392" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" fill="#6f6f68">82 篇精选文档内嵌 · 17/17 复现一致 · 64 条提示词 · 60 节点 / 141 关系 · 280 条术语</text>
+    <text x="64" y="392" font-family="'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" fill="#6f6f68">83 篇精选文档内嵌 · 20/20 复现一致 · 64 条提示词 · 60 节点 / 141 关系 · 280 条术语</text>
   </g>
 
   <g id="layer-list">

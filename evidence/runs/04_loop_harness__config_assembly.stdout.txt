@@ -1,0 +1,42 @@
+{
+  "layers": [
+    "runtime",
+    "sandbox",
+    "spec",
+    "governance"
+  ],
+  "dsh_default_sandbox_note": "workspace-write 只限写范围；读与网络默认不受限，需外置 Sandbox 层兜底",
+  "good_switch": {
+    "applied": true,
+    "version": 2,
+    "active_hash": "cb05a84177c1a7ad",
+    "previous_hash": "3f1f052926abb62a"
+  },
+  "bad_overrides": {
+    "applied": false,
+    "active_hash": "cb05a84177c1a7ad",
+    "issues": [],
+    "rejected_overrides": {
+      "spec.tools": "not_in_override_allowlist",
+      "sandbox.network": "not_in_override_allowlist",
+      "governance.budget_tokens": "budget_exceeds_cap"
+    }
+  },
+  "bad_config_rollback": {
+    "applied": false,
+    "active_hash": "cb05a84177c1a7ad",
+    "issues": [
+      "network_policy_without_external_sandbox",
+      "plaintext_credential_in_config"
+    ],
+    "rejected_overrides": {},
+    "rolled_back_to": "cb05a84177c1a7ad",
+    "previous_hash": "cb05a84177c1a7ad"
+  },
+  "audit_decisions": [
+    "initial_load",
+    "validated_and_assembled",
+    "rejected_keep_previous",
+    "rejected_keep_previous"
+  ]
+}
