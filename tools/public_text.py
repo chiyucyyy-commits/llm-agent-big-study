@@ -178,6 +178,7 @@ AUX_LABELS = {
     "evidence/": "实证留证目录",
     "data/intake_ledger.json": "材料入库台账",
     "data/roadmap.json": "概念图谱数据",
+    "research/geneloop_luoping_1231/": "GeneLoop 与具身智能调研资料",
     "research/agent_surface_and_rea/": "指令面治理调研资料",
     "research/hello_agents/": "hello-agents 拆解资料",
     "research/agent_surface_and_rea/evidence.json": "指令面治理调研证据",
@@ -521,6 +522,9 @@ AUX_LABELS.update({
 })
 
 AUX_LABELS.update({
+    "research/agent_concepts_1231/repro_concept_mechanisms.py": "核心概念机制复现脚本",
+    "repro_concept_mechanisms.py": "核心概念机制复现脚本",
+    "research/agent_concepts_1231/": "核心概念补全调研资料",
     "tools/repo_hygiene_check.py": "仓库卫生门禁",
     "repo_hygiene_check.py": "仓库卫生门禁",
     ".github/workflows/validate.yml": "持续集成工作流",
@@ -583,8 +587,22 @@ def _fmt_lines(lines):
     return "（" + "、".join(out) + "）"
 
 
-def build_transformer(doc_lib):
+def build_transformer(doc_lib, extra_full=None):
     full_docs, base_docs = _doc_label_map(doc_lib)
+    if extra_full:
+        full_docs = dict(full_docs)
+        for rel, title in extra_full.items():
+            full_docs.setdefault(rel, title)
+        bn_counts = {}
+        for rel in extra_full:
+            bn = rel.rsplit("/", 1)[-1]
+            if bn != "README.md":
+                bn_counts[bn] = bn_counts.get(bn, 0) + 1
+        for rel, title in extra_full.items():
+            bn = rel.rsplit("/", 1)[-1]
+            if bn != "README.md" and bn_counts.get(bn) == 1 and bn not in base_docs:
+                base_docs = dict(base_docs)
+                base_docs[bn] = title
 
     ref_re = re.compile(r"REF:([A-Za-z0-9_\u4e00-\u9fff./\-*]+?)(?::([0-9,\-–]+))?(?=$|[`\s）)，。、；：」』”])")
     bare_keys = sorted(
@@ -688,11 +706,13 @@ def build_transformer(doc_lib):
         if not re.search(r"[A-Za-z0-9_\u4e00-\u9fff<>*-]+\.md|/", text):
             return m.group(0)
         tpath = target.lstrip("./")
+        def wrap(label):
+            return label if ("《 " in label or label.startswith("《") or label.startswith("http")) else "《" + label + "》"
         if tpath in full_docs:
-            return "[" + "《" + full_docs[tpath] + "》" + "](" + target + anchor + ")"
+            return "[" + wrap(full_docs[tpath]) + "](" + target + anchor + ")"
         bn = tpath.rsplit("/", 1)[-1]
         if bn in base_docs:
-            return "[" + "《" + base_docs[bn] + "》" + "](" + target + anchor + ")"
+            return "[" + wrap(base_docs[bn]) + "](" + target + anchor + ")" 
         return m.group(0)
 
     def clean_prose(text):

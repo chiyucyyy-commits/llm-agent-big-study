@@ -15,9 +15,21 @@
             "summary": "解剖一次调用，先把预算与边界算清。",
             "doc": "stations/00_baseline/讲义.md",
             "children": [
-              { "id": "s00-1", "label": "一次调用的五类组成部分", "doc": "stations/00_baseline/讲义.md" },
-              { "id": "s00-2", "label": "幻觉、窗口与计费的机制", "doc": "stations/00_baseline/讲义.md" },
-              { "id": "s00-3", "label": "先做前测，定位薄弱站", "doc": "eval/pre_test.md" }
+              {
+                "id": "s00-1",
+                "label": "一次调用的五类组成部分",
+                "doc": "stations/00_baseline/讲义.md"
+              },
+              {
+                "id": "s00-2",
+                "label": "幻觉、窗口与计费的机制",
+                "doc": "stations/00_baseline/讲义.md"
+              },
+              {
+                "id": "s00-3",
+                "label": "先做前测，定位薄弱站",
+                "doc": "eval/pre_test.md"
+              }
             ]
           },
           {
@@ -26,10 +38,26 @@
             "summary": "把指令、格式与边界写成可验收的契约。",
             "doc": "stations/01_prompt/讲义.md",
             "children": [
-              { "id": "s01-1", "label": "Prompt 契约六要素", "doc": "stations/01_prompt/讲义.md" },
-              { "id": "s01-2", "label": "格式要求落到可校验字段", "doc": "stations/01_prompt/讲义.md" },
-              { "id": "s01-3", "label": "10 维契约 lint 与 A/B 对照", "doc": "stations/01_prompt/讲义.md" },
-              { "id": "s01-4", "label": "哪些约束必须交给代码", "doc": "stations/01_prompt/讲义.md" }
+              {
+                "id": "s01-1",
+                "label": "Prompt 契约六要素",
+                "doc": "stations/01_prompt/讲义.md"
+              },
+              {
+                "id": "s01-2",
+                "label": "格式要求落到可校验字段",
+                "doc": "stations/01_prompt/讲义.md"
+              },
+              {
+                "id": "s01-3",
+                "label": "10 维契约 lint 与 A/B 对照",
+                "doc": "stations/01_prompt/讲义.md"
+              },
+              {
+                "id": "s01-4",
+                "label": "哪些约束必须交给代码",
+                "doc": "stations/01_prompt/讲义.md"
+              }
             ]
           }
         ]
@@ -45,10 +73,26 @@
             "summary": "管好模型知道什么：召回、编排与冲突。",
             "doc": "stations/02_context_rag/讲义.md",
             "children": [
-              { "id": "s02-1", "label": "上下文预算怎么分配", "doc": "stations/02_context_rag/讲义.md" },
-              { "id": "s02-2", "label": "BM25、向量与混合检索", "doc": "stations/02_context_rag/讲义.md" },
-              { "id": "s02-3", "label": "来源分层与冲突裁决", "doc": "stations/02_context_rag/讲义.md" },
-              { "id": "s02-4", "label": "百万上下文为何不替代 RAG", "doc": "stations/02_context_rag/讲义.md" }
+              {
+                "id": "s02-1",
+                "label": "上下文预算怎么分配",
+                "doc": "stations/02_context_rag/讲义.md"
+              },
+              {
+                "id": "s02-2",
+                "label": "BM25、向量与混合检索",
+                "doc": "stations/02_context_rag/讲义.md"
+              },
+              {
+                "id": "s02-3",
+                "label": "来源分层与冲突裁决",
+                "doc": "stations/02_context_rag/讲义.md"
+              },
+              {
+                "id": "s02-4",
+                "label": "百万上下文为何不替代 RAG",
+                "doc": "stations/02_context_rag/讲义.md"
+              }
             ]
           },
           {
@@ -57,10 +101,26 @@
             "summary": "给工具立规矩：校验、权限、失败与审计。",
             "doc": "stations/03_tools_interfaces/讲义.md",
             "children": [
-              { "id": "s03-1", "label": "手写最小 tool loop", "doc": "stations/03_tools_interfaces/讲义.md" },
-              { "id": "s03-2", "label": "schema 校验与错误回传", "doc": "stations/03_tools_interfaces/讲义.md" },
-              { "id": "s03-3", "label": "超时重试、幂等与写确认", "doc": "stations/03_tools_interfaces/讲义.md" },
-              { "id": "s03-4", "label": "CLI / MCP / SKILL 分工", "doc": "stations/03_tools_interfaces/讲义.md" }
+              {
+                "id": "s03-1",
+                "label": "手写最小 tool loop",
+                "doc": "stations/03_tools_interfaces/讲义.md"
+              },
+              {
+                "id": "s03-2",
+                "label": "schema 校验与错误回传",
+                "doc": "stations/03_tools_interfaces/讲义.md"
+              },
+              {
+                "id": "s03-3",
+                "label": "超时重试、幂等与写确认",
+                "doc": "stations/03_tools_interfaces/讲义.md"
+              },
+              {
+                "id": "s03-4",
+                "label": "CLI / MCP / SKILL 分工",
+                "doc": "stations/03_tools_interfaces/讲义.md"
+              }
             ]
           },
           {
@@ -69,10 +129,26 @@
             "summary": "让循环能停、能验、能从失败里退出。",
             "doc": "stations/04_loop_harness/讲义.md",
             "children": [
-              { "id": "s04-1", "label": "停止条件、预算与状态机", "doc": "stations/04_loop_harness/讲义.md" },
-              { "id": "s04-2", "label": "ReAct 内循环与外循环", "doc": "stations/04_loop_harness/讲义.md" },
-              { "id": "s04-3", "label": "8 个工作面、4 条硬不变量", "doc": "stations/04_loop_harness/讲义.md" },
-              { "id": "s04-4", "label": "失败归因到责任模块", "doc": "stations/04_loop_harness/讲义.md" }
+              {
+                "id": "s04-1",
+                "label": "停止条件、预算与状态机",
+                "doc": "stations/04_loop_harness/讲义.md"
+              },
+              {
+                "id": "s04-2",
+                "label": "ReAct 内循环与外循环",
+                "doc": "stations/04_loop_harness/讲义.md"
+              },
+              {
+                "id": "s04-3",
+                "label": "8 个工作面、4 条硬不变量",
+                "doc": "stations/04_loop_harness/讲义.md"
+              },
+              {
+                "id": "s04-4",
+                "label": "失败归因到责任模块",
+                "doc": "stations/04_loop_harness/讲义.md"
+              }
             ]
           },
           {
@@ -81,10 +157,26 @@
             "summary": "跨会话记住该记的，挡住不该记的。",
             "doc": "stations/05_memory_state/讲义.md",
             "children": [
-              { "id": "s05-1", "label": "三文件：规则、经验、偏好", "doc": "stations/05_memory_state/讲义.md" },
-              { "id": "s05-2", "label": "记忆准入、遗忘与冲突取代", "doc": "stations/05_memory_state/讲义.md" },
-              { "id": "s05-3", "label": "MEMORY 升格必须人工确认", "doc": "stations/05_memory_state/讲义.md" },
-              { "id": "s05-4", "label": "全塞聊天记录为什么不算", "doc": "stations/05_memory_state/讲义.md" }
+              {
+                "id": "s05-1",
+                "label": "三文件：规则、经验、偏好",
+                "doc": "stations/05_memory_state/讲义.md"
+              },
+              {
+                "id": "s05-2",
+                "label": "记忆准入、遗忘与冲突取代",
+                "doc": "stations/05_memory_state/讲义.md"
+              },
+              {
+                "id": "s05-3",
+                "label": "MEMORY 升格必须人工确认",
+                "doc": "stations/05_memory_state/讲义.md"
+              },
+              {
+                "id": "s05-4",
+                "label": "全塞聊天记录为什么不算",
+                "doc": "stations/05_memory_state/讲义.md"
+              }
             ]
           }
         ]
@@ -100,10 +192,26 @@
             "summary": "角色分工为归因、分权与复核服务。",
             "doc": "stations/06_multi_agent_graph/讲义.md",
             "children": [
-              { "id": "s06-1", "label": "多角色的价值在可归因", "doc": "stations/06_multi_agent_graph/讲义.md" },
-              { "id": "s06-2", "label": "三阶段并行 + 复核官", "doc": "stations/06_multi_agent_graph/讲义.md" },
-              { "id": "s06-3", "label": "生成权、评测权、判定权分开", "doc": "stations/06_multi_agent_graph/讲义.md" },
-              { "id": "s06-4", "label": "识别自评自嗨与讨好评测", "doc": "stations/06_multi_agent_graph/讲义.md" }
+              {
+                "id": "s06-1",
+                "label": "多角色的价值在可归因",
+                "doc": "stations/06_multi_agent_graph/讲义.md"
+              },
+              {
+                "id": "s06-2",
+                "label": "三阶段并行 + 复核官",
+                "doc": "stations/06_multi_agent_graph/讲义.md"
+              },
+              {
+                "id": "s06-3",
+                "label": "生成权、评测权、判定权分开",
+                "doc": "stations/06_multi_agent_graph/讲义.md"
+              },
+              {
+                "id": "s06-4",
+                "label": "识别自评自嗨与讨好评测",
+                "doc": "stations/06_multi_agent_graph/讲义.md"
+              }
             ]
           },
           {
@@ -112,10 +220,26 @@
             "summary": "用可复核的证据替代“我觉得”。",
             "doc": "stations/07_eval_evidence/讲义.md",
             "children": [
-              { "id": "s07-1", "label": "四层观测：从 Turn 到 Outcome", "doc": "stations/07_eval_evidence/讲义.md" },
-              { "id": "s07-2", "label": "规则主判，硬门禁先行", "doc": "stations/07_eval_evidence/讲义.md" },
-              { "id": "s07-3", "label": "pass@N 与 pass^N 别混说", "doc": "stations/07_eval_evidence/讲义.md" },
-              { "id": "s07-4", "label": "预注册、盲法与证据台账", "doc": "stations/07_eval_evidence/讲义.md" }
+              {
+                "id": "s07-1",
+                "label": "四层观测：从 Turn 到 Outcome",
+                "doc": "stations/07_eval_evidence/讲义.md"
+              },
+              {
+                "id": "s07-2",
+                "label": "规则主判，硬门禁先行",
+                "doc": "stations/07_eval_evidence/讲义.md"
+              },
+              {
+                "id": "s07-3",
+                "label": "pass@N 与 pass^N 别混说",
+                "doc": "stations/07_eval_evidence/讲义.md"
+              },
+              {
+                "id": "s07-4",
+                "label": "预注册、盲法与证据台账",
+                "doc": "stations/07_eval_evidence/讲义.md"
+              }
             ]
           },
           {
@@ -124,9 +248,21 @@
             "summary": "读框架源码；微调先回答值不值得。",
             "doc": "stations/08_frameworks_finetune/讲义.md",
             "children": [
-              { "id": "s08-1", "label": "用框架重写第 3、4 站复现", "doc": "stations/08_frameworks_finetune/讲义.md" },
-              { "id": "s08-2", "label": "框架替你做了什么、多付什么", "doc": "stations/08_frameworks_finetune/讲义.md" },
-              { "id": "s08-3", "label": "微调只做决策层判断", "doc": "stations/08_frameworks_finetune/讲义.md" }
+              {
+                "id": "s08-1",
+                "label": "用框架重写第 3、4 站复现",
+                "doc": "stations/08_frameworks_finetune/讲义.md"
+              },
+              {
+                "id": "s08-2",
+                "label": "框架替你做了什么、多付什么",
+                "doc": "stations/08_frameworks_finetune/讲义.md"
+              },
+              {
+                "id": "s08-3",
+                "label": "微调只做决策层判断",
+                "doc": "stations/08_frameworks_finetune/讲义.md"
+              }
             ]
           }
         ]
@@ -142,10 +278,26 @@
             "summary": "在可公开复现的靶子上交付一个可评项目。",
             "doc": "stations/09_capstone/讲义.md",
             "children": [
-              { "id": "s09-1", "label": "参考项目副本或公开靶子", "doc": "stations/09_capstone/讲义.md" },
-              { "id": "s09-2", "label": "选项 A：加工具 + 20 题评测", "doc": "stations/09_capstone/讲义.md" },
-              { "id": "s09-3", "label": "选项 B：50 条黄金集评测器", "doc": "stations/09_capstone/讲义.md" },
-              { "id": "s09-4", "label": "六维 80 分且硬门禁全过", "doc": "eval/rubric_capstone.md" }
+              {
+                "id": "s09-1",
+                "label": "参考项目副本或公开靶子",
+                "doc": "stations/09_capstone/讲义.md"
+              },
+              {
+                "id": "s09-2",
+                "label": "选项 A：加工具 + 20 题评测",
+                "doc": "stations/09_capstone/讲义.md"
+              },
+              {
+                "id": "s09-3",
+                "label": "选项 B：50 条黄金集评测器",
+                "doc": "stations/09_capstone/讲义.md"
+              },
+              {
+                "id": "s09-4",
+                "label": "六维 80 分且硬门禁全过",
+                "doc": "eval/rubric_capstone.md"
+              }
             ]
           }
         ]
@@ -155,47 +307,129 @@
         "label": "工具箱",
         "summary": "双轨入口、速记与自测。",
         "children": [
-          { "id": "tb-prompts", "label": "提示词库（64 条双语）", "doc": "prompt_lab/library.md" },
+          {
+            "id": "tb-prompts",
+            "label": "提示词库（64 条双语）",
+            "doc": "prompt_lab/library.md"
+          },
           {
             "id": "tb-concepts",
             "label": "概念速通 · 5 篇",
             "children": [
-              { "id": "tb-c1", "label": "01 · Agent 与对话模型", "doc": "human/01-concepts/01-agent-vs-chat.md" },
-              { "id": "tb-c2", "label": "02 · 上下文工程", "doc": "human/01-concepts/02-context-engineering.md" },
-              { "id": "tb-c3", "label": "03 · 工具调用", "doc": "human/01-concepts/03-tool-use.md" },
-              { "id": "tb-c4", "label": "04 · 记忆与状态", "doc": "human/01-concepts/04-memory-and-state.md" },
-              { "id": "tb-c5", "label": "05 · Harness 与闭环验证", "doc": "human/01-concepts/05-harness-and-eval.md" }
+              {
+                "id": "tb-c1",
+                "label": "01 · Agent 与对话模型",
+                "doc": "human/01-concepts/01-agent-vs-chat.md"
+              },
+              {
+                "id": "tb-c2",
+                "label": "02 · 上下文工程",
+                "doc": "human/01-concepts/02-context-engineering.md"
+              },
+              {
+                "id": "tb-c3",
+                "label": "03 · 工具调用",
+                "doc": "human/01-concepts/03-tool-use.md"
+              },
+              {
+                "id": "tb-c4",
+                "label": "04 · 记忆与状态",
+                "doc": "human/01-concepts/04-memory-and-state.md"
+              },
+              {
+                "id": "tb-c5",
+                "label": "05 · Harness 与闭环验证",
+                "doc": "human/01-concepts/05-harness-and-eval.md"
+              }
             ]
+          },
+          {
+            "id": "tb-concept-deep",
+            "label": "核心概念精讲（机制与数字）",
+            "summary": "40 余篇新一手文献回源后的深讲：失效模式、缓存、工具代码化、防注入、奖励黑客与评测校准。",
+            "doc": "docs/agent-concepts-deep-dive.md"
           },
           {
             "id": "tb-labs",
             "label": "5 分钟实验",
             "children": [
-              { "id": "tb-l1", "label": "01 · 从一次调用到 agent 循环", "doc": "human/02-tutorials/01-hello-agent.md" },
-              { "id": "tb-l2", "label": "02 · 手写工具调用循环", "doc": "human/02-tutorials/02-tool-calling.md" }
+              {
+                "id": "tb-l1",
+                "label": "01 · 从一次调用到 agent 循环",
+                "doc": "human/02-tutorials/01-hello-agent.md"
+              },
+              {
+                "id": "tb-l2",
+                "label": "02 · 手写工具调用循环",
+                "doc": "human/02-tutorials/02-tool-calling.md"
+              }
             ]
           },
           {
             "id": "tb-agent",
             "label": "Agent 轨道",
             "children": [
-              { "id": "tb-a0", "label": "AGENTS（Agent 入口）", "doc": "AGENTS.md" },
-              { "id": "tb-a1", "label": "能力规范 · 推理", "doc": "agent/capabilities/reasoning.md" },
-              { "id": "tb-a2", "label": "能力规范 · 工具", "doc": "agent/capabilities/tool-use.md" },
-              { "id": "tb-a3", "label": "能力规范 · 记忆与状态", "doc": "agent/capabilities/memory-and-state.md" },
-              { "id": "tb-a4", "label": "输入输出契约", "doc": "agent/protocols/io-schema.md" },
-              { "id": "tb-a5", "label": "失败与回退契约", "doc": "agent/protocols/error-handling.md" },
-              { "id": "tb-a6", "label": "基础自检 10 题", "doc": "agent/evals/basic-checks.jsonl" }
+              {
+                "id": "tb-a0",
+                "label": "AGENTS（Agent 入口）",
+                "doc": "AGENTS.md"
+              },
+              {
+                "id": "tb-a1",
+                "label": "能力规范 · 推理",
+                "doc": "agent/capabilities/reasoning.md"
+              },
+              {
+                "id": "tb-a2",
+                "label": "能力规范 · 工具",
+                "doc": "agent/capabilities/tool-use.md"
+              },
+              {
+                "id": "tb-a3",
+                "label": "能力规范 · 记忆与状态",
+                "doc": "agent/capabilities/memory-and-state.md"
+              },
+              {
+                "id": "tb-a4",
+                "label": "输入输出契约",
+                "doc": "agent/protocols/io-schema.md"
+              },
+              {
+                "id": "tb-a5",
+                "label": "失败与回退契约",
+                "doc": "agent/protocols/error-handling.md"
+              },
+              {
+                "id": "tb-a6",
+                "label": "基础自检 10 题",
+                "doc": "agent/evals/basic-checks.jsonl"
+              }
             ]
           },
           {
             "id": "tb-check",
             "label": "自测与评测",
             "children": [
-              { "id": "tb-k1", "label": "前测 · 找起点", "doc": "eval/pre_test.md" },
-              { "id": "tb-k2", "label": "后测 · 80 分及格", "doc": "eval/post_test.md" },
-              { "id": "tb-k3", "label": "综合实战 rubric", "doc": "eval/rubric_capstone.md" },
-              { "id": "tb-k4", "label": "误区清单", "doc": "docs/misconceptions.md" }
+              {
+                "id": "tb-k1",
+                "label": "前测 · 找起点",
+                "doc": "eval/pre_test.md"
+              },
+              {
+                "id": "tb-k2",
+                "label": "后测 · 80 分及格",
+                "doc": "eval/post_test.md"
+              },
+              {
+                "id": "tb-k3",
+                "label": "综合实战 rubric",
+                "doc": "eval/rubric_capstone.md"
+              },
+              {
+                "id": "tb-k4",
+                "label": "误区清单",
+                "doc": "docs/misconceptions.md"
+              }
             ]
           }
         ]

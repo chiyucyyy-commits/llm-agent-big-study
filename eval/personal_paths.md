@@ -1,8 +1,8 @@
 # 三条实证路径：执行记录与操作说明
 
-三条路径原定由用户本人完成。2026-12-21 用户明确授权：不再派回给用户，由助手在本机实际做完并把项目补齐。下列记录的执行者是助手（`operator=assistant`），环境为本机 Windows、Python 3.10.2、本地 Ollama 0.32.5（OpenAI 兼容端点 `http://127.0.0.1:11434/v1`），路径 A/C 用 `qwen2.5-coder-local:7b`；第二轮新增的路径 A2 用 `minicpm-v:8b`，路径 C 扩展到第 8/9 章与 Extra05/08；第三轮新增 A3（`qwen3:4b`）与第 10/11/12 章，第五轮建 A4（`deepseek-r1:8b`）并完成 72 格实跑，第六轮采纳「空回答计未通过」口径后 A4 升为 ready；用户尚未审阅（`review_status=pending`）。记录不把助手代跑写成用户亲手。
+三条路径原定由用户本人完成。2026-12-21 用户明确授权：不再派回给用户，由助手在本机实际做完并把项目补齐。下列记录的执行者是助手（`operator=assistant`），环境为本机 Windows、Python 3.10.2、本地 Ollama 0.32.5（OpenAI 兼容端点 `http://127.0.0.1:11434/v1`），路径 A/C 用 `qwen2.5-coder-local:7b`；第二轮新增的路径 A2 用 `minicpm-v:8b`，路径 C 扩展到第 8/9 章与 Extra05/08；第三轮新增 A3（`qwen3:4b`）与第 10/11/12 章，第五轮建 A4（`deepseek-r1:8b`）并完成 72 格实跑，第六轮采纳「空回答计未通过」口径后 A4 升为 ready；当前审阅状态为 `review_status=pending`。
 
-字段口径：`owner=助手（本机代跑）` 与 `operator=assistant` 表示执行者；`passed=true` 只表示证据齐备且自动校验通过；`review_status` 单独记录用户审阅状态；改为 `reviewed` 时须补 `reviewed_on` 与 `reviewer`。三条路径与 A2、A3、A4、v2 复核记录当前均为 `ready`；均等待用户审阅。
+字段口径：`owner=助手（本机代跑）` 与 `operator=assistant` 表示执行者；`passed=true` 只表示证据齐备且自动校验通过；`review_status` 单独记录用户审阅状态；改为 `reviewed` 时须补 `reviewed_on` 与 `reviewer`。上述记录当前均为 `ready`（审阅状态 `pending`）。
 
 校验命令：
 
@@ -71,8 +71,6 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 | 汇总 | `summary` 含 `original`、`optimized` 与 `delta` |
 | 结论 | `notes` 写明结果与边界，不把“证据完备”写成“优化版一定更好”或“模型已被验证” |
 
-通过的含义：证据完备且可复算。即使优化版在某个用例上输给原版，只要记录真实，这条路径照样算通过；反过来，缺一份输出或事后改断言，就不算。
-
 ## 路径 A2：第二本地模型黑盒 A/B（独立预注册）
 
 要回答的问题：换成另一个本地模型，路径 A 的“优化版 pass@3 略高”是否仍成立，是否同样稳定。此实验独立预注册、独立目录、独立哈希链，不覆盖路径 A 的任何文件与数字。
@@ -81,7 +79,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 
 - 候选与实测可用性：`qwen3:4b` 与 `deepseek-r1:8b` 经 Ollama 的 OpenAI 兼容端点探测只返回 reasoning 文本、`content` 为空，当时未选入 A2；第三轮改用原生 `/api/chat` 探测，`qwen3:4b` 在 `think=false` 时返回 `content`（夹带自我推理文字）已单列为 A3，`deepseek-r1:8b` 在 768 token 预算下仍只返回 `thinking`，未作为本轮 A4。A2 选 `minicpm-v:8b`（digest `c92bfad0120556eda311984f1ac2f0d0a589b8d68c4053c13486b526276aa205`，7.6B Q4_0，上下文 32768）。端点 `http://127.0.0.1:11434/v1`，`temperature=0`、`max_tokens=768`、每格 3 次。
 - 预注册快照：`evidence/personal_runs/prereg/track_a2_second_model.prereg.json`，自哈希 `290a49c4...`；track `evidence/personal_runs/track_a2_second_model.json` 的 `integrity` 引用快照、v1 断言/评分器与 v2 扩展文件哈希；72 份输出与 24 份请求的哈希链在 `evidence/personal_runs/artifacts/track_a2/output_hashes.json`，`root_sha256=3c68d5af...`。
-- 预注册后的唯一修订：`prompt_lab/run_ab_v2.py` 的 selftest 示例句原含断言禁用词“必考/一定会”，导致自测失败；只改了这一行示例文字，断言数据、`build_request` 与 `check_response` 评分逻辑未动。修订前后哈希、范围与时间写在快照 `amendments` 中，不隐藏。
+- 预注册后的唯一修订：`prompt_lab/run_ab_v2.py` 的 selftest 示例句原含断言禁用词“必考/一定会”，导致自测失败；只改了这一行示例文字，断言数据、`build_request` 与 `check_response` 评分逻辑未动。修订前后哈希、范围与时间见快照 `amendments`。
 - 执行方式与路径 A 相同：`tools/run_personal_ab.py` 逐格保存原始输出与请求，`tools/personal_ab_tally.py` 按 v1 断言独立重算；全程 2,868 秒（含与 G9 并行的资源竞争），完成 27,233 个输出 token，均值约 39.8 秒/次。
 
 ### 新数字（仅第二模型，单独成表，不与路径 A 混算）
@@ -126,7 +124,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 | 优化版 optimized | 0.5000 | 0.4167 | 5 |
 | 差值 delta | +0.0000 | -0.0833 | — |
 
-读法：与路径 A/A2 不同，A3 的优化版 pass@3 没有提高、pass^3 反而下降 1/12。逐用例看，原版全过的 E01、E03 在优化版 3 次全败，E04、E09 则是原版 0/3、优化版 3/3；E11 优化版从原版 3/3 退到 1/3。根因是 72 次里 69 次 `done_reason=length` 截断，模型把推理过程写进 `content`，优化版更严格的格式要求反而难以在预算内满足；规则断言在推理文本里命中关键词不等于回答可用。这里只如实记录该交互，不将结果解读为“优化版普遍更差”。
+读法：与路径 A/A2 不同，A3 的优化版 pass@3 没有提高、pass^3 反而下降 1/12。逐用例看，原版全过的 E01、E03 在优化版 3 次全败，E04、E09 则是原版 0/3、优化版 3/3；E11 优化版从原版 3/3 退到 1/3。根因是 72 次里 69 次 `done_reason=length` 截断，模型把推理过程写进 `content`，优化版更严格的格式要求反而难以在预算内满足；规则断言在推理文本里命中关键词不等于回答可用。该现象限于本组 12 用例与 768 token 预算。
 
 - v2 复核：用冻结的 `prompt_lab/run_ab_v2.py` 对 72 份既有输出重打分，汇总与 24 个 cell 通过向量全部不变，E03 仍是原版 3/3、优化版 0/3；记录见 `evidence/personal_runs/track_a3_v2_crosscheck.json`。
 - A4 的前置探测（第四轮）：`deepseek-r1:8b` 在 `think=false`、`num_predict=64` 下 `content` 为空；第四轮用 E01 原版消息做 4 组探测（`think=false/true` × `num_predict=768/2048`，`temperature=0`）：768 预算两组均 `done_reason=length` 截断（content 623 / 399 字符），2048 预算两组均 `done_reason=stop`（`eval_count=1096`，约 63 秒/次，content 964 字符）。2048 预算下可完成回答，但与 A3 冻结的 768 预算不可比；记录在 `evidence/personal_runs/deepseek_r1_probe.json`。第五轮据此建独立预注册跑 A4，见下一节。
@@ -154,7 +152,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 
 - v2 复核：用冻结的 `prompt_lab/run_ab_v2.py` 对 70 份非空输出 + 2 次空回答重打分，逐格通过向量与汇总均不变，记录见 `evidence/personal_runs/track_a4_v2_crosscheck.json`。
 
-边界：仍是一个本地 8B 级量化模型、12 条规则断言、每格 3 次，加上 2 次空 content 与实跑后补定的口径，不能外推；A4 的 `ready` 只表示证据完备且按上述口径可复算，不代表「空回答计未通过」是预注册事先写好的规则，也不能写成“优化版在第四模型上大幅更好”。
+边界：样本限于一个本地 8B 级量化模型、12 条规则断言与每格 3 次，并受 2 次空 content 和实跑后补定口径（「空回答计未通过」非预注册原规则）影响，不能外推到其他模型或任务。
 
 ## 路径 B：按 NOTE-31 搭一个 agent team
 
@@ -202,7 +200,7 @@ python -X utf8 tools/personal_ab_tally.py --track evidence/personal_runs/track_a
 ### 第三轮：第 8 章重跑与第 10/11/12 章本地示例（2026-12-21）
 
 - 环境：项目外 venv 在 `hello-agents==0.2.9` 上补装 `qdrant-client 1.9.1`、`neo4j 6.4.1`、`pandas 2.3.3`、`markitdown 0.1.10`、`gradio 6.34.0`、`fastmcp 4.1.8`；`griffelib 2.3.1` 需 Python 3.11+ 导致导入失败，回退锁定 `griffe 1.5.6`。安装前 `pip freeze` 回退点在项目外；上游工作树保持 clean，commit 不变，适配层与运行产物都在项目外。
-- 第 8 章重跑（10 个脚本）：Qdrant 客户端改为内存模式后，01/02/06/08/09 仍被 Neo4j 7687 连接拒绝阻断；04 初始化成功但批量向量化全部因框架从未对 TF-IDF 嵌入调用 `fit()` 而失败，零向量兜底；05 同因并在末尾 `ZeroDivisionError`；07/10 在 420 秒超时内未完成；11 因 gradio 6.34 不接受 `bubble_full_width` 退出 1。未改框架代码绕过，也未伪造检索结果。
+- 第 8 章重跑（10 个脚本）：Qdrant 客户端改为内存模式后，01/02/06/08/09 仍被 Neo4j 7687 连接拒绝阻断；04 初始化成功但批量向量化全部因框架从未对 TF-IDF 嵌入调用 `fit()` 而失败，零向量兜底；05 同因并在末尾 `ZeroDivisionError`；07/10 在 420 秒超时内未完成；11 因 gradio 6.34 不接受 `bubble_full_width` 退出 1。
 - 第 10 章本地示例跑通：01 内置 MCP 内存传输（add=30.0、服务发现、A2A 工具创建）、11 ANP 注册择优、12 任务分发（本地 Ollama 完成 3 个节点选择）、13 负载均衡轮转、14_test stdio 天气 MCP 全部通过；14_weather_agent 退出 0 且三个天气子工具注册成功，但最终答案未有效调用工具、未取到 mock 数据。
 - 阻断与未跑：第 10 章 02–06 依赖 npx 社区 MCP 服务器或 GitHub Token，07–10 依赖 `a2a-sdk` 与常驻 A2A 服务；第 11 章 RL 脚本依赖 `trl/torch/transformers` 与 HF 模型下载，`00_quick_test` 返回 `KeyError: 'dataset_size'`；第 12 章 01 本地 Ollama 跑通（无搜索密钥时降级），BFCL/GAIA 脚本依赖 HF 数据集与官方评估仓库，未运行、未记录任何得分。
 - 输出：`chapter8_rerun.txt` 与 `chapter10_extra_run.txt`；`track_c_hello_agents.json` 在 `chapters` 下新增 `chapter8_rerun` 与 `chapter10_extra`，原 `chapter8_run.txt` 不动。

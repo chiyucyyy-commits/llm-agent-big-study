@@ -46,7 +46,7 @@
 
 ## 给 Agent / Harness 的轨道
 
-机器读的入口是 [AGENTS.md](../AGENTS.md)：先读 [输入输出契约](../agent/protocols/io-schema.md)，再读对应任务的 [能力清单](../agent/capabilities/reasoning.md)；工具失败时读 [错误回退契约](../agent/protocols/error-handling.md)；最后按[基础自检集格式](../agent/protocols/io-schema.md) 里的 10 条用例检查输出。人类读的教学文档（你正在看的这一层）不进入自动执行链路。
+机器读的入口是 [AGENTS.md](../AGENTS.md)：先读 [输入输出契约](../agent/protocols/io-schema.md)，再读对应任务的 [能力清单](../agent/capabilities/reasoning.md)；工具失败时读 [错误回退契约](../agent/protocols/error-handling.md)；最后按[基础自检集格式](../agent/protocols/io-schema.md) 里的 10 条用例检查输出。
 
 ---
 

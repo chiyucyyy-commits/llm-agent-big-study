@@ -54,17 +54,17 @@ document.querySelectorAll(".skin button").forEach(b => {
 
 /* ---------- 01 学习路线 ---------- */
 function stationCard(s) {
-  const cols = [["讲义", "讲义.md"], ["复现", "repro/"], ["锚点", "anchor.md"], ["失败样本", "failure.md"], ["诊断题", "quiz.md"]];
+  const cols = [["读讲义", "讲义.md"], ["看复现", "repro/"], ["锚点", "anchor.md"], ["失败样本", "failure.md"], ["诊断题", "quiz.md"]];
   const links = cols.map(([label, file]) => file.endsWith(".md")
     ? `<a href="stations/${s.id}/${file}" data-doc="stations/${s.id}/${file}">${label}</a>`
     : `<a href="${ghRepoHref(`stations/${s.id}/${file}`)}" target="_blank" rel="noopener noreferrer" title="在 GitHub 查看该站复现脚本（新标签页）">${label} ↗</a>`
   ).join("");
   return `<article class="station" id="s-${s.num}" data-id="${s.id}">
     <div class="station-top">
-      <span class="station-num" aria-hidden="true">${s.num}</span>
+      <span class="station-num" aria-hidden="true">第 ${s.num} 站</span>
       <span class="station-depth ${s.depth === "核心" ? "is-core" : "is-cog"}">${s.depth}</span>
     </div>
-    <h3>${s.title}</h3>
+    <h3><a href="stations/${s.id}/讲义.md" data-doc="stations/${s.id}/讲义.md">${s.title}</a></h3>
     <p class="goal">${s.goal}</p>
     <p class="anchors">${s.anchors}</p>
     <nav class="files" aria-label="第 ${s.num} 站材料">${links}</nav>
@@ -75,16 +75,22 @@ function renderStations() {
   document.getElementById("stationGrid").innerHTML = STATIONS.map(stationCard).join("");
 }
 
-/* ---------- 03 概念依赖图 ---------- */
+/* ---------- 04 概念依赖（分层矩阵 + 弧线总览） ---------- */
 const SVGNS = "http://www.w3.org/2000/svg";
 const graph = document.getElementById("graph");
+const graphScroll = document.getElementById("graphScroll");
+const conceptMatrix = document.getElementById("conceptMatrix");
 const detail = document.getElementById("nodeDetail");
 const TYPE_LABEL = { depends_on: "依赖", verifies: "验证", produces: "产出", governs: "治理", repairs: "修复", maps_to: "映射" };
 const TYPE_ORDER = ["depends_on", "verifies", "produces", "governs", "repairs", "maps_to"];
+const DOMAIN_ORDER = ["基线", "Prompt", "Context", "Harness", "Loop", "Graph", "评测", "元能力", "集成"];
+const NODE_BY_ID = Object.fromEntries(NODES.map(n => [n.id, n]));
 let TC = {};
 let activeType = null;
 let activeNode = null;
 let pinned = null;
+let cgView = "matrix";
+let cgQuery = "";
 
 function readThemeColors() {
   const cs = getComputedStyle(document.documentElement);
@@ -106,7 +112,7 @@ function refreshGraphTheme() {
 
 const X0 = 44;
 const DX = 47.6;
-const BASE = 325;
+const BASE = 265;
 
 function xOf(id) { return X0 + (Number(id.slice(1)) - 1) * DX; }
 function el(name, attrs) {
@@ -115,10 +121,84 @@ function el(name, attrs) {
   return node;
 }
 
+function buildConceptMatrix() {
+  if (!conceptMatrix) return;
+  const groups = new Map();
+  DOMAIN_ORDER.forEach(d => groups.set(d, []));
+  NODES.forEach(n => {
+    if (!groups.has(n.domain)) groups.set(n.domain, []);
+    groups.get(n.domain).push(n);
+  });
+  let html = "";
+  groups.forEach((items, domain) => {
+    if (!items.length) return;
+    const cards = items.map(n => {
+      const hay = `${n.id} ${n.title} ${n.domain} ${n.purpose}`.toLowerCase();
+      return `<button type="button" class="cnode" data-id="${escAttr(n.id)}" data-hay="${escAttr(hay)}">
+        <span class="cnode-top"><span class="cnode-id">${escHtml(n.id)}</span><span class="cnode-rel"></span></span>
+        <span class="cnode-title">${escHtml(n.title)}</span>
+      </button>`;
+    }).join("");
+    html += `<div class="cdomain" data-domain="${escAttr(domain)}">
+      <div class="cdomain-head"><span class="cdomain-name">${escHtml(domain)}</span><span class="cdomain-count">${items.length}</span></div>
+      <div class="cdomain-grid">${cards}</div>
+    </div>`;
+  });
+  html += `<p class="cmatrix-empty" id="cgEmpty" hidden>没有匹配当前关键词或关系类型的概念。</p>`;
+  conceptMatrix.innerHTML = html;
+
+  conceptMatrix.querySelectorAll(".cnode").forEach(btn => {
+    const id = btn.dataset.id;
+    btn.addEventListener("mouseenter", () => { if (!pinned) showNode(id); });
+    btn.addEventListener("mouseleave", () => { if (!pinned) showNode(null); });
+    btn.addEventListener("focus", () => { if (!pinned) showNode(id); });
+    btn.addEventListener("click", () => { pinned = pinned === id ? null : id; showNode(pinned); });
+  });
+}
+
+function applyConceptFilters() {
+  if (!conceptMatrix) return;
+  const q = cgQuery.trim().toLowerCase();
+  const typeNodes = activeType ? new Set() : null;
+  if (activeType) {
+    RELATIONS.forEach(r => {
+      if (r.type === activeType) { typeNodes.add(r.from); typeNodes.add(r.to); }
+    });
+  }
+  let shownTotal = 0;
+  conceptMatrix.querySelectorAll(".cdomain").forEach(dom => {
+    let shownInDomain = 0;
+    dom.querySelectorAll(".cnode").forEach(btn => {
+      const okQ = !q || btn.dataset.hay.includes(q);
+      const okT = !typeNodes || typeNodes.has(btn.dataset.id);
+      const vis = okQ && okT;
+      btn.hidden = !vis;
+      if (vis) shownInDomain++;
+    });
+    dom.hidden = shownInDomain === 0;
+    const cnt = dom.querySelector(".cdomain-count");
+    if (cnt) cnt.textContent = String(shownInDomain);
+    shownTotal += shownInDomain;
+  });
+  const empty = document.getElementById("cgEmpty");
+  if (empty) empty.hidden = shownTotal > 0;
+}
+
+function setConceptView(view) {
+  cgView = view === "arc" ? "arc" : "matrix";
+  if (conceptMatrix) conceptMatrix.hidden = cgView !== "matrix";
+  if (graphScroll) graphScroll.hidden = cgView !== "arc";
+  document.querySelectorAll("[data-cgview]").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.cgview === cgView ? "true" : "false");
+  });
+}
+
 function buildGraph() {
   graph.innerHTML = "";
   const width = Math.max(1040, Math.ceil(X0 + (NODES.length - 1) * DX + 44));
-  graph.setAttribute("viewBox", `0 0 ${width} 420`);
+  graph.setAttribute("viewBox", `0 0 ${width} 340`);
+  graph.setAttribute("width", String(width));
+  graph.setAttribute("height", "340");
   const edgesLayer = el("g", {});
   const nodesLayer = el("g", {});
   graph.appendChild(edgesLayer);
@@ -127,7 +207,7 @@ function buildGraph() {
     const x1 = xOf(r.from);
     const x2 = xOf(r.to);
     const span = Math.abs(Number(r.to.slice(1)) - Number(r.from.slice(1)));
-    const h = 24 + span * 12 + (i % 4) * 5;
+    const h = Math.min(230, 22 + span * 9.5 + (i % 4) * 4);
     const path = el("path", {
       d: `M ${x1} ${BASE} C ${x1} ${BASE - h}, ${x2} ${BASE - h}, ${x2} ${BASE}`,
       fill: "none",
@@ -147,16 +227,16 @@ function buildGraph() {
   NODES.forEach(n => {
     const x = xOf(n.id);
     const g = el("g", { class: "gnode", "data-id": n.id, tabindex: 0 });
-    const hit = el("rect", { x: x - 18, y: BASE - 16, width: 36, height: 76, fill: "transparent", style: "cursor:pointer" });
+    const hit = el("rect", { x: x - 18, y: BASE - 16, width: 36, height: 68, fill: "transparent", style: "cursor:pointer" });
     const dot = el("circle", { cx: x, cy: BASE, r: 5, fill: TC.surface, stroke: TC.ink, "stroke-width": 1.4 });
-    const label = el("text", { x: x, y: BASE + 30, "text-anchor": "middle", "font-size": 11, "font-family": "ui-monospace,Consolas,monospace", fill: TC.muted });
+    const label = el("text", { x: x, y: BASE + 28, "text-anchor": "middle", "font-size": 11, "font-family": "ui-monospace,Consolas,monospace", fill: TC.muted });
     label.textContent = n.id;
     g.appendChild(hit);
     g.appendChild(dot);
     g.appendChild(label);
-    g.addEventListener("mouseenter", () => showNode(n.id));
+    g.addEventListener("mouseenter", () => { if (!pinned) showNode(n.id); });
     g.addEventListener("mouseleave", () => { if (!pinned) showNode(null); });
-    g.addEventListener("focus", () => showNode(n.id));
+    g.addEventListener("focus", () => { if (!pinned) showNode(n.id); });
     g.addEventListener("click", () => { pinned = pinned === n.id ? null : n.id; showNode(pinned); });
     g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pinned = pinned === n.id ? null : n.id; showNode(pinned); } });
     nodesLayer.appendChild(g);
@@ -172,17 +252,48 @@ function buildLegend() {
     b.addEventListener("click", () => {
       activeType = activeType === b.dataset.type ? null : b.dataset.type;
       box.querySelectorAll("button").forEach(x => { const on = x.dataset.type === activeType; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      applyConceptFilters();
       showNode(pinned);
     });
   });
+  document.querySelectorAll("[data-cgview]").forEach(b => {
+    b.addEventListener("click", () => setConceptView(b.dataset.cgview));
+  });
+  const cgSearch = document.getElementById("cgSearch");
+  if (cgSearch) {
+    cgSearch.addEventListener("input", () => {
+      cgQuery = cgSearch.value;
+      applyConceptFilters();
+    });
+  }
 }
 
 function showNode(id) {
   activeNode = id;
-  const neighborIds = new Set();
+  const neighborMap = new Map();
   if (id) {
     RELATIONS.forEach(r => {
-      if (r.from === id || r.to === id) { neighborIds.add(r.from); neighborIds.add(r.to); }
+      if (activeType && r.type !== activeType) return;
+      if (r.from === id) neighborMap.set(r.to, { type: r.type, dir: "out" });
+      else if (r.to === id) neighborMap.set(r.from, { type: r.type, dir: "in" });
+    });
+  }
+  if (conceptMatrix) {
+    conceptMatrix.querySelectorAll(".cnode").forEach(btn => {
+      const nid = btn.dataset.id;
+      const isSelf = nid === id;
+      const nb = neighborMap.get(nid);
+      btn.classList.toggle("is-active", isSelf);
+      btn.classList.toggle("is-neighbor", !!nb);
+      btn.classList.toggle("is-dim", !!(id && !isSelf && !nb));
+      const relEl = btn.querySelector(".cnode-rel");
+      if (nb) {
+        btn.style.setProperty("--rc", `var(--c-${nb.type})`);
+        if (relEl) relEl.textContent = (nb.dir === "out" ? "→ " : "← ") + TYPE_LABEL[nb.type];
+      } else {
+        btn.style.removeProperty("--rc");
+        if (relEl) relEl.textContent = "";
+      }
     });
   }
   graph.querySelectorAll("path").forEach(p => {
@@ -197,7 +308,7 @@ function showNode(id) {
   });
   graph.querySelectorAll(".gnode").forEach(g => {
     const nid = g.dataset.id;
-    const on = nid === id || (id && neighborIds.has(nid));
+    const on = nid === id || neighborMap.has(nid);
     const dot = g.querySelector("circle");
     dot.setAttribute("fill", nid === id ? TC.accent : (on ? TC.soft : TC.surface));
     dot.setAttribute("stroke", nid === id ? TC.accent : TC.ink);
@@ -212,27 +323,35 @@ function showNode(id) {
 function renderDetail(id) {
   if (!id) {
     const range = NODES.length ? `${NODES[0].id}–${NODES[NODES.length - 1].id}` : "";
-    detail.innerHTML = `<div class="nd-top"><span class="nd-id">${escHtml(range)}</span><span class="nd-domain">概念节点</span></div>
-      <h3 class="nd-title">点选一个节点</h3>
-      <p class="nd-purpose">${NODES.length} 个节点按 ${escHtml(range)} 排成一行，弧线表示 ${TYPE_ORDER.length} 类关系。悬停预览，点选固定，再点一次取消。</p>
-      <div class="nd-row"><span>筛选</span><span>点下方的关系名，只看其中一类。</span></div>`;
+    detail.innerHTML = `<div class="nd-top"><span class="nd-id">${escHtml(range)}</span><span class="nd-domain">${NODES.length} 个概念 · ${RELATIONS.length} 条关系</span></div>
+      <h3 class="nd-title">选择一个概念查看详情</h3>
+      <p class="nd-purpose">左侧按 9 个领域分组列出了全部概念。悬停可快速预览，点击锁定后可查看它的触发条件、输入产出与上下游依赖，并直接点击跳转。</p>
+      <div class="nd-row"><span>筛选</span><span>点上方 6 类关系按钮，或输入关键词缩小范围。</span></div>`;
     return;
   }
-  const n = NODES.find(x => x.id === id);
-  const rels = RELATIONS.filter(r => r.from === id || r.to === id).map(r => {
+  const n = NODE_BY_ID[id];
+  if (!n) return;
+  const matchedRels = RELATIONS.filter(r => (r.from === id || r.to === id) && (!activeType || r.type === activeType));
+  const rels = matchedRels.map(r => {
     const outgoing = r.from === id;
-    const other = outgoing ? r.to : r.from;
-    const dir = outgoing ? `${id} → ${other}` : `${other} → ${id}`;
-    return `<li><em>${dir}</em><span>${TYPE_LABEL[r.type]} · ${r.note || TYPE_LABEL[r.type]}</span></li>`;
+    const otherId = outgoing ? r.to : r.from;
+    const otherNode = NODE_BY_ID[otherId];
+    const dir = outgoing ? `${id} → ${otherId}` : `${otherId} → ${id}`;
+    return `<li><button type="button" class="nd-rel-btn" data-jump="${escAttr(otherId)}" style="--rc:var(--c-${r.type})">
+      <span class="nd-rel-top"><em>${escHtml(dir)}</em><span class="nd-rel-type">${escHtml(TYPE_LABEL[r.type])}</span></span>
+      <span class="nd-rel-target">${escHtml(otherNode ? otherNode.title : otherId)}</span>
+      ${r.note ? `<span class="nd-rel-note">${escHtml(r.note)}</span>` : ""}
+    </button></li>`;
   }).join("");
-  detail.innerHTML = `<div class="nd-top"><span class="nd-id">${n.id}</span><span class="nd-domain">${n.domain} · ${n.status}</span></div>
-    <h3 class="nd-title">${n.title}</h3>
-    <p class="nd-purpose">${n.purpose}</p>
-    <div class="nd-row"><span>触发</span><span>${n.trigger}</span></div>
-    <div class="nd-row"><span>输入</span><span>${n.inputs.join(" · ")}</span></div>
-    <div class="nd-row"><span>产出</span><span>${n.outputs.join(" · ")}</span></div>
-    <ul class="nd-rel">${rels}</ul>
-    <p class="nd-src">${n.source}<br>${n.evidence}</p>`;
+  detail.innerHTML = `<div class="nd-top"><span class="nd-id">${escHtml(n.id)}</span><span class="nd-domain">${escHtml(n.domain)} · ${escHtml(n.status)}</span></div>
+    <h3 class="nd-title">${escHtml(n.title)}</h3>
+    <p class="nd-purpose">${escHtml(n.purpose)}</p>
+    <div class="nd-row"><span>触发</span><span>${escHtml(n.trigger)}</span></div>
+    <div class="nd-row"><span>输入</span><span>${escHtml(n.inputs.join(" · "))}</span></div>
+    <div class="nd-row"><span>产出</span><span>${escHtml(n.outputs.join(" · "))}</span></div>
+    ${rels ? `<p class="nd-rel-head">关联概念（点击跳转 · ${matchedRels.length}）</p><ul class="nd-rel">${rels}</ul>` : ""}
+    <p class="nd-src">${escHtml(n.source)}<br>${escHtml(n.evidence)}</p>
+    ${pinned === id ? `<button type="button" class="nd-unpin" data-unpin>取消固定</button>` : ""}`;
 }
 
 /* ---------- 04 提示词库：对齐网格卡片 + 中英切换 + 筛选 ---------- */
@@ -693,12 +812,24 @@ document.getElementById("plGrid").addEventListener("click", e => {
 
 /* ---------- 文档阅读器 ---------- */
 const DOC_LIB = __DOC_LIB__;
+const STATION_LIB = __STATION_LIB__;
 const DOCS = __DOCS__;
+const SIDEBAR_LIB = DOC_LIB.map(g => ({ label: g.label, items: g.items }));
+STATION_LIB.forEach(sg => {
+  sg.stations.forEach(st => {
+    SIDEBAR_LIB.push({
+      label: `第 ${st.num} 站 · ${st.title}`,
+      items: st.docs.map(d => ({ p: d.p, l: `${st.num} ${d.l}` })),
+    });
+  });
+});
 const DOC_AT = {};
 const DOC_ORDER = [];
-DOC_LIB.forEach(g => g.items.forEach(it => {
-  DOC_AT[it.p] = { g: g.label, l: it.l, i: DOC_ORDER.length };
-  DOC_ORDER.push(it.p);
+SIDEBAR_LIB.forEach(g => g.items.forEach(it => {
+  if (!Object.prototype.hasOwnProperty.call(DOC_AT, it.p)) {
+    DOC_AT[it.p] = { g: g.label, l: it.l, i: DOC_ORDER.length };
+    DOC_ORDER.push(it.p);
+  }
 }));
 const DOC_COUNT = DOC_ORDER.length;
 const HOME_TITLE = document.title;
@@ -1175,7 +1306,7 @@ function renderBlocks(lines, ctx) {
 }
 
 function renderLib() {
-  rdLib.innerHTML = DOC_LIB.map(g =>
+  rdLib.innerHTML = SIDEBAR_LIB.map(g =>
     `<div class="rd-group"><p class="rd-group-title">${escHtml(g.label)}</p>` +
     g.items.map(it => `<button type="button" class="rd-item${it.p === currentDoc ? " active" : ""}${READ_SET.has(it.p) ? " is-read" : ""}" data-doc="${escAttr(it.p)}"${it.p === currentDoc ? ' aria-current="page"' : ""}>${escHtml(it.l)}</button>`).join("") +
     `</div>`
@@ -1330,10 +1461,6 @@ function renderArticle(path) {
   document.title = title + " · LLM Agent Big Study";
   rdMain.scrollTop = 0;
   updateScrollUi();
-  const art = rdDoc.querySelector(".rd-article");
-  if (art && art.animate && !reducedMotion()) {
-    try { art.animate([{ opacity: 0, transform: "translate3d(0,6px,0)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.16,1,.3,1)" }); } catch (e) {}
-  }
 }
 
 const pageChrome = () => [document.querySelector(".side"), document.querySelector(".topbar"), document.getElementById("main"), document.querySelector("footer")].filter(Boolean);
@@ -1423,14 +1550,23 @@ function copyText(text, btn) {
   else fallback();
 }
 
-/* ---------- 移动端目录抽屉 ---------- */
+/* ---------- 移动端目录抽屉 + 桌面侧栏折叠 ---------- */
 const menuBtn = document.getElementById("menuBtn");
+const sideToggle = document.getElementById("sideToggle");
 const sideScrim = document.getElementById("sideScrim");
+const SIDE_KEY = "llm-agent-big-study-side";
 function setNavOpen(open) {
   document.body.classList.toggle("nav-open", open);
   if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
 }
+function setSideCollapsed(collapsed, save) {
+  document.body.classList.toggle("side-collapsed", collapsed);
+  if (sideToggle) sideToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  if (save) { try { localStorage.setItem(SIDE_KEY, collapsed ? "1" : "0"); } catch (e) {} }
+}
 if (menuBtn) menuBtn.addEventListener("click", () => setNavOpen(!document.body.classList.contains("nav-open")));
+if (sideToggle) sideToggle.addEventListener("click", () => setSideCollapsed(!document.body.classList.contains("side-collapsed"), true));
+try { if (localStorage.getItem(SIDE_KEY) === "1") setSideCollapsed(true, false); } catch (e) {}
 if (sideScrim) sideScrim.addEventListener("click", () => setNavOpen(false));
 document.querySelectorAll(".side a").forEach(a => a.addEventListener("click", () => setNavOpen(false)));
 
@@ -1438,6 +1574,23 @@ document.querySelectorAll(".side a").forEach(a => a.addEventListener("click", ()
 document.addEventListener("click", e => {
   const t = e.target instanceof Element ? e.target : null;
   if (!t) return;
+
+  const jumpBtn = t.closest("[data-jump]");
+  if (jumpBtn) {
+    const targetId = jumpBtn.dataset.jump;
+    if (targetId && NODE_BY_ID[targetId]) {
+      pinned = targetId;
+      showNode(targetId);
+      const card = conceptMatrix ? conceptMatrix.querySelector(`.cnode[data-id="${targetId}"]`) : null;
+      if (card && !card.hidden) card.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+    }
+    return;
+  }
+  if (t.closest("[data-unpin]")) {
+    pinned = null;
+    showNode(null);
+    return;
+  }
 
   const copyBtn = t.closest(".copy-btn");
   if (copyBtn) {
@@ -1560,7 +1713,36 @@ renderLib();
 function renderDocIndex() {
   const box = document.getElementById("docIndex");
   if (!box) return;
-  box.innerHTML = DOC_LIB.map(g => `<section class="doc-group"><h3>${escHtml(g.label)}</h3><ul>` + g.items.map(it => `<li><button type="button" data-doc="${escAttr(it.p)}">${escHtml(it.l)}</button></li>`).join("") + `</ul></section>`).join("");
+  const renderGroup = (g) =>
+    `<section class="doc-card">` +
+      `<div class="doc-card-head"><h3>${escHtml(g.label)}</h3><span class="doc-card-count">${g.items.length}</span></div>` +
+      (g.desc ? `<p class="doc-card-desc">${escHtml(g.desc)}</p>` : "") +
+      `<ul class="doc-card-list">` +
+        g.items.map(it => `<li><button type="button" data-doc="${escAttr(it.p)}"><span>${escHtml(it.l)}</span><i aria-hidden="true">→</i></button></li>`).join("") +
+      `</ul></section>`;
+  const firstRow = DOC_LIB.slice(0, 3).map(g => renderGroup(g)).join("");
+  const restRows = DOC_LIB.slice(3).map(g => renderGroup(g)).join("");
+  const stageHtml = STATION_LIB.map(sg =>
+    `<div class="doc-stage-row">` +
+      `<div class="doc-stage-label"><b>${escHtml(sg.label)}</b><span>${escHtml(sg.desc)}</span></div>` +
+      `<div class="doc-stage-stations">` +
+        sg.stations.map(st =>
+          `<article class="doc-station-item">` +
+            `<button type="button" class="doc-station-main" data-doc="${escAttr(st.docs[0].p)}" title="打开第 ${escAttr(st.num)} 站讲义">` +
+              `<span class="num">${escHtml(st.num)}</span><strong>${escHtml(st.title)}</strong><i aria-hidden="true">→</i>` +
+            `</button>` +
+            `<div class="doc-station-sub">` +
+              st.docs.slice(1).map(d => `<button type="button" data-doc="${escAttr(d.p)}">${escHtml(d.l)}</button>`).join("") +
+              `<button type="button" data-doc="${escAttr(st.docs[0].p)}" class="doc-station-read">读讲义</button>` +
+            `</div>` +
+          `</article>`
+        ).join("") +
+      `</div></div>`
+  ).join("");
+  box.innerHTML =
+    `<div class="doc-index-grid">${firstRow}</div>` +
+    `<section class="doc-stations-panel"><div class="doc-stations-panel-head"><h3>十站讲义与配套材料</h3><span>点站名或「读讲义」进入正文，右侧直达锚点、失败样本与诊断题</span></div>${stageHtml}</section>` +
+    `<div class="doc-index-grid">${restRows}</div>`;
 }
 
 /* ---------- 滚动定位（目录高亮 + 顶栏面包屑） ---------- */
@@ -1632,8 +1814,10 @@ function setupScrollSpy() {
 /* ---------- 初始化 ---------- */
 renderStations();
 readThemeColors();
+buildConceptMatrix();
 buildGraph();
 buildLegend();
+setConceptView("matrix");
 showNode(null);
 setSkin(document.documentElement.dataset.theme || "light", false);
 buildPromptFilters();
@@ -1698,8 +1882,7 @@ function vibeReveal() {
     [".entries > .entry", 70],
     [".steps > .step", 70],
     [".recon-summary > div", 55],
-    [".recon > div", 60],
-    [".doc-index > .doc-group", 26]
+    [".recon > div", 60]
   ];
   const push = function (el, i, step) { el.style.setProperty("--rv-d", Math.min(i * step, 220) + "ms"); targets.push(el); };
   groups.forEach(function (g) {

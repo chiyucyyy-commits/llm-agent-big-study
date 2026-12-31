@@ -26,7 +26,9 @@
 | 黑盒评测用例 | `prompt_lab/eval_cases.json`、`prompt_lab/run_ab.py` | 12 条预注册用例与断言；`--selftest` 通过，真实模型 A/B 未跑 |
 | 基准调研 | `prompt_lab/benchmarks.md`、`prompt_lab/rubric.md` | S27–S37 一手来源与静态/黑盒 rubric |
 
-## 为什么把 Prompt 和治理放在一站参考项目的经验是：Prompt 的问题很少是“少写了一句狠话”，更多是规则副本漂移、冲突与无法验证。`build_user_prompt` 是运行时的 Prompt 契约入口，`instruction_sop.py` 是指令文本的变更闸门；一个管“这一次怎么给模型”，一个管“规则怎么改”。两侧共同要求：能校验、能回滚、能对照。
+## 为什么把 Prompt 和治理放在一站
+
+参考项目的经验是：Prompt 的问题很少是“少写了一句狠话”，更多是规则副本漂移、冲突与无法验证。`build_user_prompt` 是运行时的 Prompt 契约入口，`instruction_sop.py` 是指令文本的变更闸门；一个管“这一次怎么给模型”，一个管“规则怎么改”。两侧共同要求：能校验、能回滚、能对照。
 
 ## 取舍
 

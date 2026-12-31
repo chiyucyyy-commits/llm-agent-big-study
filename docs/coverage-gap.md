@@ -2,7 +2,7 @@
 
 对照对象：外部路线基线（黑马 9 站）、Hugging Face Agents Course、Anthropic / OpenAI 官方 Agent 指南、LangGraph 官方文档
 
-结论先说：**没有漏掉外部 9 站中的任何一站**；有两类刻意不做，一类是外围（作品集、训练实操、框架全景），一类是当前平台形态不承载（部署、数据库、前端）。公开课程里比我们多的主要是多模态、游戏/浏览器等具体环境和托管平台集成，这些暂记为缺口，不伪装成已覆盖。
+结论先说：**没有漏掉外部 9 站中的任何一站**；有两类刻意不做，一类是外围（作品集、训练实操、框架全景），一类是当前平台形态不承载（部署、数据库、前端）。公开课程多出的主要是多模态、游戏/浏览器等具体环境和托管平台集成，暂记为缺口。
 
 ## 一、对外部路线基线（9 站）
 
@@ -51,15 +51,15 @@
 
 | 缺口 | 类型 | 说明 | 处理 |
 |---|---|---|---|
-| G1 真实在线模型横向实验 | 部分完成（助手本机代跑，待用户审阅） | 平台复现避免依赖 API Key；真实模型方差改用四个本地 Ollama 小模型测试，非在线大模型 | 路径 A（`qwen2.5-coder-local:7b`，72 份输出，温度 0，max_tokens 768）：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833，差值 +0.0833 / +0.1666。扩展 A2（`minicpm-v:8b`，另 72 份）：0.5000 / 0.5000 → 0.5833 / 0.4167，差值 +0.0833 / -0.0833。扩展 A3（`qwen3:4b` 原生 `/api/chat` `think=false`，另 72 份）：0.5000 / 0.5000 → 0.5000 / 0.4167，差值 +0.0000 / -0.0833；69/72 次因 reasoning 文本写入正文而截断。E03 同义词 v2 复核 A/A2 汇总不变，A3 另记 `track_a3_v2_crosscheck.json` 汇总也不变。扩展 A4（`deepseek-r1:8b`，`num_predict=2048`，另 72 格）：70 份非空 + 2 次空 content（E06 原版），按 12-22 补定的「空回答计未通过」口径计分，原版 0.5833 / 0.2500 → 优化版 0.7500 / 0.6667，差值 +0.1667 / +0.4167，v2 复核汇总不变；该口径非预注册原文，留档在 track 的 `scoring_convention`。均为本地小样本、12 条规则断言，不外推；证据见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`） |
+| G1 真实在线模型横向实验 | 部分完成（本地小模型执行） | 平台复现避免依赖 API Key；真实模型方差改用四个本地 Ollama 小模型测试，非在线大模型 | 路径 A（`qwen2.5-coder-local:7b`，72 份输出，温度 0，max_tokens 768）：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833，差值 +0.0833 / +0.1666。扩展 A2（`minicpm-v:8b`，另 72 份）：0.5000 / 0.5000 → 0.5833 / 0.4167，差值 +0.0833 / -0.0833。扩展 A3（`qwen3:4b` 原生 `/api/chat` `think=false`，另 72 份）：0.5000 / 0.5000 → 0.5000 / 0.4167，差值 +0.0000 / -0.0833；69/72 次因 reasoning 文本写入正文而截断。E03 同义词 v2 复核 A/A2 汇总不变，A3 另记 `track_a3_v2_crosscheck.json` 汇总也不变。扩展 A4（`deepseek-r1:8b`，`num_predict=2048`，另 72 格）：70 份非空 + 2 次空 content（E06 原版），按 12-22 补定的「空回答计未通过」口径计分，原版 0.5833 / 0.2500 → 优化版 0.7500 / 0.6667，差值 +0.1667 / +0.4167，v2 复核汇总不变；该口径非预注册原文，留档在 track 的 `scoring_convention`。均为本地小样本、12 条规则断言，不外推；证据见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`operator=assistant`） |
 | G2 多模态 / 浏览器 / 游戏 Agent | 刻意不做 | 超出“理解 LLM Agent 核心机制”的最小闭环，会稀释五层地图 | 不列入学时；作为选学线索 |
-| G3 生产部署、权限系统与密钥管理 | 刻意不做 | 用户要求不先搭前后端与数据库；平台先以内容与复现成立 | 只在第 3、6 站做设计层判断 |
+| G3 生产部署、权限系统与密钥管理 | 刻意不做 | 用户要求不先搭前后端与数据库；平台先以内容与复现成立 | 只在第 3、6 站做设计层判断；2026-12-31 在第 4 站 §10 补窄专题《事件驱动与两级模型门控》（仅讲触发边界与成本/误差公式，不展开生产部署与监控） |
 | G4 微调训练实操 | 边界外 | 与作品集包装同属外围；保留决策层 | 不做；需要时另开课程 |
 | G5 Dify 与其他框架全景 | 边界外 | 全览容易变成 API 导览，无法验证理解深度 | 只固定两框架读循环 |
 | G6 多模态检索与 rerank 模型实测 | 条件不足 | 第 2 站复现用哈希向量与合成语料，不冒充真实 embedding 效果 | 讲义明确边界；真实 rerank 只在参考项目锚点说明 |
-| G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口，不伪造出处。第六批新增间接佐证：S116 把技能自进化拆为 critique（提出学什么）与 validation（决定留什么）并实证二者不可互替，S117 实证专用升沉工具对自主行动失败出口的约束；二者仍非直接命名“三权分离”的理论模型 |
-| G8 实证路径（原定本人，助手本机代跑） | 已完成，待用户审阅 | 黑盒 A/B（含 A2 第二模型、A3 第三模型、A4 第四模型与哈希链；A4 70 份非空 + 2 次空 content 按「空回答计未通过」口径记 ready）、按 NOTE-31 搭 agent team、hello-agents 第 4/7/8/9/10/11/12 章本地示例与 Extra05/08 清点由助手在本机执行，非用户亲手 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过。第 8 章补装 `qdrant-client` 后重跑仍受 Neo4j 与 TF-IDF 未 `fit()` 阻断，第 10 章 01/11/12/13/14_test 跑通，失败与阻塞逐项留证 |
-| G9 第三方基准实跑（BFCL / GAIA） | 部分完成（BFCL 单轮七类 simple_python 400 + simple_java 100 + simple_javascript 50 + multiple 200 + parallel 200 + parallel_multiple 200 + irrelevance 240 共 1390 条离线实跑；GAIA 未跑） | 需要下载数据集与官方评分脚本；已确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 官方内置七类，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 **simple_python 366/400 = 91.50%**、**simple_java 50/100 = 50.00%**、**simple_javascript 38/50 = 76.00%**、**multiple 183/200 = 91.50%**、**parallel 147/200 = 73.50%**、**parallel_multiple 160/200 = 80.00%**、**irrelevance 169/240 = 70.42%**；失败分布与耗时见下文与 `evidence/personal_runs/artifacts/g9_bfcl/`；首轮 12 条子集 11/12 证据保留在根目录；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；live、多轮、agentic 与 GAIA 仍未跑，详见下文 |
+| G7 Graph 层三权分离的直系论文 | 证据缺口 | 一手论文没有直接把“生成权/评测权/判定权分离”命名为理论；平台靠多智能体论文、官方指南与真实复盘三角互证 | 标为待补理论缺口。第六批新增间接佐证：S116 把技能自进化拆为 critique（提出学什么）与 validation（决定留什么）并实证二者不可互替，S117 实证专用升沉工具对自主行动失败出口的约束；二者仍非直接命名“三权分离”的理论模型 |
+| G8 实证路径 | 已完成（审阅状态 `pending`） | 黑盒 A/B（含 A2 第二模型、A3 第三模型、A4 第四模型与哈希链；A4 70 份非空 + 2 次空 content 按「空回答计未通过」口径记 ready）、按 NOTE-31 搭 agent team、hello-agents 第 4/7/8/9/10/11/12 章本地示例与 Extra05/08 清点本地执行 | 模板与产物见 `eval/personal_paths.md`、`evidence/personal_runs/`（`operator=assistant`，`review_status=pending`）；`tools/personal_paths_check.py` 校验通过。第 8 章补装 `qdrant-client` 后重跑仍受 Neo4j 与 TF-IDF 未 `fit()` 阻断，第 10 章 01/11/12/13/14_test 跑通，失败与阻塞逐项留证 |
+| G9 第三方基准实跑（BFCL / GAIA） | 部分完成（BFCL 七类单轮共 1390 条离线实跑；GAIA 未跑） | 需要下载数据集与官方评分脚本；已确认 BFCL 存在“官方 prompt + 本地 Ollama 生成 + 官方 AST checker”离线最小路径 | BFCL 官方内置七类，本地 `qwen2.5-coder-local:7b` 生成，官方 `bfcl_eval` AST checker `--partial-eval` 得 **simple_python 366/400 = 91.50%**、**simple_java 50/100 = 50.00%**、**simple_javascript 38/50 = 76.00%**、**multiple 183/200 = 91.50%**、**parallel 147/200 = 73.50%**、**parallel_multiple 160/200 = 80.00%**、**irrelevance 169/240 = 70.42%**；失败分布与耗时见下文与 `evidence/personal_runs/artifacts/g9_bfcl/`；首轮 12 条子集 11/12 证据保留在根目录；评分别名复用 `google/gemma-3-4b-it`，聚合 CSV 零填充分数不引用；live、多轮、agentic 与 GAIA 仍未跑，详见下文 |
 
 ### G9 记录：BFCL 离线最小实跑（2026-12-21，助手本机，operator=assistant）
 
@@ -88,7 +88,7 @@
 | 第 8 章 四类记忆、consolidation、MQE/HyDE | 第 5 站 §6 | 对照吸收；强调平台候选→确认门更严；补装 `qdrant-client` 重跑后 Qdrant 内存模式可建集合，但 Neo4j 仍阻断 01/02/06/08/09，TF-IDF 未 `fit()` 使 04/05 向量化为空，07/10 超时，11 gradio 接口不兼容 |
 | Extra05 / Extra08 Skills 渐进披露 | 第 3 站 §6 | 吸收一句，保留“不能替代权限与审计”的边界 |
 | 第 10 章 MCP/A2A/ANP、第 2 章心智社会 | 第 6 站 §6 | 吸收为协议与治理的区分；本地实跑 MCP 内存/stdio、ANP 注册与择优、任务分发、负载均衡 01/11/12/13/14_test 通过，14_weather_agent 工具注册但最终未有效调用，其余依赖社区 MCP 或常驻 A2A 服务未跑 |
-| 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL 单轮七类共 1390 条离线实跑（simple_python 366/400、simple_java 50/100、simple_javascript 38/50、multiple 183/200、parallel 147/200、parallel_multiple 160/200、irrelevance 169/240），不宣称全量榜单；GAIA 未跑；第 12 章仅 01 本地示例跑通，RL 脚本依赖 TRL/torch 未跑 |
+| 第 12 章 BFCL/GAIA、LLM Judge、Win Rate | 第 7 站 §10、S7-Q5、failure.md | 吸收判分机制；BFCL 单轮七类共 1390 条离线实跑（分项分数见 G9），GAIA 未跑；第 12 章仅 01 本地示例跑通，RL 脚本依赖 TRL/torch 未跑 |
 | Extra10 自进化四类闭环 | 第 4 站 §6 | 外部参照，强调可评估、可回滚 |
 | 第 7 章自研框架、第 11 章 Agentic RL、第 13–16 章综合项目 | 第 8 站 §5、第 9 站 §6 | 选读线索；不替换固定框架读码，不并入综合实战 |
 | 第 5 章低代码、第 6 章多框架、TerminalTool | 无 | 明确不做，理由见拆解报告第五节 |
@@ -105,7 +105,7 @@
 本次额外做了大厂公开内容、GitHub 高热项目与现成教学网站的横向调研，完整结果在 `docs/external_landscape.md`，仓库快照在 `evidence/github_repos_snapshot.json`。对覆盖差距的影响只有三点：
 
 1. **新增对照对象**：OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners、Google/Kaggle 5-Day AI Agents，以及 Datawhale、李博杰开源书等中文教程。它们的共同长项是托管平台集成、多模态/浏览器环境、社区与证书；这些仍登记为 G2、G3 缺口，不补进 10 站。
-2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都把 Harness / 驾驭工程作为中心词，说明平台第 4 站与五层骨架的 Harness 层不是自造概念；但平台仍以手写最小复现和参考项目真实 trace 为准，不照搬任何一家。
+2. **Harness 术语有了行业出处**：Anthropic（S39）、阿里 AgentScope（S50）、腾讯 LoopForge（S51）、DeepSeek Harness（S57）、信通院报告（S59）都以 Harness / 驾驭工程为中心词，是平台第 4 站 Harness 概念的行业出处。
 3. **框架与产品继续不展开**：GitHub 高热里的 n8n、dify、LangChain、CrewAI、AutoGen（已归档）等只作生态坐标，维持 G5“框架全景不做”；Coding Agent 仓库（codex、gemini-cli、opencode、OpenHands 等）只在第 3、4、9 站作选读线索，不增加依赖。
 
 ---

@@ -4,8 +4,6 @@
 
 ## 1. 学习目标
 
-学完这一节，你将能够：
-
 - 跑通带参数校验、未知工具、超时重试、确认闸与幂等键的工具调用；
 - 分清三类不该重试的错误（未知工具、参数错、未确认）与一类可以有限重试的错误（超时）；
 - 说出“调用/结果按 id 成对”和“写入只发生一次”在代码里靠什么保证。
@@ -43,7 +41,7 @@ python -X utf8 examples/02-tool-calling/tool_calling.py
 汇总：stop_reason=final, search_calls=2, save_effects=1, errors_returned=3, audit_records=7
 ```
 
-## 4. 自测小任务（确认自己真的懂了）
+## 4. 自测小任务
 
 - [ ] 把脚本里第 5、6 步的 `idempotency_key` 改成两个不同的值，先预测 `save_effects` 会变成多少，再跑 `--selftest` 看哪条断言失败。
 - [ ] 把 `Sandbox` 的 `approved` 设为 `False` 再执行一次保存，观察返回什么、`save_effects` 是否变化。

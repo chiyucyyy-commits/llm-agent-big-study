@@ -1,7 +1,6 @@
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
 
 import public_text
 
@@ -77,138 +76,126 @@ STATION_DOCS = [
 ]
 
 DOC_GROUPS = [
-    {"label": "开始", "items": [
+    {"label": "开始与学习路线", "desc": "先读这里，选对路线、避开误区", "items": [
         ("README.md", "使用说明"),
+        ("human/00-roadmap.md", "学习路线图"),
         ("docs/README.md", "文档导航"),
         ("docs/capabilities.md", "能力终点"),
-        ("docs/roadmap.md", "路线与对账"),
-        ("docs/external_landscape.md", "外部生态调研"),
-        ("docs/sources.md", "来源清单"),
-        ("docs/misconceptions.md", "误区清单"),
-        ("docs/known_uncertainties.md", "已知不确定"),
-        ("docs/coverage-gap.md", "覆盖差距"),
-        ("docs/open_source_prototypes.md", "开源发布参考原型对照"),
-        ("CHANGELOG.md", "变更记录"),
+        ("docs/roadmap.md", "五层骨架与路线对账"),
+        ("docs/misconceptions.md", "常见误区清单"),
+        ("CHANGELOG.md", "更新记录"),
     ]},
-    {"label": "双轨入口 · 人类轨道", "items": [
-        ("human/00-roadmap.md", "学习路线图"),
-        ("human/01-concepts/01-agent-vs-chat.md", "概念 01 · Agent 与对话模型"),
-        ("human/01-concepts/02-context-engineering.md", "概念 02 · Context 不是 Prompt"),
-        ("human/01-concepts/03-tool-use.md", "概念 03 · Tool Use"),
-        ("human/01-concepts/04-memory-and-state.md", "概念 04 · Memory 与 State"),
-        ("human/01-concepts/05-harness-and-eval.md", "概念 05 · Harness 与闭环验证"),
+    {"label": "概念速通与机制精讲", "desc": "零基础先看速通，进阶读机制精讲", "items": [
+        ("human/01-concepts/01-agent-vs-chat.md", "01 · Agent 与对话模型"),
+        ("human/01-concepts/02-context-engineering.md", "02 · Context 不是 Prompt"),
+        ("human/01-concepts/03-tool-use.md", "03 · Tool Use 工具使用"),
+        ("human/01-concepts/04-memory-and-state.md", "04 · Memory 与 State"),
+        ("human/01-concepts/05-harness-and-eval.md", "05 · Harness 与闭环验证"),
         ("human/02-tutorials/01-hello-agent.md", "实验 01 · 最小可用 Agent"),
         ("human/02-tutorials/02-tool-calling.md", "实验 02 · 工具调用与错误处理"),
-        ("examples/01-hello-agent/README.md", "示例 01 · 最小可用 Agent 说明"),
-        ("examples/02-tool-calling/README.md", "示例 02 · 工具调用说明"),
+        ("docs/agent-concepts-deep-dive.md", "核心概念精讲（机制与数字）"),
     ]},
-    {"label": "双轨入口 · Agent 轨道", "items": [
-        ("AGENTS.md", "AGENTS（Agent 入口）"),
+    {"label": "术语词典与外部参照", "desc": "查名词、看岗位需求分布与边界", "items": [
+        ("docs/concept-glossary.md", "术语与概念词典（280 条）"),
+        ("docs/job-market-terms.md", "岗位招聘术语提及分析"),
+        ("docs/concept-reconciliation.md", "概念三源对账"),
+        ("docs/external_landscape.md", "外部生态概览"),
+        ("docs/sources.md", "来源清单"),
+        ("docs/open_source_prototypes.md", "开源参考原型对照"),
+    ]},
+]
+EXTRA_DOC_GROUPS = [
+    {"label": "评测与评分", "desc": "前测定位薄弱站，后测检验掌握度", "items": [
+        ("eval/pre_test.md", "前测卷"),
+        ("eval/post_test.md", "后测卷"),
+        ("eval/criteria.md", "判据与观察点"),
+        ("eval/rubric_blind.md", "盲评 rubric"),
+        ("eval/rubric_capstone.md", "综合实战评分尺"),
+        ("eval/personal_paths.md", "三条实证路径"),
+        ("docs/known_uncertainties.md", "已知不确定项"),
+    ]},
+    {"label": "提示词库与示例", "desc": "64 条中英提示词与最小示例说明", "items": [
+        ("prompt_lab/library.md", "提示词库总览"),
+        ("prompt_lab/README.md", "提示词库使用说明"),
+        ("prompt_lab/rubric.md", "评测 rubric"),
+        ("prompt_lab/benchmarks.md", "评测基准说明"),
+        ("examples/01-hello-agent/README.md", "示例 01 · 代码说明"),
+        ("examples/02-tool-calling/README.md", "示例 02 · 代码说明"),
+        ("docs/coverage-gap.md", "覆盖差距说明"),
+    ]},
+    {"label": "给 Agent 的规范", "desc": "给编码 Agent 读取的能力边界与契约", "items": [
+        ("AGENTS.md", "AGENTS.md（Agent 入口）"),
         ("agent/capabilities/reasoning.md", "能力规范 · 推理与规划"),
         ("agent/capabilities/tool-use.md", "能力规范 · 工具使用"),
         ("agent/capabilities/memory-and-state.md", "能力规范 · 记忆与状态"),
         ("agent/protocols/io-schema.md", "契约 · 输入输出结构"),
         ("agent/protocols/error-handling.md", "契约 · 失败与回退"),
-        ("agent/evals/basic-checks.jsonl", "基础自检集（10 条 JSONL）"),
-    ]},
-    {"label": "评测", "items": [
-        ("eval/pre_test.md", "前测卷"),
-        ("eval/post_test.md", "后测卷"),
-        ("eval/criteria.md", "判据与观察点"),
-        ("eval/rubric_blind.md", "盲评 rubric"),
-        ("eval/rubric_capstone.md", "综合实战 rubric"),
-        ("eval/personal_paths.md", "三条实证路径"),
-    ]},
-    {"label": "实证路径产物", "items": [
-        ("evidence/personal_runs/artifacts/track_b/team.md", "路径 B 团队分工"),
-        ("evidence/personal_runs/artifacts/track_b/run_log.md", "路径 B 运行日志"),
-        ("evidence/personal_runs/artifacts/track_b/task_output.md", "路径 B 任务结论"),
-        ("evidence/personal_runs/artifacts/track_b/lessons.md", "路径 B 复盘"),
-        ("evidence/personal_runs/artifacts/track_b/handoff_01_env.md", "路径 B 环境核查交接"),
-        ("evidence/personal_runs/artifacts/track_b/handoff_02_audit.md", "路径 B 证据审查交接"),
-        ("evidence/personal_runs/artifacts/g9_bfcl/README.md", "G9 BFCL 离线最小实跑证据"),
-        ("evidence/personal_runs/artifacts/ocr/README.md", "截图 OCR 入库辅助回归"),
+        ("agent/evals/basic-checks.jsonl", "基础自检集（10 条）"),
     ]},
 ]
-for _s in STATIONS:
-    DOC_GROUPS.append({
-        "label": f"第 {_s['num']} 站 · {_s['title']}",
-        "items": [(f"stations/{_s['id']}/{name}", label) for name, label in STATION_DOCS],
-    })
-DOC_GROUPS += [
-    {"label": "提示词库", "items": [
-        ("prompt_lab/library.md", "提示词库"),
-        ("prompt_lab/README.md", "说明"),
-        ("prompt_lab/rubric.md", "评测 rubric"),
-        ("prompt_lab/benchmarks.md", "评测基准调研"),
-    ]},
-    {"label": "材料入库与溯源", "items": [
-        ("prompt_lab/corpus_cleaning.md", "语料清洗记录"),
-        ("prompt_lab/intake_playbook.md", "材料入库方案"),
-        ("prompt_lab/notes/notes_ideas.md", "随手记思路汇总"),
-        ("prompt_lab/notes/synthesis.md", "随手记提示词归纳"),
-    ]},
-    {"label": "批次归档", "items": [
-        ("prompt_lab/batches/notes_batch3.md", "第三批材料盘点"),
-        ("prompt_lab/batches/notes_batch4.md", "第四批材料盘点"),
-        ("prompt_lab/batches/notes_batch5.md", "第五批材料盘点"),
-        ("prompt_lab/batches/notes_batch6.md", "第六批材料盘点"),
-        ("prompt_lab/batches/notes_batch7.md", "第七批材料盘点"),
-        ("prompt_lab/batches/notes_batch8.md", "第八批材料盘点"),
-        ("prompt_lab/batches/closure_batch4.md", "第四批落地闭环"),
-    ]},
-    {"label": "概念词典与三源对账", "items": [
-        ("docs/concept-glossary.md", "术语与概念词典（272 条）"),
-        ("docs/job-market-terms.md", "岗位招聘术语提及分析"),
-        ("docs/concept-reconciliation.md", "跨项目与调研文章概念对账"),
-    ]},
-    {"label": "调研", "items": [
-        ("research/concept_expansion_1224/README.md", "概念知识三源扩充调研说明"),
-        ("research/agent_surface_and_rea/README.md", "指令面治理调研说明"),
-        ("research/agent_surface_and_rea/调研报告_指令面治理.md", "指令面治理调研报告"),
-        ("research/agent_surface_and_rea/REA_skill_逆向拆解.md", "REA skill 逆向拆解"),
-        ("research/agent_surface_and_rea/85个界面交互术语.md", "85 个界面交互术语"),
-        ("research/hello_agents/拆解报告.md", "hello-agents 深度拆解"),
-        ("research/agent_ecosystem_2026/README.md", "外部生态扩展说明"),
-        ("research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md", "外部生态与概念边界扩展"),
-        ("research/agent_practices_1223/README.md", "Agent 工程实践调研说明"),
-        ("research/agent_practices_1223/调研报告_Agent工程实践11篇.md", "11 篇 Agent 工程实践调研报告"),
-        ("research/agent_practices_1223/REA_逆向拆解_11篇系统.md", "11 篇系统 REA 逆向拆解"),
-        ("research/foundation_spatial_1223/README.md", "基座模型与空间智能调研说明"),
-        ("research/foundation_spatial_1223/调研报告_基座模型与空间智能3篇.md", "3 篇基座模型与空间智能调研报告"),
-        ("research/foundation_spatial_1223/REA_逆向拆解_3篇系统.md", "3 篇系统 REA 逆向拆解"),
-        ("research/agent_frameworks_top10_1224/README.md", "Agent 框架 TOP10 复核与 DeerFlow 拆解说明"),
-        ("research/agent_frameworks_top10_1224/调研报告_Agent框架TOP10复核与DeerFlow拆解.md", "Agent 框架 TOP10 复核与 DeerFlow 拆解报告"),
-        ("research/agent_harness_minimal_1224/README.md", "手搓 Agent Harness 文章调研说明"),
-        ("research/agent_harness_minimal_1224/调研报告_从0到1手搓AgentHarness.md", "手搓 Agent Harness 文章调研报告"),
-        ("research/agent_harness_minimal_1224/REA_逆向拆解_最小AgentHarness.md", "最小 Agent Harness REA 逆向拆解"),
-        ("research/dots_lifearena_lifeworld_1224/README.md", "Dots LifeArena 与 LifeWorld 调研说明"),
-        ("research/dots_lifearena_lifeworld_1224/调研报告_Dots_LifeArena与LifeWorld.md", "Dots LifeArena 与 LifeWorld 调研报告"),
-        ("research/dots_lifearena_lifeworld_1224/REA_逆向拆解_LifeArena与LifeWorld.md", "LifeArena 与 LifeWorld REA 逆向拆解"),
-        ("research/qoder_video_agent_1224/README.md", "Qoder 视频 Agent 文章调研说明"),
-        ("research/qoder_video_agent_1224/调研报告_Qoder视频Agent工程实践.md", "Qoder 视频 Agent 工程实践调研报告"),
-        ("research/qoder_video_agent_1224/REA_逆向拆解_Qoder视频Agent.md", "Qoder 视频 Agent REA 逆向拆解"),
-        ("research/deltascience_v11_1224/README.md", "DeltaScience v1.1 文章调研说明"),
-        ("research/deltascience_v11_1224/调研报告_DeltaScience_v1.1.md", "DeltaScience v1.1 科研评测系统调研报告"),
-        ("research/deltascience_v11_1224/REA_逆向拆解_DeltaScience_v1.1.md", "DeltaScience v1.1 REA 逆向拆解"),
-        ("research/bigtech_agent_architecture_1229/README.md", "三巨头 Agent 工程路线调研说明"),
-        ("research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md", "三巨头 Agent 工程路线调研报告"),
-        ("research/bigtech_agent_architecture_1229/REA_逆向拆解_三巨头Agent体系.md", "三巨头 Agent 体系 REA 逆向拆解"),
-        ("research/five_articles_1230/README.md", "五篇文章调研说明（2026-12-30）"),
-        ("research/five_articles_1230/调研报告_五篇文章全文深读与回源.md", "五篇文章全文深读与回源调研报告"),
-        ("research/five_articles_1230/REA_逆向拆解_五篇文章.md", "五篇文章 REA 逆向拆解"),
-    ]},
-    {"label": "仓库审计", "items": [
-        ("docs/audits/2026-12-22-repository-cleanup.md", "仓库审计报告"),
-    ]},
-    {"label": "每日认知拓展", "items": [
-        ("docs/每日认知拓展/index.md", "每日认知拓展索引"),
-        ("docs/每日认知拓展/2026-12-23_必要多样性.md", "每日认知拓展 · 必要多样性"),
-        ("docs/每日认知拓展/2026-12-24_上下文位置效应.md", "每日认知拓展 · 上下文位置效应"),
-        ("docs/每日认知拓展/2026-12-27_率失真.md", "每日认知拓展 · 率失真"),
-        ("docs/每日认知拓展/2026-12-31_链接腐烂.md", "每日认知拓展 · 链接腐烂"),
-    ]},
+ALL_DOC_GROUPS = DOC_GROUPS + EXTRA_DOC_GROUPS
+
+NON_EMBEDDED_PREFIXES = (
+    "research/",
+    "docs/audits/",
+    "docs/每日认知拓展/",
+    "prompt_lab/batches/",
+    "prompt_lab/notes/",
+    "evidence/personal_runs/artifacts/",
+)
+NON_EMBEDDED_EXACT = {
+    "prompt_lab/corpus_cleaning.md",
+    "prompt_lab/intake_playbook.md",
+}
+
+
+def is_non_embedded(rel):
+    return rel in NON_EMBEDDED_EXACT or any(rel.startswith(p) for p in NON_EMBEDDED_PREFIXES)
+
+
+def embedded_doc_rels():
+    rels = [rel for group in ALL_DOC_GROUPS for rel, _ in group["items"]]
+    for _g in STATION_GROUPS:
+        for _st in _g["stations"]:
+            for _d in _st["docs"]:
+                if _d["p"] not in rels:
+                    rels.append(_d["p"])
+    return rels
+
+
+def archive_label_map():
+    extra = {}
+    for p in sorted(ROOT.rglob("*.md")):
+        if any(part in {".git", ".venv", ".ctx", ".github", ".pytest_cache"} for part in p.parts):
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        if not is_non_embedded(rel):
+            continue
+        m = re.search(r"^#\s+(.+?)\s*$", p.read_text(encoding="utf-8"), re.M)
+        title = m.group(1).strip() if m else rel.rsplit("/", 1)[-1]
+        title = re.sub(r"（\d{4}-\d{2}-\d{2}.*?）", "", title).strip()
+        extra[rel] = title
+    return extra
+
+STATION_GROUPS = [
+    {"label": "地基", "desc": "基线与提示契约", "nums": ["00", "01"]},
+    {"label": "核心机制", "desc": "上下文与工具循环", "nums": ["02", "03", "04", "05"]},
+    {"label": "协作与验证", "desc": "多角色治理与评测证据", "nums": ["06", "07"]},
+    {"label": "框架与实战", "desc": "框架取舍与综合项目", "nums": ["08", "09"]},
 ]
+for _g in STATION_GROUPS:
+    _sitems = []
+    for _s in STATIONS:
+        if _s["num"] not in _g["nums"]:
+            continue
+        _sitems.append({
+            "num": _s["num"],
+            "id": _s["id"],
+            "title": _s["title"],
+            "depth": _s.get("depth", ""),
+            "docs": [{"l": label, "p": f"stations/{_s['id']}/{name}"} for name, label in STATION_DOCS],
+        })
+    _g["stations"] = _sitems
 
 SLOT_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
 VERSION_LINE_RE = re.compile(r"^版本[：:]\s*v\d+(?:\.\d+)?[ \t]*\r?\n+")
@@ -243,20 +230,24 @@ def slot_tokens(text, lang, labels):
 
 
 def collect_docs():
-    listed = [rel for group in DOC_GROUPS for rel, _ in group["items"]]
+    listed = [rel for group in ALL_DOC_GROUPS for rel, _ in group["items"]]
+    for _g in STATION_GROUPS:
+        for _st in _g["stations"]:
+            for _d in _st["docs"]:
+                listed.append(_d["p"])
     missing = [rel for rel in listed if not (ROOT / rel).exists()]
     if missing:
         raise SystemExit(f"build_index: 文档不存在: {missing}")
-    docs = {rel: (ROOT / rel).read_text(encoding="utf-8") for rel in listed}
-    extra = sorted(
-        p.relative_to(ROOT).as_posix()
-        for p in ROOT.rglob("*.md")
-        if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts and ".pytest_cache" not in p.parts and p.relative_to(ROOT).as_posix() not in docs
-    )
-    if extra:
-        raise SystemExit(f"build_index: 以下 Markdown 未加入 DOC_GROUPS: {extra}")
-    lib = [{"label": g["label"], "items": [{"p": rel, "l": label} for rel, label in g["items"]]} for g in DOC_GROUPS]
-    return lib, docs
+    docs = {}
+    for rel in listed:
+        if rel not in docs:
+            docs[rel] = (ROOT / rel).read_text(encoding="utf-8")
+    lib = [{"label": g["label"], "desc": g["desc"], "items": [{"p": rel, "l": label} for rel, label in g["items"]]} for g in ALL_DOC_GROUPS]
+    station_lib = [
+        {"label": _g["label"], "desc": _g["desc"], "stations": _g["stations"]}
+        for _g in STATION_GROUPS
+    ]
+    return lib, docs, station_lib
 
 
 def collect_prompts():
@@ -300,18 +291,6 @@ def js_json(obj):
     )
 
 
-def render_sidebar():
-    rows = []
-    for s in STATIONS:
-        doc = f"stations/{s['id']}/讲义.md"
-        href = "#/doc/" + quote(doc)
-        title = f"{s['num']} {s['title']} · 讲义"
-        rows.append(
-            f'          <li><a href="{href}" data-doc="{doc}" data-t="{s["num"]} {s["title"]}" title="{title}"><i>{s["num"]}</i>{s["nav"]}</a></li>'
-        )
-    return "\n".join(rows)
-
-
 def render_prompt_counts(data):
     stats = data.get("stats", {})
     tax = data.get("taxonomy", {})
@@ -341,7 +320,6 @@ def render_stats_values(docs):
     hi_width = 3 if max(nums) >= 100 else 2
     src_range = f"S{min(nums):02d}–S{max(nums):0{hi_width}d}"
     return {
-        "<!--SIDE_STATIONS-->": render_sidebar(),
         "<!--N_STATIONS-->": str(len(STATIONS)),
         "<!--N_NODES-->": str(len(NODES)),
         "<!--N_RELATIONS-->": str(len(RELATIONS)),
@@ -387,8 +365,13 @@ def build_html():
     style = (TPL / "style.css").read_text(encoding="utf-8")
     body = (TPL / "body.html").read_text(encoding="utf-8")
     script = (TPL / "app.js").read_text(encoding="utf-8")
-    doc_lib, docs = collect_docs()
-    transform = public_text.build_transformer(doc_lib)
+    doc_lib, docs, station_lib = collect_docs()
+    transform_groups = (
+        doc_lib[:3]
+        + [{"label": f"第 {_st['num']} 站 · {_st['title']}", "items": [{"p": d["p"], "l": d["l"]} for d in _st["docs"]]} for _g in station_lib for _st in _g["stations"]]
+        + doc_lib[3:]
+    )
+    transform = public_text.build_transformer(transform_groups, extra_full=archive_label_map())
     docs = {rel: transform(txt) for rel, txt in docs.items()}
     validate_learning_tools(docs)
     nodes = [{k: (transform(v) if isinstance(v, str) else [transform(x) for x in v] if isinstance(v, list) else v) for k, v in n.items()} for n in NODES]
@@ -414,10 +397,11 @@ def build_html():
     html = html.replace("__PROMPTS__", js_json(prompts))
     html = html.replace("__PROMPT_TAXONOMY__", js_json(taxonomy))
     html = html.replace("__DOC_LIB__", js_json(doc_lib))
+    html = html.replace("__STATION_LIB__", js_json(station_lib))
     html = html.replace("__DOCS__", js_json(docs))
     html = html.replace("__LEARNING_MAP__", js_json(LEARNING_MAP["root"]))
     html = html.replace("__FLASHCARDS__", js_json(FLASHCARDS["cards"]))
-    return html, len(docs), len(doc_lib), len(prompts)
+    return html, len(docs), len(doc_lib) + len(station_lib), len(prompts)
 
 
 def main():

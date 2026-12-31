@@ -57,12 +57,6 @@
           <li><a href="#docs" data-t="文档索引"><i>09</i>文档索引</a></li>
         </ol>
       </div>
-      <div class="side-group">
-        <p class="side-label">各站讲义</p>
-        <ol class="side-links side-stations">
-<!--SIDE_STATIONS-->
-        </ol>
-      </div>
     </nav>
     <p class="side-tip">按 <kbd>/</kbd> 或 <kbd>Ctrl K</kbd> 搜索章节、文档、命令与全文</p>
   </aside>
@@ -72,6 +66,9 @@
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sideNav" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="side-toggle" id="sideToggle" type="button" aria-label="收起或展开左侧目录" aria-controls="sideNav" aria-expanded="true" title="收起/展开左侧目录">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
       </button>
       <p class="crumb"><span>学习手册</span><i>/</i><b id="crumbNow">学习路线</b></p>
       <div class="top-actions">
@@ -149,15 +146,15 @@
           </div>
           <div class="layers">
             <div class="layer l1">
-              <div class="layer-head"><h3>Graph</h3><p class="q">用什么治理结构防止 Loop 跑偏</p><span class="where">第 6、7、9 站</span></div>
+              <a class="layer-head" href="#s-06"><h3>Graph</h3><p class="q">用什么治理结构防止 Loop 跑偏</p><span class="where">第 6、7、9 站 →</span></a>
               <div class="layer l2">
-                <div class="layer-head"><h3>Loop</h3><p class="q">系统自己发现改进点、自己跑一轮、自己验</p><span class="where">第 4、9 站</span></div>
+                <a class="layer-head" href="#s-04"><h3>Loop</h3><p class="q">系统自己发现改进点、自己跑一轮、自己验</p><span class="where">第 4、9 站 →</span></a>
                 <div class="layer l3">
-                  <div class="layer-head"><h3>Harness</h3><p class="q">在什么环境里干、干完怎么验</p><span class="where">第 3、4、7 站</span></div>
+                  <a class="layer-head" href="#s-03"><h3>Harness</h3><p class="q">在什么环境里干、干完怎么验</p><span class="where">第 3、4、7 站 →</span></a>
                   <div class="layer l4">
-                    <div class="layer-head"><h3>Context</h3><p class="q">模型知道什么</p><span class="where">第 2、5 站</span></div>
+                    <a class="layer-head" href="#s-02"><h3>Context</h3><p class="q">模型知道什么</p><span class="where">第 2、5 站 →</span></a>
                     <div class="layer l5">
-                      <div class="layer-head"><h3>Prompt</h3><p class="q">这一次怎么说</p><span class="where">第 1 站</span></div>
+                      <a class="layer-head" href="#s-01"><h3>Prompt</h3><p class="q">这一次怎么说</p><span class="where">第 1 站 →</span></a>
                     </div>
                   </div>
                 </div>
@@ -237,12 +234,23 @@
         <section id="concepts" class="sec">
           <div class="sec-head">
             <h2><span class="ch">04</span>概念依赖</h2>
-            <p class="sec-lead">节点字段沿用智能体技能图谱 schema；关系只用 depends_on / verifies / produces / governs / repairs / maps_to 六类。悬停或点选节点，右侧看定义与关系。</p>
+            <p class="sec-lead">42 个概念按 9 个领域分组排布，关系分为依赖、验证、产出、治理、修复、映射 6 类。悬停预览，点选锁定后可在右侧直接跳转到关联概念。</p>
           </div>
           <div class="graph-layout">
             <div class="graph-box">
-              <div class="graph-scroll" tabindex="0" role="region" aria-label="概念依赖图，可横向滚动"><svg id="graph" viewBox="0 0 1040 420" role="img" aria-label="<!--GRAPH_ARIA-->"></svg></div>
+              <div class="cg-bar">
+                <label class="pl-search cg-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input id="cgSearch" type="search" placeholder="搜索概念名称、编号或领域，如 前缀缓存、C23" autocomplete="off" spellcheck="false" aria-label="搜索概念节点">
+                </label>
+                <div class="pl-lang cg-views" role="group" aria-label="概念图视图">
+                  <button type="button" data-cgview="matrix" aria-pressed="true">分层视图</button>
+                  <button type="button" data-cgview="arc" aria-pressed="false">弧线总览</button>
+                </div>
+              </div>
               <div class="legend" id="legend" role="group" aria-label="按关系类型筛选"></div>
+              <div class="cmatrix" id="conceptMatrix" aria-label="按领域分组的概念依赖列表"></div>
+              <div class="graph-scroll" id="graphScroll" tabindex="0" role="region" aria-label="概念依赖弧线图，可横向滚动" hidden><svg id="graph" viewBox="0 0 1040 340" role="img" aria-label="<!--GRAPH_ARIA-->"></svg></div>
             </div>
             <aside class="node-detail" id="nodeDetail" aria-live="polite"></aside>
           </div>
@@ -427,7 +435,7 @@
         <section id="docs" class="sec">
           <div class="sec-head">
             <h2><span class="ch">09</span>文档索引</h2>
-            <p class="sec-lead">全部 <span id="docCount"><!--DOC_COUNT--></span> 篇文档都内嵌在这个页面里，点开即在页内阅读；打开后按 <kbd>/</kbd> 可在左侧搜索全文。</p>
+            <p class="sec-lead">精选 <span id="docCount"><!--DOC_COUNT--></span> 篇学习文档内嵌于此，点开即在页内阅读；外部调研报告与过程归档已移出本索引（原文件保留在仓库 <a href="https://github.com/chiyucyyy-commits/llm-agent-big-study/tree/main/research" target="_blank" rel="noopener noreferrer">research 目录 ↗</a>）。</p>
           </div>
           <div class="doc-index" id="docIndex"></div>
         </section>

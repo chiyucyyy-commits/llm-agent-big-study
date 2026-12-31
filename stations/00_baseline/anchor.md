@@ -19,7 +19,9 @@
 2. 再看 `_record_usage`（`:269-303`），对照第 0 站 repro 的 token 与成本输出。
 3. 最后看 `pricing.estimate_cost`（`:191-252`）与 `llm_errors`（`:52-148`），理解成本与错误都是结构化字段，不是自由文本。
 
-## 小取舍说明参考项目在 `pricing.py:205-211` 对未登记模型返回 `priced=False` 且 `cost_est=0.0`。这不是 bug：UI 与预算可以据此显示“未定价”，但如果下游只读 `cost_est` 不看 `priced`，就会把未知成本当免费。第 0 站要求能指出这个边界。
+## 取舍说明
+
+参考项目在 `pricing.py:205-211` 对未登记模型返回 `priced=False` 和 `cost_est=0.0`：UI 可据此显示“未定价”，但下游只读 `cost_est` 就会把未知成本当免费。
 
 ---
 

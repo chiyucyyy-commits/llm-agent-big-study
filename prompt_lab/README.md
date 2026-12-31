@@ -1,6 +1,6 @@
 # Prompt Lab：提示词清洗、评测与结构化库
 
-位置：`LLM Agent Big Study/prompt_lab`｜当前状态：静态契约评测已通过；两条本地模型黑盒 A/B 与 E03 断言 v2 复核已由助手代跑，待用户审阅（`operator=assistant`）。
+位置：`LLM Agent Big Study/prompt_lab`｜当前状态：静态契约评测已通过；本地模型黑盒 A/B 与 E03 断言复核在本机执行（`operator=assistant`）。
 
 ## 这个目录解决什么
 
@@ -31,10 +31,9 @@
 - 条目：64 条（参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31）；处置：42 条改写、3 条保留（`REF-07`、`CHAT-10`、`RESEARCH-01`）、19 条新增（`PLAT-01` 至 `PLAT-13`、`NOTE-16`、`NOTE-21`、`NOTE-23`、`NOTE-26`、`NOTE-27`、`NOTE-31`）。
 - 分类：10 类（系统契约 10、风格约束 3、学术写作 6、研究调研 11、工程编码 4、数据分析 2、仓库审计 5、视觉设计 6、技术方案 5、元提示词 12）。
 - 去角色人设（2026-12-22）：中文与英文优化版去掉“你是……”“You are …”类角色扮演句，改为任务、输入边界、输出契约、验收的写法；`系统人格` 分类更名为 `系统契约`，新增 `工程编码`、`数据分析` 两类与 12 条平台原创（`PLAT-02` 至 `PLAT-13`）。
-- 静态契约分（满分 20）：原版均值 5.02，优化版均值 19.02，均值差 +14.00；64 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 62 条均 ≥16。2026-12-22 扩充的 12 条平台原创为 19–20 分，只说明要素齐全。
+- 静态契约分（满分 20）：原版均值 5.02，优化版均值 19.02，均值差 +14.00；64 条中优化版最低 11（风格片段 `REF-01`）与 12（风格片段 `NOTE-15`），按片段豁免结构分，其余 62 条均 ≥16。2026-12-22 扩充的 12 条平台原创为 19–20 分。
 - 静态评测 10/10 条不变量通过；`run_ab.py --selftest` 与 `run_ab_v2.py --selftest` 通过（12 用例 × 64 条目引用合法）。
-- 注：`prompt_lab/notes/synthesis.md` 属归纳文档，前两轮 19 条随手记条目的结构、原则与反模式已整理在内；第三批 6 条见 `prompt_lab/batches/notes_batch3.md`，第四批 6 条见 `prompt_lab/batches/notes_batch4.md`。
-- **已代跑（待用户审阅）**：黑盒 A/B 由助手在本机 Ollama 执行，`operator=assistant`。路径 A `qwen2.5-coder-local:7b` 72 份输出：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833。第二模型 A2 `minicpm-v:8b` 另 72 份：原版 0.5000 / 0.5000，优化版 0.5833 / 0.4167；两个本地小样本、12 条规则断言，不外推。E03 同义词 v2 对 144 份输出重打分，汇总与逐格不变。详见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`review_status=pending`）；A/B 汇总与哈希链用 `tools/personal_ab_tally.py`。
+- **黑盒 A/B 本地实测**：在本机 Ollama 上执行，`operator=assistant`。路径 A `qwen2.5-coder-local:7b` 72 份输出：原版 pass@3 0.5000 / pass^3 0.4167，优化版 0.5833 / 0.5833。第二模型 A2 `minicpm-v:8b` 另 72 份：原版 0.5000 / 0.5000，优化版 0.5833 / 0.4167；两个本地小样本、12 条规则断言，不外推。E03 同义词 v2 对 144 份输出重打分，汇总与逐格不变。详见 `eval/personal_paths.md` 与 `evidence/personal_runs/`（`review_status=pending`）；A/B 汇总与哈希链用 `tools/personal_ab_tally.py`。
 
 ## 怎么用
 

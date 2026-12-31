@@ -1,0 +1,622 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "collected_at": "2026-12-31",
+  "scope": "2026-12-31 两篇公众号文章（机器之心 GeneLoop 效率自进化、AI科技评论 罗平 GAIR 2026 具身智能演讲）全文深读 + 关键说法回源核验",
+  "articles": [
+    {
+      "id": "A1",
+      "account": "机器之心",
+      "title": "提速2.23倍、Token狂省56%!GeneLoop效率自进化让智能体越用越省",
+      "published": "2026-12-31",
+      "url": "https://mp.weixin.qq.com/s/UYN29FjoynV6D39NfHjeZQ",
+      "kind": "官方发布（产品 + 评测数字）",
+      "sections": [
+        "开篇：token 随轮数增长",
+        "System 2 / System 1 与结构蒸馏",
+        "GenePool 基因池与 fork",
+        "1,478 组配对、8 大场景",
+        "视频剪辑 201.7 → 90.6 s",
+        "AppWorld 585 题 427 → 448",
+        "AgenticVBench、总耗时、τ² 1,018 次只读查询",
+        "57% 代码复用对照"
+      ]
+    },
+    {
+      "id": "A2",
+      "account": "AI科技评论",
+      "title": "通用 AI 能当机器人的「大脑」，但谁来教它真正动手?",
+      "published": "2026-12-31",
+      "url": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+      "kind": "大会演讲实录（港大罗平，GAIR 2026）",
+      "sections": [
+        "视觉智能十年：CNN → 3D → 生成 → 世界模型",
+        "SANA-Video 2.0",
+        "从视觉智能到物理智能",
+        "EmbodiedGPT → RoboCodeX → RoboTwin → MM-ACT → RxBrain → GroundingPI → CodingDINO",
+        "本体与数据：KAI / KAI Halo / MM-Hand / MMGlove / ContactGlove / EgoWild",
+        "PhysicalRSI 与 RoboDojo",
+        "SMASH / ATLAS / LocoMan / PickMan",
+        "Sol-Engine 与交互式视频"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "EV-GL-01",
+      "article": "A1",
+      "claim": "GeneLoop 是「基于结构与语义分离的效率自进化智能体平台」，官网 geneloop.ai 已开放桌面客户端与 DeepSeek Harness 插件",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/ ; https://geneloop.ai/plugin.html",
+      "location": "首页（Downloads: Windows / macOS / Linux）；plugin.html",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-GL-02",
+      "article": "A1",
+      "claim": "团队来自华中科技大学 + 新加坡国立大学",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/about.html ; https://atc.sigops.org/2026/accepted.html",
+      "location": "About 页 Advisors：Hai Jin、Xiaofei Liao、Bingsheng He；ATC 2026 录用页作者均署 HUST",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-GL-03",
+      "article": "A1",
+      "claim": "学术底子：ATC 2026 录用论文《Make Graphs Great Again: Rethinking LLM Agent Architecture via Structure-Semantic Separation》（Jingyi Jia、Jiale Wang、Haoyi Zhang、Qinbin Li、Xiaofei Liao、Hai Jin，华中科技大学）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://atc.sigops.org/2026/accepted.html",
+      "location": "ATC 2026 Accepted Papers；日程 AI Agents session（11-17）",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-GL-04",
+      "article": "A1",
+      "claim": "AAAI 2026 论文 AutoTool（Efficient Tool Selection for LLM Agents）；GitHub 仓库 GeneLoopAI/geneloop 于 2026-12-30 创建",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/about.html ; https://api.github.com/repos/GeneLoopAI/geneloop",
+      "location": "About 页 Publications；GitHub API created_at=2026-12-30T19:57:55Z",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-GL-05",
+      "article": "A1",
+      "claim": "1,478 组配对测试、8 大场景 = 6 个公开基准 + 2 个自建集：585 + 279 + 147 + 100 + 162 + 110 + 50 + 45",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "Evaluation design and scoring 段与跨基准表",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-06",
+      "article": "A1",
+      "claim": "「执行阶段 Token 下降 11.9%–51.6%」——报告口径是整轮总 Token（Tokens 列），无「执行阶段 Token」列",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "首页头条「−51.6% Total tokens ChartMimic」；跨基准表 Tokens 列",
+      "status": "verified_primary_data",
+      "note": "转述加了「执行阶段」限定语"
+    },
+    {
+      "id": "EV-GL-07",
+      "article": "A1",
+      "claim": "视频剪辑 201.7 → 90.6 秒（2.23×），输出 Token −56%：报告 video-02-06，渲染 3 → 1 次、调用 10 → 6 次、输出 Token −56.1%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "Programmatic Video Editing 段 video-02-06",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-GL-08",
+      "article": "A1",
+      "claim": "官网首页另有一组四镜头剪辑记录：208.8 → 67.9 秒（−67.5%），与 201.7 → 90.6 不是同一次 run",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/",
+      "location": "首页「4:45 PM · 四镜头剪辑」案例",
+      "status": "verified_primary_fulltext",
+      "note": "口径差：不能与 2.23× 案例混引"
+    },
+    {
+      "id": "EV-GL-09",
+      "article": "A1",
+      "claim": "ChartMimic Token −51.6%（162 对：90 收集 + 72 冻结留出）",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "ChartMimic 行（11.0M → 5.32M）",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-10",
+      "article": "A1",
+      "claim": "AppWorld 585 题（168 normal + 417 challenge）总 Token −21.7%（81.77M → 64.04M），请求 −16.8%（8,241 → 6,856）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "AppWorld 全量 585 题表",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-11",
+      "article": "A1",
+      "claim": "AppWorld 最后 195 题 Token −31.6%（143 → 146 / 195）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "Mature Final Third — Last 195 tasks",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-12",
+      "article": "A1",
+      "claim": "AppWorld 通过 427 → 448 / 585；净增 21 道全部来自挑战集（305 → 326 / 417），normal 持平 122 / 168",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "AppWorld split 表；Key takeaways",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-13",
+      "article": "A1",
+      "claim": "AgenticVBench Token −11.9%，通过率 +11.0 pp",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "AgenticVBench 行（100 题：64 确定性 + 36 Repurpose）",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-14",
+      "article": "A1",
+      "claim": "8 项评测主要验收指标增幅 1.8–15.6 个百分点",
+      "confidence": "derived",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "跨基准表主验收指标列（复算 +1.82 ~ +15.56 pp）",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-15",
+      "article": "A1",
+      "claim": "计入已记录的学习与验证开销后，7 项评测总耗时缩短 5.8%–13.6%",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "第 6 节 total wall time incl. all learning and verification cost",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-16",
+      "article": "A1",
+      "claim": "τ²-bench 中 GeneLoop 快系统自动完成 1,018 次只读查询，全部成功、未误改数据",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "τ²-bench 行「1,018 auto calls, 0 failures」；第 6 节 0 unintended writes",
+      "status": "partially_verified_self_report"
+    },
+    {
+      "id": "EV-GL-17",
+      "article": "A1",
+      "claim": "代码复用对照：同通过率下少用 57% Token（90 题消融：−57.0% Token、−50.7% 成本，另 270 对不计入 1,478）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "AppWorld 90-task cross-model scaling",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-18",
+      "article": "A1",
+      "claim": "文章未提的负例：AgenticVBench Repair 1 → 0 / 18（严格 judge.py）；Repurpose Token +7.7%、请求 +6.2%、交付 21 → 33 / 36；τ² Airline 25 / 50、Token 2.26M → 2.75M",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "第 4 节 AgenticVBench boundaries；第 6 节 τ² Airline",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-19",
+      "article": "A1",
+      "claim": "两个运行时机制：Partial Folding（抽可复用代码、本地认证、新输入直接跑、交回模型）与 Transparent Tool Continuation（只读调用沿无环依赖图自动补全、不加新 tool schema）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html ; https://geneloop.ai/geneloop-launch.html",
+      "location": "Evaluation design 段「GeneLoop uses two runtime mechanisms」",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-GL-20",
+      "article": "A1",
+      "claim": "认证 / 验证时间计入总账：τ² 20.5 s、AgenticVBench 231.1 s、AppWorld 1,070.6 s、InfoOrgBench 53.62 min；离线模型费 $0（视频 $0.024）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "跨基准表 Wall time 列与脚注",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-21",
+      "article": "A1",
+      "claim": "4 模型 90 题消融（另 270 对）：Token −14.4% ~ −29.8%，不同底模幅度不同",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html",
+      "location": "AppWorld 4-Model Scaling 段",
+      "status": "verified_primary_data"
+    },
+    {
+      "id": "EV-GL-22",
+      "article": "A1",
+      "claim": "两处未回源的断言：「token 消耗随对话轮数、任务长度呈指数级攀升」「首个基于结构与语义分离的效率自进化智能体平台」",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/UYN29FjoynV6D39NfHjeZQ",
+      "location": "文章开篇；第 2 段",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-01",
+      "article": "A2",
+      "claim": "罗平：香港大学计算与数据科学学院教授 / 副院长、超维动力联合创始人；GAIR 2026（第九届，12-18 ~ 19，深圳前海）「空间智能与多模态」论坛主席，演讲《从视觉智能到物理智能：一场持续的探索》",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.eefocus.com/article/2142021.html ; https://www.infoq.cn/article/rIpDfDZXDoN9L7akct7e",
+      "location": "eefocus 2026-12-24 论坛报道；InfoQ 2026-09-21 创始团队",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-02",
+      "article": "A2",
+      "claim": "同场独立报道：罗平称通用 AI 有望成为机器人的「遥控器」，但「类人竞技级别的复杂运动仍需专门的技术积累」；回顾港大 MMLab 自 2019 年以来的具身研究；落点为「用真实交互数据校准仿真，最终不依赖真机训练数据的真机部署」",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.eefocus.com/article/2142021.html",
+      "location": "论坛报道第一段",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LP-03",
+      "article": "A2",
+      "claim": "EmbodiedGPT：2023 年早期具身多模态基础模型（EgoCOT 数据集、7B 前缀调优、高层规划与低层控制闭环）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2305.15021",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-04",
+      "article": "A2",
+      "claim": "RoboCodeX：树状多模态代码生成做机器人行为合成（ICML 2024）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2402.16117 ; https://dl.acm.org/doi/10.5555/3692070.3693552",
+      "location": "abstract；ICML 41st Proceedings",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-05",
+      "article": "A2",
+      "claim": "RoboTwin 1.0（CVPR 2025 Highlight）与 RoboTwin 2.0（ICML 2026，50 个双臂任务，RoboTwin-OD 731 实例 / 147 类）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://robotwin-platform.github.io/ ; https://github.com/robotwin-platform/robotwin",
+      "location": "RoboTwin 2.0 project page abstract；GitHub README",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-06",
+      "article": "A2",
+      "claim": "MM-ACT：CVPR 2026 接收，Ping Luo 末位作者",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2512.00975",
+      "location": "abstract / comments",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-07",
+      "article": "A2",
+      "claim": "RxBrain：腾讯 Robotics X 等，2026-07，arXiv 2607.14187",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2607.14187",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-08",
+      "article": "A2",
+      "claim": "GroundingPI：4B 模型、34 个基准、73.68% 超过 GPT-6 Astra 71.54%（XPeng + PKU + HKU）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2609.39601",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-09",
+      "article": "A2",
+      "claim": "CodingDINO：从图像到代码再到物理场景，arXiv 2611.40817",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2611.40817",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-10",
+      "article": "A2",
+      "claim": "「过去一年实验室采集约 10 万小时 Ego 数据 → EgoWild 涵盖 2000 多种任务、5000 多件物品」——论文 EgoWild 为 538.9 小时 Stage-1 语料、179,049 episodes、125,961 条任务描述、1,282 类物体",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2609.23755",
+      "location": "abstract；同页 paper notes 的 Stage 1 corpus 段",
+      "status": "verified_primary_data",
+      "note": "纠偏：10 万小时是另一套口径（见 EV-LP-11），EgoWild 不是 2000 任务 / 5000 物体"
+    },
+    {
+      "id": "EV-LP-11",
+      "article": "A2",
+      "claim": "10 万小时第一视角数据来自超维动力（Kinetix AI）KAI Halo 头环的众包采集：20+ 场景、累计 10 万小时（2026-09 报道）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.infoq.cn/article/rIpDfDZXDoN9L7akct7e ; https://finance.sina.com.cn/jjxw/2026-09-11/doc-inirmmnf2209695.shtml",
+      "location": "InfoQ「累计采集 10 万小时第一人称数据」；新浪财经「超 10 万小时第一视角视频」",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-12",
+      "article": "A2",
+      "claim": "KAI Halo「八目头环」：2026-04 发布会为「一芯八摄」，2026-08 报道为四摄像头、头戴约 300 余克",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://cj.sina.cn/articles/view/2311077472/89c03e6002002jn8a ; https://www.nfnews.com/content/z6L5nppwoe.html",
+      "location": "新浪财经 2026-04-28；南方+ 2026-08-19",
+      "status": "verified_primary_summary",
+      "note": "口径随时间变化"
+    },
+    {
+      "id": "EV-LP-13",
+      "article": "A2",
+      "claim": "MM-Hand 1.0：21 DoF、~350 g（1.6 版实称 305.49 g）、15 路触觉（1 mm / 0.01 N）、2 掌相机、27 N、腱绳、3D 打印；「成本四位数人民币」应为官网 ~$1,400 材料成本（≈ ¥1 万）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://mmlab.hk/research/MM-Hand/ ; https://arxiv.org/abs/2604.17245",
+      "location": "MM-Hand 项目页规格区",
+      "status": "verified_primary_data",
+      "note": "纠偏：成本口径"
+    },
+    {
+      "id": "EV-LP-14",
+      "article": "A2",
+      "claim": "MM-Hand 通过 10 万次抓握测试",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://humanoid.guide/",
+      "location": "MM-Hand 条目（第三方汇总）",
+      "status": "partially_verified_secondary"
+    },
+    {
+      "id": "EV-LP-15",
+      "article": "A2",
+      "claim": "MMGlove：几百元、适配 20+ 商用手、位置误差 <1 mm、角度 ~1.6°、优于 MANUS",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+      "location": "手套一段",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-16",
+      "article": "A2",
+      "claim": "ContactGlove：指尖 100+ 个接触点",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+      "location": "触觉采集一段",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-17",
+      "article": "A2",
+      "claim": "DexTouch-WM：触觉世界模型，arXiv 2609.20649，100 h 人类交互数据 + 5 h 真机监督",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2609.20649",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-18",
+      "article": "A2",
+      "claim": "PhysicalRSI 1.0：RoboDojo-Sim 36.27 分 / 31.38% SR，GPT-6 Astra 参考 agent 22.48%（+8.90 pp，相对 +39.6%）；叠衣服 27.5% → 60%（五轮）；「System 1–2 协同自进化」，不改底层模型参数",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.infoq.cn/article/KgVsHfX3OEDCkQ0rXELM ; https://mmlab.hk/research/PhysicalRSI.html",
+      "location": "InfoQ 导语与正文；腾讯新闻 2026-09-28",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-19",
+      "article": "A2",
+      "claim": "RoboDojo：42 个仿真任务 + 18 个真机任务、五维能力；2026-07-06 发布；2026-11-11 入选 Claude Fable 5.2 系统卡（唯一机器人 benchmark）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://robodojo-benchmark.com/",
+      "location": "Overview；News 2026-11-11、2026-07-06",
+      "status": "verified_primary_fulltext"
+    },
+    {
+      "id": "EV-LP-20",
+      "article": "A2",
+      "claim": "RoboDojo「28 家企业、8 所高校、3 家科研机构、66 个模型上榜」",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+      "location": "RoboDojo 一段",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-21",
+      "article": "A2",
+      "claim": "SMASH：2026-08-25 第二届世界人形机器人运动会乒乓球决赛 0:2 负北京大学智源研究院联合战队（11:0、11:7）获银牌；11 分制、全自主、智元远征 A3 本体、12 队；开幕式与丁宁同台",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.takungpao.cn/news/2026/08/01M0XCG4BTNWJSVA8WDNP5S223.html ; http://www.xinhuanet.com/digital/20260827/b5a408695d6140f7b2829d1de3455600/c.html ; https://www.wenweipo.com/a/202608/25/AP6a8da572e4b0c1e500263927.html",
+      "location": "大公网 / 新华网 / 文汇报",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-22",
+      "article": "A2",
+      "claim": "ATLAS：arXiv 2611.39194（2026-11-29），一个人类视频 + 一个 prompt，真实人形全身 loco-manipulation；地面抓取 25% → 63%；SIMPLE 三项 29 / 28 / 30 of 30",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2611.39194",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-23",
+      "article": "A2",
+      "claim": "LocoMan：121 个任务、六类能力、14,510 条人类遥操示范、301 个物体、42.37 小时、384 个 3DGS 场景（arXiv 2612.01678）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2612.01678",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-24",
+      "article": "A2",
+      "claim": "LocoMan 细分数：G1 上四项平均 47.5%；8 项未见任务最好 22.5%、换物体 40%、换技能组合 5%",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q ; https://arxiv.org/abs/2612.01678",
+      "location": "摘要未给，仅在文章中",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-25",
+      "article": "A2",
+      "claim": "PickMan：GR00T VLA、腰部 1 自由度 RGB 相机、从 1 万件商品挑 100 件、87% 首抓、95% 三次内、连续抓起放回",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+      "location": "PickMan 一段",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-26",
+      "article": "A2",
+      "claim": "Sol-Engine 赛车：代码游戏引擎维护状态 + 视频扩散模型逐帧渲染 = StreamRender-H3（arXiv 2612.39090，2026-12-23，served on Sol-Engine）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2612.39090",
+      "location": "abstract",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-27",
+      "article": "A2",
+      "claim": "SANA-Video 2.0：5B 模型单张 H100 13.06 秒生成 5 秒 720p；120× faster than Wan 2.2-A14B；Ping Luo 为作者之一",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://arxiv.org/abs/2607.21553 ; https://github.com/NVlabs/Sana/",
+      "location": "abstract；NVlabs/Sana README",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-28",
+      "article": "A2",
+      "claim": "KAI / KaiBot：115 个自由度，单手 36 个自由度（22 主控 + 14 柔顺），173 cm、70 kg、1.7 kWh 半固态电池、18,000 触觉触点",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://cj.sina.cn/articles/view/2311077472/89c03e6002002jn8a ; http://tech.chinadaily.com.cn/a/202604/27/WS69eefc42a310942cc49a97d7.html",
+      "location": "2026-04-27/28 发布会报道",
+      "status": "verified_primary_summary"
+    },
+    {
+      "id": "EV-LP-29",
+      "article": "A2",
+      "claim": "「视觉智能十年：CNN → 3D → 生成 → 世界模型」的时间线叙事",
+      "confidence": "inferred",
+      "authority": "secondary",
+      "source": "https://mp.weixin.qq.com/s/90KKIzulgF1FQteF39tG7Q",
+      "location": "演讲开篇",
+      "status": "article_claim_unverified"
+    },
+    {
+      "id": "EV-LP-30",
+      "article": "A2",
+      "claim": "「机器人还没有自己的 ImageNet」「大模型也吞不下整个机器人」出自 2026-09-12 搜狐对话罗平",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://www.sohu.com/a/1074996976_122178203",
+      "location": "对话标题与正文",
+      "status": "verified_primary_summary"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "CORR-01",
+      "article": "A1",
+      "wrong": "「执行阶段 Token 消耗下降 11.9%–51.6%」/「执行阶段 −21.7%」",
+      "right": "Results 报告口径为整轮总 Token（Tokens 列）；无「执行阶段 Token」列（只有 Exec time 时间口径）",
+      "source": "https://geneloop.ai/geneloop-results-dec2026.html"
+    },
+    {
+      "id": "CORR-02",
+      "article": "A1",
+      "wrong": "把 2.23×（201.7 → 90.6 s）与首页 −67.5%（208.8 → 67.9 s）当成同一个案例",
+      "right": "两组是不同 run：201.7→90.6 为 Results 的 video-02-06；208.8→67.9 暴露在首页四镜头案例",
+      "source": "https://geneloop.ai/"
+    },
+    {
+      "id": "CORR-03",
+      "article": "A2",
+      "wrong": "「过去一年实验室采集约 10 万小时 Ego 数据 → EgoWild 涵盖 2000 多种任务、5000 多件物品」",
+      "right": "10 万小时是超维动力（罗平联合创立）KAI Halo 众包累计；HKU 论文 EgoWild Stage-1 语料为 538.9 h、179,049 episodes、125,961 条任务描述、1,282 类物体",
+      "source": "https://arxiv.org/abs/2609.23755 ; https://www.infoq.cn/article/rIpDfDZXDoN9L7akct7e"
+    },
+    {
+      "id": "CORR-04",
+      "article": "A2",
+      "wrong": "MM-Hand「成本四位数人民币」",
+      "right": "官网 MM-Hand 规格：~$1,400 材料成本（按 7.1 汇率 ≈ ¥9,940，四 / 五位数边界）",
+      "source": "https://mmlab.hk/research/MM-Hand/"
+    },
+    {
+      "id": "CORR-05",
+      "article": "A2",
+      "wrong": "KAI Halo「八目头环」为固定规格",
+      "right": "2026-04 发布会为「一芯八摄」；2026-08 报道为四摄像头、约 300 余克 — 口径随时间变",
+      "source": "https://www.nfnews.com/content/z6L5nppwoe.html"
+    },
+    {
+      "id": "CORR-06",
+      "article": "A2",
+      "wrong": "「RoboDojo 已有 28 家企业、8 所高校、3 家科研机构、66 个模型上榜」",
+      "right": "官网 News 列了大量贡献方与上榜模型，但未给 28/8/3/66 的汇总数字（RoboDojo 论文称初始 30 个模型）",
+      "source": "https://robodojo-benchmark.com/"
+    }
+  ],
+  "counts": {
+    "items": 52,
+    "verified": 43,
+    "partially_verified": 2,
+    "article_only_unverified": 7,
+    "corrections": 6
+  }
+}

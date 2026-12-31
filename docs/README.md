@@ -25,6 +25,7 @@
 | [DeltaScience v1.1 科研评测系统调研](../research/deltascience_v11_1224/调研报告_DeltaScience_v1.1.md) | 2026-12-24 全文深读深势科技《DeltaScience v1.1正式发布》：回源官方平台内嵌数据（13 套配置 × 120 题 × 5 轮）、15 个 Harbor 题包、v1.0 技术报告与 arXiv，复算均分 / CI / pass 指标 / 学科热力 / 退役清单 / 多模态表，与第 4/7 站及用户态 harness 对账 |
 | [三巨头 Agent 工程路线与 REA 拆解](../research/bigtech_agent_architecture_1229/调研报告_Claude_OpenAI_Google_Agent工程路线.md) | 2026-12-29 全文回源 Anthropic / OpenAI / Google 20 份一手工程文、34 页 PDF、ADK 2.0 & Agents SDK 源码与 Interactions API / A2A 规范：10 维对比、同名异义词表、REA 六层拆解与 4 项离线原语复现 |
 | [2026-12-30 五篇文章全文深读与回源](../research/five_articles_1230/调研报告_五篇文章全文深读与回源.md) | 2026-12-31 对 2026-12-30 五篇公众号文章（DataWorks DataAgent 可观测 / Kimi for Science / Agent 成本优化 / 腾讯云开发者年终盘点 / AI Infra 与内存墙）全文深读：34 条回源核验、四条共识 + 三条反证、十站与概念词典对账、REA 六层拆解与 1 处数字勘误 |
+| [2026-12-31 两篇文章全文深读与回源](../research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md) | 2026-12-31 对机器之心 GeneLoop 效率自进化与 AI科技评论 罗平 GAIR 2026 演讲全文深读：56 行回源核验、52 条证据台账、六处口径纠偏（总 Token、两组视频案例、10 万小时 vs EgoWild 538.9 h、MM-Hand 成本等）、REA 六层拆解与离线复算 |
 
 ## 双轨入口
 
@@ -51,7 +52,7 @@
 | 人类轨道（概念速通与教学实验） | `human/` | 路线图、5 篇概念、2 个实验；每篇 3–5 分钟读完，每篇接回十站讲义与对应 Agent 规范 |
 | Agent 轨道（契约与自检） | `agent/` | 能力清单、IO 与错误回退契约、`basic-checks.jsonl`；规则简洁、命令式、可验证 |
 | 最小可运行示例 | `examples/` | 纯标准库、离线可跑、带 `--selftest`；与对应实验互相链接 |
-| 时点性审计报告 | 审计专题目录 | 文件名日期开头，后接英文短横线短标题，标注快照，不冒充长期结论 |
+| 时点性审计报告 | 审计专题目录 | 文件名以日期开头，后接英文短标题，并标注快照日期 |
 | 学习站讲义、复现与诊断题 | `stations/<站>/` | 固定五件套，不拆到其他目录 |
 | 试卷、rubric 与评分脚本 | `eval/` | 改动判据或观察点须同步写入 `CHANGELOG.md` |
 | 提示词正文与双语库 | `prompt_lab/prompts.json` | 唯一手改源；`library.md` 由 `build_library.py` 生成，不手改 |

@@ -1,6 +1,6 @@
 # 开源发布整改的参考原型对照
 
-本文登记本项目开源发布整改（许可证、社区规范、README、网站外链、公开靶子、CI 与引用元数据）每一项对应的**外部参考原型**与取舍。规则：没有原型对照的做法不直接照搬；原型只能证明“成熟项目怎么做”，不能替代本仓库自己的门禁与实测。
+本文登记开源发布整改（许可证、社区规范、README、网站外链、公开靶子、CI 与引用元数据）的**外部参考原型**与取舍；最终口径以本仓库门禁与实测为准。
 
 所有原型均按固定 commit 或抓取时点快照核对；原文文件不入库，SHA-256（LF 归一）、行数、首尾行摘录登记在 `evidence/opensource_reference_prototypes.json`（schema `opensource_reference_prototypes/v1`）。核对方式：`curl` 拉取对应 commit 的原文件，归一 `\r\n` 为 `\n` 后算 SHA-256。
 
@@ -27,7 +27,7 @@
 | 网站到 GitHub 的闭环 | hello-agents 在线阅读站（docsify）与 GitHub 仓库互链，页面有 GitHub Project 徽章（S106 `README.md` 顶部）；成熟静态手册页顶栏均带源码仓库入口 | 顶栏加 GitHub 按钮，侧栏底部与页脚加仓库 / 提 Issue / Releases 链接；Hero 区补“在 GitHub 查看源码”与仓库徽标；OG / Twitter Card 元信息补齐 | 不接入 Giscus 评论区（需要第三方外部脚本，违反本站“零外链 JS / 离线 file:// 可用”原则） |
 | 站点非内嵌文件链接 | 本站原有逻辑：非内嵌相对路径直接 `href="stations/.../repro/"` 跳 GitHub Pages，实测返回 404（本站实测） | 非内嵌 `.md`、`.py`、目录、JSON 等统一映射到 GitHub `blob/main/` 或 `tree/main/`；阅读器元信息栏加“在 GitHub 查看原文与勘误” | 不把 Python 脚本强行塞进单页阅读器执行（离线单文件原则不变） |
 | CI 防网页过期与跑复现 | `curriculum-build-validation.yml`（S101，`:29-42`）核心思想：先删除旧构建产物，重新构建，再验证新产物；`validate-markdown.yml`（S101）对 PR 跑 Markdown 断链检查；Actions 固定完整 SHA 并加注释版本 | 在 CI 与 `tools/validate_platform.py` 中：① 比较 `build_index.py` 生成的 HTML 与已提交的 `index.html` 是否一致，不一致直接报错并提示重跑；② 跑全部 11 个不依赖第三方包的复现脚本自测与预期输出比对（第 8 站框架复现另需锁定 venv，不进默认离线 CI）；③ `actions/checkout` 与 `actions/setup-python` 固定已核实的 commit SHA；④ 新增 PR welcome 留言工作流（参考 S101 `welcome-pr.yml`） | 不引入 `stale.yml` 自动关闭长期未动 Issue（本项目冷启动阶段 issue 少，自动关 issue 反而劝退第一批用户）；不引入全量外链 HTTP 扫描作为必过门禁（网络抖动易误报，改用已有本地相对链接门禁） |
-| 引用与 Release 元数据 | `hello-agents` README 末尾有 BibTeX 与 `https://github.com/...`（S106 README“引用”小节）；CFF 官方 schema 要求 `authors`/`cff-version`/`message`/`title`（S104） | 根目录 `CITATION.cff`（version `1.0.0`、date-released `2026-12-22`、repository-code、keywords、双 license 数组），README 同步给 BibTeX | 不伪造 DOI 或 Zenodo 记录（未实际归档到 Zenodo 就不写） |
+| 引用与 Release 元数据 | `hello-agents` README 末尾有 BibTeX 与 `https://github.com/...`（S106 README“引用”小节）；CFF 官方 schema 要求 `authors`/`cff-version`/`message`/`title`（S104） | 根目录 `CITATION.cff`（version `1.0.0`、date-released `2026-12-22`、repository-code、keywords、双 license 数组），README 同步给 BibTeX | 未归档至 Zenodo，暂不填写 DOI |
 | 第 9 站综合实战靶子 | 原第 9 站要求“参考项目副本”，但参考项目不随仓库分发，外部学习者无副本可用（只有本仓库自带的 50 条合成 fixture 评分器） | 保留原参考项目路径（标注“仅作者本机可跑”），新增**公开靶子路径**：`datawhalechina/hello-agents` 固定 commit `8e7cfaac` 的第 7 章 `code/chapter7/`，重点靶子 `my_calculator_tool.py`。实测在无需任何 API Key 的前提下复现 `-5 + 3`、`10 - -2`、`__import__` 探测等真实失败，并给出如何映射到原选项 A/B 和评分 rubric | 不把 hello-agents 第 7 章代码整体复制进本仓库（避免 CC BY-NC-SA 4.0 代码混入 MIT 代码目录造成许可污染）；给命令让学习者自行 clone 到 `.ctx/` 或仓库外目录 |
 
 ## 三、公开靶子实测记录（【验】）

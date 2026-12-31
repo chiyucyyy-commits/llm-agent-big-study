@@ -1,14 +1,14 @@
 # 外部生态调研：大厂公开实践、GitHub 高热项目、现成教学网站
 
-方法：公开网页检索（官方博客 / 官方文档 / 官方仓库优先）+ GitHub REST API 快照（`evidence/github_repos_snapshot.json`，60 个仓库、6 个 topic 榜单）+ 继承参考项目既有调研文档 R08、R14、R15、R16 的线索｜全部数字与链接只代表快照时点状态
+方法：公开网页检索（官方博客 / 官方文档 / 官方仓库优先）+ GitHub REST API 快照（`evidence/github_repos_snapshot.json`，60 个仓库、6 个 topic 榜单）+ 继承参考项目既有调研文档 R08、R14、R15、R16 的线索
 
 ## 结论先说
 
 - **2026 下半年大厂公开口径的中心词是 Harness / 驾驭工程**：Anthropic 连续写上下文工程、长程任务 harness、工具设计；阿里把 AgentScope 重新定位为 Agent Harness；腾讯开源 LoopForge 并写 ADP 的 harness 工程实践；DeepSeek 放出 deepseek-harness；Kimi 做了 Agent Harness 资源页；信通院 9 月发布《驾驭工程：赋能智能原生软件工程研究报告（2026 年）》。这与平台五层骨架里 Harness 层的定位一致，但外部文章多是产品/工程视角，**不替代**站内可运行复现。
 - **GitHub 高热分四簇**：通用工作台与低代码（n8n、dify、langchain）、Coding Agent / CLI（codex、gemini-cli、opencode、OpenHands、cline、goose、aider、SWE-agent，以及新秀 deepseek-harness、hermes-agent、LoopForge）、Agent 框架（langgraph、crewAI、agno、dspy、agentscope、openai-agents-python、smolagents、adk-python、pydantic-ai、mastra 等）、课程/书/清单（generative-ai-for-beginners、ai-agents-for-beginners、Prompt-Engineering-Guide、agents-course、ai-agent-book 等）。**star 多不等于适合入门**；archived 仓库不选。
 - **现成教学网站分三条线**：厂商官方学院（OpenAI Academy、Anthropic Academy、Microsoft AI Agents for Beginners / Learn、Google 的 Kaggle 5-Day 与 ADK codelab）、框架社区（Hugging Face Agents Course、LangChain Academy、DeepLearning.AI 短课）、开源中文教程（Datawhale LLM Universe / Happy-LLM、李博杰《深入理解 AI Agent》开源书、InternLM Tutorial）。它们比本平台多的主要是托管平台集成、多模态与社区答疑；少的是失败样本、预注册评测与治理。
-- **平台怎么用这些材料**：只做“生态坐标 + 对照锚点”，不新增站点、不照搬平台教程。每条材料的落点写在下面各表“对应站”一列。
-- **诚实边界**：star、发布日期、课程费用均为快照时点数值；本次没有逐个 clone 或运行外部仓库，也没有购买或完整学完任何付费课程；部分大厂动态只有二手报道（已逐条标【缺】或只列线索）。
+- **平台怎么用这些材料**：作为“生态坐标 + 对照锚点”，具体落点见各表“对应站”一列。
+- **快照口径**：star、发布日期与费用均为抓取时点值；外部仓库未逐个 clone 或运行，二手报道已标【缺】或仅列线索。
 
 ## 一、大厂公开内容
 
@@ -57,7 +57,7 @@
 
 ## 二、GitHub 高热实践项目
 
-数据来自 GitHub REST API 快照；完整字段（forks、open_issues、license、created_at、pushed_at、topics）见 `evidence/github_repos_snapshot.json`。star 为快照值，会变；下列“类别”是平台按用途粗分，不是 GitHub 官方分类。
+数据来自 GitHub REST API 快照；完整字段（forks、open_issues、license、created_at、pushed_at、topics）见 `evidence/github_repos_snapshot.json`。star 为快照值；“类别”为按用途粗分。
 
 ### 2.1 通用平台、工作台与低代码
 
@@ -188,12 +188,12 @@
 | 第 8 站 框架与微调 | ADK（S44）、Microsoft Agent Framework（S47）、OpenAI Agents SDK（S41）、HF Agents Course、DeepLearning.AI | 不改讲义；平台仍只固定 smolagents 与 LangGraph |
 | 第 9 站 综合实战 | OpenHands、LoopForge、agents-towards-production、SWE-agent | 不改综合实战要求 |
 
-结论：**外部生态调研只新增本文件与 `evidence/github_repos_snapshot.json`，不改 10 站讲义、复现与判据**；`docs/coverage-gap.md` 追加一节说明本次补充。
+本次新增本文件与 `evidence/github_repos_snapshot.json`，并在 `docs/coverage-gap.md` 追加对应说明。
 
 ## 五、核验边界与待核清单
 
 - star / fork / push 时间均为 GitHub REST API 快照返回值；GitHub 页面显示的 star 可能因缓存与 API 略有差异。`deepseek-ai/deepseek-harness` 的 star 在 topic 榜单与仓库接口中分别为 297,866 与 296,497，本文件统一采用仓库接口值 297,866。
-- 本次**没有** clone、安装或运行任何外部仓库；关于仓库“做什么”的描述来自仓库 description 字段与官方文档，不代表已核对其实现质量。
+- 外部仓库未做 clone、安装或运行；“做什么”一栏取自仓库 description 与官方文档。
 - 大厂文章中出现的内部规模数字（如 LoopForge“20+ 业务、月均 200+ 需求”、美团“31 万行重构”、信通院报告里的开源时间线）均为原文口径，标【缺】独立复核。
 - 待补一手链接：百度千帆 / 文心智能体平台官方页、美团 AIDE / CatPaw / 本体搜索运营 Agent 的美团技术团队原文、小红书 RedRSI / AgoraEthos / Persona Vector 本次未重新核验（仍以 R06、R10 为线索）。
 - 课程费用与证书规则会变，本文件只写“以页面为准”，不写死价格。
@@ -248,7 +248,7 @@
 
 - 新增 6 条提示词（`NOTE-26` 至 `NOTE-31`），提示词库 46 → 52 条；本批其余思路进 `prompt_lab/notes/notes_ideas.md`，来源进 `docs/sources.md` S78–S100，逐项台账见 `data/intake_ledger.json`，盘点见 `prompt_lab/batches/notes_batch4.md`，逐项落地闭环见 `prompt_lab/batches/closure_batch4.md`。
 - 新增 `tools/intake_check.py` 与 `prompt_lab/intake_playbook.md`，把批次入库的编号、去重、落点与校验固化下来。
-- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`docs/coverage-gap.md` 第八节与缺口 G8/G9；实证路径与第二模型 A2 由助手在本机代跑并留证，待用户审阅，见 `eval/personal_paths.md` 与 `evidence/personal_runs/`。路径 C 扩展第 8/9 章（部分跑通）与 Extra05/08 清点；G9 的 BFCL 仅 `simple_python` 12 条离线子集（11/12），不等同全量榜单。
+- hello-agents 拆解后新增两条确定性复现（`gssc_budget.py`、`reflection_anchor.py`）、第 7 站诊断题 S7-Q5、`docs/coverage-gap.md` 第八节与缺口 G8/G9；实证路径与第二模型 A2 在本地执行，方法与结果见 [《三条实证路径》](../eval/personal_paths.md) 与 `evidence/personal_runs/`。路径 C 扩展第 8/9 章（部分跑通）与 Extra05/08 清点；G9 的 BFCL 已完成单轮七类离线评分（分项结果见《覆盖差距》G9）。
 
 ---
 

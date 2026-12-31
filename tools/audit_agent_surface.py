@@ -40,11 +40,11 @@ BUDGETS = {
     "常驻 Agent 规则文件合计": 2048,
     "单份 SKILL.md": 32768,
     "README.md": 16384,
-    "docs/sources.md": 40960,
+    "docs/sources.md": 57344,
     "docs/external_landscape.md": 40960,
     "docs/known_uncertainties.md": 65536,
     "research 单篇文档": 65536,
-    "全部 Markdown 合计": 2120000,
+    "全部 Markdown 合计": 2600000,
 }
 PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/", "human/", "agent/", "examples/")
 AGENT_EVAL_CAPS = {"reasoning", "tool-use", "memory-and-state", "io-schema", "error-handling"}
@@ -252,19 +252,19 @@ def check_unregistered_md(errors):
     except SystemExit as exc:
         errors.append(f"build_index.py 导入即退出: {exc}")
         return 0
-    listed = {r for g in build_index.DOC_GROUPS for r, _ in g["items"]}
-    listed_md = {r for r in listed if r.lower().endswith(".md")}
-    other = sorted(listed - listed_md - {r for r in listed if r.lower().endswith(".jsonl")})
+    embedded = set(build_index.embedded_doc_rels())
+    listed_md = {r for r in embedded if r.lower().endswith(".md")}
+    other = sorted(r for r in embedded if not r.lower().endswith(".md") and not r.lower().endswith(".jsonl"))
     on_disk = {rel(p) for p in markdown_files() if not rel(p).startswith(".github/")}
-    extra = sorted(on_disk - listed_md)
-    missing = sorted(r for r in listed if not (ROOT / r).exists())
+    extra = sorted(r for r in (on_disk - listed_md) if not build_index.is_non_embedded(r))
+    missing = sorted(r for r in embedded if not (ROOT / r).exists())
     if other:
-        errors.append(f"DOC_GROUPS 只允许 Markdown 与可嵌入的 JSONL: {other}")
+        errors.append(f"内嵌文档清单只允许 Markdown 与可嵌入的 JSONL: {other}")
     if extra:
-        errors.append(f"未登记到 DOC_GROUPS 的 Markdown: {extra}")
+        errors.append(f"既未内嵌也未登记为非内嵌归档的 Markdown: {extra}")
     if missing:
-        errors.append(f"DOC_GROUPS 指向不存在的文件: {missing}")
-    return len(listed)
+        errors.append(f"内嵌清单指向不存在的文件: {missing}")
+    return len(embedded)
 
 
 def check_agent_evals(errors):

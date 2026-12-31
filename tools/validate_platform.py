@@ -174,9 +174,11 @@ def main():
             warnings.append("index.html contains left-border accent; check design preference")
         if "__DOCS__" in html or "__DOC_LIB__" in html:
             errors.append("index.html still has unembedded doc placeholder; rebuild with tools/build_index.py")
-        md_docs = sorted(
-            p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md") if ".venv" not in p.parts and ".ctx" not in p.parts and ".github" not in p.parts and ".pytest_cache" not in p.parts
-        )
+        lib_m = re.search(r"const DOC_LIB = (\[.*?\]);\n", html, re.S)
+        st_m = re.search(r"const STATION_LIB = (\[.*?\]);\n", html, re.S)
+        doc_lib = json.loads(lib_m.group(1)) if lib_m else []
+        station_lib = json.loads(st_m.group(1)) if st_m else []
+        md_docs = sorted({it["p"] for g in doc_lib for it in g["items"]} | {d["p"] for sg in station_lib for st in sg["stations"] for d in st["docs"]})
         missing_docs = [rel for rel in md_docs if rel not in html]
         if missing_docs:
             errors.append(f"index.html missing embedded docs (rebuild tools/build_index.py): {missing_docs}")
