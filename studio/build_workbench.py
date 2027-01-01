@@ -215,23 +215,32 @@ STATIC_JS_TEMPLATE = r'''
   const ICO_PAUSE = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
   const ICO_STOP = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
 
+  let archTabsBuilt = false;
   function renderArchTabs() {
     const bar = $("arch-tabs");
     if (!bar) return;
-    const agentIds = ["llm_agent", "agent_harness", "bigtech_agent", "eval_governance"];
-    const classicIds = ["transformer", "resnet", "vit", "segformer", "scenet", "bert", "gpt", "diffusion", "clip", "llama", "stable_diffusion", "yolo", "unet", "mixtral"];
-    const sysIds = ["rag", "langchain", "autogpt"];
-    const mk = id => {
-      if (!ARCHS[id]) return "";
-      const m = ARCHS[id].meta;
-      const on = id === ARCH;
-      return `<button type="button" class="arch-tab${on ? " active" : ""}" data-arch-id="${id}" aria-pressed="${on ? "true" : "false"}">${esc(m.name)}</button>`;
-    };
-    bar.innerHTML = `<span class="arch-grp">Agent 工程</span>` + agentIds.map(mk).join("") +
-      `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">模型与视觉架构</span>` + classicIds.map(mk).join("") +
-      `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">检索与框架</span>` + sysIds.map(mk).join("");
+    if (!archTabsBuilt) {
+      const agentIds = ["llm_agent", "agent_harness", "bigtech_agent", "eval_governance"];
+      const classicIds = ["transformer", "resnet", "vit", "segformer", "scenet", "bert", "gpt", "diffusion", "clip", "llama", "stable_diffusion", "yolo", "unet", "mixtral"];
+      const sysIds = ["rag", "langchain", "autogpt"];
+      const mk = id => {
+        if (!ARCHS[id]) return "";
+        const m = ARCHS[id].meta;
+        return `<button type="button" class="arch-tab" data-arch-id="${id}" aria-pressed="false">${esc(m.name)}</button>`;
+      };
+      bar.innerHTML = `<span class="arch-grp">Agent 工程</span>` + agentIds.map(mk).join("") +
+        `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">模型与视觉架构</span>` + classicIds.map(mk).join("") +
+        `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">检索与框架</span>` + sysIds.map(mk).join("");
+      bar.addEventListener("click", ev => {
+        const btn = ev.target.closest(".arch-tab");
+        if (btn && btn.dataset.archId) switchArch(btn.dataset.archId, true);
+      });
+      archTabsBuilt = true;
+    }
     bar.querySelectorAll(".arch-tab").forEach(btn => {
-      btn.addEventListener("click", () => switchArch(btn.dataset.archId, true));
+      const on = btn.dataset.archId === ARCH;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
@@ -260,9 +269,9 @@ STATIC_JS_TEMPLATE = r'''
     drawGraph($("stage"), $("edges"), $("nodes"), graph, true);
     const sz = fitSvg($("stage"), graph.nodes);
     mainPZ.setContentSize(sz.w, sz.h);
-    mainPZ.fitToView();
     buildLegend();
     renderSummary();
+    mainPZ.fitToView();
     movePill();
   }
 

@@ -1,0 +1,54 @@
+{
+ "index_baseline_0122.html": {
+  "file": "index_baseline_0122.html",
+  "sha1": "77a689564203",
+  "rect_calls": 110,
+  "rect_ms": 108.3,
+  "gcs_calls": 4,
+  "gcs_ms": 0.1,
+  "mt_calls": 0,
+  "mt_ms": 0,
+  "font_calls": 0,
+  "oh_calls": 2,
+  "oh_ms": 0.2
+ },
+ "index.html": {
+  "file": "index.html",
+  "sha1": "d59a6d099766",
+  "rect_calls": 43,
+  "rect_ms": 3.9,
+  "gcs_calls": 3,
+  "gcs_ms": 0,
+  "mt_calls": 0,
+  "mt_ms": 0,
+  "font_calls": 0,
+  "oh_calls": 2,
+  "oh_ms": 1.4
+ },
+ "workbench_baseline_0122.html": {
+  "file": "workbench_baseline_0122.html",
+  "sha1": "024153dc5b7f",
+  "rect_calls": 0,
+  "rect_ms": 0,
+  "gcs_calls": 0,
+  "gcs_ms": 0,
+  "mt_calls": 55,
+  "mt_ms": 51.6,
+  "font_calls": 55,
+  "oh_calls": 0,
+  "oh_ms": 0
+ },
+ "workbench.html": {
+  "file": "workbench.html",
+  "sha1": "308c79079c24",
+  "rect_calls": 0,
+  "rect_ms": 0,
+  "gcs_calls": 0,
+  "gcs_ms": 0,
+  "mt_calls": 30,
+  "mt_ms": 51.1,
+  "font_calls": 23,
+  "oh_calls": 0,
+  "oh_ms": 0
+ }
+}

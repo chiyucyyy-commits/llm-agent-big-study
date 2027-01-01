@@ -1,0 +1,393 @@
+{
+ "kind": "workbench",
+ "throttle": 4,
+ "cand": {
+  "file": "workbench.html",
+  "sha1": "308c79079c24"
+ },
+ "base": {
+  "file": "workbench_baseline_0122.html",
+  "sha1": "024153dc5b7f"
+ },
+ "pairs": 4,
+ "runs": {
+  "cand": [
+   {
+    "wall_ms": 777.3,
+    "dcl_ms": 773.5,
+    "fcp_ms": 800,
+    "longtask_sum_ms": 695,
+    "longtask_count": 1,
+    "longtask_max_ms": 695,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.77,
+    "ScriptDuration": 0.334,
+    "LayoutDuration": 0.325,
+    "RecalcStyleDuration": 0.012,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 804.3,
+    "dcl_ms": 800.7,
+    "fcp_ms": 820,
+    "longtask_sum_ms": 734,
+    "longtask_count": 1,
+    "longtask_max_ms": 734,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.798,
+    "ScriptDuration": 0.363,
+    "LayoutDuration": 0.323,
+    "RecalcStyleDuration": 0.01,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 768.4,
+    "dcl_ms": 764,
+    "fcp_ms": 788,
+    "longtask_sum_ms": 693,
+    "longtask_count": 1,
+    "longtask_max_ms": 693,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.761,
+    "ScriptDuration": 0.331,
+    "LayoutDuration": 0.321,
+    "RecalcStyleDuration": 0.008,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 831.9,
+    "dcl_ms": 827.7,
+    "fcp_ms": 856,
+    "longtask_sum_ms": 750,
+    "longtask_count": 1,
+    "longtask_max_ms": 750,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.827,
+    "ScriptDuration": 0.35,
+    "LayoutDuration": 0.369,
+    "RecalcStyleDuration": 0.01,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   }
+  ],
+  "base": [
+   {
+    "wall_ms": 812.6,
+    "dcl_ms": 808.7,
+    "fcp_ms": 832,
+    "longtask_sum_ms": 734,
+    "longtask_count": 1,
+    "longtask_max_ms": 734,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.807,
+    "ScriptDuration": 0.357,
+    "LayoutDuration": 0.343,
+    "RecalcStyleDuration": 0.011,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 828.7,
+    "dcl_ms": 824.5,
+    "fcp_ms": 844,
+    "longtask_sum_ms": 754,
+    "longtask_count": 1,
+    "longtask_max_ms": 754,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.822,
+    "ScriptDuration": 0.36,
+    "LayoutDuration": 0.35,
+    "RecalcStyleDuration": 0.01,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 781.8,
+    "dcl_ms": 778,
+    "fcp_ms": 800,
+    "longtask_sum_ms": 699,
+    "longtask_count": 1,
+    "longtask_max_ms": 699,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.775,
+    "ScriptDuration": 0.341,
+    "LayoutDuration": 0.327,
+    "RecalcStyleDuration": 0.01,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 872.5,
+    "dcl_ms": 869.2,
+    "fcp_ms": 888,
+    "longtask_sum_ms": 795,
+    "longtask_count": 1,
+    "longtask_max_ms": 795,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.866,
+    "ScriptDuration": 0.409,
+    "LayoutDuration": 0.335,
+    "RecalcStyleDuration": 0.012,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 6,
+    "Nodes": 556
+   }
+  ]
+ },
+ "summary": {
+  "cand": {
+   "wall_ms": {
+    "n": 4,
+    "median": 790.8,
+    "min": 768.4,
+    "max": 831.9,
+    "p95": 804.3
+   },
+   "dcl_ms": {
+    "n": 4,
+    "median": 787.1,
+    "min": 764,
+    "max": 827.7,
+    "p95": 800.7
+   },
+   "fcp_ms": {
+    "n": 4,
+    "median": 810.0,
+    "min": 788,
+    "max": 856,
+    "p95": 820
+   },
+   "longtask_sum_ms": {
+    "n": 4,
+    "median": 714.5,
+    "min": 693,
+    "max": 750,
+    "p95": 734
+   },
+   "longtask_count": {
+    "n": 4,
+    "median": 1.0,
+    "min": 1,
+    "max": 1,
+    "p95": 1
+   },
+   "longtask_max_ms": {
+    "n": 4,
+    "median": 714.5,
+    "min": 693,
+    "max": 750,
+    "p95": 734
+   },
+   "TaskDuration": {
+    "n": 4,
+    "median": 0.78,
+    "min": 0.76,
+    "max": 0.83,
+    "p95": 0.8
+   },
+   "ScriptDuration": {
+    "n": 4,
+    "median": 0.34,
+    "min": 0.33,
+    "max": 0.36,
+    "p95": 0.35
+   },
+   "LayoutDuration": {
+    "n": 4,
+    "median": 0.32,
+    "min": 0.32,
+    "max": 0.37,
+    "p95": 0.33
+   },
+   "RecalcStyleDuration": {
+    "n": 4,
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "p95": 0.01
+   },
+   "LayoutCount": {
+    "n": 4,
+    "median": 4.0,
+    "min": 4,
+    "max": 4,
+    "p95": 4
+   },
+   "RecalcStyleCount": {
+    "n": 4,
+    "median": 6.0,
+    "min": 6,
+    "max": 6,
+    "p95": 6
+   },
+   "Nodes": {
+    "n": 4,
+    "median": 556.0,
+    "min": 556,
+    "max": 556,
+    "p95": 556
+   },
+   "errors": 0,
+   "dom_fp": [
+    "6a29c726c9cb0848"
+   ]
+  },
+  "base": {
+   "wall_ms": {
+    "n": 4,
+    "median": 820.65,
+    "min": 781.8,
+    "max": 872.5,
+    "p95": 828.7
+   },
+   "dcl_ms": {
+    "n": 4,
+    "median": 816.6,
+    "min": 778,
+    "max": 869.2,
+    "p95": 824.5
+   },
+   "fcp_ms": {
+    "n": 4,
+    "median": 838.0,
+    "min": 800,
+    "max": 888,
+    "p95": 844
+   },
+   "longtask_sum_ms": {
+    "n": 4,
+    "median": 744.0,
+    "min": 699,
+    "max": 795,
+    "p95": 754
+   },
+   "longtask_count": {
+    "n": 4,
+    "median": 1.0,
+    "min": 1,
+    "max": 1,
+    "p95": 1
+   },
+   "longtask_max_ms": {
+    "n": 4,
+    "median": 744.0,
+    "min": 699,
+    "max": 795,
+    "p95": 754
+   },
+   "TaskDuration": {
+    "n": 4,
+    "median": 0.81,
+    "min": 0.78,
+    "max": 0.87,
+    "p95": 0.82
+   },
+   "ScriptDuration": {
+    "n": 4,
+    "median": 0.36,
+    "min": 0.34,
+    "max": 0.41,
+    "p95": 0.36
+   },
+   "LayoutDuration": {
+    "n": 4,
+    "median": 0.34,
+    "min": 0.33,
+    "max": 0.35,
+    "p95": 0.34
+   },
+   "RecalcStyleDuration": {
+    "n": 4,
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "p95": 0.01
+   },
+   "LayoutCount": {
+    "n": 4,
+    "median": 4.0,
+    "min": 4,
+    "max": 4,
+    "p95": 4
+   },
+   "RecalcStyleCount": {
+    "n": 4,
+    "median": 6.0,
+    "min": 6,
+    "max": 6,
+    "p95": 6
+   },
+   "Nodes": {
+    "n": 4,
+    "median": 556.0,
+    "min": 556,
+    "max": 556,
+    "p95": 556
+   },
+   "errors": 0,
+   "dom_fp": [
+    "6a29c726c9cb0848"
+   ]
+  }
+ },
+ "cand_checks": {
+  "counts": {
+   "tabs": 21,
+   "nodes": 7,
+   "edges": 8,
+   "legend": 5,
+   "brand": "LLM Agent 五层架构",
+   "activeTab": "LLM Agent 五层架构",
+   "pill": "87px"
+  },
+  "interactions": {
+   "switchRag_ms": 66.5,
+   "switchBack_ms": 14.7,
+   "rag": {
+    "nodes": 10,
+    "brand": "RAG 检索增强生成"
+   },
+   "brand": "LLM Agent 五层架构"
+  },
+  "errors": 0
+ },
+ "base_checks": {
+  "counts": {
+   "tabs": 21,
+   "nodes": 7,
+   "edges": 8,
+   "legend": 5,
+   "brand": "LLM Agent 五层架构",
+   "activeTab": "LLM Agent 五层架构",
+   "pill": "87px"
+  },
+  "interactions": {
+   "switchRag_ms": 64.2,
+   "switchBack_ms": 14.4,
+   "rag": {
+    "nodes": 10,
+    "brand": "RAG 检索增强生成"
+   },
+   "brand": "LLM Agent 五层架构"
+  },
+  "errors": 0
+ }
+}

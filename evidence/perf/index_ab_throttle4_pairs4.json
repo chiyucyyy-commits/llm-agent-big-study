@@ -1,0 +1,385 @@
+{
+ "kind": "index",
+ "throttle": 4,
+ "cand": {
+  "file": "index.html",
+  "sha1": "d59a6d099766"
+ },
+ "base": {
+  "file": "index_baseline_0122.html",
+  "sha1": "77a689564203"
+ },
+ "pairs": 4,
+ "runs": {
+  "cand": [
+   {
+    "wall_ms": 3180.6,
+    "dcl_ms": 3174.9,
+    "fcp_ms": 1416,
+    "longtask_sum_ms": 1774,
+    "longtask_count": 3,
+    "longtask_max_ms": 1625,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.513,
+    "ScriptDuration": 0.094,
+    "LayoutDuration": 2.478,
+    "RecalcStyleDuration": 0.347,
+    "LayoutCount": 27,
+    "RecalcStyleCount": 38,
+    "Nodes": 9094
+   },
+   {
+    "wall_ms": 3536.7,
+    "dcl_ms": 3530.4,
+    "fcp_ms": 1416,
+    "longtask_sum_ms": 2146,
+    "longtask_count": 3,
+    "longtask_max_ms": 1993,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.9,
+    "ScriptDuration": 0.12,
+    "LayoutDuration": 2.672,
+    "RecalcStyleDuration": 0.45,
+    "LayoutCount": 30,
+    "RecalcStyleCount": 43,
+    "Nodes": 9093
+   },
+   {
+    "wall_ms": 2948.5,
+    "dcl_ms": 2941.8,
+    "fcp_ms": 1272,
+    "longtask_sum_ms": 1684,
+    "longtask_count": 3,
+    "longtask_max_ms": 1559,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.272,
+    "ScriptDuration": 0.1,
+    "LayoutDuration": 2.303,
+    "RecalcStyleDuration": 0.306,
+    "LayoutCount": 33,
+    "RecalcStyleCount": 45,
+    "Nodes": 9093
+   },
+   {
+    "wall_ms": 3005.2,
+    "dcl_ms": 2999.5,
+    "fcp_ms": 1336,
+    "longtask_sum_ms": 1685,
+    "longtask_count": 3,
+    "longtask_max_ms": 1571,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.34,
+    "ScriptDuration": 0.099,
+    "LayoutDuration": 2.363,
+    "RecalcStyleDuration": 0.316,
+    "LayoutCount": 30,
+    "RecalcStyleCount": 43,
+    "Nodes": 9094
+   }
+  ],
+  "base": [
+   {
+    "wall_ms": 2919.6,
+    "dcl_ms": 2914.8,
+    "fcp_ms": 1360,
+    "longtask_sum_ms": 1576,
+    "longtask_count": 3,
+    "longtask_max_ms": 1463,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.246,
+    "ScriptDuration": 0.111,
+    "LayoutDuration": 2.313,
+    "RecalcStyleDuration": 0.282,
+    "LayoutCount": 71,
+    "RecalcStyleCount": 84,
+    "Nodes": 9935
+   },
+   {
+    "wall_ms": 3964.7,
+    "dcl_ms": 3958.9,
+    "fcp_ms": 1780,
+    "longtask_sum_ms": 2199,
+    "longtask_count": 3,
+    "longtask_max_ms": 2058,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 4.317,
+    "ScriptDuration": 0.153,
+    "LayoutDuration": 3.075,
+    "RecalcStyleDuration": 0.464,
+    "LayoutCount": 65,
+    "RecalcStyleCount": 78,
+    "Nodes": 9935
+   },
+   {
+    "wall_ms": 2874.3,
+    "dcl_ms": 2869.4,
+    "fcp_ms": 1364,
+    "longtask_sum_ms": 1523,
+    "longtask_count": 3,
+    "longtask_max_ms": 1413,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.166,
+    "ScriptDuration": 0.105,
+    "LayoutDuration": 2.235,
+    "RecalcStyleDuration": 0.296,
+    "LayoutCount": 71,
+    "RecalcStyleCount": 85,
+    "Nodes": 9935
+   },
+   {
+    "wall_ms": 3034.6,
+    "dcl_ms": 3028.4,
+    "fcp_ms": 1304,
+    "longtask_sum_ms": 1745,
+    "longtask_count": 3,
+    "longtask_max_ms": 1629,
+    "dom_fp": "e9ade3864a0941c5",
+    "errors": 0,
+    "TaskDuration": 3.356,
+    "ScriptDuration": 0.152,
+    "LayoutDuration": 2.297,
+    "RecalcStyleDuration": 0.347,
+    "LayoutCount": 69,
+    "RecalcStyleCount": 82,
+    "Nodes": 9935
+   }
+  ]
+ },
+ "summary": {
+  "cand": {
+   "wall_ms": {
+    "n": 4,
+    "median": 3092.9,
+    "min": 2948.5,
+    "max": 3536.7,
+    "p95": 3180.6
+   },
+   "dcl_ms": {
+    "n": 4,
+    "median": 3087.2,
+    "min": 2941.8,
+    "max": 3530.4,
+    "p95": 3174.9
+   },
+   "fcp_ms": {
+    "n": 4,
+    "median": 1376.0,
+    "min": 1272,
+    "max": 1416,
+    "p95": 1416
+   },
+   "longtask_sum_ms": {
+    "n": 4,
+    "median": 1729.5,
+    "min": 1684,
+    "max": 2146,
+    "p95": 1774
+   },
+   "longtask_count": {
+    "n": 4,
+    "median": 3.0,
+    "min": 3,
+    "max": 3,
+    "p95": 3
+   },
+   "longtask_max_ms": {
+    "n": 4,
+    "median": 1598.0,
+    "min": 1559,
+    "max": 1993,
+    "p95": 1625
+   },
+   "TaskDuration": {
+    "n": 4,
+    "median": 3.43,
+    "min": 3.27,
+    "max": 3.9,
+    "p95": 3.51
+   },
+   "ScriptDuration": {
+    "n": 4,
+    "median": 0.1,
+    "min": 0.09,
+    "max": 0.12,
+    "p95": 0.1
+   },
+   "LayoutDuration": {
+    "n": 4,
+    "median": 2.42,
+    "min": 2.3,
+    "max": 2.67,
+    "p95": 2.48
+   },
+   "RecalcStyleDuration": {
+    "n": 4,
+    "median": 0.33,
+    "min": 0.31,
+    "max": 0.45,
+    "p95": 0.35
+   },
+   "LayoutCount": {
+    "n": 4,
+    "median": 30.0,
+    "min": 27,
+    "max": 33,
+    "p95": 30
+   },
+   "RecalcStyleCount": {
+    "n": 4,
+    "median": 43.0,
+    "min": 38,
+    "max": 45,
+    "p95": 43
+   },
+   "Nodes": {
+    "n": 4,
+    "median": 9093.5,
+    "min": 9093,
+    "max": 9094,
+    "p95": 9094
+   },
+   "errors": 0,
+   "dom_fp": [
+    "e9ade3864a0941c5"
+   ]
+  },
+  "base": {
+   "wall_ms": {
+    "n": 4,
+    "median": 2977.1,
+    "min": 2874.3,
+    "max": 3964.7,
+    "p95": 3034.6
+   },
+   "dcl_ms": {
+    "n": 4,
+    "median": 2971.6,
+    "min": 2869.4,
+    "max": 3958.9,
+    "p95": 3028.4
+   },
+   "fcp_ms": {
+    "n": 4,
+    "median": 1362.0,
+    "min": 1304,
+    "max": 1780,
+    "p95": 1364
+   },
+   "longtask_sum_ms": {
+    "n": 4,
+    "median": 1660.5,
+    "min": 1523,
+    "max": 2199,
+    "p95": 1745
+   },
+   "longtask_count": {
+    "n": 4,
+    "median": 3.0,
+    "min": 3,
+    "max": 3,
+    "p95": 3
+   },
+   "longtask_max_ms": {
+    "n": 4,
+    "median": 1546.0,
+    "min": 1413,
+    "max": 2058,
+    "p95": 1629
+   },
+   "TaskDuration": {
+    "n": 4,
+    "median": 3.3,
+    "min": 3.17,
+    "max": 4.32,
+    "p95": 3.36
+   },
+   "ScriptDuration": {
+    "n": 4,
+    "median": 0.13,
+    "min": 0.1,
+    "max": 0.15,
+    "p95": 0.15
+   },
+   "LayoutDuration": {
+    "n": 4,
+    "median": 2.31,
+    "min": 2.23,
+    "max": 3.08,
+    "p95": 2.31
+   },
+   "RecalcStyleDuration": {
+    "n": 4,
+    "median": 0.32,
+    "min": 0.28,
+    "max": 0.46,
+    "p95": 0.35
+   },
+   "LayoutCount": {
+    "n": 4,
+    "median": 70.0,
+    "min": 65,
+    "max": 71,
+    "p95": 71
+   },
+   "RecalcStyleCount": {
+    "n": 4,
+    "median": 83.0,
+    "min": 78,
+    "max": 85,
+    "p95": 84
+   },
+   "Nodes": {
+    "n": 4,
+    "median": 9935.0,
+    "min": 9935,
+    "max": 9935,
+    "p95": 9935
+   },
+   "errors": 0,
+   "dom_fp": [
+    "e9ade3864a0941c5"
+   ]
+  }
+ },
+ "cand_checks": {
+  "counts": {
+   "stations": 10,
+   "dagNodes": 60,
+   "dagLanes": 9,
+   "plCount": "显示 64 / 64 条",
+   "sidebarDocs": 83,
+   "theme": "light"
+  },
+  "interactions": {
+   "openDoc_ms": 290.1,
+   "docTitle": "术语与概念词典",
+   "docToc": 291,
+   "chipClick_ms": 3
+  },
+  "errors": 0
+ },
+ "base_checks": {
+  "counts": {
+   "stations": 10,
+   "dagNodes": 60,
+   "dagLanes": 9,
+   "plCount": "显示 64 / 64 条",
+   "sidebarDocs": 83,
+   "theme": "light"
+  },
+  "interactions": {
+   "openDoc_ms": 258,
+   "docTitle": "术语与概念词典",
+   "docToc": 291,
+   "chipClick_ms": 2.5
+  },
+  "errors": 0
+ }
+}

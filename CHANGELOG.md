@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2027-01-01 · 性能基线、瓶颈定位与首轮低风险优化（首页 / 架构站 / 本地 studio 服务）
+
+- **新增**：可复现性能基准脚本（页面交替 A/B 含 CDP 指标与 DOM 指纹、studio 的 HTTP/服务端/浏览器探针、DOM 与 canvas 调用计数）与原始读数（首页与架构站轻载 8 对、4× CPU 节流 4 对，studio 三轮交替，调用计数，oracle mutant 两份），以及审计报告《性能基线、瓶颈定位与首轮低风险优化（2027-01-01）》。
+- **定位**：studio 的并发尾部来自每连接新建线程 + HTTP/1.0 短连接 + 无缓存协商（24 线程×8 基线 p95 515.7 ms、max 1509.6 ms）；首页首屏耗时是一次整页布局的固有成本（轻载 LayoutDuration 0.36 s），初始化强制布局与重复建图只是把同一工作量提前并多留 841 个 DOM 节点；架构站首屏是冷字体塑形（measureText 55 次 51.6 ms）加一次布局。
+- **改动**：studio 服务端换固定 8 worker 队列池 + HTTP/1.1 keep-alive（空闲 8 s 超时）+ TCP_NODELAY + ETag/304 + 静态 max-age=600 + 模板/静态按 mtime 缓存（响应字节与改前逐字节一致）；架构站引导脚本并行取 graph 与 flow；首页模板脚本 renderPrompts 初始化快路径、setupScrollSpy 首帧延到 rAF、buildGraph(true) 延迟 fitDagZoom、setSkin 仅换肤时重建图、vibeReveal 批量测量；架构站图形核心 textWidth 记忆化 + font 赋值守卫；架构站构建器 renderArchTabs 只建一次并事件委托、switchArch 合并为一次强制布局；重建首页与架构站两个单文件产物。
+- **实测（同会话交替，轻载条件）**：studio 9 条路由 keep-alive 单请求合计 10.13→5.81 ms（−44%）、24×8 并发 p95 515.7→9.0 ms、页面/静态二次请求 304、新建连接合计 −9%；首页 LayoutCount 71→32、Nodes 9935→9094、getBoundingClientRect 110 次/108.3 ms→43 次/3.9 ms、4× 节流 trace EvaluateScript 1394.7→1297.9 ms / RunTask 合计 −178 ms，但墙钟 466.8→460.7 ms（−1.3%，未达预登记阈值，判部分采纳）；架构站轻载持平（+0.8 ms）、4× 节流 820.7→790.8 ms（−3.6%）、measureText 55→30 次。两侧 DOM 指纹一致（首页 e9ade3864a0941c5、架构站 6a29c726c9cb0848），故意 mutant 指纹分别变为 6763ed69e2e894ba / 0f917c7ebbfa7e1e；减动效探针通过；未改内容口径与讲义/题库/提示词。
+- **边界**：读数取自轻载（LoadPercentage≈22）Windows 本机回环无头 Chromium，满载与真机/网络未重测；旧端到端探针因选择器过期在基线上同样失败；总门禁当前唯一失败项是并行会话未跟踪的 QA 报告未登记非内嵌，非本轮引入。
+
 ## 2026-12-31 · 并行成果收口：架构交互工作台、概念依赖图升级与安全专章扩充
 
 - **21 站架构交互工作台**：新增 `studio/`（21 套零第三方依赖架构数据、模板与静态资源、可选本地 HTTP 服务 `studio/app.py`、单文件生成器 `studio/build_workbench.py`）与构建产物 `workbench.html`；支持模块详情、内部结构下钻、数据流演示、专业/教学双模式、深浅色皮肤与 `#/a/<id>` 深链切换。`tools/build_index.py` 末尾同步重建 `workbench.html`；首页模板新增「02 架构工作台」区块、顶部「工作台」入口与侧栏锚点。

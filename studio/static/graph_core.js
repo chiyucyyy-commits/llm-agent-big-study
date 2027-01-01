@@ -5,6 +5,8 @@
   const SANS_FAM = '"Segoe UI Variable Text", "Segoe UI", "MiSans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif';
   const MONO_FAM = '"Cascadia Mono", "SF Mono", "Consolas", "Liberation Mono", monospace';
   let _ctx = null;
+  let _lastFont = "";
+  const _twCache = new Map();
 
   function el(tag, attrs, parent) {
     const e = document.createElementNS(SVGNS, tag);
@@ -20,21 +22,31 @@
   function textWidth(str, fontSize = 14, weight = 400, family = "sans", italic = false) {
     str = String(str == null ? "" : str);
     if (!str) return 0;
+    const key = `${italic ? 1 : 0}|${weight}|${fontSize}|${family}|${str}`;
+    const cached = _twCache.get(key);
+    if (cached !== undefined) return cached;
+    let out = 0;
     if (typeof document !== "undefined") {
       if (!_ctx) {
         try { _ctx = document.createElement("canvas").getContext("2d"); } catch (e) { _ctx = false; }
       }
       if (_ctx) {
-        _ctx.font = `${italic ? "italic " : ""}${weight} ${fontSize}px ${familyStr(family)}`;
+        const font = `${italic ? "italic " : ""}${weight} ${fontSize}px ${familyStr(family)}`;
+        if (font !== _lastFont) { _ctx.font = font; _lastFont = font; }
         const w = _ctx.measureText(str).width;
-        if (w > 0) return w * 1.02 + 0.6;
+        if (w > 0) out = w * 1.02 + 0.6;
       }
     }
-    let width = 0;
-    for (const ch of str) {
-      width += ch.charCodeAt(0) > 127 ? fontSize : fontSize * (family === "mono" ? 0.62 : 0.58);
+    if (!out) {
+      let width = 0;
+      for (const ch of str) {
+        width += ch.charCodeAt(0) > 127 ? fontSize : fontSize * (family === "mono" ? 0.62 : 0.58);
+      }
+      out = width * 1.05;
     }
-    return width * 1.05;
+    if (_twCache.size > 20000) _twCache.clear();
+    _twCache.set(key, out);
+    return out;
   }
 
   function truncateText(str, maxWidth, fontSize = 14, weight = 400, family = "sans", italic = false) {

@@ -1,0 +1,123 @@
+{
+ "note": "deliberate mutant to test dom_fp oracle sensitivity",
+ "summary": {
+  "cand": {
+   "wall_ms": {
+    "n": 1,
+    "median": 151.9,
+    "min": 151.9,
+    "max": 151.9,
+    "p95": 151.9
+   },
+   "dcl_ms": {
+    "n": 1,
+    "median": 149,
+    "min": 149,
+    "max": 149,
+    "p95": 149
+   },
+   "fcp_ms": {
+    "n": 1,
+    "median": 168,
+    "min": 168,
+    "max": 168,
+    "p95": 168
+   },
+   "longtask_sum_ms": {
+    "n": 1,
+    "median": 138,
+    "min": 138,
+    "max": 138,
+    "p95": 138
+   },
+   "longtask_count": {
+    "n": 1,
+    "median": 1,
+    "min": 1,
+    "max": 1,
+    "p95": 1
+   },
+   "longtask_max_ms": {
+    "n": 1,
+    "median": 138,
+    "min": 138,
+    "max": 138,
+    "p95": 138
+   },
+   "TaskDuration": {
+    "n": 1,
+    "median": 0.15,
+    "min": 0.15,
+    "max": 0.15,
+    "p95": 0.15
+   },
+   "ScriptDuration": {
+    "n": 1,
+    "median": 0.07,
+    "min": 0.07,
+    "max": 0.07,
+    "p95": 0.07
+   },
+   "LayoutDuration": {
+    "n": 1,
+    "median": 0.06,
+    "min": 0.06,
+    "max": 0.06,
+    "p95": 0.06
+   },
+   "RecalcStyleDuration": {
+    "n": 1,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p95": 0.0
+   },
+   "LayoutCount": {
+    "n": 1,
+    "median": 4,
+    "min": 4,
+    "max": 4,
+    "p95": 4
+   },
+   "RecalcStyleCount": {
+    "n": 1,
+    "median": 5,
+    "min": 5,
+    "max": 5,
+    "p95": 5
+   },
+   "Nodes": {
+    "n": 1,
+    "median": 556,
+    "min": 556,
+    "max": 556,
+    "p95": 556
+   },
+   "errors": 0,
+   "dom_fp": [
+    "0f917c7ebbfa7e1e"
+   ]
+  }
+ },
+ "checks": {
+  "counts": {
+   "tabs": 21,
+   "nodes": 7,
+   "edges": 8,
+   "legend": 5,
+   "brand": "LLM Agent 五层架构",
+   "activeTab": "LLM Agent 五层架构",
+   "pill": "87px"
+  },
+  "interactions": {
+   "switchRag_ms": 56.8,
+   "switchBack_ms": 13.9,
+   "rag": {
+    "nodes": 10,
+    "brand": "RAG 检索增强生成"
+   },
+   "brand": "LLM Agent 五层架构"
+  },
+  "errors": 0
+ }
+}

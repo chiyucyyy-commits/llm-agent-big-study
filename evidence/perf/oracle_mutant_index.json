@@ -1,0 +1,119 @@
+{
+ "note": "deliberate mutant to test dom_fp oracle sensitivity",
+ "summary": {
+  "cand": {
+   "wall_ms": {
+    "n": 1,
+    "median": 461.8,
+    "min": 461.8,
+    "max": 461.8,
+    "p95": 461.8
+   },
+   "dcl_ms": {
+    "n": 1,
+    "median": 458.5,
+    "min": 458.5,
+    "max": 458.5,
+    "p95": 458.5
+   },
+   "fcp_ms": {
+    "n": 1,
+    "median": 244,
+    "min": 244,
+    "max": 244,
+    "p95": 244
+   },
+   "longtask_sum_ms": {
+    "n": 1,
+    "median": 228,
+    "min": 228,
+    "max": 228,
+    "p95": 228
+   },
+   "longtask_count": {
+    "n": 1,
+    "median": 1,
+    "min": 1,
+    "max": 1,
+    "p95": 1
+   },
+   "longtask_max_ms": {
+    "n": 1,
+    "median": 228,
+    "min": 228,
+    "max": 228,
+    "p95": 228
+   },
+   "TaskDuration": {
+    "n": 1,
+    "median": 0.52,
+    "min": 0.52,
+    "max": 0.52,
+    "p95": 0.52
+   },
+   "ScriptDuration": {
+    "n": 1,
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "p95": 0.01
+   },
+   "LayoutDuration": {
+    "n": 1,
+    "median": 0.36,
+    "min": 0.36,
+    "max": 0.36,
+    "p95": 0.36
+   },
+   "RecalcStyleDuration": {
+    "n": 1,
+    "median": 0.05,
+    "min": 0.05,
+    "max": 0.05,
+    "p95": 0.05
+   },
+   "LayoutCount": {
+    "n": 1,
+    "median": 32,
+    "min": 32,
+    "max": 32,
+    "p95": 32
+   },
+   "RecalcStyleCount": {
+    "n": 1,
+    "median": 45,
+    "min": 45,
+    "max": 45,
+    "p95": 45
+   },
+   "Nodes": {
+    "n": 1,
+    "median": 9094,
+    "min": 9094,
+    "max": 9094,
+    "p95": 9094
+   },
+   "errors": 0,
+   "dom_fp": [
+    "6763ed69e2e894ba"
+   ]
+  }
+ },
+ "checks": {
+  "counts": {
+   "stations": 10,
+   "dagNodes": 60,
+   "dagLanes": 9,
+   "plCount": "显示 64 / 64 条",
+   "sidebarDocs": 83,
+   "theme": "light"
+  },
+  "interactions": {
+   "openDoc_ms": 231.5,
+   "docTitle": "术语与概念词典",
+   "docToc": 291,
+   "chipClick_ms": 2.7
+  },
+  "errors": 0
+ }
+}

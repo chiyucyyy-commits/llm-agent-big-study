@@ -1,0 +1,529 @@
+{
+ "kind": "workbench",
+ "throttle": 0,
+ "cand": {
+  "file": "workbench.html",
+  "sha1": "308c79079c24"
+ },
+ "base": {
+  "file": "workbench_baseline_0122.html",
+  "sha1": "024153dc5b7f"
+ },
+ "pairs": 8,
+ "runs": {
+  "cand": [
+   {
+    "wall_ms": 149.1,
+    "dcl_ms": 146.6,
+    "fcp_ms": 164,
+    "longtask_sum_ms": 135,
+    "longtask_count": 1,
+    "longtask_max_ms": 135,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.147,
+    "ScriptDuration": 0.067,
+    "LayoutDuration": 0.06,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 151.4,
+    "dcl_ms": 148.9,
+    "fcp_ms": 168,
+    "longtask_sum_ms": 138,
+    "longtask_count": 1,
+    "longtask_max_ms": 138,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.149,
+    "ScriptDuration": 0.069,
+    "LayoutDuration": 0.061,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 155.7,
+    "dcl_ms": 153,
+    "fcp_ms": 172,
+    "longtask_sum_ms": 142,
+    "longtask_count": 1,
+    "longtask_max_ms": 142,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.153,
+    "ScriptDuration": 0.072,
+    "LayoutDuration": 0.062,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 152.2,
+    "dcl_ms": 149.7,
+    "fcp_ms": 168,
+    "longtask_sum_ms": 139,
+    "longtask_count": 1,
+    "longtask_max_ms": 139,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.15,
+    "ScriptDuration": 0.069,
+    "LayoutDuration": 0.061,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 153.5,
+    "dcl_ms": 150.9,
+    "fcp_ms": 172,
+    "longtask_sum_ms": 139,
+    "longtask_count": 1,
+    "longtask_max_ms": 139,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.151,
+    "ScriptDuration": 0.071,
+    "LayoutDuration": 0.06,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 163.3,
+    "dcl_ms": 160.8,
+    "fcp_ms": 180,
+    "longtask_sum_ms": 149,
+    "longtask_count": 1,
+    "longtask_max_ms": 149,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.161,
+    "ScriptDuration": 0.073,
+    "LayoutDuration": 0.067,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 160.3,
+    "dcl_ms": 157.9,
+    "fcp_ms": 176,
+    "longtask_sum_ms": 146,
+    "longtask_count": 1,
+    "longtask_max_ms": 146,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.158,
+    "ScriptDuration": 0.072,
+    "LayoutDuration": 0.061,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 159.0,
+    "dcl_ms": 156.4,
+    "fcp_ms": 176,
+    "longtask_sum_ms": 145,
+    "longtask_count": 1,
+    "longtask_max_ms": 145,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.157,
+    "ScriptDuration": 0.074,
+    "LayoutDuration": 0.062,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   }
+  ],
+  "base": [
+   {
+    "wall_ms": 155.5,
+    "dcl_ms": 152.3,
+    "fcp_ms": 172,
+    "longtask_sum_ms": 140,
+    "longtask_count": 1,
+    "longtask_max_ms": 140,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.152,
+    "ScriptDuration": 0.07,
+    "LayoutDuration": 0.062,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 152.0,
+    "dcl_ms": 149.4,
+    "fcp_ms": 168,
+    "longtask_sum_ms": 138,
+    "longtask_count": 1,
+    "longtask_max_ms": 138,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.15,
+    "ScriptDuration": 0.069,
+    "LayoutDuration": 0.06,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 154.7,
+    "dcl_ms": 152.1,
+    "fcp_ms": 172,
+    "longtask_sum_ms": 141,
+    "longtask_count": 1,
+    "longtask_max_ms": 141,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.152,
+    "ScriptDuration": 0.071,
+    "LayoutDuration": 0.061,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 157.0,
+    "dcl_ms": 153.9,
+    "fcp_ms": 172,
+    "longtask_sum_ms": 142,
+    "longtask_count": 1,
+    "longtask_max_ms": 142,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.154,
+    "ScriptDuration": 0.071,
+    "LayoutDuration": 0.063,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 152.7,
+    "dcl_ms": 150.1,
+    "fcp_ms": 168,
+    "longtask_sum_ms": 139,
+    "longtask_count": 1,
+    "longtask_max_ms": 139,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.151,
+    "ScriptDuration": 0.068,
+    "LayoutDuration": 0.062,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 152.2,
+    "dcl_ms": 149.7,
+    "fcp_ms": 168,
+    "longtask_sum_ms": 138,
+    "longtask_count": 1,
+    "longtask_max_ms": 138,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.15,
+    "ScriptDuration": 0.068,
+    "LayoutDuration": 0.062,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 158.7,
+    "dcl_ms": 156.1,
+    "fcp_ms": 176,
+    "longtask_sum_ms": 144,
+    "longtask_count": 1,
+    "longtask_max_ms": 144,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.156,
+    "ScriptDuration": 0.071,
+    "LayoutDuration": 0.064,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   },
+   {
+    "wall_ms": 153.0,
+    "dcl_ms": 150.3,
+    "fcp_ms": 168,
+    "longtask_sum_ms": 140,
+    "longtask_count": 1,
+    "longtask_max_ms": 140,
+    "dom_fp": "6a29c726c9cb0848",
+    "errors": 0,
+    "TaskDuration": 0.151,
+    "ScriptDuration": 0.07,
+    "LayoutDuration": 0.061,
+    "RecalcStyleDuration": 0.002,
+    "LayoutCount": 4,
+    "RecalcStyleCount": 5,
+    "Nodes": 556
+   }
+  ]
+ },
+ "summary": {
+  "cand": {
+   "wall_ms": {
+    "n": 8,
+    "median": 154.6,
+    "min": 149.1,
+    "max": 163.3,
+    "p95": 160.3
+   },
+   "dcl_ms": {
+    "n": 8,
+    "median": 151.95,
+    "min": 146.6,
+    "max": 160.8,
+    "p95": 157.9
+   },
+   "fcp_ms": {
+    "n": 8,
+    "median": 172.0,
+    "min": 164,
+    "max": 180,
+    "p95": 176
+   },
+   "longtask_sum_ms": {
+    "n": 8,
+    "median": 140.5,
+    "min": 135,
+    "max": 149,
+    "p95": 146
+   },
+   "longtask_count": {
+    "n": 8,
+    "median": 1.0,
+    "min": 1,
+    "max": 1,
+    "p95": 1
+   },
+   "longtask_max_ms": {
+    "n": 8,
+    "median": 140.5,
+    "min": 135,
+    "max": 149,
+    "p95": 146
+   },
+   "TaskDuration": {
+    "n": 8,
+    "median": 0.15,
+    "min": 0.15,
+    "max": 0.16,
+    "p95": 0.16
+   },
+   "ScriptDuration": {
+    "n": 8,
+    "median": 0.07,
+    "min": 0.07,
+    "max": 0.07,
+    "p95": 0.07
+   },
+   "LayoutDuration": {
+    "n": 8,
+    "median": 0.06,
+    "min": 0.06,
+    "max": 0.07,
+    "p95": 0.06
+   },
+   "RecalcStyleDuration": {
+    "n": 8,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p95": 0.0
+   },
+   "LayoutCount": {
+    "n": 8,
+    "median": 4.0,
+    "min": 4,
+    "max": 4,
+    "p95": 4
+   },
+   "RecalcStyleCount": {
+    "n": 8,
+    "median": 5.0,
+    "min": 5,
+    "max": 5,
+    "p95": 5
+   },
+   "Nodes": {
+    "n": 8,
+    "median": 556.0,
+    "min": 556,
+    "max": 556,
+    "p95": 556
+   },
+   "errors": 0,
+   "dom_fp": [
+    "6a29c726c9cb0848"
+   ]
+  },
+  "base": {
+   "wall_ms": {
+    "n": 8,
+    "median": 153.85,
+    "min": 152.0,
+    "max": 158.7,
+    "p95": 157.0
+   },
+   "dcl_ms": {
+    "n": 8,
+    "median": 151.2,
+    "min": 149.4,
+    "max": 156.1,
+    "p95": 153.9
+   },
+   "fcp_ms": {
+    "n": 8,
+    "median": 170.0,
+    "min": 168,
+    "max": 176,
+    "p95": 172
+   },
+   "longtask_sum_ms": {
+    "n": 8,
+    "median": 140.0,
+    "min": 138,
+    "max": 144,
+    "p95": 142
+   },
+   "longtask_count": {
+    "n": 8,
+    "median": 1.0,
+    "min": 1,
+    "max": 1,
+    "p95": 1
+   },
+   "longtask_max_ms": {
+    "n": 8,
+    "median": 140.0,
+    "min": 138,
+    "max": 144,
+    "p95": 142
+   },
+   "TaskDuration": {
+    "n": 8,
+    "median": 0.15,
+    "min": 0.15,
+    "max": 0.16,
+    "p95": 0.15
+   },
+   "ScriptDuration": {
+    "n": 8,
+    "median": 0.07,
+    "min": 0.07,
+    "max": 0.07,
+    "p95": 0.07
+   },
+   "LayoutDuration": {
+    "n": 8,
+    "median": 0.06,
+    "min": 0.06,
+    "max": 0.06,
+    "p95": 0.06
+   },
+   "RecalcStyleDuration": {
+    "n": 8,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p95": 0.0
+   },
+   "LayoutCount": {
+    "n": 8,
+    "median": 4.0,
+    "min": 4,
+    "max": 4,
+    "p95": 4
+   },
+   "RecalcStyleCount": {
+    "n": 8,
+    "median": 5.0,
+    "min": 5,
+    "max": 5,
+    "p95": 5
+   },
+   "Nodes": {
+    "n": 8,
+    "median": 556.0,
+    "min": 556,
+    "max": 556,
+    "p95": 556
+   },
+   "errors": 0,
+   "dom_fp": [
+    "6a29c726c9cb0848"
+   ]
+  }
+ },
+ "cand_checks": {
+  "counts": {
+   "tabs": 21,
+   "nodes": 7,
+   "edges": 8,
+   "legend": 5,
+   "brand": "LLM Agent 五层架构",
+   "activeTab": "LLM Agent 五层架构",
+   "pill": "87px"
+  },
+  "interactions": {
+   "switchRag_ms": 58.2,
+   "switchBack_ms": 18.1,
+   "rag": {
+    "nodes": 10,
+    "brand": "RAG 检索增强生成"
+   },
+   "brand": "LLM Agent 五层架构"
+  },
+  "errors": 0
+ },
+ "base_checks": {
+  "counts": {
+   "tabs": 21,
+   "nodes": 7,
+   "edges": 8,
+   "legend": 5,
+   "brand": "LLM Agent 五层架构",
+   "activeTab": "LLM Agent 五层架构",
+   "pill": "87px"
+  },
+  "interactions": {
+   "switchRag_ms": 56.9,
+   "switchBack_ms": 30.1,
+   "rag": {
+    "nodes": 10,
+    "brand": "RAG 检索增强生成"
+   },
+   "brand": "LLM Agent 五层架构"
+  },
+  "errors": 0
+ }
+}

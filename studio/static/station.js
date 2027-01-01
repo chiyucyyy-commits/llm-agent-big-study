@@ -42,8 +42,9 @@
   /* ---------- 拉数据 ---------- */
   async function boot() {
     initTheme();
-    graph = await (await fetch(`/api/${ARCH}/graph`)).json();
-    flow = await (await fetch(`/api/${ARCH}/flow`)).json();
+    const [gRes, fRes] = await Promise.all([fetch(`/api/${ARCH}/graph`), fetch(`/api/${ARCH}/flow`)]);
+    graph = await gRes.json();
+    flow = await fRes.json();
     drawGraph($("stage"), $("edges"), $("nodes"), graph, true);
     fit($("stage"), graph.nodes);
     buildLegend();

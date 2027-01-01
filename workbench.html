@@ -685,6 +685,8 @@ button { font-family: inherit; }
   const SANS_FAM = '"Segoe UI Variable Text", "Segoe UI", "MiSans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif';
   const MONO_FAM = '"Cascadia Mono", "SF Mono", "Consolas", "Liberation Mono", monospace';
   let _ctx = null;
+  let _lastFont = "";
+  const _twCache = new Map();
 
   function el(tag, attrs, parent) {
     const e = document.createElementNS(SVGNS, tag);
@@ -700,21 +702,31 @@ button { font-family: inherit; }
   function textWidth(str, fontSize = 14, weight = 400, family = "sans", italic = false) {
     str = String(str == null ? "" : str);
     if (!str) return 0;
+    const key = `${italic ? 1 : 0}|${weight}|${fontSize}|${family}|${str}`;
+    const cached = _twCache.get(key);
+    if (cached !== undefined) return cached;
+    let out = 0;
     if (typeof document !== "undefined") {
       if (!_ctx) {
         try { _ctx = document.createElement("canvas").getContext("2d"); } catch (e) { _ctx = false; }
       }
       if (_ctx) {
-        _ctx.font = `${italic ? "italic " : ""}${weight} ${fontSize}px ${familyStr(family)}`;
+        const font = `${italic ? "italic " : ""}${weight} ${fontSize}px ${familyStr(family)}`;
+        if (font !== _lastFont) { _ctx.font = font; _lastFont = font; }
         const w = _ctx.measureText(str).width;
-        if (w > 0) return w * 1.02 + 0.6;
+        if (w > 0) out = w * 1.02 + 0.6;
       }
     }
-    let width = 0;
-    for (const ch of str) {
-      width += ch.charCodeAt(0) > 127 ? fontSize : fontSize * (family === "mono" ? 0.62 : 0.58);
+    if (!out) {
+      let width = 0;
+      for (const ch of str) {
+        width += ch.charCodeAt(0) > 127 ? fontSize : fontSize * (family === "mono" ? 0.62 : 0.58);
+      }
+      out = width * 1.05;
     }
-    return width * 1.05;
+    if (_twCache.size > 20000) _twCache.clear();
+    _twCache.set(key, out);
+    return out;
   }
 
   function truncateText(str, maxWidth, fontSize = 14, weight = 400, family = "sans", italic = false) {
@@ -1854,23 +1866,32 @@ button { font-family: inherit; }
   const ICO_PAUSE = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
   const ICO_STOP = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
 
+  let archTabsBuilt = false;
   function renderArchTabs() {
     const bar = $("arch-tabs");
     if (!bar) return;
-    const agentIds = ["llm_agent", "agent_harness", "bigtech_agent", "eval_governance"];
-    const classicIds = ["transformer", "resnet", "vit", "segformer", "scenet", "bert", "gpt", "diffusion", "clip", "llama", "stable_diffusion", "yolo", "unet", "mixtral"];
-    const sysIds = ["rag", "langchain", "autogpt"];
-    const mk = id => {
-      if (!ARCHS[id]) return "";
-      const m = ARCHS[id].meta;
-      const on = id === ARCH;
-      return `<button type="button" class="arch-tab${on ? " active" : ""}" data-arch-id="${id}" aria-pressed="${on ? "true" : "false"}">${esc(m.name)}</button>`;
-    };
-    bar.innerHTML = `<span class="arch-grp">Agent 工程</span>` + agentIds.map(mk).join("") +
-      `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">模型与视觉架构</span>` + classicIds.map(mk).join("") +
-      `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">检索与框架</span>` + sysIds.map(mk).join("");
+    if (!archTabsBuilt) {
+      const agentIds = ["llm_agent", "agent_harness", "bigtech_agent", "eval_governance"];
+      const classicIds = ["transformer", "resnet", "vit", "segformer", "scenet", "bert", "gpt", "diffusion", "clip", "llama", "stable_diffusion", "yolo", "unet", "mixtral"];
+      const sysIds = ["rag", "langchain", "autogpt"];
+      const mk = id => {
+        if (!ARCHS[id]) return "";
+        const m = ARCHS[id].meta;
+        return `<button type="button" class="arch-tab" data-arch-id="${id}" aria-pressed="false">${esc(m.name)}</button>`;
+      };
+      bar.innerHTML = `<span class="arch-grp">Agent 工程</span>` + agentIds.map(mk).join("") +
+        `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">模型与视觉架构</span>` + classicIds.map(mk).join("") +
+        `<span class="arch-sep" aria-hidden="true"></span><span class="arch-grp">检索与框架</span>` + sysIds.map(mk).join("");
+      bar.addEventListener("click", ev => {
+        const btn = ev.target.closest(".arch-tab");
+        if (btn && btn.dataset.archId) switchArch(btn.dataset.archId, true);
+      });
+      archTabsBuilt = true;
+    }
     bar.querySelectorAll(".arch-tab").forEach(btn => {
-      btn.addEventListener("click", () => switchArch(btn.dataset.archId, true));
+      const on = btn.dataset.archId === ARCH;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
@@ -1899,9 +1920,9 @@ button { font-family: inherit; }
     drawGraph($("stage"), $("edges"), $("nodes"), graph, true);
     const sz = fitSvg($("stage"), graph.nodes);
     mainPZ.setContentSize(sz.w, sz.h);
-    mainPZ.fitToView();
     buildLegend();
     renderSummary();
+    mainPZ.fitToView();
     movePill();
   }
 

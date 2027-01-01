@@ -39,6 +39,7 @@ function escAttr(s) {
 /* ---------- 皮肤：Light / Night ---------- */
 function setSkin(name, save) {
   const skin = name === "night" ? "night" : "light";
+  const prevSkin = document.documentElement.dataset.theme;
   document.documentElement.dataset.theme = skin;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", skin === "night" ? "#0d1117" : "#ffffff");
@@ -46,7 +47,7 @@ function setSkin(name, save) {
     b.setAttribute("aria-pressed", b.dataset.skin === skin ? "true" : "false");
   });
   if (save) { try { localStorage.setItem(THEME_KEY, skin); } catch (e) {} }
-  if (document.getElementById("graph").childNodes.length) refreshGraphTheme();
+  if (skin !== prevSkin && document.getElementById("graph").childNodes.length) refreshGraphTheme();
 }
 document.querySelectorAll(".skin button").forEach(b => {
   b.addEventListener("click", () => setSkin(b.dataset.skin, true));
@@ -511,7 +512,7 @@ function renderActiveEdges(id) {
   });
 }
 
-function buildGraph() {
+function buildGraph(deferFit) {
   if (!graph || !dagLanes) return;
   const groups = new Map();
   DOMAIN_ORDER.forEach(d => groups.set(d, []));
@@ -619,7 +620,7 @@ function buildGraph() {
     });
   });
 
-  fitDagZoom();
+  if (deferFit) requestAnimationFrame(fitDagZoom); else fitDagZoom();
 }
 
 function applyConceptFilters() {
@@ -1173,6 +1174,18 @@ function renderPrompts(opts) {
   const list = PROMPTS.filter(promptMatches);
   const nextSet = new Set(list.map(p => p.id));
   if (plState.openId && !nextSet.has(plState.openId)) plState.openId = null;
+
+  if (mode === "init") {
+    PROMPTS.forEach(p => { syncPromptCard(plPool.get(p.id), p); });
+    plEmptyEl.hidden = list.length > 0;
+    PROMPTS.forEach(p => { plPool.get(p.id).hidden = !nextSet.has(p.id); });
+    const countEl = document.getElementById("plCount");
+    const countTxt = `显示 ${list.length} / ${PROMPTS.length} 条`;
+    if (countEl.textContent !== countTxt) countEl.textContent = countTxt;
+    const dirty = !!(plState.q || plState.category !== "all" || plState.source !== "all" || plState.action !== "all");
+    document.getElementById("plClear").hidden = !dirty;
+    return;
+  }
 
   const reduce = reducedMotion();
   const first = new Map();
@@ -2461,15 +2474,14 @@ function setupScrollSpy() {
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", () => { syncHeader(); update(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { syncHeader(); update(); });
-  syncHeader();
-  update();
+  requestAnimationFrame(() => { syncHeader(); update(); });
 }
 
 /* ---------- 初始化 ---------- */
 renderStations();
 readThemeColors();
 buildConceptMatrix();
-buildGraph();
+buildGraph(true);
 buildLegend();
 setConceptView("dag");
 showNode(null);
@@ -2555,10 +2567,14 @@ function vibeReveal() {
       if (el.matches && el.matches(".stats > div")) vibeCountUp(el);
     });
   }, { rootMargin: "0px 0px -4% 0px", threshold: 0.04 });
+  const batch = [];
   targets.forEach(function (el) {
     if (el.dataset.vibe === "1") return;
+    batch.push([el, el.getBoundingClientRect()]);
+  });
+  batch.forEach(function (item) {
+    const el = item[0], r = item[1];
     el.dataset.vibe = "1";
-    const r = el.getBoundingClientRect();
     if (r.top > window.innerHeight * 0.96) {
       el.classList.add("rv");
       io.observe(el);
