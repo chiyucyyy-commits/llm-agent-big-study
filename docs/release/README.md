@@ -13,7 +13,7 @@
 
 ## 发布后记录（2027-01-01）
 
-- **推送**：`main` 与标签 `v1.2.0` 已推送到 `origin`，发布提交 `7504f92`；远端 CI 首跑 `offline-checks` 失败（见下），修复提交推送后以 Actions 最新结果为准。
+- **推送**：`main` 与标签 `v1.2.0` 已推送到 `origin`，发布提交 `7504f92`；发布提交首个 `validate` run `53151676873` 在 `offline-checks` 失败（见下），修复提交 `ad5f2a3` 推送后 `validate` run `53154790909` 与 `pages build and deployment` run `53154789195` 均 success。
 - **R10 Release**：GitHub Release id `506553361`，tag `v1.2.0`，标题「v1.2.0 · 验收层与离线自证」，正文取自 [v1.2.0-release-notes.md](./v1.2.0-release-notes.md)，4290 B，已发布（非草稿、非预发布）。
 - **Pages**：`https://chiyucyyy-commits.github.io/llm-agent-big-study/` 返回 HTTP 200，下载片段包含「先做前测」「分站诊断画像」「把仓库交给你的 AI 编程助手」「头部教程对照」「45 分钟离线教学包」「21/21 个复现脚本」「86 篇」；curl 120 s 超时仅取到部分页面（1,672,256 / 2,587,208 B），未完成与本地 `index.html` 的完整字节哈希比对。
 - **R11 标签与 Issue**：新建标签 `repro`、`docs`，复用 `good first issue`；创建种子 Issue #2–#11 共 10 条，全部 OPEN，均贴 `good first issue` 与对应 `repro` 或 `docs`。
