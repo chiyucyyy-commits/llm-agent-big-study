@@ -1,0 +1,25 @@
+{
+  "exit_code": 0,
+  "stdout": {
+    "ok": true,
+    "markdown_files": 174,
+    "markdown_bytes": 3155068,
+    "headroom_ratio": 0.014,
+    "budget_used_ratio": 0.986,
+    "agent_rule_bytes": 1907,
+    "claim_checks": 11,
+    "claim_failures": 0,
+    "path_refs_checked": 156,
+    "evidence_items": 502,
+    "agent_eval_cases": 13,
+    "errors": [],
+    "warnings": [
+      "预算余量告警：常驻 Agent 规则文件合计 已用 1907/2048 B（93.1%，余 141 B；阈值 ≥90%，上调须按预算政策留三要素）",
+      "预算余量告警：README.md 已用 16092/16384 B（98.2%，余 292 B；阈值 ≥90%，上调须按预算政策留三要素）",
+      "预算余量告警：docs/sources.md 已用 60691/65536 B（92.6%，余 4845 B；阈值 ≥90%，上调须按预算政策留三要素）",
+      "预算余量告警：docs/external_landscape.md 已用 38552/40960 B（94.1%，余 2408 B；阈值 ≥90%，上调须按预算政策留三要素）",
+      "预算余量告警：全部 Markdown 合计 已用 3155068/3200000 B（98.6%，余 44932 B；阈值 ≥90%，上调须按预算政策留三要素）"
+    ]
+  },
+  "stderr_tail": ""
+}

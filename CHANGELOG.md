@@ -1,5 +1,12 @@
 # 更新记录
 
+## 2027-01-01 · P0 收口：预算政策（L05）、多会话工作区协议（L14）、评测体系设计入仓（L06）
+
+- **L05**：`tools/audit_agent_surface.py` 增预算政策——任一项 ≥90% 发余量告警；摘要与 `--check` 输出 `headroom_ratio`、`budget_used_ratio`；上调 `BUDGETS` 须在 `BUDGET_RAISES` 登记 compressed / user_consent / changelog 三要素（user_consent 须含同意字样且末条 `to` 等于 `BUDGETS`），生效前两次历史上调以 `legacy: true` 留档不追认。自检五份输出（好样本 exit 0，改预算不登记、缺 user_consent 两类坏样本 exit 1，补登记与还原后 exit 0）已随本轮入库。
+- **L14**：`prompt_lab/intake_playbook.md` 新增第八节「多会话工作区协议」（单写者/分支隔离、写前 resync、共享账本只追加并带 task 标识、提交前回绿、目录快照保护未跟踪文件）；`docs/README.md` 审计与维护记录指向该节。
+- **L06**：`docs/audits/2027-01-01-agent-eval-design.md` 入仓（原任务草稿迁入、去掉 `.ctx` 依赖，压缩重复表格后 39,249 B）；`docs/audits/2027-01-01-redline-gate.md` §依据改仓库路径。
+- **实测**：`tools/validate_platform.py` exit 0（errors=0、warnings=0）；`tools/audit_agent_surface.py --check` exit 0（errors=0，5 条余量告警）；全仓 Markdown 贴近预算上限（≥99%，未上调预算）。
+
 ## 2027-01-01 · 修复 3 条既有红灯（L02/L03）并修订复盘报告 §12
 
 - **L02**：`tools/build_index.py` 的 `NON_EMBEDDED_PREFIXES` 增 `qa-results/`，QA 基线报告登记为非内嵌归档。

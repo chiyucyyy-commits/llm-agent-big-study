@@ -118,3 +118,15 @@
 - 增量重建未实现，条目变动后产物全量重生成。
 - 分片脚本只负责切片与生成 manifest，实际并行调度、失败重试与回写仍由主 Agent 按批次执行。
 - 外链复查尚未定时化；已做三轮复测：首轮 23 个不可达分类，二轮 16 个超时项中 1 个恢复，三轮 15 个仍超时（4 个网络超时 + 11 个 X/Twitter，需换网络环境再判）；404 项已在 `docs/sources.md` S40 补替代链接。
+
+## 八、多会话工作区协议（2027-01-01 · L14 / PR-1 / PR-5 / S-2）
+
+同一仓库可能同时有多个会话或子代理在写。共享可变状态（工作树、`.ctx/`、`CHANGELOG.md`、`index.html`、`data/intake_ledger.json`）没有锁，按下面五条执行：
+
+1. **单写者 / 分支隔离**：同一工作树同一时刻只允许一个写者；并行任务各用独立分支或 `git worktree`，合并由主写者串行完成。发现其他会话正在写（`git status` 出现来路不明的改动、`.ctx/intent.md` 刚被改写）先停手核对，不抢写、不代改他人未跟踪文件。
+2. **写前 resync**：动手前先跑 `git status --short`，读 `.ctx/intent.md` 与 `.ctx/meta.json` 的最近更新，再跑一次 `tools/validate_platform.py` 确认起点是绿的；把起点状态与错误集合摘要记进自己的任务目录（`.ctx/<task>/`）。
+3. **共享账本只追加**：`.ctx/intent.md`、`.ctx/commands.jsonl`、`.ctx/state.md` 只追加，每条带 task 标识（意图单标题或任务目录名）与时间；不改写其他 task 的段落。换目标走 `harness.py intent --amend --note "<用户确认原话>"`，不直接编辑旧内容。
+4. **提交前回绿**：任何提交或交付前必须 `tools/validate_platform.py` exit 0；不得以"错误类别未变"当作完成。暂时回不了绿就开 WIP 分支或记 issue，不合入主干；提交前保存前后两份 errors 列表做"错误集合 diff"。
+5. **回退点要保护未跟踪文件**：`backup create` 的 git tag 不包含未跟踪文件；存在新增未跟踪文件时，先另做目录快照（复制工作树到仓库外临时目录，排除 `.git`、`.ctx`），再开始改动，收尾时清理不再需要的过程快照。
+
+协议生效前的违约案例与代价见 `docs/audits/2027-01-01-retrospective.md` §5（RC-1）与 §4.1（B09）。

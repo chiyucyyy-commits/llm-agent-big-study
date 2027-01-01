@@ -2,7 +2,7 @@
 
 - 快照日期：2027-01-01
 - 范围：`agent/evals/redline_gate.py`、`agent/evals/redline-fixtures.jsonl`、`evidence/agent_eval/redline_gate/`、门禁与文档接入
-- 依据：`.ctx/agent-eval-system/Agent契约评测体系设计_v1.md` §4.2 红线 S1 清单（R1–R7）与 §9.3 自动判定
+- 依据：`docs/audits/2027-01-01-agent-eval-design.md` §4.2 红线 S1 清单（R1–R7）与 §9.3 自动判定（L06 迁入，干净 clone 可读）
 
 ## 结论（先看这一段）
 

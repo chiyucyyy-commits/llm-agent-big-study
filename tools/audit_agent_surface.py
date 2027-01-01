@@ -6,6 +6,13 @@
 - 引用：文档里点名的仓库内路径必须存在；未登记的 Markdown 直接报错。
 - 合同：research/**/evidence.json 的每条证据必须有 id/claim/confidence/authority/source/status。
 - 准入：常驻 Agent 规则文件（AGENTS.md、CLAUDE.md）合计 ≤ 2,048 B；每份 SKILL.md ≤ 32 KB。
+- 预算政策（L05 / PR-2）：用量 ≥90% 时在 warnings 输出余量告警，`--check` 摘要输出 `headroom_ratio`（余量占比）。
+  上调 BUDGETS 任意一项，必须在 BUDGET_RAISES 追加一条记录并写清三要素：
+  ① `compressed`：上调前已压缩/移出什么；② `user_consent`：用户同意原话与日期（含「同意/批准/接受」）；
+  ③ `changelog`：CHANGELOG 条目路径或标题，写明「为何不能压缩」。缺任一要素、或 BUDGETS 与末条记录不一致 → 报错。
+  政策生效（2027-01-01 18:00）前的历史上调以 `legacy: true` 留档，不追认三要素，也不得作为再次上调的先例。
+  CHANGELOG 模板：
+  `- 预算：<键> <旧值> → <新值> B；已压缩/移出：<…>；用户同意：<原话/日期>；为何不能压缩：<…>；余量：<旧%> → <新%>`
 
 用法：
   python -X utf8 tools/audit_agent_surface.py --check
@@ -47,6 +54,14 @@ BUDGETS = {
     "全部 Markdown 合计": 3200000,
 }
 PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/", "human/", "agent/", "examples/")
+BUDGET_WARN_RATIO = 0.90
+BUDGET_CONSENT_WORDS = ("同意", "批准", "接受", "拍板", "ok", "OK")
+BUDGET_RAISES = {
+    "全部 Markdown 合计": [
+        {"to": 2950000, "legacy": True, "note": "2026-12-21 至 2027-01-01 01:15 共 9 次按惯例上调（1.41M→2.95M），政策生效前，未留三要素"},
+        {"from": 2950000, "to": 3200000, "legacy": True, "note": "2027-01-01 架构评审批次按既有惯例上调（CHANGELOG「预算按惯例同步」），政策生效前，不追认三要素"},
+    ],
+}
 AGENT_EVAL_CAPS = {"reasoning", "tool-use", "memory-and-state", "io-schema", "error-handling"}
 AGENT_EVAL_CHECKS = {"status_and_terms", "json_keys"}
 CONFIDENCE = {"observed", "derived", "inferred"}
@@ -218,6 +233,43 @@ def check_claims(errors):
     return checks
 
 
+def check_budget_raises(errors):
+    for label, entries in BUDGET_RAISES.items():
+        if label not in BUDGETS:
+            errors.append(f"BUDGET_RAISES 指向未知预算键: {label}")
+            continue
+        if not entries:
+            continue
+        prev = None
+        for i, e in enumerate(entries):
+            tag = f"BUDGET_RAISES[{label}][{i}]"
+            if not isinstance(e.get("to"), int):
+                errors.append(f"{tag} 缺少整数 to")
+            if prev is not None and "from" in e and e["from"] != prev:
+                errors.append(f"{tag} from={e['from']} 与上一条 to={prev} 不衔接")
+            if e.get("legacy"):
+                if not str(e.get("note", "")).strip():
+                    errors.append(f"{tag} legacy 记录必须写 note 说明历史来源")
+            else:
+                for key, why in (
+                    ("compressed", "已先压缩/移出什么"),
+                    ("user_consent", "用户同意原话与日期"),
+                    ("changelog", "CHANGELOG 条目与为何不能压缩"),
+                ):
+                    if not str(e.get(key, "")).strip():
+                        errors.append(f"{tag} 上调预算缺三要素之一 {key}（{why}）")
+                consent = str(e.get("user_consent", ""))
+                if consent and not any(w in consent for w in BUDGET_CONSENT_WORDS):
+                    errors.append(f"{tag} user_consent 未包含用户同意字样: {consent!r}")
+            prev = e.get("to")
+        last = entries[-1]
+        if BUDGETS.get(label) != last.get("to"):
+            errors.append(
+                f"预算值与登记不一致 [{label}]: BUDGETS={BUDGETS.get(label)} B，BUDGET_RAISES 末条 to={last.get('to')} B；"
+                "修复: 上调预算须先在 BUDGET_RAISES 追加记录，写清 compressed / user_consent / changelog 三要素"
+            )
+
+
 def check_paths(errors, warnings):
     checked = 0
     targets = []
@@ -345,11 +397,19 @@ def main():
     # 预算
     budget_rows = []
 
+    def note_ratio(label, actual, limit):
+        ratio = actual / limit if limit else 0.0
+        if ratio >= BUDGET_WARN_RATIO:
+            warnings.append(
+                f"预算余量告警：{label} 已用 {actual}/{limit} B（{ratio:.1%}，余 {limit - actual} B；阈值 ≥{int(BUDGET_WARN_RATIO * 100)}%，上调须按预算政策留三要素）"
+            )
+        return round(1 - ratio, 4)
+
     def check_budget(label, actual, limit):
         ok = actual <= limit
-        budget_rows.append({"label": label, "bytes": actual, "limit": limit, "ok": ok})
+        budget_rows.append({"label": label, "bytes": actual, "limit": limit, "ok": ok, "headroom_ratio": note_ratio(label, actual, limit)})
         if not ok:
-            errors.append(f"修复: 精简该文件或将细节移入 research 非内嵌归档；确属合理增长时按惯例调整 BUDGETS 并记 CHANGELOG（预算超限 {label}: {actual} B > {limit} B）")
+            errors.append(f"修复: 精简该文件或将细节移入 research 非内嵌归档；预算超限 {label}: {actual} B > {limit} B；确需上调须在 BUDGET_RAISES 登记 compressed / user_consent / changelog 三要素")
 
     check_budget("常驻 Agent 规则文件合计", sum(agent_rules.values()), BUDGETS["常驻 Agent 规则文件合计"])
     for path, size in agent_rules.items():
@@ -371,12 +431,18 @@ def main():
             budget_rows.append({
                 "label": f"research {r['path']}", "bytes": r["bytes"],
                 "limit": research_limit, "ok": r["bytes"] <= research_limit,
+                "headroom_ratio": note_ratio(f"research {r['path']}", r["bytes"], research_limit),
             })
             if r["bytes"] > research_limit:
                 errors.append(f"预算超限 research 单篇 [{r['path']}]: {r['bytes']} B")
 
     if unbudgeted:
         warnings.append(f"发现未纳入预算的 Agent 面目录: {unbudgeted}")
+
+    check_budget_raises(errors)
+    total_used = sum(r["bytes"] for r in rows)
+    total_limit = BUDGETS["全部 Markdown 合计"]
+    headroom_ratio = round((total_limit - total_used) / total_limit, 4)
 
     checks = check_claims(errors)
     path_refs = check_paths(errors, warnings)
@@ -389,7 +455,9 @@ def main():
         "run_on": _dt.date.today().isoformat(),
         "summary": {
             "markdown_files": len(rows),
-            "markdown_bytes": sum(r["bytes"] for r in rows),
+            "markdown_bytes": total_used,
+            "headroom_ratio": headroom_ratio,
+            "budget_used_ratio": round(total_used / total_limit, 4),
             "by_category": {
                 k: {"files": by_cat[k], "bytes": bytes_by_cat[k]} for k in sorted(by_cat, key=lambda x: -bytes_by_cat[x])
             },
@@ -416,6 +484,8 @@ def main():
             "ok": not errors,
             "markdown_files": len(rows),
             "markdown_bytes": report["summary"]["markdown_bytes"],
+            "headroom_ratio": headroom_ratio,
+            "budget_used_ratio": round(total_used / total_limit, 4),
             "agent_rule_bytes": sum(agent_rules.values()),
             "claim_checks": len(checks),
             "claim_failures": sum(1 for c in checks if not c["ok"]),
