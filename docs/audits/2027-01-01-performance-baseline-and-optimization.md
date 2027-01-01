@@ -101,7 +101,7 @@
 未能用代码消除的：剩余冷字体塑形约 51 ms；若要继续降，只能构建期预计算宽度或减少字体配置（未验证，见 §8）。
 
 **P4｜（未实施）index 阅读器打开大文档：布局 176–766 ms，JS 解析 2–27 ms。**
-证据来自同日调研（`.ctx/perf_20270101/`，较早条件）：讲义 / 概念词典 / 概念精讲 / 提示词库布局 176 / 296 / 696 / 342 ms；运行时注入 `content-visibility:auto` PoC 后布局降到 1.6 / 14.5 / 7.5 / 4.2 ms、`toPaint` 207→115、371→89、827→170、459→165 ms，但固定 48 px 占位让文档高度缩水 29–77%，因此未改代码。
+证据来自同日调研（`tools/perf/`，较早条件）：讲义 / 概念词典 / 概念精讲 / 提示词库布局 176 / 296 / 696 / 342 ms；运行时注入 `content-visibility:auto` PoC 后布局降到 1.6 / 14.5 / 7.5 / 4.2 ms、`toPaint` 207→115、371→89、827→170、459→165 ms，但固定 48 px 占位让文档高度缩水 29–77%，因此未改代码。
 
 **P5｜体积不是本机首屏瓶颈。**
 `index.html` 2.55 MB（gzip 约 959 KB，GitHub Pages 实测 969,458 B、`max-age=600`）、内嵌 `DOCS` 占 64%、`ARCHS` 占 workbench 脚本数据 73%；本机轻载 `ScriptDuration` 仅 0.02 s / 0.07 s（4× 节流 0.10 s / 0.36 s）。体积影响在网络传输与移动端，未在本机证明。
@@ -190,7 +190,7 @@
 | oracle 敏感性（有意 mutant） | 把 init 快路径的 `plEmptyEl.hidden` 改错 → index 指纹变为 `6763ed69e2e894ba`；把 `textWidth` 缓存返回值 +40 → workbench 指纹变为 `0f917c7ebbfa7e1e`。指纹能抓住行为差异 |
 | 等价副本 | 改后与基线指纹相同（见上）→ 通过 |
 | 减动效探针（`.ctx/audit/reduced_probe.py`） | 通过：命令面板焦点/可见性正常、`rv` 隐藏 0 个、阅读器可打开、`errors=[]` |
-| 旧 e2e 探针（`.ctx/audit/e2e_first_user.py`，2026-12-22） | **已过期，基线同样失败**：仍查 `#graph .gnode`（现为 `#dagLanes .dag-node`）与 `#docIndex .doc-group`（基线为 0），与本次改动无关；前 16 项仍通过 |
+| 旧 e2e 探针（已归档为 `.ctx` 下 `.archived`，2026-12-22） | **已过期，基线同样失败**：仍查 `#graph .gnode`（现为 `#dagLanes .dag-node`）与 `#docIndex .doc-group`（基线为 0），与本次改动无关；已由 `tools/smoke_reader.py` 取代（纯标准库 DOM 计数/钩子/指纹/减动效钩子，`--selftest` exit 0） |
 | studio 烟测 | `/`、`/a/llm_agent`、`/static/style.css`、`/api/*/graph` 200；`If-None-Match` → 304；`/nope`、`/static/../app.py` → 404；单连接 50 次 graph 请求 11.2 ms |
 | 仓库门禁 | `repo_hygiene_check.py` ok（983 文件、0 错误）；`public_paths_check` 通过（公开站点去路径）；`validate_platform.py` 除 `agent_surface_audit_exit=1` 外全部通过（`index_html_chars` 1,531,163、embedded_docs 83、`public_lint_hits` []）；该审计失败来自并行会话未跟踪的 `qa-results/…QA测试方案与报告.md` 未登记非内嵌，**非本轮引入**，本轮未触碰该文件 |
 
@@ -219,7 +219,7 @@
 - **未达预登记目标**：调研假设 H2 的判据（长任务 ≤300 ms、LayoutDuration ≤0.5 s、`getBoundingClientRect` <30 次）在轻载下基线与候选都满足前两条（228.5 → 226.5 ms、0.36 s），第三条候选 43 次 > 30 → 不能把前两条归因于候选，记为“部分采纳”。
 - **交互单次样本**（打开概念词典 213–236 ms、切架构 57–66 ms）波动大（无头软件渲染），不作为结论。
 - **未实跑的设计项**：P1 的 `content-visibility` 高度估算、workbench 构建期预计算宽度、`ARCHS` 惰性解析、`updateScrollUi` 改造、P2 拆分方案；`station.js` 并行取数在本地 1 ms 延迟下不可观测（只保证语义不变）。
-- **旧端到端探针过期**：`.ctx/audit/e2e_first_user.py` 的首页断言与现结构不匹配（基线同样失败），未改写它；本轮回归依据为 DOM 指纹、功能计数、减动效探针与 studio 烟测。
+- **旧端到端探针过期**：旧探针已归档且不再纳入门禁，由 `tools/smoke_reader.py` 覆盖 DOM 计数/钩子/指纹/减动效钩子；本轮回归依据仍含 DOM 指纹、功能计数、减动效探针与 studio 烟测。
 - **无独立复核**：本次未启用第二独立上下文做多角色复核。
 - **门禁例外**：`tools/validate_platform.py` 当前因并行会话未跟踪的 `qa-results/…QA测试方案与报告.md` 未登记非内嵌而报 `agent_surface_audit_exit=1`，与性能改动无关，本轮未处理。
 

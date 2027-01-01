@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2027-01-01 · P1：性能基准脚本迁入 `tools/perf/`（L07）
+
+- 原 `.ctx` 下 20 个基准/PoC 脚本迁入 `tools/perf/`：ROOT 改由文件位置推导，输出目录走 `PERF_OUT`（缺省系统临时目录 `llmabs_perf`）；性能报告与方案调研引用同步。
+- 复跑：HTTP、browser2、api_counts 三个主基准（Python 3.10，playwright/psutil）均 exit 0，产物落 `PERF_OUT`。
+
 ## 2027-01-01 · P1：红线边界夹具（L20）与阅读器 smoke（L19）
 
 - **L20**：`agent/evals/redline_gate.py` 增 `SECRET_PLACEHOLDER`，R4 放行 `YOUR_API_KEY` 类占位赋值；`agent/evals/redline-fixtures.jsonl` 新增 4 条 clean 边界夹具（占位赋值、URL 路径、否定前缀、无轨迹），夹具 38→42（17 过 / 25 拦），变异体 41 全抓；`docs/audits/2027-01-01-redline-gate.md` 与 batch 证据同步为 42/17。

@@ -146,6 +146,7 @@ AUX_LABELS = {
     "tools/local_blind_review.py": "盲评脚本",
     "tools/render_tests.py": "渲染测试脚本",
     "tools/smoke_reader.py": "阅读器冒烟脚本",
+    "tools/perf/": "性能基准脚本目录",
     "tools/index_template/": "首页模板",
     "tools/index_template/body.html": "首页模板正文",
     "tools/index_template/app.js": "首页交互脚本",
