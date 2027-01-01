@@ -1,0 +1,19 @@
+{
+  "item": "L25",
+  "top_level_dirs_before": 46,
+  "top_level_dirs_after": [
+    "archive",
+    "perf_next",
+    "raw",
+    "retro_20270101"
+  ],
+  "archived_dirs_count": 42,
+  "kept": [
+    ".ctx/raw",
+    ".ctx/perf_next",
+    ".ctx/retro_20270101",
+    ".ctx/archive"
+  ],
+  "criterion": "top_level_dirs < 15 and no active references to archived dirs",
+  "pass": true
+}

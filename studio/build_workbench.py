@@ -82,9 +82,10 @@ def js_json(obj) -> str:
 STATIC_JS_TEMPLATE = r'''
 
 (() => {
-  const ARCHS = __ARCHS__;
-  const CONCEPTS = __CONCEPTS__;
-  const ARCH_IDS = Object.keys(ARCHS);
+  let __ARCH = null;
+  const A = () => __ARCH || (__ARCH = JSON.parse(document.getElementById("archData").textContent));
+  let __CONCEPT = null;
+  const C = () => __CONCEPT || (__CONCEPT = JSON.parse(document.getElementById("conceptData").textContent));
   const SVG_NS = "http://www.w3.org/2000/svg";
   const $ = id => document.getElementById(id);
   const el = (t, a = {}, p = null) => {
@@ -225,8 +226,8 @@ STATIC_JS_TEMPLATE = r'''
       const classicIds = ["transformer", "resnet", "vit", "segformer", "scenet", "bert", "gpt", "diffusion", "clip", "llama", "stable_diffusion", "yolo", "unet", "mixtral"];
       const sysIds = ["rag", "langchain", "autogpt"];
       const mk = id => {
-        if (!ARCHS[id]) return "";
-        const m = ARCHS[id].meta;
+        if (!A()[id]) return "";
+        const m = A()[id].meta;
         return `<button type="button" class="arch-tab" data-arch-id="${id}" aria-pressed="false">${esc(m.name)}</button>`;
       };
       bar.innerHTML = `<span class="arch-grp">Agent 工程</span>` + agentIds.map(mk).join("") +
@@ -246,7 +247,7 @@ STATIC_JS_TEMPLATE = r'''
   }
 
   function switchArch(id, pushHash) {
-    if (!ARCHS[id]) id = "llm_agent";
+    if (!A()[id]) id = "llm_agent";
     stopFlow();
     closeSub();
     $("paper-drawer").classList.remove("open");
@@ -256,7 +257,7 @@ STATIC_JS_TEMPLATE = r'''
     if (pushHash && location.hash !== nextHash) {
       try { history.replaceState(null, "", location.search + nextHash); } catch (e) { location.hash = nextHash; }
     }
-    const a = ARCHS[ARCH];
+    const a = A()[ARCH];
     graph = { nodes: a.nodes, edges: a.edges };
     flow = a.flow || [];
     $("brand-name").textContent = a.meta.name;
@@ -277,7 +278,7 @@ STATIC_JS_TEMPLATE = r'''
   }
 
   function renderSummary() {
-    const m = ARCHS[ARCH].meta;
+    const m = A()[ARCH].meta;
     $("arch-summary").textContent = currentMode === "pro" ? m.summary_pro : m.summary_teach;
   }
 
@@ -382,7 +383,7 @@ STATIC_JS_TEMPLATE = r'''
     if ($("btn-side")) $("btn-side").setAttribute("aria-expanded", String(open));
   }
 
-  function getMod(id) { return ARCHS[ARCH].modules[id] || null; }
+  function getMod(id) { return A()[ARCH].modules[id] || null; }
 
   function showHover(n, nodeEl) {
     if (FLOW.running || mainPZ.isMoved()) return;
@@ -428,7 +429,7 @@ STATIC_JS_TEMPLATE = r'''
     if (c.quote) secs += `<div class="sec"><div class="sec-t">核心要点</div><div class="sec-b quote">${esc(c.quote)}</div></div>`;
     if (m.concepts && m.concepts.length) {
       const items = m.concepts.map(cid => {
-        const cn = CONCEPTS[cid];
+        const cn = C()[cid];
         if (!cn) return "";
         return `<a class="d-cref" href="index.html#concepts"><b>${esc(cid)}</b><span>${esc(cn.title)}</span></a>`;
       }).filter(Boolean).join("");
@@ -622,7 +623,7 @@ STATIC_JS_TEMPLATE = r'''
   function stopFlow() { FLOW.token++; finishFlow(); }
 
   function openPaper() {
-    const p = ARCHS[ARCH].paper;
+    const p = A()[ARCH].paper;
     renderPaper(p);
     $("paper-drawer").classList.add("open");
   }
@@ -699,7 +700,7 @@ STATIC_JS_TEMPLATE = r'''
   }
   window.addEventListener("hashchange", () => {
     const h = hashArchId();
-    if (ARCHS[h] && h !== ARCH) switchArch(h, false);
+    if (A()[h] && h !== ARCH) switchArch(h, false);
   });
   let resizeT = null;
   window.addEventListener("resize", () => {
@@ -710,7 +711,7 @@ STATIC_JS_TEMPLATE = r'''
 
   syncBackLink();
   const initial = hashArchId();
-  switchArch(ARCHS[initial] ? initial : "llm_agent", false);
+  switchArch(A()[initial] ? initial : "llm_agent", false);
   setTimeout(movePill, 40);
 })();
 
@@ -949,6 +950,8 @@ __EXTRA_CSS__
   <div class="paper-body" id="paper-body"></div>
 </div>
 
+<script type="application/json" id="archData">__ARCHS__</script>
+<script type="application/json" id="conceptData">__CONCEPTS__</script>
 <script>
 __STATIC_JS__
 </script>
@@ -962,12 +965,14 @@ def build_workbench_html() -> str:
     back_base = "index.html"
     concepts = load_concepts()
     core_js = (STUDIO_DIR / "static" / "graph_core.js").read_text(encoding="utf-8")
-    static_js = core_js + "\n" + STATIC_JS_TEMPLATE.replace("__ARCHS__", js_json(ARCHS)).replace("__CONCEPTS__", js_json(concepts))
+    static_js = core_js + "\n" + STATIC_JS_TEMPLATE
     return (
         HTML_TEMPLATE
         .replace("__CSS__", css)
         .replace("__EXTRA_CSS__", EXTRA_CSS)
         .replace("__BACK_BASE__", back_base)
+        .replace("__ARCHS__", js_json(ARCHS))
+        .replace("__CONCEPTS__", js_json(concepts))
         .replace("__STATIC_JS__", static_js)
     )
 

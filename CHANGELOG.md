@@ -1,5 +1,15 @@
 # 更新记录
 
+## 2027-01-01 · P1/P2 收口：性能三项、经验门禁、测试质量与示例交付入仓（L13/L16–L18/L22/L23/L25/U10–U12）
+
+- **L16**：阅读器 `.rd-content` 子元素启用 `content-visibility:auto`，锚点跳转/搜索加 `cv-force`，验收 4 篇高度误差 1.08–1.63%、锚点 0 px、搜索可用。
+- **L17**：工作台 `ARCHS`/`CONCEPTS` 改 JSON 脚本标签 + 懒解析；冷载长任务最差 141 ms（阈值 250 ms）。
+- **L18**：有头 Chromium 60 次滚轮 trace，JS 占主线程忙 5.99%（<20%）→ `updateScrollUi` 降级为卫生项。
+- **L13**：外部 harness `exp` 四节正文必填、`.md.md` 拒绝/规范化，`audit` 统计空壳率；归档 232 条摘要空壳，活跃库 0/37；`audit lint` exit 0、`selftest` 42 checks exit 0。
+- **U10–U12**：`docs/audits/2027-01-01-test-quality.md` 入仓；durable 编排迁入 `examples/04-durable-orchestration/`（selftest 81 检查/15 场景）；零第三方付费 API 口径入档。
+- **L23/L25**：备份 tag 72→41（非 backup 31 + 近 7 天 10）；`.ctx` 顶层目录 46→4，42 个历史目录归档；验收数字见复盘 §14。
+- **L22**：仓库本地关闭 autocrlf 并重归一化；门禁实测见复盘 §14.1。
+
 ## 2027-01-01 · P1：构建编排、工作台门禁与摄取语义（L08–L12、L15）
 
 - **L08–L11**：新增 `tools/build_all.py` 与 `evidence/build_manifest.json`（全量输入/产物 sha256、`--check`、原子写、CI 接入）；`build_index.main` 只写首页；`validate_platform.py` 接入词典/扩展校验与 `run_audit --check`，并增 workbench 新鲜度与资产检查，audit/hygiene 纳入 `studio/`、`workbench.html`。

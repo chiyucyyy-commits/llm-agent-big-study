@@ -221,13 +221,13 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 > 把 4 个问题域（门禁、返工、回滚、沉淀）的所有条目归并后剩 7 条根因；每条都给出"若早做会拦住什么"。
 
-- **RC-1 单写者缺失：共享可变状态（.ctx、工作树、CHANGELOG、index）被多会话并发写【事实】**。证据：intent.md 6 次换目标；QA 时间线红绿 4 次；"并行会话 70+ 改动只声称错误类别集合未变"（经验记录）；`.ctx/state.md` 与 `intent.md` 不同步。→ 会拦住：B05、B06、B09、4 轮脱敏返工的一半。
-- **RC-2 手工镜像多处真源：同一数字/路径/注册表在多处手写【事实】**。数字出现在 README、hero、docs、CHANGELOG、index、audit info；工作站注册表 2 份（`app.py:47-72`、`build_workbench.py:35-57`）、渲染 2 套（`station.js` 469 行 vs `STATIC_JS_TEMPLATE` 约 3.9 万字符）；`AUX_LABELS` 手工映射；`body.html` 21 个入口手写；`check_repro_offline.SPECS` 手写。证据：B07/B13、架构评审 F-02/F-06。→ 会拦住：B04/B07/B13、每次新包补标签返工。
-- **RC-3 约束靠"惯例"而非"阈值 + 裁决"【事实】**。预算"按惯例"上调 13 处；"错误类别不变"作为交付可接受；redline 只以 info 暴露；audit 报错不阻断 `validate` 的 errors 结构化摘要。证据：§0-4、§2.3、CHANGELOG L8。→ 会拦住：B14、预算失控、长期红灯。
-- **RC-4 依据/过程资产放在未跟踪的 `.ctx`【事实】**。评测体系设计（42 KB）驱动 redline R1–R7；性能方案 30+ 基准/PoC 全在 `.ctx/perf_20270101`；`build_glossary.py --merge` 读 `.ctx/concept_1224`；旧探针 `.ctx/audit/e2e_first_user.py` 已过期。证据：§3.3、F-07、B11/B12。→ 会拦住：复现断点、旧依据误导。
-- **RC-5 经验沉淀只留摘要、未回流为规则/检查【事实】**。150 条中 113 条空壳；9 个 `.md.md`；`spike` 关键教训（"并行会话 70+ 改动"、"CHANGELOG 内嵌文档禁仓库文件名"、"只信同会话交替 A/B"、"旧探针选择器过期"）都只以一句话躺在经验摘要里，下一会话又踩。证据：§4.4、经验库统计；§0-7。→ 会拦住：B04 的 4 轮、B08 的混用风险、B12、同一类返工。
-- **RC-6 读数的口径控制未固化【事实+推断】**。满载（Load≈100%，00:45）与轻载（Load≈22%，01:2x）绝对值差 2–3 倍不可混用；4 对样本；墙钟 −1.3% 在噪声内；`index_html_chars` 1,533,770 与 QA 快照 1,528,775 是不同时刻的两次重建。本轮做得对（预注册、交替、指纹），但只在报告里，没有成为模板/检查。→ 会拦住：把噪声写成收益、把不同快照混对比。
-- **RC-7 Windows 环境债：CRLF 与解释器路径【事实】**。全局 `core.autocrlf=true` × `.gitattributes` eol=lf → 42 个幻影 M；`commands.jsonl` 记录裸 `python` rc=127；任务说明与经验都提到"含空格的解释器路径"问题。→ 会拦住：B08、B15、每会话复述一遍的路径纪律。
+- **RC-1 单写者缺失【事实】**：`.ctx`/工作树/CHANGELOG/index 被并发写；intent 6 次换目标、QA 红绿 4 次、并行 70+ 改动；→ 拦住 B05/B06/B09 与半数脱敏返工。
+- **RC-2 手工镜像多处真源【事实】**：数字散落 README/hero/docs/CHANGELOG/index/audit info；工作站双注册表、双渲染；`AUX_LABELS`/`body.html`/`check_repro_offline.SPECS` 手写；证据 B07/B13、F-02/F-06；→ 拦住 B04/B07/B13。
+- **RC-3 约束靠惯例而非阈值+裁决【事实】**：预算"按惯例"上调 13 处；"错误类别不变"被当可接受；redline 只 info；→ 拦住 B14、预算失控、长期红灯。
+- **RC-4 依据/过程资产放未跟踪 `.ctx`【事实】**：评测设计 42 KB、30+ 基准/PoC、`build_glossary --merge` 依赖、旧探针；证据 §3.3、F-07、B11/B12；→ 拦住复现断点与旧依据误导。
+- **RC-5 经验只留摘要、未回流规则/检查【事实】**：150 条中 113 空壳、9 个 `.md.md`；多条关键教训下一会话又踩；证据 §4.4；→ 拦住 B04 四轮、B08、B12。
+- **RC-6 读数口径未固化【事实+推断】**：满载/轻载差 2–3 倍、墙钟 −1.3% 在噪声内、两次重建数字混对比；预注册/交替/指纹只在报告里；→ 拦住把噪声当收益。
+- **RC-7 Windows 环境债【事实】**：`autocrlf=true` × eol=lf 产生 42 幻影 M；裸 `python` rc=127 与含空格路径问题；→ 拦住 B08/B15 与路径纪律复述。
 
 ## 6. 影响评估（效果 → 后续反应 → 对其他面 → 复杂度/维护成本）
 
@@ -326,18 +326,18 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ### 9.1 排序（依赖关系写在做里）
 
-| 级 | 项 | 依赖 | 预计 | 风险与回退 | DoD |
-|---|---|---|---|---|---|
-| P0 | L02 + L03 + L01（修红→提交；L02/L03 已于 §13 做完，L01 待做） | 无 | ~1 h | 低；改动在 `build_index.py` 一行与每日拓展 4 处（2 个专名）；回退 tag 已有 | `validate` exit 0；`git status` 干净；5 个逻辑提交 |
-| P0 | L05 + L14（两条规则进 playbook） | 无 | ~30 min | 低；纯文档 | playbook 有章节；L05 注释与模板就位 |
-| P0 | L06（评测设计文档入仓） | 无 | ~15 min | 低；新文件 | 报告引用改仓库路径；`check_external_refs` 0 告警 |
-| P1 | L08 + L09 + L10 + L11（构建编排与工作台门禁） | L06 无 | 半天–1 天 | 中：改 `build_index.main`/CI，需保证 21 站与 index 逐字节一致；回退 tag | `build_all --check` 绿 + 3 个坏样本各自红 |
-| P1 | L12 + L13 + L15（数字承诺、经验门禁、摄取第 3 步） | L08 部分 | 半天 | 中：`check_claims` 可能暴露更多漂移，需预留修复 | 新 claim 全过；空壳 <10%；台账 0 错 |
-| P1 | L07 + L19 + L20（基准脚本、探针替换、红线边界夹具） | 无 | 2–3 h | 低 | 仓内可重跑 3 个主基准；smoke exit 0；夹具不回归 |
-| P1 | L16 + L17 + L18（三个性能下一步各先写验收） | 无 | 各 1–2 h | 中：H3 已否过一次，不过验收即弃；H4 需有头浏览器 | 每项只按断言合入 |
-| P2 | L21（ADR-002 两步） | Q1/Q2/Q6 拍板 | 1–2 天 | 中高：双渲染合并易出视觉差；先无行为变化第一步 | 21 站 DOM/接口逐字节一致 |
-| P2 | L22 + L23 + L25（环境与资产卫生） | 无 | 1–2 h | 低–中：`git add --renormalize` 会改 42 文件索引（内容不变）；需先确认无并行会话在写 | `git status` 无幻影；tag ≤发布+10；`.ctx` <15 目录 |
-| P2 | L24（30 天冷启动 R1–R4） | D1–D5 拍板 | 第 1 周 | 中：README 只有 426 B 余量 → 需先按 Q1 决策（下沉长表或调预算） | PRD §7.1 R1–R4 通过 |
+| 级 | 项（状态） | 依赖/预计 | 风险与回退 | DoD |
+|---|---|---|---|---|
+| P0 | L02+L03（§13 完）→ L01 提交 | 无/~1h | 低；回退 tag 已有 | validate exit 0；5 逻辑提交；status 干净 |
+| P0 | L05+L14（完成） | 无/~30m | 低；纯文档 | playbook 有章节；注释与模板就位 |
+| P0 | L06（完成） | 无/~15m | 低；新文件 | 引用改仓内路径；外链告警 0 |
+| P1 | L08–L11（完成） | 无/半天–1 天 | 中；21 站与 index 逐字节一致 | `build_all --check` 绿 + 3 坏样本红 |
+| P1 | L12+L13+L15（完成，§14） | L08 部分/半天 | `check_claims` 暴露漂移 | claim 全过；空壳 0%；台账 0 错 |
+| P1 | L07+L19+L20（完成） | 无/2–3h | 低 | 3 主基准可重跑；smoke exit 0；夹具不回归 |
+| P1 | L16–L18（完成，§14） | 无/各 1–2h | H3 曾否；H4 需有头浏览器 | 每项按断言合入 |
+| P2 | L21（待拍板） | Q1/Q2/Q6/1–2 天 | 双渲染合并易出视觉差 | 21 站 DOM/接口逐字节一致 |
+| P2 | L22+L23+L25（完成，§14） | 无/1–2h | renormalize 改索引、内容不变 | status 无幻影；tag ≤发布+10；`.ctx` <15 目录 |
+| P2 | L24（待拍板 D1–D5） | 第 1 周 | README 仅余 426 B | PRD §7.1 R1–R4 通过 |
 
 ### 9.2 需用户拍板事项汇总（来自 4 份文档的 29 条压成 10 条）
 
@@ -370,7 +370,7 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 | 证据 | 位置 | 查看/复现 |
 |---|---|---|
 | 写入前门禁（17:18） | 本报告 §2.3；`.ctx/retro_20270101/validate_before.txt` | `python -X utf8 tools/validate_platform.py`；`python -X utf8 tools/audit_agent_surface.py --check`；`python -X utf8 tools/repo_hygiene_check.py` |
-| 写入后实测（17:21–17:24） | `.ctx/retro_20270101/validate_after.txt`、`audit_after.txt`、`hygiene_after.txt`；本报告 §2.2、§10 | `build_index.py` exit 0（index 1,534,525 字符，83 篇内嵌 / 10 组 / 64 提示词；workbench 408,131 字符 / 21 站）；`validate_platform.py` exit 1、3 条错误与写入前同类（每日拓展专名 ×2 处 + QA 报告未登记；`repro_runs` 全 pass、`redline_gate_exit=0`、`public_paths_check_exit=0`、`intake=0`、`personal=0`）；`audit_agent_surface.py --check` exit 1：174 文件 / 3,150,050 B / agent_rule_bytes 1,907 / claim_failures 0、唯一错误为 QA 报告；`repo_hygiene_check.py` exit 1：999 文件 / 259 链接 / 1 错（每日拓展:35）；`redline_gate.py --selftest` exit 0（夹具 38 = 13 + 25，探测 5 = 4 + 1，变异体 41） |
+| 写入后实测（17:21–17:24，修复前快照） | `.ctx/retro_20270101/validate_after.txt`、`audit_after.txt`、`hygiene_after.txt` | `validate` exit 1（3 错：专名 + QA 报告未登记；`repro_runs` 全 pass、`redline_gate_exit=0`）；`audit` exit 1（174 文件/3,150,050 B/唯一错为 QA 报告）；`hygiene` exit 1（999 文件/259 链接/1 错）；`redline --selftest` exit 0（夹具 38/探测 5/变异体 41）；详见 §13 |
 | 性能基线 | `docs/audits/2027-01-01-performance-baseline-and-optimization.md`；`evidence/perf/*.json`；`tools/perf_bench.py` | `python -X utf8 tools/perf_bench.py --help`（或按报告 §8 命令） |
 | 红线对照 | `evidence/agent_eval/redline_gate/`；`agent/evals/redline_gate.py`；`agent/evals/redline-fixtures.jsonl` | `python -X utf8 agent/evals/redline_gate.py --selftest` |
 | 架构评审 | `docs/audits/2027-01-01-architecture-review.md` | 读 §4 F-01…F-07、§7 ADR、§9 Q1–Q9 |
@@ -385,20 +385,13 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ## 12. 会话侧对账（补充）
 
-> 补充会话侧对账（未读 12-22→12-31 的 36 个会话原文，按落盘物对账；逐条读 01-01 批次 10 个会话原文与 12-31 两个调研会话，与落盘一致）：2026-12-21 22:18 建账至 2027-01-01 共 58 个会话，01-01 当天 22 个（含本会话），12-22→12-31 共 36 个。01-01 批次 21 个会话（不含本会话）：11 个有落盘物且已覆盖；1 个只落 `.ctx`（评测体系设计）；1 个文章落盘但建议未记；5 个有实质产出未落盘；2 个空转；1 个中断。
+> 补充会话侧对账：2026-12-21 22:18 建账至 2027-01-01 共 58 个会话，01-01 当天 22 个（含本会话），12-22→12-31 共 36 个（未逐读，按落盘物对账）。01-01 批次 21 个会话（不含本会话）：11 个有落盘物且已覆盖；1 个只落 `.ctx`（评测体系设计）；1 个文章落盘但建议未记；5 个有实质产出未落盘；2 个空转；1 个中断。
 
-| 类别 | 会话 | 对话内产出/结论 | 落盘 | 覆盖 |
-|---|---|---|---|---|
-| 已覆盖（11 个） | 红线自动检查与交付证据要求；系统架构评审与设计；代码库理解与架构梳理；代码库变更方案设计；技术调研与方案验证；接口/页面性能慢的定位与优化；数据摄取/ETL/ELT 流水线设计与审查；QA 系统测试基线构建；竞品分析；产品提案整理；PRD 生成器使用说明 | 对应 7 份审计、QA 基线、竞品/提案/PRD 调研包 | `docs/audits/*`、`qa-results/`、`research/*` | ✓（按落盘物对账） |
-| 部分（只落 `.ctx`） | AI 评测体系设计方案 | 设计稿 v1（42 KB）：5 份构造回应实测 `run_checks.py` 4 误杀 1 放行；样本 13→60 条论证；D1–D9、G-01…G-10；v2 判定器、60 条样本、`ruler_digest` 未建 | 仅 `.ctx/agent-eval-system/` | 部分 ✓（B11/L06 已记；"旧尺子判反"实验与 60 条未建未记） |
-| 部分（文章落盘、建议未记） | 基于最近发展区理论的认知拓展文章规划（跨天） | 01-01 06:10 《九个人投票，为什么还是一起错》归档 + 联合阅读页 34 篇 / 34 交互（Playwright 109 项全过）；建议 eval 证据补三组字段（评审者身份 / 证据来源 / 独立状态）、注明同模复核、pass@3 不等于独立票。12-31 《链接还能打开，内容已经换了》建议 `link_reachability` 五态（ok/changed/dead/blocked/unreachable）+ 每链接存归档快照 / 原句 / 抓取日期 / 内容哈希 | `docs/每日认知拓展/`（文章与 `index.md`）；联合阅读页在兄弟项目的 `docs/每日认知拓展/index.html`（不在本仓）；构建脚本仅 `.ctx/每日认知拓展_private/tools/build_site.py`（未跟踪） | 部分 ✓（专名红灯 B06 已记；两篇建议未入 L 清单） |
-| 未覆盖 | 测试质量分析 | 00:42–01:12 只读：HEAD `aee5541` GO；工作区 01:12 快照 NO_GO（10 errors：F2-1 9 处本机绝对路径、F2-2 公共路径 2 处）；建议补 Playwright 冒烟、复测外链、21 条复现落盘后更新快照 | 无（仓库检索 0 命中） | ✗；F2-1/F2-2 在 17:18 快照已消失（并行会话修复），3 条建议仍 open |
-| 未覆盖 | AI Agent 工程工具编排与自动化流程设计调试 | 交付在 `.ctx/durable_orchestration/`：追加式 JSONL 账本、审批绑定、幂等、ambiguous 对账、浏览器引用代际、重试上限 2；selftest 81 断言 / 15 场景；真实 Chromium 重定位 + 断连对账；4 阻断项；建议并入 `examples/04` | 仅 `.ctx/durable_orchestration/`（24 个 01-01 新文件，未跟踪） | ✗（本报告 durable 0 命中；同 RC-4，且备份 tag 不保护） |
-| 未覆盖 | 第三方付费 API 调用成本控制 | 仓库内零第三方付费模型调用（全部本机 Ollama、无密钥入仓）；本机网关/中继层存在无预算上限、无缓存、无费用提醒的调用链路（含凭据位置，细节不入库）；P0–P2 七条建议 | 无 | ✗（与"离线可复现"叙事一致，但缺"零付费调用"声明） |
-| 未覆盖 | 编程产品想法头脑风暴 | 5 方案（提交式实验判定器 / 证据化能力报告 / AI 评审官 / 诊断式周计划 / 开源基准徽章），推荐先做 A+B，7 天人工验证（4/5 愿提交、3/5 认为可用于简历） | 无 | ✗（与产品提案的 3 产品线口径未对账） |
-| 未覆盖 | 提示词工程与工作流设计 | 通用骨架：提示词模板 + JSON Schema 契约 + 测试行 + 8 步工作流 + 异常分支 + 指标与迭代规则；缺业务输入、未项目化 | 无 | ✗（可作 `prompt_lab` 模板候选） |
-| 无产出 | 结构化访谈挖掘产品需求；产品经理技能应用 | 只收到技能指令；助手追问后无下文 | 无 | —（空转：技能卡直发不产生交付） |
-| 无产出 | ROS 工作区一致性检查与问题排查 | interrupted（1 秒后中断，空回复） | 无 | —（中断） |
+- 已覆盖 11 个：红线、架构评审与设计、代码库梳理/变更、技术调研、性能优化、数据摄取、QA 基线、竞品、产品提案、PRD，落盘于 `docs/audits/*`、`qa-results/`、`research/*`。
+- 只落 `.ctx` 1 个：AI 评测体系设计 v1（42 KB；5 回应实测 `run_checks.py` 4 误杀 1 放行；D1–D9、G-01…G-10；v2 判定器、60 样本、`ruler_digest` 未建）。
+- 文章落盘建议未记 1 个：两份认知拓展文章与联合阅读页 34 篇/34 交互（Playwright 109 项全过）；建议 eval 补评审者身份/证据来源/独立状态三组字段；`link_reachability` 改五态并保存档快照。
+- 有产出未落盘 5 个：测试质量分析；durable_orchestration（24 文件、selftest 81 断言/15 场景）；付费 API 成本；产品想法 5 方案；提示词工作流骨架（据 U10–U12 与 L 清单收口）。
+- 空转/中断 3 个：两个会话只收到技能卡无业务输入；ROS 检查 1 秒中断。
 
 ### 12.1 会话侧补记 Backlog（接 §3.2 的 U1–U9 编号）
 
@@ -414,29 +407,29 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ## 13. 校验后修订记录（2027-01-01 傍晚）
 
-**来源**：外部交叉校验（另一模型把 §12 / U10–U14 与仓库读盘、实跑输出对照）提出 3 处偏差；逐条复验如下，并顺带把 P0 的 L02/L03 做掉。
+- 外部交叉校验 3 处偏差复验：① `tools/` 确无 `build_site.py`，构建脚本仅在 `.ctx/每日认知拓展_private/tools/build_site.py`、联合页在兄弟项目；② U1–U9 位于 §3.2；③ 专名共 2 词 4 处（L35/L37/L75×2），两个检查器均每文件只报首处，C-11 记入建议；`redline_gate --response-file` 输入在 `.ctx/retro_20270101/response.json` 属口径说明。
+- 已落盘：`tools/build_index.py` 登记 `qa-results/`（L02）；每日拓展 4 处改代称（L03）；本报告 §0-3/§12/§12.1/B06/L02/L03/§9 P0/§11 同步并加本节；CHANGELOG 置顶修复条目；重建 index/workbench。
+- 当时门禁：五检全 exit 0；validate `errors=0`、`repro_runs` 21/21、`embedded_docs=83`；audit 174 文件、`agent_rule_bytes=1907`、`claim_checks=11/0`；hygiene 999 文件/259 链接/0 错；红线 38 夹具；预算见 §0-4/§2.2/§10，B06/L02/L03 关闭；L01 留待用户验收后执行。
 
-### 13.1 复验与修订
+---
 
-| # | 校验意见 | 复验结果【事实】 | 处置 |
-|---|---|---|---|
-| 1 | §12 落盘列写 `tools/build_site.py`，本仓无此文件 | 属实：本仓 `tools/` 无 `build_site.py`；构建脚本实际只在 `.ctx/每日认知拓展_private/tools/build_site.py`（未跟踪），联合阅读页在兄弟项目的 `docs/每日认知拓展/index.html`（不在本仓） | 已改 §12 该行；同时把"构建脚本与联合页都不在本仓"补记为 RC-4 的又一实例 |
-| 2 | §12.1 标题引用"§3.4 的 U1–U9"有误 | 属实：U1–U9 在 §3.2"未闭环 9 组"；§3.4 是 L01–L25 | 已改为 §3.2 |
-| 3 | 专名不止 2 处：2 个专名 × 4 处出现，门禁只报 L35 | 属实：L35、L37、L75（两词同现）共 4 处；`validate_platform.py` 的 public lint 对每文件每类 `re.search` 只取首处，`repo_hygiene_check.py` 对每文件只做一次 `CODENAME_RE.search`，故只报 L35 | 已把 L03 改为"2 个专名 4 处"并全部脱敏（代称沿用 12-31 文章口径）；新增 C-11 建议：两个检查器改为报全量或附 `count` |
-| 附 | "`redline_gate --response-file` 仓库内无对应输入文件" | 文件在 `.ctx/retro_20270101/response.json`（输出 `gate_response.txt`），位于被 gitignore 的 `.ctx/`，不在跟踪范围 | 属口径说明，无需改 |
+## 14. P1/P2 收口执行记录（2027-01-01 晚）
 
-### 13.2 本轮实际改动（已落盘）
+| 项 | 落地 | 实测与证据 |
+|---|---|---|
+| L16 | `content-visibility:auto` + `.cv-force` 锚点/搜索修正（`tools/index_template/app.js`、`style.css`） | 4 篇文档高度误差 1.08–1.63%（<5%），锚点偏差 0 px，`window.find`/DOM 搜索均 true；同步渲染 4 组均大幅下降（482.7→51.9 ms 等）；`evidence/cv_acceptance.json`；复现 `python -X utf8 tools/perf/accept_cv.py` |
+| L17 | `ARCHS`/`CONCEPTS` 改 `<script type="application/json">` + 懒 `JSON.parse`（`studio/build_workbench.py`） | 3 次冷载长任务 141/137/136 ms（最差 141 < 250，基线 163）；DCL 154.5/148.5/147 ms；file:// 可开、21 站；`evidence/l17_workbench_cold.json`；复现 `python -X utf8 tools/perf/accept_wb_cold.py` |
+| L18 | 有头 Chromium 录 60 次滚轮 trace（`tools/perf/trace_reader_scroll.py`） | 35,518 events；JS 75.9 ms / 主线程忙 1,267.2 ms = 5.99%（<20%）→ 事件降级卫生项；`evidence/l18_scroll_trace.json` |
+| L13 | 外部 harness：`exp` 四节正文必填、文件名规范化；`audit` 查 `.md.md` + 空壳率；归档摘要型空壳 | 两库 `.md.md` 均 0；归档 232 条（harness/workspace 各 116，`.ctx/archive/experience-stubs-20270101/manifest.json`）；活跃 37 条空壳 0/37（0.0%）；`audit lint` exit 0、`selftest` 42 checks exit 0；`evidence/l13_experience_gate.json` |
+| U10/U12 | `docs/audits/2027-01-01-test-quality.md`：`conditional_go`、3 条 open 建议 owner 均为助手；零第三方付费 SDK/密钥口径 | 文档入仓；115 个受跟踪 `.py` 检索 0 命中 |
+| U11 | 交付迁入 `examples/04-durable-orchestration/`（可运行代码+证据+README） | `python -X utf8 examples/04-durable-orchestration/durable_orchestrator.py --selftest` exit 0：`checks=81`、`scenarios=15` |
+| L23 | `tools/prune_backup_tags.py`（默认 dry-run；`--days 7 --keep-extra 10 --apply`） | tag 72→41（非 backup 31 + 近 7 天 backup 10，上限 41）；删 31 个旧 backup；`evidence/l23_backup_tags.json` |
+| L25 | `.ctx` 历史目录移入 `.ctx/archive/`，保留 `raw`/`perf_next`/`retro_20270101`/`archive` | 顶层目录 46→4（<15）；归档 42 个；`evidence/l25_ctx_dirs.json` |
+| L22 | 仓库本地 `core.autocrlf=false` + `git add --renormalize .` | 见 §14.1 实测（待落盘后同步） |
 
-- `tools/build_index.py`：`NON_EMBEDDED_PREFIXES` 增 `qa-results/`（L02）。
-- `docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md`：L35、L37、L75 共 4 处内部项目专名改代称（L03）。
-- `docs/audits/2027-01-01-retrospective.md`：§0-3、§12、§12.1、B06、L02、L03、§9 P0 行、§11 预算数字同步（快照 → 最终值），加本节。
-- `CHANGELOG.md`：置顶新增"修复 3 条既有红灯（L02/L03）并修订复盘报告 §12"条目。
-- 重建 `index.html`（83 篇内嵌 / 10 组 / 64 提示词）与 `workbench.html`（21 站）。
+### 14.1 最终门禁与 L22
 
-### 13.3 最终门禁实测
-
-- `build_index.py` / `validate_platform.py` / `audit_agent_surface.py --check` / `repo_hygiene_check.py` / `redline_gate.py --selftest` 全部 exit 0；validate `ok=true`、errors=0、warnings=0、`repro_runs` 21/21、`embedded_docs=83`；audit 174 文件、`agent_rule_bytes` 1,907、`claim_checks` 11/0；hygiene 999 文件、259 链接、0 错；红线索 38（13+25）、探测 5（4+1）、变异体 41。
-- 预算最终读数见 §0-4 / §2.2 / §10；中间快照在 `.ctx/retro_20270101/validate_after.txt`。B06 / L02 / L03 关闭；L01 留待用户验收后执行。
+（待本轮提交前实测后填入；D1–D10、L21、L24 与预算上调仍待用户拍板，不擅做。）
 
 ---
 

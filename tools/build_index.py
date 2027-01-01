@@ -149,6 +149,7 @@ NON_EMBEDDED_PREFIXES = (
 NON_EMBEDDED_EXACT = {
     "prompt_lab/corpus_cleaning.md",
     "prompt_lab/intake_playbook.md",
+    "examples/04-durable-orchestration/README.md",
 }
 
 

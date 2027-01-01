@@ -1516,9 +1516,11 @@ modeButtons.forEach(b => b.addEventListener("click", () => setRdMode(b.dataset.r
 let initMode = "evidence";
 try { initMode = localStorage.getItem(MODE_KEY) || "evidence"; } catch (e) {}
 setRdMode(initMode, false);
+let currentDoc = null;
 function setRdFs(level, save) {
   const lv = FS_LEVELS[level] ? level : "md";
   if (rdDoc) rdDoc.style.setProperty("--rd-fs", FS_LEVELS[lv]);
+  if (currentDoc && rdContent) applyCvEstimates(rdContent);
   fsButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.rdfs === lv ? "true" : "false"));
   if (save) { try { localStorage.setItem(FS_KEY, lv); } catch (e) {} }
 }
@@ -1528,7 +1530,6 @@ try { initFs = localStorage.getItem(FS_KEY) || "md"; } catch (e) {}
 setRdFs(initFs, false);
 const topSearchLabel = document.getElementById("topSearchLabel");
 if (topSearchLabel) topSearchLabel.textContent = "全文搜索文档";
-let currentDoc = null;
 let historyPushed = false;
 let tocLinks = [];
 const DOC_LC = {};
@@ -2028,9 +2029,58 @@ function runSearch() {
     `</div>`;
 }
 
+function cvStats(el) {
+  const txt = el.textContent || "";
+  let cjk = 0;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt.charCodeAt(i);
+    if (c >= 0x4e00 && c <= 0x9fff) cjk++;
+  }
+  return { chars: txt.length, cjk };
+}
+function applyCvEstimates(root) {
+  if (!root || !root.children) return;
+  const rc = getComputedStyle(root);
+  const fs = parseFloat(rc.fontSize) || 16;
+  const lh = parseFloat(rc.lineHeight) || fs * 1.92;
+  const W = root.clientWidth || 740;
+  for (const el of Array.from(root.children)) {
+    const tag = el.tagName;
+    let h = 0;
+    if (tag === "H2") h = 20 + 1 + fs * 1.3125 * 1.4;
+    else if (tag === "H3") h = fs * 1.0625 * 1.5;
+    else if (tag === "H4" || tag === "H5" || tag === "H6") h = 15 * 1.92;
+    else if (tag === "HR") h = 1;
+    else if (tag === "DETAILS") h = el.open ? 120 : 49.9;
+    else if (tag === "DIV" && el.classList.contains("codeblock")) {
+      h = 52 + ((el.textContent.match(/\n/g) || []).length + 1) * 21.9;
+    } else if (tag === "DIV" && el.classList.contains("table-wrap")) {
+      const s = cvStats(el);
+      const tr = el.querySelectorAll("tr").length || 1;
+      h = tr * 46 + Math.ceil((s.cjk * 13 + (s.chars - s.cjk) * 6.5) / W) * 25;
+    } else if (tag === "UL" || tag === "OL") {
+      const s = cvStats(el);
+      const li = Math.max(1, el.querySelectorAll(":scope > li").length);
+      const lines = Math.max(1, Math.ceil((s.cjk * fs + (s.chars - s.cjk) * fs * 0.52) / (W - fs * 1.45)));
+      h = (lines + li * 0.35) * lh + li * 12 + 18;
+    } else if (tag === "BLOCKQUOTE" || tag === "ASIDE") {
+      const s = cvStats(el);
+      h = 40 + Math.max(1, Math.ceil((s.cjk * fs + (s.chars - s.cjk) * fs * 0.52) / (W - 40))) * lh;
+    } else if (tag === "P") {
+      const s = cvStats(el);
+      h = Math.max(1, Math.ceil((s.cjk * fs + (s.chars - s.cjk) * fs * 0.52) / W)) * lh;
+    } else if (tag === "IMG") h = 300;
+    else {
+      const s = cvStats(el);
+      h = Math.max(1, Math.ceil((s.cjk * fs + (s.chars - s.cjk) * fs * 0.52) / W)) * lh + 16;
+    }
+    el.style.setProperty("--cvh", Math.round(h * 10) / 10 + "px");
+  }
+}
 function scrollToHeading(id) {
   const el = document.getElementById(id);
   if (!el) return;
+  rdContent.classList.add("cv-force");
   const y = el.getBoundingClientRect().top - rdMain.getBoundingClientRect().top + rdMain.scrollTop - 26;
   rdMain.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 }
@@ -2084,7 +2134,9 @@ function renderArticle(path) {
   const mins = Math.max(1, Math.round(chars / 450));
   currentMins = mins;
   rdMeta.innerHTML = `<span>${chars} 字</span><span class="rd-rem" id="rdRem">${READ_SET.has(path) ? "已读完 ✓" : "还剩约 " + mins + " 分钟"}</span><span>作者 池鱼cy</span><a class="rd-gh" href="${escAttr(ghRepoHref(path))}" target="_blank" rel="noopener noreferrer">GitHub 原文 ↗</a><a class="rd-gh" href="${REPO_URL}/issues/new?template=content_or_bug.yml" target="_blank" rel="noopener noreferrer">提勘误 ↗</a>`;
+  rdContent.classList.remove("cv-force");
   rdContent.innerHTML = html;
+  applyCvEstimates(rdContent);
   decorateEvidence(rdContent);
 
   if (ctx.toc.length) {

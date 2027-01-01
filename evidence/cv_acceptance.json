@@ -1,0 +1,130 @@
+{
+ "checks": {
+  "offsetHeight_lt_5pct": true,
+  "anchor_le_1line": true,
+  "search_available": true
+ },
+ "docs": {
+  "docs/concept-glossary.md": {
+   "base_offsetHeight": 127293,
+   "cv_offsetHeight": 125317,
+   "height_err_pct": 1.55,
+   "lineHeight": 30.72,
+   "anchor_abs": [
+    0.5,
+    0.3999999999999986,
+    0.1999999999999993
+   ],
+   "anchor_delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "search": {
+    "kw": "术语",
+    "windowFind": true,
+    "inDom": true
+   },
+   "sync_ms": {
+    "base": 233.2,
+    "cv": 77.1
+   },
+   "ok": {
+    "height_lt_5pct": true,
+    "anchor_le_1line": true,
+    "search": true
+   }
+  },
+  "prompt_lab/library.md": {
+   "base_offsetHeight": 117419,
+   "cv_offsetHeight": 118688,
+   "height_err_pct": 1.08,
+   "lineHeight": 30.72,
+   "anchor_abs": [
+    0.3999999999999986,
+    0.5,
+    0.0
+   ],
+   "anchor_delta": [
+    0.0,
+    0.0,
+    0
+   ],
+   "search": {
+    "kw": "提示",
+    "windowFind": true,
+    "inDom": true
+   },
+   "sync_ms": {
+    "base": 214.1,
+    "cv": 32.6
+   },
+   "ok": {
+    "height_lt_5pct": true,
+    "anchor_le_1line": true,
+    "search": true
+   }
+  },
+  "docs/agent-concepts-deep-dive.md": {
+   "base_offsetHeight": 107694,
+   "cv_offsetHeight": 109127,
+   "height_err_pct": 1.33,
+   "lineHeight": 30.72,
+   "anchor_abs": [
+    0.1999999999999993,
+    0.3000000000000007,
+    0.3999999999999986
+   ],
+   "anchor_delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "search": {
+    "kw": "核心",
+    "windowFind": true,
+    "inDom": true
+   },
+   "sync_ms": {
+    "base": 482.7,
+    "cv": 51.9
+   },
+   "ok": {
+    "height_lt_5pct": true,
+    "anchor_le_1line": true,
+    "search": true
+   }
+  },
+  "stations/04_loop_harness/讲义.md": {
+   "base_offsetHeight": 11727,
+   "cv_offsetHeight": 11918,
+   "height_err_pct": 1.63,
+   "lineHeight": 30.72,
+   "anchor_abs": [
+    0.3000000000000007,
+    0.3000000000000007,
+    0.3999999999999986
+   ],
+   "anchor_delta": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "search": {
+    "kw": "第 ",
+    "windowFind": true,
+    "inDom": true
+   },
+   "sync_ms": {
+    "base": 80.2,
+    "cv": 22.5
+   },
+   "ok": {
+    "height_lt_5pct": true,
+    "anchor_le_1line": true,
+    "search": true
+   }
+  }
+ },
+ "pass": true
+}

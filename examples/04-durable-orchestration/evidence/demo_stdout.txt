@@ -1,0 +1,24 @@
+1) 未审批直接运行 -> needs_confirmation，dispatch=0
+2) 批准后运行，观察与点击之间页面重渲染 -> verified，attempts=2，业务提交=1
+3) 提交成功但响应丢失 -> ambiguous，attempts=1
+4) 新进程恢复 -> [('apply:J202:round-1', 'verified')]
+汇总：业务提交=2，远端记录=2，账本事件=22
+  #1 apply:J101:round-1 created
+  #4 apply:J101:round-1 planned
+  #5 apply:J101:round-1 dispatched
+  #6 apply:J101:round-1 stale_reference
+  #7 apply:J101:round-1 observed
+  #8 apply:J101:round-1 retry_ready
+  #9 apply:J101:round-1 planned
+  #10 apply:J101:round-1 relocated
+  #11 apply:J101:round-1 dispatched
+  #12 apply:J101:round-1 observed
+  #13 apply:J101:round-1 verified
+  #14 apply:J202:round-1 created
+  #16 apply:J202:round-1 planned
+  #17 apply:J202:round-1 dispatched
+  #18 apply:J202:round-1 observed
+  #19 apply:J202:round-1 ambiguous
+  #20 apply:J202:round-1 reconcile_result
+  #21 apply:J202:round-1 observed
+  #22 apply:J202:round-1 verified

@@ -1,0 +1,33 @@
+{
+ "doc": "docs/concept-glossary.md",
+ "browser": "Chromium headed (Playwright)",
+ "input": "60 wheel steps x 500px, 50ms apart",
+ "wall_ms": 3909.4,
+ "main_thread": {
+  "pid": 38036,
+  "tid": 48628
+ },
+ "trace_window_ms": 3954.3,
+ "main_thread_busy_ms": 1267.2,
+ "js_ms": 75.9,
+ "js_share_of_busy_pct": 5.99,
+ "js_share_of_window_pct": 1.92,
+ "top_events_ms": {
+  "RunTask": 1267.2,
+  "IntersectionObserverController::computeIntersections": 365.9,
+  "Layout": 192.6,
+  "HitTest": 147.1,
+  "Layerize": 129.0,
+  "Paint": 105.5,
+  "PrePaint": 86.8,
+  "Commit": 71.7,
+  "FunctionCall": 66.9,
+  "FireAnimationFrame": 64.8,
+  "UpdateLayoutTree": 35.5,
+  "EvaluateScript": 8.8
+ },
+ "trace_events": 35518,
+ "trace_file": ".ctx/perf_next/scroll_trace.json",
+ "verdict": "downgrade_updateScrollUi_to_hygiene",
+ "criterion": "js_share_of_busy_pct < 20 -> downgrade to hygiene"
+}

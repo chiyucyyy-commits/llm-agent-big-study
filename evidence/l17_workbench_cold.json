@@ -1,0 +1,115 @@
+{
+ "target": "workbench.html (file://)",
+ "criterion": "max longtask < 250 ms, file:// 可打开且 21 站渲染",
+ "pass": true,
+ "runs": [
+  {
+   "longtask_count": 1,
+   "max_longtask_ms": 141,
+   "total_longtask_ms": 141,
+   "dcl_ms": 154.5,
+   "load_ms": 154.69999998807907,
+   "nodes": 136,
+   "arch_tabs": 21,
+   "json_tag": true,
+   "json_tag_type": "application/json",
+   "title": "LLM Agent 五层架构 · 架构交互工作站",
+   "wall_load_ms": 161.6,
+   "errors": [],
+   "run": 1
+  },
+  {
+   "longtask_count": 1,
+   "max_longtask_ms": 137,
+   "total_longtask_ms": 137,
+   "dcl_ms": 148.5,
+   "load_ms": 148.70000004768372,
+   "nodes": 136,
+   "arch_tabs": 21,
+   "json_tag": true,
+   "json_tag_type": "application/json",
+   "title": "LLM Agent 五层架构 · 架构交互工作站",
+   "wall_load_ms": 150.9,
+   "errors": [],
+   "run": 2
+  },
+  {
+   "longtask_count": 1,
+   "max_longtask_ms": 136,
+   "total_longtask_ms": 136,
+   "dcl_ms": 147,
+   "load_ms": 147.10000002384186,
+   "nodes": 136,
+   "arch_tabs": 21,
+   "json_tag": true,
+   "json_tag_type": "application/json",
+   "title": "LLM Agent 五层架构 · 架构交互工作站",
+   "wall_load_ms": 149.2,
+   "errors": [],
+   "run": 3
+  }
+ ],
+ "summary": {
+  "max_longtask_ms": [
+   141,
+   137,
+   136
+  ],
+  "dcl_ms": [
+   154.5,
+   148.5,
+   147
+  ],
+  "max_longtask_worst": 141,
+  "arch_tabs": 21,
+  "json_tag": true
+ },
+ "baseline": {
+  "runs": [
+   {
+    "longtask_count": 1,
+    "max_longtask_ms": 163,
+    "total_longtask_ms": 163,
+    "dcl_ms": 200.5,
+    "load_ms": 200.5999999642372,
+    "nodes": 136,
+    "arch_tabs": 21,
+    "title": "LLM Agent 五层架构 · 架构交互工作站",
+    "wall_load_ms": 220.3,
+    "errors": [],
+    "run": 1
+   },
+   {
+    "longtask_count": 1,
+    "max_longtask_ms": 143,
+    "total_longtask_ms": 143,
+    "dcl_ms": 155.30000001192093,
+    "load_ms": 155.5,
+    "nodes": 136,
+    "arch_tabs": 21,
+    "title": "LLM Agent 五层架构 · 架构交互工作站",
+    "wall_load_ms": 158.3,
+    "errors": [],
+    "run": 2
+   },
+   {
+    "longtask_count": 1,
+    "max_longtask_ms": 141,
+    "total_longtask_ms": 141,
+    "dcl_ms": 151.70000004768372,
+    "load_ms": 151.9000000357628,
+    "nodes": 136,
+    "arch_tabs": 21,
+    "title": "LLM Agent 五层架构 · 架构交互工作站",
+    "wall_load_ms": 154.1,
+    "errors": [],
+    "run": 3
+   }
+  ],
+  "max_longtask_ms": [
+   163,
+   143,
+   141
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "item": "L13",
+  "date": "2027-01-01",
+  "commands": {
+    "audit_lint": "python -X utf8 audit/audit.py lint",
+    "selftest": "python -X utf8 selftest.py",
+    "sync": "python -X utf8 harness.py sync"
+  },
+  "audit_lint_output": "LINT OK: RULES 816/900 字符, 10 行规则, claims keep 70 / mechanize 9 / delete 11, docs 47, 经验空壳 0/37（0.0%）, 技能索引 224 < 1312 字节",
+  "selftest_output": "SELFTEST OK (42 checks)",
+  "md_md_harness": 0,
+  "md_md_workspace": 0,
+  "archived_stub_count": 232,
+  "archived_manifest": ".ctx/archive/experience-stubs-20270101/manifest.json",
+  "archived_stores": {
+    "harness": 116,
+    "workspace": 116
+  },
+  "gate_rules": [
+    "exp 四节正文均至少 1 行，否则 exit 2 不落盘",
+    "name 末尾规范化为 .md 并拒绝 .md.md",
+    "audit 检测 .md.md 并统计空壳率进 lint/周报"
+  ],
+  "pass": true
+}

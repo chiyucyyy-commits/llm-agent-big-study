@@ -1,0 +1,226 @@
+{
+  "item": "L23",
+  "policy": {
+    "days": 7,
+    "keep_extra": 10,
+    "tool": "tools/prune_backup_tags.py",
+    "repro": "python -X utf8 tools/prune_backup_tags.py --days 7 --keep-extra 10"
+  },
+  "pruned_at": "2027-01-01T19:14:22.619673+08:00",
+  "total_before": 72,
+  "deleted_count": 31,
+  "deleted": [
+    {
+      "name": "backup-20261221-221830-round3-before-changes",
+      "sha": "c6789579dce07e75b08a1e1b7797d92b2448941f",
+      "date": "2026-12-21T21:46:31+08:00"
+    },
+    {
+      "name": "backup-20261221-232614-round4-before-changes",
+      "sha": "699d71a86c0da007e863f89a2bd0fa0f23502c3a",
+      "date": "2026-12-21T23:21:50+08:00"
+    },
+    {
+      "name": "backup-20261221-233924-round5-before-a4",
+      "sha": "4ce942621c4280999f5f4e08a9fb695d93c8253a",
+      "date": "2026-12-21T23:38:40+08:00"
+    },
+    {
+      "name": "backup-20261222-075623-round6-before-a4-convention",
+      "sha": "def223ec59123d0e5f3422bd739e7091a1739351",
+      "date": "2026-12-22T01:41:36+08:00"
+    },
+    {
+      "name": "backup-20261222-080333-round7-frontend-v4-before-changes",
+      "sha": "ea709dd546039ee267106aa518a5846e15ddd0cb",
+      "date": "2026-12-22T08:03:33+08:00"
+    },
+    {
+      "name": "backup-20261222-112927-B5-notes_ideas",
+      "sha": "41b4991e8b00afec0c35d148e09ee6100c5db37b",
+      "date": "2026-12-22T08:35:40+08:00"
+    },
+    {
+      "name": "backup-20261222-193803",
+      "sha": "1ce73568c750d2755ddc1e05b38ee4ae38cb5dca",
+      "date": "2026-12-22T11:32:31+08:00"
+    },
+    {
+      "name": "backup-20261222-195241",
+      "sha": "6d71f93414d4ea98e8bba0e6b759753aeabf4737",
+      "date": "2026-12-22T19:52:41+08:00"
+    },
+    {
+      "name": "backup-20261222-195542",
+      "sha": "c19ee7fea39dc59d1ff0b7d7ae31ac6f4c683cb9",
+      "date": "2026-12-22T19:54:59+08:00"
+    },
+    {
+      "name": "backup-20261222-195601-lane-A",
+      "sha": "c19ee7fea39dc59d1ff0b7d7ae31ac6f4c683cb9",
+      "date": "2026-12-22T19:54:59+08:00"
+    },
+    {
+      "name": "backup-20261222-201802-lane-T-typography",
+      "sha": "20a9b9ce343dbfc05f9d8e09fb5e12dbbd82714e",
+      "date": "2026-12-22T20:17:33+08:00"
+    },
+    {
+      "name": "backup-20261222-202828-lane-B--0986481",
+      "sha": "5e2d0c7d09aef280471e9476c26152424c6c24e0",
+      "date": "2026-12-22T20:27:33+08:00"
+    },
+    {
+      "name": "backup-20261222-204728-sidebar-toc-consistency-fix",
+      "sha": "60386f49091c3e521d8be931f2c06f158c418c14",
+      "date": "2026-12-22T20:42:34+08:00"
+    },
+    {
+      "name": "backup-20261222-205915-audit-baseline-962cfa8",
+      "sha": "e024e4da46f13c94d381eef1c1581860e2f6712b",
+      "date": "2026-12-22T20:56:23+08:00"
+    },
+    {
+      "name": "backup-20261222-220626-github-deploy-prep",
+      "sha": "f45b1c84df7f0072c44bc0bc5636f5a9f44fa9f5",
+      "date": "2026-12-22T21:47:51+08:00"
+    },
+    {
+      "name": "backup-20261222-222048-eol-tolerant-hash-check",
+      "sha": "807e4f6f622cbaeb115af95180384ce81c1347c3",
+      "date": "2026-12-22T22:18:48+08:00"
+    },
+    {
+      "name": "backup-20261222-225631-repo-reorg-before-changes",
+      "sha": "23fee66f00f3adbf5d789920f6d1569e3094e0b8",
+      "date": "2026-12-22T22:22:22+08:00"
+    },
+    {
+      "name": "backup-20261231-five_articles_1230",
+      "sha": "caf844cc238490719a032dbbb08d696a211d959a",
+      "date": "2026-12-23T00:35:47+08:00"
+    },
+    {
+      "name": "backup-20261223-141012-shared_kb_initial_build",
+      "sha": "45cccd7399fa037981d9a0cde183e9a47be6225f",
+      "date": "2026-12-23T14:10:12+08:00"
+    },
+    {
+      "name": "backup-20261223-163232-backup_before_agent_practices_1223",
+      "sha": "6242e368df64c01513005033896ba3453e32a2f9",
+      "date": "2026-12-23T16:32:32+08:00"
+    },
+    {
+      "name": "backup-20261223-214028-B8-3",
+      "sha": "c9c5de8de38fda0f3df5510b4874cd3e97d42ac0",
+      "date": "2026-12-23T21:40:28+08:00"
+    },
+    {
+      "name": "backup-20261224-004040-deerflow--20261224",
+      "sha": "9166395fe74e1dbc886176166f559c0c539a0ec2",
+      "date": "2026-12-24T00:40:41+08:00"
+    },
+    {
+      "name": "backup-20261224-174944-AgentHarness-build_index-CHANGELOG",
+      "sha": "998fb1ee2df65c1b62ac227655dfb33aea381699",
+      "date": "2026-12-24T17:49:45+08:00"
+    },
+    {
+      "name": "backup-20261224-180825",
+      "sha": "0428dc6dde48948b1379855a8b4cdda42b5d99f2",
+      "date": "2026-12-24T18:08:25+08:00"
+    },
+    {
+      "name": "backup-20261224-185906-c28_world_model",
+      "sha": "f8b857e7fff6909b4eb25b9203c8e9eede0c0182",
+      "date": "2026-12-24T18:59:06+08:00"
+    },
+    {
+      "name": "backup-20261224-190412-Harness",
+      "sha": "d0a9ac218d99b873c4ff0e5224bc4241b9e35184",
+      "date": "2026-12-24T19:04:13+08:00"
+    },
+    {
+      "name": "backup-20261224-191148-Qoder-Agent",
+      "sha": "bd6f866681e7f6118798810026704ede127ec194",
+      "date": "2026-12-24T19:11:49+08:00"
+    },
+    {
+      "name": "backup-20261224-192431",
+      "sha": "317f21bf0838fe5a31853f4de20813aeae9ad1e4",
+      "date": "2026-12-24T19:24:32+08:00"
+    },
+    {
+      "name": "backup-20261224-193939-concept-knowledge-expansion-1224",
+      "sha": "bc82305ff4843e70cafc9c7c112a2b43a972d81a",
+      "date": "2026-12-24T19:39:40+08:00"
+    },
+    {
+      "name": "backup-20261224-200915-deltascience_v11_1224",
+      "sha": "692e054a724f8dd565c1fa284e115fa7292a9378",
+      "date": "2026-12-24T20:09:15+08:00"
+    },
+    {
+      "name": "backup-20261224-223909-before-github-history-rewrite-20261224",
+      "sha": "69c285c0d547e4590d3e8906df10a33195f13482",
+      "date": "2026-12-24T22:39:09+08:00"
+    }
+  ],
+  "total_after": 41,
+  "non_backup_count": 31,
+  "backup_count": 10,
+  "limit": 41,
+  "pass": true,
+  "kept_backup": [
+    {
+      "name": "backup-20261231-133717-bump-md-budget-1231",
+      "date": "2026-12-31T13:37:17+08:00",
+      "sha": "2edccd41da3fc97cb69079b7488a6726e363a5f3"
+    },
+    {
+      "name": "backup-20261231-184151-jd-config-harness-pack-1231",
+      "date": "2026-12-31T18:41:51+08:00",
+      "sha": "8c7e3578dd5d8b1b6c5f22dd31909933e6493989"
+    },
+    {
+      "name": "backup-20270101-004435-perf-opt-20270101-before",
+      "date": "2026-12-31T20:16:02+08:00",
+      "sha": "aee554187ddb486eb818865ae2bcbbe84f671ea6"
+    },
+    {
+      "name": "backup-20270101-004858-6",
+      "date": "2026-12-31T20:16:02+08:00",
+      "sha": "aee554187ddb486eb818865ae2bcbbe84f671ea6"
+    },
+    {
+      "name": "backup-20270101-005531-arch-review-20270101",
+      "date": "2027-01-01T00:55:34+08:00",
+      "sha": "46adcaa3eccc1e9ba083846f2dd2805a5ec1bee5"
+    },
+    {
+      "name": "backup-20270101-0058-before-competitive-analysis",
+      "date": "2026-12-31T20:16:02+08:00",
+      "sha": "aee554187ddb486eb818865ae2bcbbe84f671ea6"
+    },
+    {
+      "name": "backup-20270101-010341-product-proposal-20270101",
+      "date": "2027-01-01T01:03:47+08:00",
+      "sha": "6d9f054b038020b38469c3c54721226e08e86961"
+    },
+    {
+      "name": "backup-20270101-011010-prd-30day-before-write",
+      "date": "2027-01-01T01:10:13+08:00",
+      "sha": "a141457793b83413cf96c29b7b412e0169985e94"
+    },
+    {
+      "name": "backup-20270101-125506-redline-gate",
+      "date": "2027-01-01T12:55:17+08:00",
+      "sha": "38e37da782b5e20fb2debcbb36b225754a4730ca"
+    },
+    {
+      "name": "backup-20270101-171824-retro-report-20270101-before",
+      "date": "2027-01-01T17:18:24+08:00",
+      "sha": "1d32f18c99094ecb3c708307b8888cf25fbacb0a"
+    }
+  ]
+}
