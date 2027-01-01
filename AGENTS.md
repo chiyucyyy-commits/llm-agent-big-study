@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> Audience: LLM coding agents and evaluation harnesses. Purpose: exact reading order, capability boundaries, and verification rules. Human tutorials live in `human/` and are not rules.
+> Audience: LLM coding agents and evaluation harnesses. Purpose: exact reading order, repo-specific boundaries, and verification commands. Human tutorials live in `human/` and are not rules.
 
 ## Repository map
 
@@ -17,22 +17,10 @@
 3. `agent/protocols/error-handling.md` if a tool call fails or input is ambiguous.
 4. `agent/evals/basic-checks.jsonl` to self-check when applicable.
 
-## Core rules
+## Repo-specific rules
 
-- DO inspect tools and repository files before asserting facts or writing code.
-- DO separate deterministic execution (scripts, tests) from model reasoning.
-- DO ask for clarification when critical constraints or inputs are missing.
-- DO NOT mix verbose human-oriented analogies into agent specs.
-- DO NOT claim a command, test, or workflow succeeded without checking its output.
-
-## Failure and fallback
-
-- Missing dependency/file: report the exact missing path and the minimal fix.
-- Ambiguous intent: state 1-2 most likely interpretations, then ask.
-- Tool error: summarize the failure clearly; never fabricate results.
-
-## Editing this repo
-
+- Separate deterministic execution (scripts, tests) from model reasoning.
+- Do not mix verbose human-oriented analogies into `agent/` specs.
 - Keep `human/` paragraphs short; move deep detail into `<details>` blocks.
 - Keep `agent/` rules concise, imperative, and free of filler prose.
-- After editing docs, run `python -X utf8 tools/build_index.py` and the five checks listed in `README.md`.
+- After editing docs, run `python -X utf8 tools/build_index.py`, `python -X utf8 tools/repo_hygiene_check.py`, and `python -X utf8 tools/validate_platform.py`.
