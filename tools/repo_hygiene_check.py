@@ -59,7 +59,10 @@ def candidate_files(root):
     return sorted(out)
 
 
-def audit(root, rels):
+REQUIRED_ASSETS = ("workbench.html", "studio/build_workbench.py", "studio/app.py")
+
+
+def audit(root, rels, check_assets=False):
     root = Path(root)
     errors = []
     links_checked = 0
@@ -126,10 +129,16 @@ def audit(root, rels):
                 if not (root / token).exists():
                     errors.append(f"文档中的仓库路径不存在: {doc} -> {token}")
 
+    if check_assets:
+        for must in REQUIRED_ASSETS:
+            if must not in rels:
+                errors.append(f"必需构建资产缺失: {must}")
+
     return {
         "ok": not errors,
         "files_checked": len(rels),
         "relative_links_checked": links_checked,
+        "workbench_assets": list(REQUIRED_ASSETS) if check_assets else [],
         "error_count": len(errors),
         "errors": errors[:100],
     }
@@ -191,7 +200,7 @@ def main():
     if args.selftest:
         selftest()
         return
-    result = audit(ROOT, candidate_files(ROOT))
+    result = audit(ROOT, candidate_files(ROOT), check_assets=True)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["ok"]:
         raise SystemExit(1)

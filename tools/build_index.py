@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -406,15 +407,11 @@ def build_html():
 
 def main():
     html, n_docs, n_groups, n_prompts = build_html()
-    (ROOT / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    target = ROOT / "index.html"
+    tmp = target.with_name(target.name + ".tmp")
+    tmp.write_text(html, encoding="utf-8", newline="\n")
+    os.replace(tmp, target)
     print(f"index.html written: {len(html)} chars, {n_docs} docs embedded, {n_groups} groups, {n_prompts} prompts")
-    wb_script = ROOT / "studio" / "build_workbench.py"
-    if wb_script.exists():
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("build_workbench", wb_script)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.main()
 
 
 if __name__ == "__main__":

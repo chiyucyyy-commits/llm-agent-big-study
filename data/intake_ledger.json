@@ -1150,7 +1150,7 @@
           "id": "B6-28",
           "raw": "小红书「Agent Harness / 上下文工程 / AI 记忆」关键词搜索（游客态 loggedIn=false、feeds=[]，浏览器工具被策略禁用，未取得可核笔记正文）",
           "type": "text",
-          "title": null,
+          "title": "小红书 Agent Harness、上下文工程与 AI 记忆关键词搜索（游客态无正文，仅记线索）",
           "disposition": "lead_only",
           "placement": [
             "research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md"

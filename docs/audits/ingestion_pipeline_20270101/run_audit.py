@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -98,13 +99,58 @@ def write_contract(ds, profile):
     (HERE / "contracts" / ("%s.yml" % ds["name"])).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def check_only(root):
+    """CI 便携校验：重新抽取并与已提交的报告比对，不写仓库文件。"""
+    spec = json.loads((HERE / "pipeline_spec.json").read_text(encoding="utf-8"))
+    summary_path = HERE / "reports" / "summary.json"
+    if not summary_path.exists():
+        print("ingestion_audit check: reports/summary.json missing")
+        return 1
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    errors = []
+    if not summary.get("all_dq_pass"):
+        errors.append("stored summary all_dq_pass is false")
+    if not summary.get("all_schema_safe"):
+        errors.append("stored summary all_schema_safe is false")
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / "extract"
+        rc, text = run([sys.executable, "-X", "utf8", str(HERE / "extract_records.py"), "--root", str(root), "--out", str(out)])
+        if rc != 0:
+            print("ingestion_audit check: extract failed: " + text[-400:])
+            return 1
+        counts = json.loads(text.strip().splitlines()[-1])
+    for ds in spec["datasets"]:
+        name = ds["name"]
+        item = summary.get("datasets", {}).get(name)
+        if not item:
+            errors.append(f"summary missing dataset {name}")
+            continue
+        if name != "md_docs" and item.get("rows") != counts.get(name):
+            errors.append(f"{name} rows drift: report={item.get('rows')} current={counts.get(name)}")
+        if item.get("blocking_failures") != 0 or item.get("dq_exit") != 0:
+            errors.append(f"{name} dq not pass: {item.get('blocking_failures')}/{item.get('dq_exit')}")
+        if item.get("schema_diff_exit") != 0:
+            errors.append(f"{name} schema diff exit {item.get('schema_diff_exit')}")
+        for rel in ("reports/dq-%s.json" % name, "reports/schema_diff-%s.json" % name):
+            if not (HERE / rel).exists():
+                errors.append(f"missing report {rel}")
+    if errors:
+        print("ingestion_audit check FAILED: " + "; ".join(errors[:8]))
+        return 1
+    print("ingestion_audit check ok: datasets=%d all_dq_pass=true all_schema_safe=true" % len(spec["datasets"]))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(ROOT))
     ap.add_argument("--work", default=str(HERE.parents[2] / ".ctx" / "ingestion_audit_20270101"))
     ap.add_argument("--skill-scripts", default=os.environ.get("SKILL_SCRIPTS", ""))
+    ap.add_argument("--check", action="store_true", help="只比对已提交报告与当前抽取，不写仓库")
     args = ap.parse_args()
     root = Path(args.root)
+    if args.check:
+        return check_only(root)
     work = Path(args.work)
     skill = Path(args.skill_scripts) if args.skill_scripts else None
     if not skill or not (skill / "profile_source.py").exists():

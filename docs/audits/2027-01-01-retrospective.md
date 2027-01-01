@@ -385,9 +385,7 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ## 12. 会话侧对账（补充）
 
-> 上一轮复盘依据仓库落盘物，未读对话原文。本节补充：项目会话列表显示 2026-12-21 22:18 建账 → 2027-01-01 共 58 个会话（含本会话）；其中 01-01 当天 22 个（本会话 + 21 个），12-22 → 12-31 共 36 个。逐条读了 01-01 批次中 10 个会话原文与 12-31 两个调研会话，其余按标题 + 落盘物对账；12-22 → 12-31 的 36 个未逐条读原文，按落盘物对账（抽查 12-31 两个调研会话："微信文章分享"五篇包、"调研两篇微信文章"配置化 Harness 包，与落盘一致）。
->
-> 01-01 批次的 21 个会话（不含本会话）分布：**11 个有落盘物并被本报告覆盖**（红线、系统架构评审与设计、代码库理解与架构梳理、代码库变更方案设计、技术调研与方案验证、接口/页面性能慢的定位与优化、数据摄取/ETL/ELT、QA 系统测试基线构建、竞品分析、产品提案整理、PRD 生成器使用说明）；**1 个只落 `.ctx`**（AI 评测体系设计方案）；**1 个文章落盘但建议未记**（基于最近发展区理论的认知拓展文章规划）；**5 个有实质产出但未落盘、本报告未覆盖**；**2 个空转无产出**；**1 个中断无产出**。
+> 补充会话侧对账（未读 12-22→12-31 的 36 个会话原文，按落盘物对账；逐条读 01-01 批次 10 个会话原文与 12-31 两个调研会话，与落盘一致）：2026-12-21 22:18 建账至 2027-01-01 共 58 个会话，01-01 当天 22 个（含本会话），12-22→12-31 共 36 个。01-01 批次 21 个会话（不含本会话）：11 个有落盘物且已覆盖；1 个只落 `.ctx`（评测体系设计）；1 个文章落盘但建议未记；5 个有实质产出未落盘；2 个空转；1 个中断。
 
 | 类别 | 会话 | 对话内产出/结论 | 落盘 | 覆盖 |
 |---|---|---|---|---|
@@ -437,16 +435,8 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ### 13.3 最终门禁实测
 
-| 命令 | exit | 结果 |
-|---|---|---|
-| `tools/build_index.py` | 0 | index 重写：83 篇内嵌 / 10 组 / 64 提示词；workbench 21 站 |
-| `tools/validate_platform.py` | 0 | `ok=true`、`errors=0`、`warnings=0`；子门禁全 0（audit/hygiene/intake/personal/public_paths/redline）；`repro_runs` 21/21 pass；`embedded_docs=83` |
-| `tools/audit_agent_surface.py --check` | 0 | 174 文件、`agent_rule_bytes` 1,907、`claim_checks` 11 / `claim_failures` 0 |
-| `tools/repo_hygiene_check.py` | 0 | 999 文件、259 相对链接、0 错 |
-| `agent/evals/redline_gate.py --selftest` | 0 | 夹具 38（13 过 + 25 拦）、探测 5（4 + 1）、变异体 41 |
-
-- 最终预算读数见 §0-4 / §2.2 / §10（已回填为修订后数值）；17:24 的中间快照保留在 `.ctx/retro_20270101/validate_after.txt`，本轮输出在 `validate_after_fix.txt`。
-- 状态更新：B06 / L02 / L03 关闭；L01（分 5 个逻辑提交）仍未做，留待用户验收后执行。
+- `build_index.py` / `validate_platform.py` / `audit_agent_surface.py --check` / `repo_hygiene_check.py` / `redline_gate.py --selftest` 全部 exit 0；validate `ok=true`、errors=0、warnings=0、`repro_runs` 21/21、`embedded_docs=83`；audit 174 文件、`agent_rule_bytes` 1,907、`claim_checks` 11/0；hygiene 999 文件、259 链接、0 错；红线索 38（13+25）、探测 5（4+1）、变异体 41。
+- 预算最终读数见 §0-4 / §2.2 / §10；中间快照在 `.ctx/retro_20270101/validate_after.txt`。B06 / L02 / L03 关闭；L01 留待用户验收后执行。
 
 ---
 

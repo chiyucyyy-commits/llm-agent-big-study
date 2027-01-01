@@ -144,7 +144,7 @@ git -C ha_ch7_target checkout 8e7cfaac1449512e12d85d8bf10271bfa39a8b9e -- code/c
 python -X utf8 stations/09_capstone/repro/calc_bench.py --target ha_ch7_target/code/chapter7/my_calculator_tool.py --out my_baseline.json
 ```
 
-- 实跑结果：`evidence/repro_runs.json` 中 20/20 个复现脚本与预期输出一致，selftest 均退出 0；离线自检覆盖 18 个标准库教学复现 + 公开靶子 + 4 个最小示例与 Agent 契约自检 + 5 个调研复算 `--selftest`（见 `tools/check_repro_offline.py`）；Agent 自检集 AC-01…AC-13 的离线判定器自检用 `python -X utf8 agent/evals/run_checks.py --selftest`，红线自动检查用 `python -X utf8 agent/evals/redline_gate.py --selftest`。第 8 站框架复现需联网装 `smolagents==1.26.1` 与 `langgraph==1.2.25`（见[第 8 站讲义](stations/08_frameworks_finetune/讲义.md)）；环境快照见 `evidence/environment.json` 与 `evidence/framework_runs.json`。
+- 实跑结果：`evidence/repro_runs.json` 中 21/21 个复现脚本与预期输出一致，selftest 均退出 0；离线自检覆盖 18 个标准库教学复现 + 公开靶子 + 4 个最小示例与 Agent 契约自检 + 5 个调研复算 `--selftest`（见 `tools/check_repro_offline.py`）；Agent 自检集 AC-01…AC-13 的离线判定器自检用 `python -X utf8 agent/evals/run_checks.py --selftest`，红线自动检查用 `python -X utf8 agent/evals/redline_gate.py --selftest`。第 8 站框架复现需联网装 `smolagents==1.26.1` 与 `langgraph==1.2.25`（见[第 8 站讲义](stations/08_frameworks_finetune/讲义.md)）；环境快照见 `evidence/environment.json` 与 `evidence/framework_runs.json`。
 
 ## 测自己与评分
 

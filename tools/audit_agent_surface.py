@@ -227,8 +227,29 @@ def check_claims(errors):
     stations = [d for d in (ROOT / "stations").iterdir() if d.is_dir()] if (ROOT / "stations").exists() else []
     readme_path = ROOT / "README.md"
     if readme_path.exists():
-        for m in re.finditer(r"(\d+) 个站点", readme_path.read_text(encoding="utf-8")):
+        readme_text = readme_path.read_text(encoding="utf-8")
+        for m in re.finditer(r"(\d+) 个站点", readme_text):
             add("README.md", "站点数", len(stations), m.group(1))
+        repro_path = ROOT / "evidence" / "repro_runs.json"
+        if repro_path.exists():
+            repro = json.loads(repro_path.read_text(encoding="utf-8"))
+            runs = repro.get("stations", {})
+            passed = sum(1 for v in runs.values() if isinstance(v, dict) and v.get("status") == "pass")
+            for m in re.finditer(r"(\d+)/(\d+) 个复现脚本", readme_text):
+                add("README.md", "README 复现脚本通过数", f"{passed}/{len(runs)}", f"{m.group(1)}/{m.group(2)}")
+        glossary_path = ROOT / "data" / "concept_glossary.json"
+        if glossary_path.exists():
+            glossary = json.loads(glossary_path.read_text(encoding="utf-8"))
+            entries = glossary.get("entries", [])
+            for m in re.finditer(r"(\d+) 条术语词典", readme_text):
+                add("README.md", "术语词典条数", len(entries), m.group(1))
+        try:
+            import build_index
+            _html, embedded_n, _groups, _prompts = build_index.build_html()
+            for m in re.finditer(r"内嵌 (\d+) 篇", readme_text):
+                add("README.md", "内嵌文档篇数", embedded_n, m.group(1))
+        except Exception as exc:
+            errors.append(f"README embedded docs count check failed: {exc}")
 
     return checks
 
@@ -356,6 +377,27 @@ def check_agent_evals(errors):
     return rows
 
 
+def check_workbench(errors):
+    wb = ROOT / "workbench.html"
+    studio = ROOT / "studio"
+    data_files = sorted(studio.glob("data_*.py"))
+    py_files = sorted(studio.glob("*.py"))
+    html_bytes = 0
+    if not wb.exists():
+        errors.append("缺少 workbench.html：运行 python -X utf8 studio/build_workbench.py 重建")
+    else:
+        text = wb.read_text(encoding="utf-8", errors="ignore")
+        html_bytes = len(text.encode("utf-8"))
+        if "<!DOCTYPE html>" not in text or "__ARCHS__" in text or html_bytes < 100000:
+            errors.append("workbench.html 结构不完整、过小或含未替换占位符")
+    if len(data_files) != 21:
+        errors.append(f"studio/data_*.py 应为 21 个工作站数据源，实际 {len(data_files)}")
+    for p in py_files:
+        if not p.is_file() or p.stat().st_size == 0:
+            errors.append(f"studio 源文件异常：{p.relative_to(ROOT).as_posix()}")
+    return {"html_bytes": html_bytes, "studio_py_files": len(py_files), "station_data_files": len(data_files)}
+
+
 def check_evidence_contract(errors):
     n = 0
     for p in sorted((ROOT / "research").rglob("evidence.json")) if (ROOT / "research").exists() else []:
@@ -449,6 +491,7 @@ def main():
     registered = check_unregistered_md(errors)
     evidence_items = check_evidence_contract(errors)
     eval_cases = check_agent_evals(errors)
+    workbench_info = check_workbench(errors)
 
     report = {
         "schema": "agent_surface_report/v1",
@@ -467,6 +510,7 @@ def main():
             "path_refs_checked": path_refs,
             "evidence_items": evidence_items,
             "agent_eval_cases": eval_cases,
+            "workbench": workbench_info,
             "claim_checks": checks,
             "budgets": budget_rows,
         },
@@ -492,6 +536,7 @@ def main():
             "path_refs_checked": path_refs,
             "evidence_items": evidence_items,
             "agent_eval_cases": eval_cases,
+            "workbench": workbench_info,
             "errors": errors,
             "warnings": warnings,
         }, ensure_ascii=False, indent=2))

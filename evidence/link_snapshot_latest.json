@@ -1,0 +1,10 @@
+{
+  "schema": "link_snapshot_latest/v1",
+  "latest": "evidence/link_recheck_round3.json",
+  "sha256": "a2d7ad561680acf5a425b7784b78ed2d30bdeeddac3eee69953581fb78b8775d",
+  "previous": [
+    "evidence/link_reachability.json",
+    "evidence/link_recheck.json",
+    "evidence/link_recheck_round2.json"
+  ]
+}

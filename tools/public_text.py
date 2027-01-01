@@ -127,6 +127,10 @@ PRIVATE_DIRS = {
 
 AUX_LABELS = {
     "tools/build_index.py": "首页构建脚本",
+    "tools/build_all.py": "全量构建脚本",
+    "build_all.py": "全量构建脚本",
+    "evidence/build_manifest.json": "构建清单",
+    "build_manifest.json": "构建清单",
     "tools/validate_platform.py": "结构校验脚本",
     "tools/audit_agent_surface.py": "指令面审计脚本",
     "tools/personal_paths_check.py": "实证路径校验脚本",

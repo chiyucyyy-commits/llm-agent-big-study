@@ -1,5 +1,12 @@
 # 更新记录
 
+## 2027-01-01 · P1：构建编排、工作台门禁与摄取语义（L08–L12、L15）
+
+- **L08–L11**：新增 `tools/build_all.py` 与 `evidence/build_manifest.json`（全量输入/产物 sha256、`--check`、原子写、CI 接入）；`build_index.main` 只写首页；`validate_platform.py` 接入词典/扩展校验与 `run_audit --check`，并增 workbench 新鲜度与资产检查，audit/hygiene 纳入 `studio/`、`workbench.html`。
+- **L12**：README 复现承诺改 21/21；claims 增复现/内嵌/术语三项。
+- **L15**：`intake_check` 增语义规则与 `--selftest`（`dedupe_of` 目标、标题非空、组合矩阵、NOTE 血缘豁免、latest 指针、workbench 清单哈希），台账 0 错。
+- **实测**：`build_all --check`、validate、audit、intake 全 exit 0。
+
 ## 2027-01-01 · P1：性能基准脚本迁入 `tools/perf/`（L07）
 
 - 原 `.ctx` 下 20 个基准/PoC 脚本迁入 `tools/perf/`：ROOT 改由文件位置推导，输出目录走 `PERF_OUT`（缺省系统临时目录 `llmabs_perf`）；性能报告与方案调研引用同步。

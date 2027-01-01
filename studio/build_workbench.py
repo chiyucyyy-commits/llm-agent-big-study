@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """将 21 个交互架构工作站打包为纯静态单文件 workbench.html（零后端、file:// 与 GitHub Pages 直接打开）。"""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -71,7 +72,7 @@ def load_concepts() -> dict:
 def js_json(obj) -> str:
     return (
         json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-        .replace("</", "<\/")
+        .replace("</", "<\\/")
         .replace("\u2028", "\u2028")
         .replace("\u2029", "\u2029")
     )
@@ -974,7 +975,9 @@ def build_workbench_html() -> str:
 def main():
     out = build_workbench_html()
     target = ROOT / "workbench.html"
-    target.write_bytes(out.encode("utf-8"))
+    tmp = target.with_name(target.name + ".tmp")
+    tmp.write_bytes(out.encode("utf-8"))
+    os.replace(tmp, target)
     print(f"workbench.html written: {len(out)} chars, {len(ARCHS)} stations embedded")
 
 

@@ -198,6 +198,46 @@ def main():
         except Exception as exc:
             errors.append(f"index.html freshness check failed: {exc}")
 
+    wb_path = ROOT / "workbench.html"
+    wb_script = ROOT / "studio" / "build_workbench.py"
+    if not wb_path.exists():
+        errors.append("missing workbench.html (run python -X utf8 studio/build_workbench.py)")
+    if not wb_script.exists():
+        errors.append("missing studio/build_workbench.py")
+    if wb_path.exists() and wb_script.exists():
+        wb_html = wb_path.read_text(encoding="utf-8")
+        info["workbench_html_chars"] = len(wb_html)
+        studio_data = sorted((ROOT / "studio").glob("data_*.py"))
+        info["workbench_station_sources"] = len(studio_data)
+        if len(studio_data) != 21:
+            errors.append(f"studio/data_*.py station source count {len(studio_data)} != 21")
+        if "__ARCHS__" in wb_html or "<!DOCTYPE html>" not in wb_html or len(wb_html) < 100000:
+            errors.append("workbench.html looks truncated or corrupt (rebuild studio/build_workbench.py)")
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("llmabs_build_workbench", wb_script)
+            wb_mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(wb_mod)
+            fresh_wb = wb_mod.build_workbench_html()
+            if fresh_wb != wb_html:
+                errors.append("修复: 运行 python -X utf8 studio/build_workbench.py 重建 workbench.html | workbench.html is stale or differs from studio/build_workbench.build_workbench_html()")
+        except Exception as exc:
+            errors.append(f"workbench.html freshness check failed: {exc}")
+        manifest_path = ROOT / "evidence" / "build_manifest.json"
+        if not manifest_path.exists():
+            errors.append("missing evidence/build_manifest.json (run python -X utf8 tools/build_all.py)")
+        else:
+            try:
+                manifest_inputs = json.loads(manifest_path.read_text(encoding="utf-8")).get("inputs", {})
+                for src in sorted((ROOT / "studio").glob("*.py")):
+                    rel_src = src.relative_to(ROOT).as_posix()
+                    item = manifest_inputs.get(rel_src)
+                    actual_sha = hashlib.sha256(src.read_bytes()).hexdigest()
+                    if not item or item != actual_sha:
+                        errors.append(f"studio/ 源文件与构建清单不一致（改后未重建）: {rel_src}；运行 python -X utf8 tools/build_all.py")
+            except Exception as exc:
+                errors.append(f"studio/ 构建清单核对失败: {exc}")
+
     for community_rel in ["LICENSE", "LICENSE-CONTENT", "CITATION.cff", ".github/CODE_OF_CONDUCT.md", ".github/CONTRIBUTING.md", ".github/SECURITY.md"]:
         if not (ROOT / community_rel).exists():
             errors.append(f"missing open-source community file: {community_rel}")
@@ -239,10 +279,25 @@ def main():
             errors.append(f"{label} failed: " + " | ".join(tail))
 
     run_tool("audit_agent_surface.py", "agent_surface_audit_exit", "agent surface audit")
+    run_tool("concept_lexicon_check.py", "concept_lexicon_check_exit", "concept lexicon check")
+    run_tool("concept_expansion_check.py", "concept_expansion_check_exit", "concept expansion check")
     run_tool("intake_check.py", "intake_check_exit", "intake check")
     run_tool("personal_paths_check.py", "personal_paths_check_exit", "personal paths check")
     run_tool("public_paths_check.py", "public_paths_check_exit", "public paths check")
     run_tool("repo_hygiene_check.py", "repo_hygiene_check_exit", "repo hygiene check")
+
+    audit_script = ROOT / "docs" / "audits" / "ingestion_pipeline_20270101" / "run_audit.py"
+    audit_res = subprocess.run(
+        [sys.executable, "-X", "utf8", str(audit_script), "--check"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    info["ingestion_audit_check_exit"] = audit_res.returncode
+    if audit_res.returncode != 0:
+        tail = (audit_res.stdout or audit_res.stderr or "").strip().splitlines()[-12:]
+        errors.append("ingestion audit check failed: " + " | ".join(tail))
 
     redline_script = ROOT / "agent" / "evals" / "redline_gate.py"
     redline_res = subprocess.run(
