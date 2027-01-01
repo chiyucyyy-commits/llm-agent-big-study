@@ -1,0 +1,82 @@
+{
+  "verified_on": "2027-01-01",
+  "source_articles": [
+    "docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md",
+    "docs/每日认知拓展/2026-12-31_链接腐烂.md"
+  ],
+  "backlog": [
+    {
+      "id": "EVAL-01",
+      "source": "2027-01-01_孔多塞陪审团定理.md",
+      "title": "eval 证据补三组独立性字段",
+      "fields": {
+        "reviewer_identity": [
+          "model_name",
+          "model_version",
+          "prompt_hash"
+        ],
+        "evidence_pointer": [
+          "source_url_or_ref",
+          "snapshot_ref",
+          "question_version"
+        ],
+        "independence_state": [
+          "first_round_blind_to_others_scores",
+          "same_base_model_recheck_flag",
+          "independence_level"
+        ]
+      },
+      "acceptance": "每条评审证据含三组字段；同底模时报告标明同模复核"
+    },
+    {
+      "id": "LINK-01",
+      "source": "2026-12-31_链接腐烂.md",
+      "title": "link_reachability 五态与引用快照字段",
+      "states": [
+        "ok",
+        "changed",
+        "dead",
+        "blocked",
+        "unreachable"
+      ],
+      "dead_subtypes": [
+        "url_format_error",
+        "true_404"
+      ],
+      "per_citation_fields": [
+        "archive_snapshot_url",
+        "quoted_sentence",
+        "section_anchor",
+        "fetched_at",
+        "content_hash"
+      ],
+      "acceptance": "旧 ok/not ok 两态迁移为五态；每条被正文引用链接保留快照、原句/小节、抓取日期与哈希"
+    }
+  ],
+  "u14": {
+    "target": "3 张 Skill 卡补齐缺输入先追问并停",
+    "cards": [
+      {
+        "card": "context-guard",
+        "path_kind": "user-skill-card",
+        "guard_present": true,
+        "bytes": 1389,
+        "sha256": "71c7646103db72d4b74269337e015cc605cb045d190f8254cac095eb3cb207b5"
+      },
+      {
+        "card": "context-guard",
+        "path_kind": "user-skill-card",
+        "guard_present": true,
+        "bytes": 1389,
+        "sha256": "71c7646103db72d4b74269337e015cc605cb045d190f8254cac095eb3cb207b5"
+      },
+      {
+        "card": "polymath-edgewalk",
+        "path_kind": "user-skill-card",
+        "guard_present": true,
+        "bytes": 12193,
+        "sha256": "a3e82779cef3ddb0da4c8f5fef80efb89d219557750f318c8272f7fa84a805c0"
+      }
+    ]
+  }
+}
