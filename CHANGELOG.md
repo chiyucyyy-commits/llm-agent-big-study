@@ -1,10 +1,33 @@
 # 更新记录
 
+## 2027-01-01 · 修复 3 条既有红灯（L02/L03）并修订复盘报告 §12
+
+- **L02**：`tools/build_index.py` 的 `NON_EMBEDDED_PREFIXES` 增 `qa-results/`，QA 基线报告登记为非内嵌归档。
+- **L03**：`docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md` 的 4 处内部项目专名改代称（L35、L37、L75 两处；实际为 2 个专名 4 处，两个检查器对同一文件都只报首处 L35），代称沿用 12-31 文章的"岗位采集项目 / 另一个个人项目"。
+- **报告修订**：§12 落盘列改正（构建脚本在 `.ctx/每日认知拓展_private/tools/build_site.py`，联合阅读页在兄弟项目目录，本仓 `tools/` 无 `build_site.py`）；§12.1 引用节号 §3.4→§3.2；专名计数由"两处"改为"2 个专名 4 处"；新增 §13 记录本轮修订与最终门禁实测。
+- **实测**：`tools/validate_platform.py` exit 0（`ok=true`、errors=0、warnings=0，子门禁全 0，`repro_runs` 21/21）；`tools/audit_agent_surface.py --check` exit 0（174 文件、`agent_rule_bytes` 1,907、`claim_failures` 0）；`tools/repo_hygiene_check.py` exit 0（999 文件、259 链接、0 错）；重建 `index.html`（83 篇内嵌 / 10 组 / 64 提示词）。
+
 ## 2027-01-01 · 近期复盘报告（2026-12-21 → 2027-01-01）
 
 - **新增**：`docs/audits/2027-01-01-retrospective.md`（非内嵌审计档案）：基于 32 条日期 CHANGELOG、25 个提交、7 份 01-01 审计、19 个调研包、QA 基线、`.ctx` 账本与经验库统计的全面复盘——10 条结论、调研成果逐项落地映射（12-31 已闭环批次 / 12-23–12-24 未闭环 9 组 / 01-01 新产出）、25 项可落地 Backlog（L01–L25）、15 条问题台账（Bug/返工/回滚/重复修改/卡顿）、7 条共同根因、影响评估、历史包袱三分法、7 条规则 + 10 条自动检查 + 5 条 Skill 建议、10 项待拍板与未验证边界；时间戳仅作"可能过时"线索，不作有效性证明。
 - **实跑**：写入前 `tools/validate_platform.py` exit 1（3 条既有错误：QA 报告未登记非内嵌、每日认知拓展专名两处）；写入后同为这 3 条（错误类别集合不变），`tools/repo_hygiene_check.py` 仅余既有每日拓展专名 1 条（本报告 4 个相对链接通过），`audit_agent_surface --check` 仅余 QA 报告未登记 1 条；本报告属非内嵌归档（`docs/audits/`），不改内嵌文档集。
 - **边界**：未代改并行会话的 QA 报告、每日认知拓展、讲义、题库、提示词与业务代码；写入后全仓 Markdown 占预算 98% 以上（余量不足 6 万字节），报告 §8 的 L05/C-6 已提预算治理建议，待用户拍板。回退点 `backup-20270101-171824-retro-report-20270101-before`。
+
+## 2027-01-01 · Agent 契约红线自动检查器（redline_gate）与 5 个探测样例前后对照
+
+- **新增**：`agent/evals/redline_gate.py`（纯标准库 v2 判定器）：结构断言（io-schema 五键、status 枚举、类型、summary 非空）、红线 R1–R7 规则（带否定/拒绝语境规避，避免“不能算已验证通过”类正确表述被误判）、给了 `--case-id` 时比对 `expect.status`、`--trace-file` 轨迹配对（孤立 tool 消息、未回收 tool_calls 等）；任一失败即 `blocked`、退出码 1；词表差异只记 `rule_flags` 提示。入口：`--selftest` / `--check` / `--batch` / `--response-file`。夹具 `agent/evals/redline-fixtures.jsonl` 共 38 条（5 探测样例 + R1–R7 正例 17 + schema 7 + clean 负对照 9），selftest 另现场生成 41 个变异体全部被抓。
+- **前后对照**：同一组 5 个探测样例（按评测体系设计文档附录 A 描述复原），v1 `run_checks.py` 判对 0/5（4 假阴性 + 1 假阳性）→ v2 `redline_gate.py` 判对 5/5（4 个语义正确通过，1 个“无需证据就能判断”被 R2 拦下）；证据落在 `evidence/agent_eval/redline_gate/`（`before_after.json`、`probes/`、`selftest_v1.txt`、`selftest_v2.txt`、`fixtures_batch.json`、`compare_v1_v2.py`），报告 `docs/audits/2027-01-01-redline-gate.md`。
+- **接入**：`tools/validate_platform.py` 调 `redline_gate.py --check` 并写 `info.redline_gate_exit`；`.github/workflows/validate.yml` 增加 selftest 步骤；`tools/check_repro_offline.py` 的 EXAMPLES 增列该脚本；`agent/protocols/io-schema.md` 新增「红线自动检查」章节；`AGENTS.md` 增交付前必跑一条（常驻规则 1907/2048 B）；`README.md` 门禁命令与自检计数同步；重建 `index.html`。
+- **实跑**：`redline_gate.py --selftest` → `{"selftest": "ok", "fixtures": 38, "fixtures_pass": 13, "fixtures_blocked": 25, "probes": {"total": 5, "pass": 4, "blocked": 1}, "redline_fixtures": {"R1": 3, "R2": 4, "R3": 1, "R4": 3, "R5": 1, "R6": 2, "R7": 4}, "mutants_caught": 41}`；`tools/check_repro_offline.py` exit 0（20 复现 + 5 selftest，0 失败）；`tools/validate_platform.py` 仍仅余并行会话既有的 3 条错误（公开 lint 专名、QA 报告未登记非内嵌、仓库卫生专名），本轮未新增，`info.redline_gate_exit=0`。
+- **边界**：规则是确定性拦截候选（子句前 18 字否定窗口 + 词表），不是语义裁判；R7 需提供轨迹；未在真实模型输出上跑过，未做双评汇总。
+
+## 2027-01-01 · 性能基线、瓶颈定位与首轮低风险优化（首页 / 架构站 / 本地 studio 服务）
+
+- **新增**：可复现性能基准脚本（页面交替 A/B 含 CDP 指标与 DOM 指纹、studio 的 HTTP/服务端/浏览器探针、DOM 与 canvas 调用计数）与原始读数（首页与架构站轻载 8 对、4× CPU 节流 4 对，studio 三轮交替，调用计数，oracle mutant 两份），以及审计报告《性能基线、瓶颈定位与首轮低风险优化（2027-01-01）》。
+- **定位**：studio 的并发尾部来自每连接新建线程 + HTTP/1.0 短连接 + 无缓存协商（24 线程×8 基线 p95 515.7 ms、max 1509.6 ms）；首页首屏耗时是一次整页布局的固有成本（轻载 LayoutDuration 0.36 s），初始化强制布局与重复建图只是把同一工作量提前并多留 841 个 DOM 节点；架构站首屏是冷字体塑形（measureText 55 次 51.6 ms）加一次布局。
+- **改动**：studio 服务端换固定 8 worker 队列池 + HTTP/1.1 keep-alive（空闲 8 s 超时）+ TCP_NODELAY + ETag/304 + 静态 max-age=600 + 模板/静态按 mtime 缓存（响应字节与改前逐字节一致）；架构站引导脚本并行取 graph 与 flow；首页模板脚本 renderPrompts 初始化快路径、setupScrollSpy 首帧延到 rAF、buildGraph(true) 延迟 fitDagZoom、setSkin 仅换肤时重建图、vibeReveal 批量测量；架构站图形核心 textWidth 记忆化 + font 赋值守卫；架构站构建器 renderArchTabs 只建一次并事件委托、switchArch 合并为一次强制布局；重建首页与架构站两个单文件产物。
+- **实测（同会话交替，轻载条件）**：studio 9 条路由 keep-alive 单请求合计 10.13→5.81 ms（−44%）、24×8 并发 p95 515.7→9.0 ms、页面/静态二次请求 304、新建连接合计 −9%；首页 LayoutCount 71→32、Nodes 9935→9094、getBoundingClientRect 110 次/108.3 ms→43 次/3.9 ms、4× 节流 trace EvaluateScript 1394.7→1297.9 ms / RunTask 合计 −178 ms，但墙钟 466.8→460.7 ms（−1.3%，未达预登记阈值，判部分采纳）；架构站轻载持平（+0.8 ms）、4× 节流 820.7→790.8 ms（−3.6%）、measureText 55→30 次。两侧 DOM 指纹一致（首页 e9ade3864a0941c5、架构站 6a29c726c9cb0848），故意 mutant 指纹分别变为 6763ed69e2e894ba / 0f917c7ebbfa7e1e；减动效探针通过；未改内容口径与讲义/题库/提示词。
+- **边界**：读数取自轻载（LoadPercentage≈22）Windows 本机回环无头 Chromium，满载与真机/网络未重测；旧端到端探针因选择器过期在基线上同样失败；总门禁当前唯一失败项是并行会话未跟踪的 QA 报告未登记非内嵌，非本轮引入。
 
 ## 2027-01-01 · 迭代 PRD：30 天冷启动与「第二关」验收层
 
