@@ -132,6 +132,7 @@ def main():
         update_baseline(details)
         print(json.dumps({"ok": True, "baseline_updated": True, **details}, ensure_ascii=False))
         return 0
+    fails, details = evaluate_html(html)
     out = {"ok": not fails, "fails": fails, **details}
     print(json.dumps(out, ensure_ascii=False, indent=2) if args.json else ("smoke_reader ok " + json.dumps(details, ensure_ascii=False) if not fails else "smoke_reader FAILED " + json.dumps(fails, ensure_ascii=False)))
     return 0 if not fails else 1

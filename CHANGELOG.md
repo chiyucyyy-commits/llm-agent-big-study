@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2027-01-01 · 对外发布资产准备：R9–R11 文案与 v1.2.0 版本对齐（未对外发布）
+
+- **R9 首发文与社区对账稿**：新增 `docs/release/r9-launch-article.md`（两渠道共用首发主稿、标题/摘要/标签与渠道提示，渠道仍待维护者从既定二选一中拍板）与 `docs/release/r9-hello-agents-reconciliation.md`（hello-agents 第 7 章固定 commit 计算器公开靶子离线对账稿，非广告、优先 Discussions）。
+- **R10 发版资产**：新增 `docs/release/v1.2.0-release-notes.md`（「60 秒自证 + 3 个新入口」可直接粘贴正文）；`CITATION.cff` 升至 `version: 1.2.0`、`date-released: "2027-01-01"`，既有 `v1.1.0` tag 不动；本地 `v1.2.0` tag 指向发布提交；远端推送、GitHub Release 页面与 Pages 验收留待发布窗口。
+- **R11 社区种子**：新增 `docs/release/r11-community-seeds.md`（10 条 ≤1 小时 good-first-issue 模板、3 个 Discussions 分类与 Show and tell 置顶欢迎帖）；仓库页面创建待发布窗口。
+- **登记与归档**：`tools/build_index.py` 的 `NON_EMBEDDED_PREFIXES` 增 `docs/release/`，`docs/README.md` 增发布资产包入口；发布准备稿不进入首页阅读器；`tools/public_text.py` 增「发布准备目录」展示层映射。
+- **阅读器冒烟基线**：内嵌文档正文更新后刷新 `evidence/smoke_reader_baseline.json`（86 篇 / 60 节点 / 10 站 / 64 提示词）；修复 `tools/smoke_reader.py` 主入口未给 `fails` 赋值导致无参数运行 `UnboundLocalError`，`--selftest` 与非自检运行均 exit 0。
+
 ## 2027-01-01 · L24 P1（R5–R8）与 ADR-002 第二步单渲染核心收口
 
 - **R5（前测默认 CTA 与画像说明）**：新增 `docs/pre-test-guide.md`（附 `tools/score_test.py` 实跑诊断画像样例），首页 Hero 模板与 `README.md` 顶栏接入前测默认 CTA（首页 1 点击直达）。

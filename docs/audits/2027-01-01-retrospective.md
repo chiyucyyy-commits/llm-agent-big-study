@@ -442,6 +442,16 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 - **L24（30 天冷启动 P0：R1–R4）**：`README.md` 落地首屏定位句+数字证据（R1）、60 秒自证命令实测 0.048 s（R2）、适合/不适合双栏与官方外链（R3）、6 行导学表同步 `docs/roadmap.md`（R4）；README 严格守住 ≤16,384 B，不调预算；对外发布动作（R9–R11）按 D3 留待发布窗口。
 - **L24 P1（R5–R8）与 ADR-002 第二步**：新增 `docs/pre-test-guide.md`、`docs/course-verification-map.md`、`docs/teaching-pack-45min.md` 并登记内嵌（83→86 篇），Hero 模板与 `README.md` 接入前测默认 CTA 与 R8 Agent 读者入口（`README.md` 压至 14,704/16,384 B）；`studio/build_workbench.py` 移除 636 行内联 JS 字符串，抽离 `studio/static/workbench_shared.js` + `studio/static/workbench_core.js` 供静态/动态双入口共享。
 
+### 14.3 对外发布资产准备（R9–R11 与 v1.2.0，未对外发布）
+
+- **R9 文案就绪**：`docs/release/r9-launch-article.md`（两渠道共用首发主稿，渠道二选一仍待维护者确认）与 `docs/release/r9-hello-agents-reconciliation.md`（hello-agents 第 7 章固定 commit `8e7cfaac…` 计算器公开靶子离线契约评测对账稿，基线 `pass@3=0.30`/参考实现 `1.0`，非广告、优先 Discussions）。
+- **R10 版本对齐**：`docs/release/v1.2.0-release-notes.md`（60 秒自证 + 3 个新入口）就绪；`CITATION.cff` 升至 `version: 1.2.0`、`date-released: "2027-01-01"`，既有 `v1.1.0` tag 保持不变；本地 `v1.2.0` tag 打在本次发布准备提交上。远端推送、GitHub Release 页面与 Pages 验收属于对外动作，**未执行**，留待发布窗口。
+- **R11 社区种子**：`docs/release/r11-community-seeds.md` 含 10 条 ≤1 小时 good-first-issue 模板（每条给命令、验收口径与耗时）、3 个 Discussions 分类（Show and tell / 勘误 / 学习打卡）与置顶欢迎帖；仓库页面创建**未执行**。
+- **登记与展示层**：`tools/build_index.py` 的 `NON_EMBEDDED_PREFIXES` 增 `docs/release/`；`tools/public_text.py` 增「发布准备目录」展示层映射（与既有审计目录同机制）；`docs/README.md` 增发布资产包入口。发布准备稿不进入首页阅读器。
+- **阅读器冒烟**：内嵌文档正文更新后刷新 `evidence/smoke_reader_baseline.json`（86 篇 / 60 节点 / 10 站 / 64 提示词，指纹 `09354b4351ee813b`、`canon_sha=cc61961c1e849449`）；修复 `tools/smoke_reader.py` 主入口未给 `fails` 赋值导致无参数运行 `UnboundLocalError`，`--selftest`、`--update-baseline` 与默认冒烟运行均 exit 0。
+- **实测门禁（提交前）**：`build_all --check`、`validate_platform`（`index_html_chars=1,550,884`、`embedded_docs=86`、`repro_runs` 21/21）、`audit_agent_surface --check`（185 篇 Markdown、内嵌 `1,878,533 / 2,200,000 B`、`headroom_ratio=0.1461`、`claim_checks=16/0`、`agent_rule_bytes=1,907`）、`repo_hygiene_check`（1,062 文件 / 340 相对链接 / 0 错）、`intake_check --check`、`public_paths_check`（86 篇 / 60 节点 / 10 站 / 64 提示词）、`personal_paths_check`、`check_repro_offline`、`redline_gate --selftest`（夹具 42 = 17 过 + 25 拦、探测 5 = 4 + 1、变异体 41）、`durable_orchestrator --selftest`（81 检查 / 15 场景）、`run_ab --selftest`、`run_ab_v2 --selftest`、`smoke_reader --selftest`、`smoke_reader` 与 3 个 studio JS `node --check` 全部 exit 0；原始日志在 `.ctx/perf_next/gate_r9_*.txt`。
+- **回退点**：改动前 tag `backup-20270101-r9r11-before-8a50244` 指向 `8a50244`；对外发布状态保持「仓库侧就绪、外部动作待确认」，不把未发布项写成已完成。
+
 ---
 
 *本报告为 2027-01-01 快照复盘；所有计数随并行写入可能变化，引用时以文中命令复测为准。*

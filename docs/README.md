@@ -20,6 +20,7 @@
 | [已知不确定](./known_uncertainties.md) | 参考项目调研边界（R01–R16）与近期五包未核实项、口径纠偏汇总（R17） |
 | [覆盖差距](./coverage-gap.md) | 对外部路线与框架文档的差距检查（G 系列缺口） |
 | [开源发布参考原型对照](./open_source_prototypes.md) | 许可证、社区规范、README、网站外链、公开靶子与 CI 整改的原型出处、取舍与实测 |
+| [对外发布资产包 v1.2.0](./release/README.md) | R9 两渠道首发主稿与 hello-agents 第 7 章公开靶子对账稿、R10 Release Notes、R11 十条种子 Issue 与 Discussions 分类；仓库侧就绪，对外发布待维护者确认 |
 | [外部生态与概念边界扩展](../research/agent_ecosystem_2026/外部生态与概念边界扩展调研.md) | 2026-12-23 论文、MCP 安全规范、GitHub 高热与社媒核验（含 X/小红书未达边界）|
 | [手搓 Agent Harness 文章调研](../research/agent_harness_minimal_1224/调研报告_从0到1手搓AgentHarness.md) | 2026-12-24 全文深读《从 0 到 1 手搓一个 Agent Harness》：12 节逐节拆解、回源 MCP 规范与 SDK、与第 3/4/6 站对账 |
 | [Qoder 视频 Agent 工程实践调研](../research/qoder_video_agent_1224/调研报告_Qoder视频Agent工程实践.md) | 2026-12-24 全文深读《Qoder 工程实践：视频 AI 正站在 Coding Agent 曾经的十字路口》：回源 FrontierCutBench 论文、QCA 文档与 HyperFrames 仓库，与第 3/4/6/7 站及用户态 harness 对账 |
@@ -54,7 +55,8 @@
 | 仓库入口与变更记录 | 根目录 `README.md`、`CHANGELOG.md`、`AGENTS.md` | 根目录 Markdown 白名单仅这三个；`AGENTS.md` 是 Agent 轨道入口，常驻规则合计 ≤ 2,048 B |
 | 社区规范文件 | `.github/` | 行为准则、贡献指南、安全政策、Issue/PR 模板、工作流；GitHub 自动识别，不进阅读器 |
 | 许可证与引用元数据 | 根目录 `LICENSE`、`LICENSE-CONTENT`、`CITATION.cff` | `LICENSE` 为代码 MIT 全文（供 GitHub 识别）；`LICENSE-CONTENT` 为讲义与文档 CC BY 4.0 全文；非 Markdown 不受根目录白名单限制 |
-| 项目级正文与专题文档 | `docs/` | 中文标题或英文短横线文件名，需在 `tools/build_index.py` 的 `DOC_GROUPS` 登记 |
+| 项目级正文与专题文档 | `docs/` | 中文标题或英文短横线文件名，需在 `tools/build_index.py` 的 `DOC_GROUPS` 登记或列入非内嵌归档 |
+| 对外发布准备稿 | `docs/release/` | R9 首发文/社区对账、R10 Release Notes、R11 种子 Issue 与 Discussions 模板；登记为非内嵌归档，不入阅读器 |
 | 人类轨道（概念速通与教学实验） | `human/` | 路线图、5 篇概念、2 个实验；每篇 3–5 分钟读完，每篇接回十站讲义与对应 Agent 规范 |
 | Agent 轨道（契约与自检） | `agent/` | 能力清单、IO 与错误回退契约、`basic-checks.jsonl`；规则简洁、命令式、可验证 |
 | 最小可运行示例 | `examples/` | 纯标准库、离线可跑、带 `--selftest`；与对应实验互相链接 |

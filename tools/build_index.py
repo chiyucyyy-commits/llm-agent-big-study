@@ -143,6 +143,7 @@ ALL_DOC_GROUPS = DOC_GROUPS + EXTRA_DOC_GROUPS
 NON_EMBEDDED_PREFIXES = (
     "research/",
     "docs/audits/",
+    "docs/release/",
     "docs/每日认知拓展/",
     "prompt_lab/batches/",
     "prompt_lab/notes/",

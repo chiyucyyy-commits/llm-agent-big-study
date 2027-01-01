@@ -1,11 +1,11 @@
 {
   "schema": "smoke_reader_baseline/v1",
-  "fingerprint": "bea9dfda33ee2644",
+  "fingerprint": "09354b4351ee813b",
   "counts": {
-    "docs": 83,
+    "docs": 86,
     "nodes": 60,
     "stations": 10,
     "prompts": 64
   },
-  "canon_sha": "f6df138b6c49f1d1"
+  "canon_sha": "cc61961c1e849449"
 }
