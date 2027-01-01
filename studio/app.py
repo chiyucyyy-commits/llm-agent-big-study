@@ -13,37 +13,19 @@
 import argparse
 import hashlib
 import html
+import importlib
 import json
 import mimetypes
 import queue
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-import data_agent_harness
-import data_autogpt
-import data_bigtech_agent
-import data_bert
-import data_clip
-import data_diffusion
-import data_eval_governance
-import data_gpt
-import data_langchain
-import data_llama
-import data_llm_agent
-import data_mixtral
-import data_rag
-import data_resnet
-import data_scenet
-import data_segformer
-import data_stable_diffusion
-import data_transformer
-import data_unet
-import data_vit
-import data_yolo
-
 BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 TPL_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
 
@@ -52,32 +34,14 @@ KEEPALIVE_TIMEOUT = 8.0
 STATIC_CACHE = "public, max-age=600"
 PAGE_CACHE = "no-cache"
 
-ARCHS = {
-    "llm_agent": data_llm_agent.ARCH,
-    "agent_harness": data_agent_harness.ARCH,
-    "bigtech_agent": data_bigtech_agent.ARCH,
-    "eval_governance": data_eval_governance.ARCH,
-    "transformer": data_transformer.ARCH,
-    "resnet": data_resnet.ARCH,
-    "vit": data_vit.ARCH,
-    "segformer": data_segformer.ARCH,
-    "scenet": data_scenet.ARCH,
-    # P0 核心架构
-    "bert": data_bert.ARCH,
-    "gpt": data_gpt.ARCH,
-    "diffusion": data_diffusion.ARCH,
-    "clip": data_clip.ARCH,
-    # P1 重要架构
-    "llama": data_llama.ARCH,
-    "stable_diffusion": data_stable_diffusion.ARCH,
-    "yolo": data_yolo.ARCH,
-    "unet": data_unet.ARCH,
-    # P2 扩展架构
-    "mixtral": data_mixtral.ARCH,
-    "rag": data_rag.ARCH,
-    "langchain": data_langchain.ARCH,
-    "autogpt": data_autogpt.ARCH,
-}
+
+def load_archs() -> dict:
+    entries = json.loads((BASE_DIR / "archs.json").read_text(encoding="utf-8"))
+    entries.sort(key=lambda item: item["order"])
+    return {item["id"]: importlib.import_module(item["module"]).ARCH for item in entries}
+
+
+ARCHS = load_archs()
 
 _FILE_CACHE: dict = {}
 

@@ -524,6 +524,8 @@ AUX_LABELS.update({
     "build_workbench.py": "工作台单文件生成脚本",
     "studio/app.py": "工作台本地服务脚本",
     "app.py": "工作台本地服务脚本",
+    "studio/archs.json": "工作台单一注册表",
+    "archs.json": "工作台单一注册表",
     "studio/graph_core.js": "工作台图谱渲染脚本",
     "graph_core.js": "工作台图谱渲染脚本",
     "tools/repo_hygiene_check.py": "仓库卫生门禁",

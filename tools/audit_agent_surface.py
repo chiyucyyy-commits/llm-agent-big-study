@@ -51,15 +51,14 @@ BUDGETS = {
     "docs/external_landscape.md": 40960,
     "docs/known_uncertainties.md": 65536,
     "research 单篇文档": 65536,
-    "全部 Markdown 合计": 3200000,
+    "内嵌 Markdown 合计": 2200000,
 }
 PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/", "human/", "agent/", "examples/")
 BUDGET_WARN_RATIO = 0.90
 BUDGET_CONSENT_WORDS = ("同意", "批准", "接受", "拍板", "ok", "OK")
 BUDGET_RAISES = {
-    "全部 Markdown 合计": [
-        {"to": 2950000, "legacy": True, "note": "2026-12-21 至 2027-01-01 01:15 共 9 次按惯例上调（1.41M→2.95M），政策生效前，未留三要素"},
-        {"from": 2950000, "to": 3200000, "legacy": True, "note": "2027-01-01 架构评审批次按既有惯例上调（CHANGELOG「预算按惯例同步」），政策生效前，不追认三要素"},
+    "内嵌 Markdown 合计": [
+        {"to": 2200000, "legacy": True, "note": "2027-01-01 D10 拍板：原全仓 Markdown 预算（3,200,000 B，余 731 B）因计入非内嵌归档（research/audits/qa-results 等 1.34 MB）屡触顶；按非内嵌口径拆分，内嵌学习文档单列硬预算 2,200,000 B（当前 ~1.86 MB），非内嵌归档保留单篇 65,536 B 上限并输出可观测字节数，后续上调须严格执行 L05 三要素"},
     ],
 }
 AGENT_EVAL_CAPS = {"reasoning", "tool-use", "memory-and-state", "io-schema", "error-handling"}
@@ -392,10 +391,22 @@ def check_workbench(errors):
             errors.append("workbench.html 结构不完整、过小或含未替换占位符")
     if len(data_files) != 21:
         errors.append(f"studio/data_*.py 应为 21 个工作站数据源，实际 {len(data_files)}")
+    archs_reg = studio / "archs.json"
+    reg_count = 0
+    if not archs_reg.exists():
+        errors.append("缺少 studio/archs.json 单一注册表（ADR-002）")
+    else:
+        try:
+            reg_items = json.loads(archs_reg.read_text(encoding="utf-8"))
+            reg_count = len(reg_items)
+            if reg_count != len(data_files):
+                errors.append(f"studio/archs.json 条目数 ({reg_count}) 与 data_*.py ({len(data_files)}) 不一致")
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"studio/archs.json 解析失败: {exc}")
     for p in py_files:
         if not p.is_file() or p.stat().st_size == 0:
             errors.append(f"studio 源文件异常：{p.relative_to(ROOT).as_posix()}")
-    return {"html_bytes": html_bytes, "studio_py_files": len(py_files), "station_data_files": len(data_files)}
+    return {"html_bytes": html_bytes, "studio_py_files": len(py_files), "station_data_files": len(data_files), "registry_entries": reg_count}
 
 
 def check_evidence_contract(errors):
@@ -461,12 +472,18 @@ def main():
             if size > limit:
                 errors.append(f"预算超限 SKILL.md [{path}]: {size} B > {limit} B")
     for name, limit in BUDGETS.items():
-        if name in ("常驻 Agent 规则文件合计", "单份 SKILL.md", "全部 Markdown 合计", "research 单篇文档"):
+        if name in ("常驻 Agent 规则文件合计", "单份 SKILL.md", "内嵌 Markdown 合计", "research 单篇文档"):
             continue
         p = ROOT / name
         if p.exists():
             check_budget(name, p.stat().st_size, limit)
-    check_budget("全部 Markdown 合计", sum(r["bytes"] for r in rows), BUDGETS["全部 Markdown 合计"])
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    import build_index as _bi
+    total_used = sum(r["bytes"] for r in rows)
+    embedded_used = sum(r["bytes"] for r in rows if not _bi.is_non_embedded(r["path"]))
+    non_embedded_used = total_used - embedded_used
+    check_budget("内嵌 Markdown 合计", embedded_used, BUDGETS["内嵌 Markdown 合计"])
     research_limit = BUDGETS["research 单篇文档"]
     for r in rows:
         if r["category"] == "调研":
@@ -482,9 +499,8 @@ def main():
         warnings.append(f"发现未纳入预算的 Agent 面目录: {unbudgeted}")
 
     check_budget_raises(errors)
-    total_used = sum(r["bytes"] for r in rows)
-    total_limit = BUDGETS["全部 Markdown 合计"]
-    headroom_ratio = round((total_limit - total_used) / total_limit, 4)
+    embedded_limit = BUDGETS["内嵌 Markdown 合计"]
+    headroom_ratio = round((embedded_limit - embedded_used) / embedded_limit, 4)
 
     checks = check_claims(errors)
     path_refs = check_paths(errors, warnings)
@@ -499,8 +515,10 @@ def main():
         "summary": {
             "markdown_files": len(rows),
             "markdown_bytes": total_used,
+            "embedded_markdown_bytes": embedded_used,
+            "non_embedded_markdown_bytes": non_embedded_used,
             "headroom_ratio": headroom_ratio,
-            "budget_used_ratio": round(total_used / total_limit, 4),
+            "budget_used_ratio": round(embedded_used / embedded_limit, 4),
             "by_category": {
                 k: {"files": by_cat[k], "bytes": bytes_by_cat[k]} for k in sorted(by_cat, key=lambda x: -bytes_by_cat[x])
             },
@@ -528,8 +546,10 @@ def main():
             "ok": not errors,
             "markdown_files": len(rows),
             "markdown_bytes": report["summary"]["markdown_bytes"],
+            "embedded_markdown_bytes": embedded_used,
+            "non_embedded_markdown_bytes": non_embedded_used,
             "headroom_ratio": headroom_ratio,
-            "budget_used_ratio": round(total_used / total_limit, 4),
+            "budget_used_ratio": round(embedded_used / embedded_limit, 4),
             "agent_rule_bytes": sum(agent_rules.values()),
             "claim_checks": len(checks),
             "claim_failures": sum(1 for c in checks if not c["ok"]),

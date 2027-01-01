@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2027-01-01 · 方向拍板与收口：D1–D10、L21 注册表数据化、L24 首屏自证（R1–R4）与预算分轨
+
+- **D10（Markdown 预算分轨，不盲目上调）**：`tools/audit_agent_surface.py` 将原全仓 3,200,000 B 上限拆为「内嵌 Markdown 合计」2,200,000 B（当前 ~1.86 MB，余量 >15%），非内嵌归档保留单篇 65,536 B 上限并输出 `non_embedded_markdown_bytes`；严格保留 L05 三要素门禁。
+- **L21（ADR-002 第一步）**：新增 `studio/archs.json`（21 站单一注册表），`studio/app.py` 与 `studio/build_workbench.py` 统一加载，消除双份 `ARCHS`；`workbench.html` 逐字节一致（sha256 `d47cfcf40be5f99b`）。
+- **L24（30 天冷启动 P0：R1–R4）**：`README.md` 完成首屏定位句（品牌句降副标）、60 秒自证（实测 0.048 s）、适合/不适合双栏、6 行导学表（同步 `docs/roadmap.md`），不调 README 16,384 B 预算；D1–D10 决断全量记入复盘 §14.2。
+
 ## 2027-01-01 · P1/P2 收口：性能三项、经验门禁、测试质量与示例交付入仓（L13/L16–L18/L22/L23/L25/U10–U14）
 
 - **L16**：阅读器 `.rd-content` 子元素启用 `content-visibility:auto`，锚点跳转/搜索加 `cv-force`，验收 4 篇高度误差 1.08–1.63%、锚点 0 px、搜索可用。

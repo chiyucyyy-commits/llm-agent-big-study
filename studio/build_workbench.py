@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """将 21 个交互架构工作站打包为纯静态单文件 workbench.html（零后端、file:// 与 GitHub Pages 直接打开）。"""
+import importlib
 import json
 import os
 import sys
@@ -11,51 +12,14 @@ ROOT = STUDIO_DIR.parent
 if str(STUDIO_DIR) not in sys.path:
     sys.path.insert(0, str(STUDIO_DIR))
 
-import data_agent_harness
-import data_autogpt
-import data_bert
-import data_bigtech_agent
-import data_clip
-import data_diffusion
-import data_eval_governance
-import data_gpt
-import data_langchain
-import data_llama
-import data_llm_agent
-import data_mixtral
-import data_rag
-import data_resnet
-import data_scenet
-import data_segformer
-import data_stable_diffusion
-import data_transformer
-import data_unet
-import data_vit
-import data_yolo
 
-ARCHS = {
-    "llm_agent": data_llm_agent.ARCH,
-    "agent_harness": data_agent_harness.ARCH,
-    "bigtech_agent": data_bigtech_agent.ARCH,
-    "eval_governance": data_eval_governance.ARCH,
-    "transformer": data_transformer.ARCH,
-    "resnet": data_resnet.ARCH,
-    "vit": data_vit.ARCH,
-    "segformer": data_segformer.ARCH,
-    "scenet": data_scenet.ARCH,
-    "bert": data_bert.ARCH,
-    "gpt": data_gpt.ARCH,
-    "diffusion": data_diffusion.ARCH,
-    "clip": data_clip.ARCH,
-    "llama": data_llama.ARCH,
-    "stable_diffusion": data_stable_diffusion.ARCH,
-    "yolo": data_yolo.ARCH,
-    "unet": data_unet.ARCH,
-    "mixtral": data_mixtral.ARCH,
-    "rag": data_rag.ARCH,
-    "langchain": data_langchain.ARCH,
-    "autogpt": data_autogpt.ARCH,
-}
+def load_archs() -> dict:
+    entries = json.loads((STUDIO_DIR / "archs.json").read_text(encoding="utf-8"))
+    entries.sort(key=lambda item: item["order"])
+    return {item["id"]: importlib.import_module(item["module"]).ARCH for item in entries}
+
+
+ARCHS = load_archs()
 
 
 def load_concepts() -> dict:

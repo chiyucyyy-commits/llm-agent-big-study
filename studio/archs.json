@@ -1,0 +1,23 @@
+[
+  {"id": "llm_agent", "module": "data_llm_agent", "group": "core", "order": 1},
+  {"id": "agent_harness", "module": "data_agent_harness", "group": "core", "order": 2},
+  {"id": "bigtech_agent", "module": "data_bigtech_agent", "group": "core", "order": 3},
+  {"id": "eval_governance", "module": "data_eval_governance", "group": "core", "order": 4},
+  {"id": "transformer", "module": "data_transformer", "group": "core", "order": 5},
+  {"id": "resnet", "module": "data_resnet", "group": "core", "order": 6},
+  {"id": "vit", "module": "data_vit", "group": "core", "order": 7},
+  {"id": "segformer", "module": "data_segformer", "group": "core", "order": 8},
+  {"id": "scenet", "module": "data_scenet", "group": "core", "order": 9},
+  {"id": "bert", "module": "data_bert", "group": "p0", "order": 10},
+  {"id": "gpt", "module": "data_gpt", "group": "p0", "order": 11},
+  {"id": "diffusion", "module": "data_diffusion", "group": "p0", "order": 12},
+  {"id": "clip", "module": "data_clip", "group": "p0", "order": 13},
+  {"id": "llama", "module": "data_llama", "group": "p1", "order": 14},
+  {"id": "stable_diffusion", "module": "data_stable_diffusion", "group": "p1", "order": 15},
+  {"id": "yolo", "module": "data_yolo", "group": "p1", "order": 16},
+  {"id": "unet", "module": "data_unet", "group": "p1", "order": 17},
+  {"id": "mixtral", "module": "data_mixtral", "group": "p2", "order": 18},
+  {"id": "rag", "module": "data_rag", "group": "p2", "order": 19},
+  {"id": "langchain", "module": "data_langchain", "group": "p2", "order": 20},
+  {"id": "autogpt", "module": "data_autogpt", "group": "p2", "order": 21}
+]

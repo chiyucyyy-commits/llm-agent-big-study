@@ -12,6 +12,17 @@
   - 作品集与岗位转型列为边界外。
 - 参考项目五层地图是纵向深度骨架：Prompt → Context → Harness → Loop → Graph，外层不能替代内层。第 0 站是前提，第 7 站横切，第 8 站回看框架，第 9 站集成。
 
+## 与头部教程的关系（6 行导学表）
+
+| 资源 | 定位与分工 | 建议顺序 |
+|---|---|---|
+| **本站（LLM Agent Big Study）** | 五层基本功 + 离线复现（21/21）+ Rubric 硬门禁 | **先修打底**，或学完别家后作**第二关验收** |
+| [hello-agents](https://github.com/datawhalechina/hello-agents) | 中文综合实战与多框架广度（含第 7 章公开靶子） | **后修扩广度**，或配合本站第 9 站对账 |
+| [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | 18 课多语言入门与配套视频 | **并行 / 先修**看视频建立直觉 |
+| [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | 英文单元实践、榜单与免费认证 | **后修**拿证书与社区实践 |
+| [李博杰《深入理解 AI Agent》](https://github.com/bojieli/ai-agent-book) | 10 章体系深度与大量代码实验 | **后修**深挖原理与大规模实验 |
+| [极客时间课程](https://time.geekbang.org/course/intro/100775901/intro) / [hello-agents](https://github.com/datawhalechina/hello-agents) | 低代码平台与产品化选读 | **选读**，不与底层基本功冲突 |
+
 ## 9 站定位
 
 | 站 | 目录 | 深度 | 一句话 | 主要前置 | 通过判据 |

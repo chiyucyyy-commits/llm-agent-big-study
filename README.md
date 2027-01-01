@@ -2,7 +2,9 @@
 
 # LLM Agent Big Study
 
-**让AI更会用AI。** 从会用大模型，到真正理解并会做 LLM Agent。
+**面向零基础小白、开发者与教学者的离线 LLM Agent 实战与验收手册**：用 10 站五层骨架手搓可验证的 Agent 基本功，把一次调用拆到工具、循环、记忆、治理与评测。零第三方依赖离线可跑，**21/21 个复现脚本**实跑一致、**64 条提示词**中英契约可评、**83 篇**内嵌讲义双击即读，60 秒即可在本机自证。
+
+> 副标：**让AI更会用AI。** 学完头部教程，来这里确认你是「真会」还是「看懂了」。
 
 [![在线阅读](https://img.shields.io/badge/在线阅读-GitHub%20Pages-2ea44f?logo=github)](https://chiyucyyy-commits.github.io/llm-agent-big-study/)
 [![CI 校验](https://github.com/chiyucyyy-commits/llm-agent-big-study/actions/workflows/validate.yml/badge.svg)](https://github.com/chiyucyyy-commits/llm-agent-big-study/actions/workflows/validate.yml)
@@ -10,21 +12,13 @@
 [![讲义与文档 CC BY 4.0](https://img.shields.io/badge/讲义与文档-CC%20BY%204.0-lightgrey)](LICENSE-CONTENT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
-**在线阅读**：<https://chiyucyyy-commits.github.io/llm-agent-big-study/>（或 clone 后双击 `index.html`，零外链依赖、离线可用） · **仓库**：<https://github.com/chiyucyyy-commits/llm-agent-big-study>
+**在线阅读**：<https://chiyucyyy-commits.github.io/llm-agent-big-study/>（或 clone 后双击 `index.html`，零外链离线可用） · **仓库**：<https://github.com/chiyucyyy-commits/llm-agent-big-study>
 
-**一句话**：用 **5 分钟能跑通的最小例子**，帮零基础小白与开发者建立 Agent 心智模型，也为 Agent / Harness 提供无歧义的能力边界、契约与自检用例。
+> **English overview**: An offline, zero-dependency Chinese study manual for reliable LLM agents: 10 stations across 5 nested layers (Prompt / Context / Harness / Loop / Graph) with stdlib reproductions, failure cases, quizzes, and a 64-entry bilingual prompt library. Code is MIT; text is CC BY 4.0.
 
-> **English overview**: An offline, zero-dependency Chinese study manual for reliable LLM agents: 10 stations across 5 nested layers (Prompt / Context / Harness / Loop / Graph) with stdlib reproductions, failure cases, quizzes, and a 64-entry bilingual prompt library. Code is MIT; text is CC BY 4.0. Issues and PRs welcome.
+## 60 秒自证（无需 API Key / 无需联网 / 零第三方依赖）
 
-## 你该从哪里开始？
-
-| 你的角色 | 推荐入口 | 预期收获 |
-|---|---|---|
-| **零基础小白 / 教学使用** | [`human/00-roadmap.md`](human/00-roadmap.md) | 避开文字墙，建立正确的 Agent 使用直觉 |
-| **有编程基础的开发者** | [`human/01-concepts/`](human/01-concepts/01-agent-vs-chat.md) + [`examples/`](examples/01-hello-agent/README.md) | 转换传统编程思维，5 分钟跑通最小闭环 |
-| **Agent / Harness 读取** | [`AGENTS.md`](AGENTS.md) | 能力边界、IO 契约、失败回退规则与自检用例 |
-
-## 5 分钟快速开始
+只需 Python 3.10+ 标准库，clone 后执行一条命令即可验证闭环：
 
 ```bash
 git clone https://github.com/chiyucyyy-commits/llm-agent-big-study.git
@@ -32,11 +26,30 @@ cd llm-agent-big-study
 python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 ```
 
-看到 `{"selftest": "ok", "checks": 7, "answer": "还有 3 条待办没完成，第一条是：寄出三方协议。"}`，说明环境已就绪。接着读[实验 01](human/02-tutorials/01-hello-agent.md)，或直接[从第 0 站出发](stations/00_baseline/讲义.md)。
+- **预期输出**：`{"selftest": "ok", "checks": 7, "answer": "还有 3 条待办没完成，第一条是：寄出三方协议。"}`（exit 0；全量离线复现可跑 `python -X utf8 tools/check_repro_offline.py`）。
+- **下一步**：先做[前测](eval/pre_test.md)定位薄弱站，或看[实验 01](human/02-tutorials/01-hello-agent.md) / [第 0 站](stations/00_baseline/讲义.md) / [`AGENTS.md`](AGENTS.md)（Agent 轨道入口）。
 
-**这是什么**：零依赖、可离线的中文 LLM Agent 学习手册，五层骨架加学习路线，另配人类轨道（`human/`）与 Agent 轨道（`agent/`）双入口。
-**学完能得到**：能把一次调用拆到工具、循环、记忆、治理与评测，手写最小实现并评判他人实现。
-**第一次来**：先做[前测](eval/pre_test.md)定位薄弱站，再从第 0 站按顺序走完十站。
+## 适合谁 / 不适合谁
+
+| 适合你（直接用本站） | 不适合你（去哪学更好） |
+|---|---|
+| **零基础小白 / 自学者**：只要 Python 与浏览器，60 秒跑通最小闭环 | **想直接用 Coze/Dify 低代码搭产品**：看[极客时间课程](https://time.geekbang.org/course/intro/100775901/intro)或 [hello-agents](https://github.com/datawhalechina/hello-agents) |
+| **开发者 / 学完头部教程的验收者**：手搓 tool loop、Harness 与 Rubric 硬门禁 | **想学 Agentic RL 训练**：看 [hello-agents](https://github.com/datawhalechina/hello-agents) 或[李博杰《深入理解 AI Agent》](https://github.com/bojieli/ai-agent-book) |
+| **教师 / 离线机房 / 学习小组**：`file://` 免网打开，自带前后测与评分脚本 | **需要英文视频课或官方认证**：看 [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) 或 [HF Agents Course](https://github.com/huggingface/agents-course) |
+| **AI 编程助手用户**：让 Agent 读 [`AGENTS.md`](AGENTS.md) 与自检集带学出题 | **追求生产集群部署 / 付费答疑社群**：本项目守零后端边界，不设社群与证书 |
+
+## 与头部教程的关系（6 行导学表）
+
+| 资源 | 定位与分工 | 建议顺序 |
+|---|---|---|
+| **本站（LLM Agent Big Study）** | 五层基本功 + 离线复现 + Rubric 验收层（[路线详情](docs/roadmap.md)） | **先修打底**，或学完别家后作**第二关验收** |
+| [hello-agents](https://github.com/datawhalechina/hello-agents) | 中文综合实战与多框架广度（含第 7 章公开靶子） | **后修扩广度**，或配合本站第 9 站对账 |
+| [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | 18 课多语言入门与配套视频 | **并行 / 先修**看视频建立直觉 |
+| [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | 英文单元实践、榜单与免费认证 | **后修**拿证书与社区实践 |
+| [李博杰《深入理解 AI Agent》](https://github.com/bojieli/ai-agent-book) | 10 章体系深度与大量代码实验 | **后修**深挖原理与大规模实验 |
+| [极客时间课程](https://time.geekbang.org/course/intro/100775901/intro) / [hello-agents](https://github.com/datawhalechina/hello-agents) | 低代码平台与产品化选读 | **选读**，不与底层基本功冲突 |
+
+快速入口：零基础走 [`human/00-roadmap.md`](human/00-roadmap.md) · 开发者走 [`human/01-concepts/`](human/01-concepts/01-agent-vs-chat.md) + [`examples/`](examples/01-hello-agent/README.md) · Agent / Harness 读 [`AGENTS.md`](AGENTS.md)。
 
 ## 它长什么样
 
@@ -44,7 +57,7 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 
 ![Light 模式文档阅读器](assets/readme/site-reader.png)
 
-`index.html` 是单个静态文件：双击即可离线打开（`file://` 可用、无外链 JS）。一页看全 60 个概念节点、141 条关系与 280 条术语词典；交互式学习导图可展开十站要点并导出 SVG，28 张速记卡可翻面自测；皮肤 Light / Night 可切；64 条中英提示词可搜索筛选、一键复制；阅读器内嵌 83 篇精选讲义与概念文档，支持目录、全文搜索、三档字号、深链 `#/doc/…`、「专注 / 证据」一键切换（专注模式收起 `【文】【推】【验】` 标签、`REF:` 行号与纯引用尾注）以及阅读剩余耗时与已读打卡。
+`index.html` 为零外链单文件（`file://` 可用）：内置 60 个概念节点、141 条关系、280 条术语词典、交互导图（可导出 SVG）、28 张速记卡、Light/Night 皮肤、64 条双语提示词及内嵌 83 篇精选讲义（支持目录、全文检索、深链 `#/doc/…` 与「专注 / 证据」切换）。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -64,50 +77,22 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 
 ![学习路线：00 基线、01 Prompt、02 Context、03 工具、04 Loop、05 记忆、06 多智能体、07 评测、08 框架、09 综合实战](assets/readme/stations.svg)
 
-| 站 | 目录 | 深度 | 一句话 |
-|---|---|---|---|
-| 0 | `stations/00_baseline` | 认知 | 解剖一次 LLM 调用，先做前测 |
-| 1 | `stations/01_prompt` | 核心 | 把 Prompt 写成可检验契约 |
-| 2 | `stations/02_context_rag` | 核心 | 上下文装配、混合检索、来源冲突 |
-| 3 | `stations/03_tools_interfaces` | 核心 | 工具契约、手写工具循环、CLI/MCP/SKILL 三层 |
-| 4 | `stations/04_loop_harness` | 核心 | Agent Loop 之上的需求—执行—验证—迭代外循环 |
-| 5 | `stations/05_memory_state` | 核心 | 记忆准入、检索、遗忘、冲突与三文件 |
-| 6 | `stations/06_multi_agent_graph` | 核心 | 多角色协作、复核官、判定/评测/生成权分开 |
-| 7 | `stations/07_eval_evidence` | 核心（贯穿） | 四层评测、Rubric、预注册、冻结对账与 RCA |
-| 8 | `stations/08_frameworks_finetune` | 认知 | 固定版本读 smolagents / LangGraph 核心循环并重写；微调只做决策 |
-| 9 | `stations/09_capstone` | 核心 | 参考项目副本或公开靶子上的可评小项目 |
-
-深度定义：**核心** = 能独立做并能评别人做的；**认知** = 能读懂、能判断何时用，不要求动手精通；**边界外** = 不做并写清理由。
+共 10 站（8 站核心 + 2 站认知，目录 `stations/00_baseline` … `stations/09_capstone`）：`00 基线`（认知）→ `01 Prompt 契约` → `02 Context/RAG` → `03 工具与三层接口` → `04 Loop 与 Harness` → `05 记忆与三文件` → `06 多智能体与 Graph` → `07 评测与证据`（贯穿）→ `08 框架与微调决策`（认知）→ `09 综合实战`。完整前置与通过判据见 [`docs/roadmap.md`](docs/roadmap.md)。
 
 ## 五个核心概念速通（每篇 3 分钟）
 
-每篇 3 分钟：15 秒翻车现场 → 一图看懂结构 → 没理解/用好后对照表 → 「小白 / 开发者」折叠视角 → 踩坑经验卡 + 10 秒微自检（含折叠答案），末尾接回十站讲义：
+每篇含翻车现场、结构图、对照表、折叠视角与 10 秒微自检，末尾接回十站讲义：
 
-- [01. Agent 和普通对话模型有什么区别？](human/01-concepts/01-agent-vs-chat.md)
-- [02. 为什么 Context 比 Prompt 更决定上限？](human/01-concepts/02-context-engineering.md)
-- [03. Tool Use 怎么给模型接上手和眼睛？](human/01-concepts/03-tool-use.md)
-- [04. Memory 与 State：长任务为什么容易忘事？](human/01-concepts/04-memory-and-state.md)
-- [05. Harness 与闭环验证：如何让 Agent 越做越稳？](human/01-concepts/05-harness-and-eval.md)
-- 进阶深挖：[《核心概念精讲》](docs/agent-concepts-deep-dive.md)（47 篇新一手文献 + 32 个术语速查）
+- [01. Agent 和普通对话模型有什么区别？](human/01-concepts/01-agent-vs-chat.md) · [02. 为什么 Context 比 Prompt 更决定上限？](human/01-concepts/02-context-engineering.md) · [03. Tool Use 怎么给模型接上手和眼睛？](human/01-concepts/03-tool-use.md) · [04. Memory 与 State：长任务为什么容易忘事？](human/01-concepts/04-memory-and-state.md) · [05. Harness 与闭环验证：如何让 Agent 越做越稳？](human/01-concepts/05-harness-and-eval.md)
+- 进阶深挖：[《核心概念精讲》](docs/agent-concepts-deep-dive.md)（47 篇一手文献 + 32 个术语速查） · 动手实验：[实验 01](human/02-tutorials/01-hello-agent.md) · [实验 02](human/02-tutorials/02-tool-calling.md) · Agent 契约：[`AGENTS.md`](AGENTS.md) / [能力清单](agent/capabilities/reasoning.md) / [失败回退](agent/protocols/error-handling.md) / [IO 契约](agent/protocols/io-schema.md)（自检集在 `agent/evals/`）。
 
-对应动手实验：[实验 01 · 最小可用 Agent](human/02-tutorials/01-hello-agent.md) · [实验 02 · 工具调用与错误处理](human/02-tutorials/02-tool-calling.md)。Agent 读取规范见 [`AGENTS.md`](AGENTS.md)、[能力清单](agent/capabilities/reasoning.md)、[失败回退契约](agent/protocols/error-handling.md)、[基础自检集格式](agent/protocols/io-schema.md)（用例文件在 `agent/evals/`）。
-
-## 一站怎么学：五件套
+## 一站怎么学与通关路径
 
 ![一站五件套：讲义、复现、锚点、失败样本、诊断题](assets/readme/workflow.svg)
 
-1. **读讲义**：读 [`stations/<站>/讲义.md`](stations/01_prompt/讲义.md)，先看顶部“学完能做什么”与“前置”。
-2. **跑复现**：跑 `stations/<站>/repro/`，先看 `expected.txt` 预测结果，再执行、对照；预测题就是该站 quiz 第 4 题。
-3. **读锚点**：读该站锚点篇，对照参考项目的真实实现与取舍（“参考项目·模块（L行号）”即源码定位）。
-4. **读失败样本**：读该站失败样本篇，记住该站对应的失败模式与判断规则。
-5. **做诊断题**：每站 4–5 题，至少答对四分之三且预测题要能解释与实跑的对照。答错回读对应讲义段落并核对[《误区清单》](docs/misconceptions.md)。
-
-## 怎么用：从零到综合实战
-
-1. **先做前测**：[`eval/pre_test.md`](eval/pre_test.md)（20 道单选每题 2 分 + 2 道开放情景题每题 30 分，共 100 分）。按站输出诊断画像；完全没概念就从第 0 站按顺序走。
-2. **逐站按五件套学**：讲义 → 复现 → 锚点 → 失败样本 → 诊断题。
-3. **第 9 站综合实战**：在参考项目副本或**公开靶子**（`hello-agents` 第 7 章计算器工具，离线无需 API Key）上二选一；用 [`eval/rubric_capstone.md`](eval/rubric_capstone.md) 评，80 分且 5 条硬门禁全过才算完成。
-4. **后测**：[`eval/post_test.md`](eval/post_test.md)。80 分及格，另有三条一票否决（混淆 `pass@N`/`pass^N`；认为模型可自动升格 MEMORY→AGENTS 或生成者自任判定；把没有证据/未运行写成已验证）。
+1. **前测定位**：先做 [`eval/pre_test.md`](eval/pre_test.md)（20 单选 + 2 开放题，100 分）；零基础直接从第 0 站出发。
+2. **逐站五件套**：读 `讲义.md` → 先看 `expected.txt` 预测再跑 `repro/` → 读锚点与失败样本 → 做诊断题（答对 ≥3/4，错题回查[《误区清单》](docs/misconceptions.md)）。
+3. **第 9 站实战与后测**：在参考项目副本或**公开靶子**（`hello-agents` 第 7 章计算器，离线免 Key）二选一，按 [`eval/rubric_capstone.md`](eval/rubric_capstone.md) 达 80 分且过 5 条硬门禁；最后完成 [`eval/post_test.md`](eval/post_test.md)（80 分 + 3 条一票否决）。
 
 ## 目录
 

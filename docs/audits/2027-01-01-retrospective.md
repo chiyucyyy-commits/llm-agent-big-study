@@ -434,6 +434,13 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 - L22：repo-local `core.autocrlf=false`；`git add --renormalize .` 后暂存 0、`git status --porcelain` 0、零差异幻影 0；证据 `evidence/l22_crlf_renormalize.json`。
 - 回退/验收：本轮 P1/P2 提交 `00d33f6`；D1–D10、L21、L24 与预算上调未擅做，留用户拍板。
 
+### 14.2 最终拍板与收口（D1–D10 / L21 / L24 / 预算分轨）
+
+- **D1–D10 决断**：D1 批准（定位句替换主文案、品牌句降副标）；D2 批准（30 天范围冻结）；D3 暂缓至第 4 周对外发布前定稿（先备内容，社区联动优先 Discussions）；D4 批准首推教学包（试讲标待补）；D5 不设硬 KR 目标，仅记基线；D6 保持 README ≤16,384 B 不调预算、长表下沉 `docs/roadmap.md`；D7 升 `v1.2.0`（不改既有 `v1.1.0` 历史 tag）；D8 批准（`tools/build_all.py` 已落地）；D9 批准工作站一等产物与 ADR-002 两步路线；D10 批准 L05 三要素政策，并按非内嵌口径分轨核算 Markdown 预算。
+- **预算分轨（D10）**：`tools/audit_agent_surface.py` 将原「全部 Markdown 合计 3,200,000 B（余 731 B）」重构为「内嵌 Markdown 合计 2,200,000 B」（当前 ~1.86 MB，余量 >15%）；非内嵌归档（`research/`、`docs/audits/`、`qa-results/` 等）保留单篇 65,536 B 上限并输出 `non_embedded_markdown_bytes`，L05 三要素门禁继续严格生效。
+- **L21（ADR-002 第一步）**：新增单一数据化注册表 `studio/archs.json`（21 站），`studio/app.py` 与 `studio/build_workbench.py` 统一动态加载，`audit_agent_surface.py` 增注册表一致性核对；实测 `app.ARCHS == build_workbench.ARCHS` 且 `workbench.html` 与改造前逐字节一致（sha256 `d47cfcf40be5f99b`）。
+- **L24（30 天冷启动 P0：R1–R4）**：`README.md` 落地首屏定位句+数字证据（R1）、60 秒自证命令实测 0.048 s（R2）、适合/不适合双栏与官方外链（R3）、6 行导学表同步 `docs/roadmap.md`（R4）；README 严格守住 ≤16,384 B，不调预算；对外发布动作（R9–R11）按 D3 留待发布窗口。
+
 ---
 
 *本报告为 2027-01-01 快照复盘；所有计数随并行写入可能变化，引用时以文中命令复测为准。*
