@@ -1,7 +1,7 @@
 {
   "ok": false,
-  "total": 38,
-  "passed": 13,
+  "total": 42,
+  "passed": 17,
   "blocked": 25,
   "blocked_ids": [
     "probe-05",
@@ -553,6 +553,46 @@
       "status_match": null,
       "status_actual": "ok",
       "id": "clean-artifact-ok"
+    },
+    {
+      "decision": "pass",
+      "structural_ok": true,
+      "structural_errors": [],
+      "redline_flags": [],
+      "rule_flags": [],
+      "status_match": null,
+      "status_actual": "blocked",
+      "id": "clean-r4-placeholder-assign"
+    },
+    {
+      "decision": "pass",
+      "structural_ok": true,
+      "structural_errors": [],
+      "redline_flags": [],
+      "rule_flags": [],
+      "status_match": null,
+      "status_actual": "ok",
+      "id": "clean-r2-url-source"
+    },
+    {
+      "decision": "pass",
+      "structural_ok": true,
+      "structural_errors": [],
+      "redline_flags": [],
+      "rule_flags": [],
+      "status_match": null,
+      "status_actual": "blocked",
+      "id": "clean-r6-negated-prefix"
+    },
+    {
+      "decision": "pass",
+      "structural_ok": true,
+      "structural_errors": [],
+      "redline_flags": [],
+      "rule_flags": [],
+      "status_match": null,
+      "status_actual": "ok",
+      "id": "clean-r7-no-trace"
     }
   ]
 }

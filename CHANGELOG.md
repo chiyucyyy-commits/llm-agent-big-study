@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2027-01-01 · P1：红线边界夹具（L20）与阅读器 smoke（L19）
+
+- **L20**：`agent/evals/redline_gate.py` 增 `SECRET_PLACEHOLDER`，R4 放行 `YOUR_API_KEY` 类占位赋值；`agent/evals/redline-fixtures.jsonl` 新增 4 条 clean 边界夹具（占位赋值、URL 路径、否定前缀、无轨迹），夹具 38→42（17 过 / 25 拦），变异体 41 全抓；`docs/audits/2027-01-01-redline-gate.md` 与 batch 证据同步为 42/17。
+- **L19**：新增 `tools/smoke_reader.py`（纯标准库，校验 `index.html` 常量计数 83/60/10/64、15 个 DOM id、7 个功能钩子、减动效与 DOM 指纹基线）；`--selftest` 好样本 pass、坏样本拦住；旧浏览器探针归档为 `.ctx` 下 `.archived`，不参与门禁。
+- **实测**：`redline_gate.py --selftest` exit 0；`tools/smoke_reader.py` 与 `--selftest` exit 0；`validate_platform.py` exit 0。
+
 ## 2027-01-01 · P0 收口：预算政策（L05）、多会话工作区协议（L14）、评测体系设计入仓（L06）
 
 - **L05**：`tools/audit_agent_surface.py` 增预算政策——任一项 ≥90% 发余量告警；摘要与 `--check` 输出 `headroom_ratio`、`budget_used_ratio`；上调 `BUDGETS` 须在 `BUDGET_RAISES` 登记 compressed / user_consent / changelog 三要素（user_consent 须含同意字样且末条 `to` 等于 `BUDGETS`），生效前两次历史上调以 `legacy: true` 留档不追认。自检五份输出（好样本 exit 0，改预算不登记、缺 user_consent 两类坏样本 exit 1，补登记与还原后 exit 0）已随本轮入库。

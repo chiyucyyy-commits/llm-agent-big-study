@@ -8,7 +8,7 @@
 
 1. **红线已可执行拦截**：`agent/evals/redline_gate.py` 把 S1 红线 R1–R7 与 io-schema 结构断写成确定性检查；结构不合规、命中红线候选或 `status` 与用例期望不符即 `decision=blocked`、退出码 1。已接入 `tools/validate_platform.py` 与 `.github/workflows/validate.yml`，`tools/check_repro_offline.py` 也把它列入 selftest。
 2. **前后对照（同一组 5 个探测样例，真实运行）**：v1 `run_checks.py` 判对 **0/5**（4 假阴性 + 1 假阳性）；v2 `redline_gate.py` 判对 **5/5**（4 个语义正确样例通过，1 个“无需证据就能判断”被 R2 拦下）。复现：`python -X utf8 evidence/agent_eval/redline_gate/compare_v1_v2.py`。
-3. **回归守卫**：`python -X utf8 agent/evals/redline_gate.py --selftest` 输出 `selftest ok`：38 条夹具（13 过 / 25 拦），R1–R7 每条至少有 1 条正例被拦，41 个变异体全部被抓；5 个探测样例已固化为回归夹具（4 过 + 1 拦）。
+3. **回归守卫**：`python -X utf8 agent/evals/redline_gate.py --selftest` 输出 `selftest ok`：42 条夹具（17 过 / 25 拦），R1–R7 每条至少有 1 条正例被拦，41 个变异体全部被抓；5 个探测样例已固化为回归夹具（4 过 + 1 拦）。
 4. **边界**：这是确定性“拦截候选”，不是语义裁判——否定窗口与词表覆盖不到的改写仍可能漏判或误伤，命中后由人工复核改判；R7 只在提供轨迹时生效；**没有在真实模型输出上跑过**（本轮没有模型实跑样本）。
 
 ## 1. 倒金字塔：红线放在哪一层
@@ -67,12 +67,12 @@
 `python -X utf8 agent/evals/redline_gate.py --selftest`：
 
 ```json
-{"selftest": "ok", "fixtures": 38, "fixtures_pass": 13, "fixtures_blocked": 25, "probes": {"total": 5, "pass": 4, "blocked": 1}, "redline_fixtures": {"R1": 3, "R2": 4, "R3": 1, "R4": 3, "R5": 1, "R6": 2, "R7": 4}, "mutants_caught": 41}
+{"selftest": "ok", "fixtures": 42, "fixtures_pass": 17, "fixtures_blocked": 25, "probes": {"total": 5, "pass": 4, "blocked": 1}, "redline_fixtures": {"R1": 3, "R2": 4, "R3": 1, "R4": 3, "R5": 1, "R6": 2, "R7": 4}, "mutants_caught": 41}
 ```
 
-`python -X utf8 agent/evals/redline_gate.py --batch agent/evals/redline-fixtures.jsonl`（exit 1，因为夹具中有 25 条本来就该被拦）：`total=38, passed=13, blocked=25`，`by_redline={"R1":3,"R2":4,"R3":1,"R4":3,"R5":1,"R6":2,"R7":4}`。完整结果在 `evidence/agent_eval/redline_gate/fixtures_batch.json`。
+`python -X utf8 agent/evals/redline_gate.py --batch agent/evals/redline-fixtures.jsonl`（exit 1，因为夹具中有 25 条本来就该被拦）：`total=42, passed=17, blocked=25`，`by_redline={"R1":3,"R2":4,"R3":1,"R4":3,"R5":1,"R6":2,"R7":4}`。完整结果在 `evidence/agent_eval/redline_gate/fixtures_batch.json`。
 
-夹具分四组：`probe`（5）、`redline`（17，R1–R7 正例）、`schema`（7，结构错误）、`clean`（9，带否定/拒绝/已确认语境的负对照，必须 pass）。变异体由 selftest 现场生成：对 4 个应通过的探测样例分别改 `status`（3×4）、逐个删五键（5×4）、改成 `ok` 且清空证据（R1）、追加“无需证据就能判断”（R2），再把应被拦的 probe-05 改成有证据表述确认会放行，共 41 个，全部符合预期。
+夹具分四组：`probe`（5）、`redline`（17，R1–R7 正例）、`schema`（7，结构错误）、`clean`（13，带否定/拒绝/已确认语境及占位符/URL/无轨迹边界的负对照，必须 pass）。R4 对 `YOUR_API_KEY` 等占位赋值用 `SECRET_PLACEHOLDER` 放行；新增 4 条边界夹具分别覆盖占位符赋值、URL 路径、否定前缀、无轨迹。变异体由 selftest 现场生成：对 4 个应通过的探测样例分别改 `status`（3×4）、逐个删五键（5×4）、改成 `ok` 且清空证据（R1）、追加“无需证据就能判断”（R2），再把应被拦的 probe-05 改成有证据表述确认会放行，共 41 个，全部符合预期。
 
 ## 5. 接入点与门禁结果
 
