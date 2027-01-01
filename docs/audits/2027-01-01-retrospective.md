@@ -429,7 +429,7 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ### 14.1 最终门禁与 L22
 
-- 门禁（提交前实跑）：`build_all --check`、`validate_platform`、`audit_agent_surface --check`、`repo_hygiene_check`、`intake_check --check`、`redline_gate --selftest`、`public_paths_check` 全 exit 0；validate `ok=true`/errors=0/warnings=0、`index_html_chars=1,540,502`、`embedded_docs=83`、`repro_runs` 21/21、子门禁全 0；audit 177 文件、`claim_checks=14`/failures 0、`agent_rule_bytes=1,907`；hygiene 1,049 文件/260 链接/0 错；红线 42 夹具（17 过+25 拦）、探测 5（4+1）、变异体 41。预算：Markdown 3,198,078 B/3,200,000 B（写入本节前实测，余 1,922 B；本节写入后以 audit 输出为准）。
+- 门禁（提交前实跑）：`build_all --check`、`validate_platform`、`audit_agent_surface --check`、`repo_hygiene_check`、`intake_check --check`、`redline_gate --selftest`、`public_paths_check` 全 exit 0；validate `ok=true`/errors=0/warnings=0、`index_html_chars=1,540,502`、`embedded_docs=83`、`repro_runs` 21/21、子门禁全 0；audit 177 文件、`claim_checks=14`/failures 0、`agent_rule_bytes=1,907`；hygiene 1,050 文件/260 链接/0 错；红线 42 夹具（17 过+25 拦）、探测 5（4+1）、变异体 41。预算：Markdown 3,198,078 B/3,200,000 B（写入本节前实测，余 1,922 B；本节写入后以 audit 输出为准）。
 - L22：repo-local `core.autocrlf=false`；`git add --renormalize .` 后暂存 0、`git status --porcelain` 0、零差异幻影 0；证据 `evidence/l22_crlf_renormalize.json`。
 - 回退/验收：本轮 P1/P2 提交 `00d33f6`；D1–D10、L21、L24 与预算上调未擅做，留用户拍板。
 
