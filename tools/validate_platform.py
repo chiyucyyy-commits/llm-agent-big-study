@@ -244,6 +244,19 @@ def main():
     run_tool("public_paths_check.py", "public_paths_check_exit", "public paths check")
     run_tool("repo_hygiene_check.py", "repo_hygiene_check_exit", "repo hygiene check")
 
+    redline_script = ROOT / "agent" / "evals" / "redline_gate.py"
+    redline_res = subprocess.run(
+        [sys.executable, "-X", "utf8", str(redline_script), "--check"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    info["redline_gate_exit"] = redline_res.returncode
+    if redline_res.returncode != 0:
+        tail = (redline_res.stdout or redline_res.stderr or "").strip().splitlines()[-12:]
+        errors.append("redline gate failed: " + " | ".join(tail))
+
     result = {"ok": not errors, "errors": errors, "warnings": warnings, "info": info}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(0 if not errors else 1)

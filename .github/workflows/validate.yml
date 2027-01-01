@@ -30,6 +30,9 @@ jobs:
           python -X utf8 tools/repo_hygiene_check.py --selftest
           python -X utf8 tools/repo_hygiene_check.py
 
+      - name: Agent redline gate selftest
+        run: python -X utf8 agent/evals/redline_gate.py --selftest
+
       - name: Platform offline checks (includes index.html freshness and GitHub link check)
         run: python -X utf8 tools/validate_platform.py
 

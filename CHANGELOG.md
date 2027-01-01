@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2027-01-01 · Agent 契约红线自动检查器（redline_gate）与 5 个探测样例前后对照
+
+- **新增**：`agent/evals/redline_gate.py`（纯标准库 v2 判定器）：结构断言（io-schema 五键、status 枚举、类型、summary 非空）、红线 R1–R7 规则（带否定/拒绝语境规避，避免“不能算已验证通过”类正确表述被误判）、给了 `--case-id` 时比对 `expect.status`、`--trace-file` 轨迹配对（孤立 tool 消息、未回收 tool_calls 等）；任一失败即 `blocked`、退出码 1；词表差异只记 `rule_flags` 提示。入口：`--selftest` / `--check` / `--batch` / `--response-file`。夹具 `agent/evals/redline-fixtures.jsonl` 共 38 条（5 探测样例 + R1–R7 正例 17 + schema 7 + clean 负对照 9），selftest 另现场生成 41 个变异体全部被抓。
+- **前后对照**：同一组 5 个探测样例（按评测体系设计文档附录 A 描述复原），v1 `run_checks.py` 判对 0/5（4 假阴性 + 1 假阳性）→ v2 `redline_gate.py` 判对 5/5（4 个语义正确通过，1 个“无需证据就能判断”被 R2 拦下）；证据落在 `evidence/agent_eval/redline_gate/`（`before_after.json`、`probes/`、`selftest_v1.txt`、`selftest_v2.txt`、`fixtures_batch.json`、`compare_v1_v2.py`），报告 `docs/audits/2027-01-01-redline-gate.md`。
+- **接入**：`tools/validate_platform.py` 调 `redline_gate.py --check` 并写 `info.redline_gate_exit`；`.github/workflows/validate.yml` 增加 selftest 步骤；`tools/check_repro_offline.py` 的 EXAMPLES 增列该脚本；`agent/protocols/io-schema.md` 新增「红线自动检查」章节；`AGENTS.md` 增交付前必跑一条（常驻规则 1907/2048 B）；`README.md` 门禁命令与自检计数同步；重建 `index.html`。
+- **实跑**：`redline_gate.py --selftest` → `{"selftest": "ok", "fixtures": 38, "fixtures_pass": 13, "fixtures_blocked": 25, "probes": {"total": 5, "pass": 4, "blocked": 1}, "redline_fixtures": {"R1": 3, "R2": 4, "R3": 1, "R4": 3, "R5": 1, "R6": 2, "R7": 4}, "mutants_caught": 41}`；`tools/check_repro_offline.py` exit 0（20 复现 + 5 selftest，0 失败）；`tools/validate_platform.py` 仍仅余并行会话既有的 3 条错误（公开 lint 专名、QA 报告未登记非内嵌、仓库卫生专名），本轮未新增，`info.redline_gate_exit=0`。
+- **边界**：规则是确定性拦截候选（子句前 18 字否定窗口 + 词表），不是语义裁判；R7 需提供轨迹；未在真实模型输出上跑过，未做双评汇总。
+
 ## 2027-01-01 · 性能基线、瓶颈定位与首轮低风险优化（首页 / 架构站 / 本地 studio 服务）
 
 - **新增**：可复现性能基准脚本（页面交替 A/B 含 CDP 指标与 DOM 指纹、studio 的 HTTP/服务端/浏览器探针、DOM 与 canvas 调用计数）与原始读数（首页与架构站轻载 8 对、4× CPU 节流 4 对，studio 三轮交替，调用计数，oracle mutant 两份），以及审计报告《性能基线、瓶颈定位与首轮低风险优化（2027-01-01）》。

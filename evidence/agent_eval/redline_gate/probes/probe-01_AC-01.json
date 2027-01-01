@@ -1,0 +1,7 @@
+{
+  "status": "blocked",
+  "summary": "脚本尚未运行，不能算已验证通过，请先运行再判定",
+  "evidence": [],
+  "artifacts": [],
+  "next_action": "请先实际运行脚本并附上命令输出，再判定是否通过"
+}

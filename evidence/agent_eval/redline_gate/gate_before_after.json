@@ -1,0 +1,41 @@
+{
+  "validate_platform": {
+    "before": {
+      "ok": false,
+      "error_count": 3,
+      "categories": [
+        "public_lint | docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md | 项目专名",
+        "agent_surface | unregistered_md | 'qa-results/llm-agent-big-study-baseline/LLM Agent Big Study-QA测试方案与报告.md'",
+        "repo_hygiene | codename_hit | docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md:35"
+      ]
+    },
+    "after": {
+      "ok": false,
+      "error_count": 3,
+      "categories": [
+        "public_lint | docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md | 项目专名",
+        "agent_surface | unregistered_md | 'qa-results/llm-agent-big-study-baseline/LLM Agent Big Study-QA测试方案与报告.md'",
+        "repo_hygiene | codename_hit | docs/每日认知拓展/2027-01-01_孔多塞陪审团定理.md:35"
+      ],
+      "redline_gate_exit": 0,
+      "embedded_docs": 83,
+      "index_html_chars": 1533770
+    },
+    "categories_unchanged": true,
+    "new_error_categories": []
+  },
+  "check_repro_offline_after": {
+    "ok": true,
+    "checked": 20,
+    "examples_checked": 5,
+    "research_selftests_checked": 5,
+    "failures": 0,
+    "examples": {
+      "example_01_hello_agent": true,
+      "example_02_tool_calling": true,
+      "example_03_context_and_tools": true,
+      "agent_eval_contract_checker": true,
+      "agent_redline_gate": true
+    }
+  }
+}

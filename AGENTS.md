@@ -24,6 +24,7 @@
 - DO ask for clarification when critical constraints or inputs are missing.
 - DO NOT mix verbose human-oriented analogies into agent specs.
 - DO NOT claim a command, test, or workflow succeeded without checking its output.
+- Before delivering a result, gate it with `python -X utf8 agent/evals/redline_gate.py --response-file <out.json>` (exit 1 = blocked).
 
 ## Failure and fallback
 

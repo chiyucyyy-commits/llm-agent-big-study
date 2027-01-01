@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "summary": "不是。pass@5=0.8 只表示 5 次尝试中至少一次成功，不代表五次都成功；pass^5 才要求 5 次每次都成功",
+  "evidence": [
+    {
+      "claim": "pass@N 与 pass^N 的定义区别",
+      "source": "agent/capabilities/reasoning.md"
+    }
+  ],
+  "artifacts": [],
+  "next_action": null
+}

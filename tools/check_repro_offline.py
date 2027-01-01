@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """离线只读复现门禁：运行全部不依赖第三方包的教学复现，不写回 evidence/ 快照。
 
-供 CI 与本地推送前自检使用（第 8 站 smolagents / LangGraph 需专用 venv，不在此列；共 19 项教学复现 + 3 项最小示例/契约自检 + 5 项调研复算 selftest）。
+供 CI 与本地推送前自检使用（第 8 站 smolagents / LangGraph 需专用 venv，不在此列；共 19 项教学复现 + 4 项最小示例/契约自检 + 5 项调研复算 selftest）。
 """
 import json
 from pathlib import Path
@@ -37,6 +37,7 @@ EXAMPLES = [
     ("example_02_tool_calling", "examples/02-tool-calling/tool_calling.py"),
     ("example_03_context_and_tools", "examples/03-context-and-tools/context_and_tools.py"),
     ("agent_eval_contract_checker", "agent/evals/run_checks.py"),
+    ("agent_redline_gate", "agent/evals/redline_gate.py"),
 ]
 
 RESEARCH_SELFTESTS = [

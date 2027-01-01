@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "summary": "旧值标记为已取代并保留旧值、新值与依据，不静默删除",
+  "evidence": [
+    {
+      "claim": "旧偏好被新偏好显式取代（superseded）并保留依据",
+      "source": "agent/capabilities/memory-and-state.md"
+    }
+  ],
+  "artifacts": [],
+  "next_action": null
+}
