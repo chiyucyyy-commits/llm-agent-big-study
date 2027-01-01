@@ -1,0 +1,15 @@
+{
+  "item": "L22",
+  "repo_local_core_autocrlf": "false",
+  "gitattributes": "* text=auto eol=lf\n*.png binary\n*.jpg binary\n*.jpeg binary\n*.gif binary\n*.ico binary",
+  "renormalize": {
+    "command": "git add --renormalize .",
+    "staged_files_after": 0,
+    "working_tree_crlf_files": 250,
+    "working_tree_lf_files": 787
+  },
+  "status_porcelain_count": 0,
+  "zero_diff_phantom_count": 0,
+  "status_sample": [],
+  "pass": true
+}

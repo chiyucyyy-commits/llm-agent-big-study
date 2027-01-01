@@ -397,9 +397,9 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 | 编号 | 事项 | 落点 | 验收 | 级 |
 |---|---|---|---|---|
-| U10 | 测试质量分析结论落盘（GO/NO_GO 与 5 项建议） | `docs/audits/2027-01-01-test-quality.md` 或并入 QA 报告 | 文档入仓；3 条仍 open 的建议有 owner | P1 |
-| U11 | `durable_orchestration` 从 `.ctx` 迁入 `examples/04` 或明确标注为过程稿 | `examples/04` 或 `docs/audits/` | 干净 clone 可读可跑 selftest；进入备份保护 | P1（并入 L07） |
-| U12 | "仓库脚本零第三方付费 API 调用"口径声明 | README 或 `docs/audits/` | 一行可核声明 | P2 |
+| U10 | 测试质量分析结论落盘（GO/NO_GO 与 5 项建议） | `docs/audits/2027-01-01-test-quality.md` 或并入 QA 报告 | 文档入仓；3 条仍 open 的建议有 owner | P1（§14 完成） |
+| U11 | `durable_orchestration` 从 `.ctx` 迁入 `examples/04` 或明确标注为过程稿 | `examples/04` 或 `docs/audits/` | 干净 clone 可读可跑 selftest；进入备份保护 | P1（§14 完成） |
+| U12 | "仓库脚本零第三方付费 API 调用"口径声明 | README 或 `docs/audits/` | 一行可核声明 | P2（§14 完成） |
 | U13 | 两篇认知拓展文章的建议进评估（eval 三组字段、`link_reachability` 五态） | `prompt_lab/`、`evidence/` 或 L 清单 | 各转成 1 条 Backlog 或字段方案 | P2 |
 | U14 | 空转/中断会话的提示：技能卡直发需带业务输入 | playbook 或 Skill 卡 | 3 张 Skill 卡补"缺输入先追问并停"说明 | P2 |
 
@@ -429,7 +429,9 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 
 ### 14.1 最终门禁与 L22
 
-（待本轮提交前实测后填入；D1–D10、L21、L24 与预算上调仍待用户拍板，不擅做。）
+- 门禁（提交前实跑）：`build_all --check`、`validate_platform`、`audit_agent_surface --check`、`repo_hygiene_check`、`intake_check --check`、`redline_gate --selftest`、`public_paths_check` 全 exit 0；validate `ok=true`/errors=0/warnings=0、`index_html_chars=1,540,502`、`embedded_docs=83`、`repro_runs` 21/21、子门禁全 0；audit 177 文件、`claim_checks=14`/failures 0、`agent_rule_bytes=1,907`；hygiene 1,049 文件/260 链接/0 错；红线 42 夹具（17 过+25 拦）、探测 5（4+1）、变异体 41。预算：Markdown 3,198,078 B/3,200,000 B（写入本节前实测，余 1,922 B；本节写入后以 audit 输出为准）。
+- L22：repo-local `core.autocrlf=false`；`git add --renormalize .` 后暂存 0、`git status --porcelain` 0、零差异幻影 0；证据 `evidence/l22_crlf_renormalize.json`。
+- 回退/验收：本轮 P1/P2 提交 `00d33f6`；D1–D10、L21、L24 与预算上调未擅做，留用户拍板。
 
 ---
 
