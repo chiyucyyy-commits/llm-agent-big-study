@@ -452,6 +452,14 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 - **实测门禁（提交前）**：`build_all --check`、`validate_platform`（`index_html_chars=1,550,884`、`embedded_docs=86`、`repro_runs` 21/21）、`audit_agent_surface --check`（185 篇 Markdown、内嵌 `1,878,533 / 2,200,000 B`、`headroom_ratio=0.1461`、`claim_checks=16/0`、`agent_rule_bytes=1,907`）、`repo_hygiene_check`（1,062 文件 / 340 相对链接 / 0 错）、`intake_check --check`、`public_paths_check`（86 篇 / 60 节点 / 10 站 / 64 提示词）、`personal_paths_check`、`check_repro_offline`、`redline_gate --selftest`（夹具 42 = 17 过 + 25 拦、探测 5 = 4 + 1、变异体 41）、`durable_orchestrator --selftest`（81 检查 / 15 场景）、`run_ab --selftest`、`run_ab_v2 --selftest`、`smoke_reader --selftest`、`smoke_reader` 与 3 个 studio JS `node --check` 全部 exit 0；原始日志在 `.ctx/perf_next/gate_r9_*.txt`。
 - **回退点**：改动前 tag `backup-20270101-r9r11-before-8a50244` 指向 `8a50244`；对外发布状态保持「仓库侧就绪、外部动作待确认」，不把未发布项写成已完成。
 
+### 14.4 对外发布执行与远端 CI 换行修复
+
+- **R10 发布**：`main` 与 `v1.2.0` 标签已推送到 `origin`（发布提交 `7504f92`）；GitHub Release `v1.2.0` 已发布（id `506553361`，标题「v1.2.0 · 验收层与离线自证」，正文 4290 B，非草稿、非预发布）。Pages 首页返回 HTTP 200，下载片段命中「先做前测」「分站诊断画像」「把仓库交给你的 AI 编程助手」等新版关键词；curl 120 s 超时仅取到 1,672,256 / 2,587,208 B，完整字节哈希未验证。
+- **R11 页面**：标签 `repro`（`0e8a16`）、`docs`（`0075ca`）已创建，复用 `good first issue`；种子 Issue #2–#11 共 10 条全部 OPEN，均带 `good first issue` 与对应分类标签；Discussions 分类只保留 `Show and tell`（说明已更新）、`勘误`、`学习打卡` 3 个；欢迎帖 #12 已创建并置顶到 `Show and tell`。
+- **R9 状态**：hello-agents `General` 已发布 [Discussion #1150](https://github.com/datawhalechina/hello-agents/discussions/1150)；两渠道首发主稿未发布到任何外部平台，维护者随后明确暂缓扩平台（检查时本地 Edge/Chrome 对掘金、知乎、即刻无登录态，V2EX 停在 Cloudflare 校验）。
+- **远端 CI 换行失败与修复**：首个 `validate` 运行（run `53151676873`）在 `tools/build_all.py --check` 失败，报 `input_changed` 250 项；根因为本地工作树 249 个 `w/crlf` 与 1 个 `w/mixed` 已跟踪文件按原始字节写入 `evidence/build_manifest.json`，而 Linux 检出为 LF。已将工作树规范为 LF（`git ls-files --eol` 1051 个文本文件全部 `i/lf w/lf`），给 `prompt_lab/build_library.py`、`prompt_lab/evaluate_prompts.py` 的写文件补 `newline="\n"`，重建构建清单（inputs=1055、outputs=6）；`tools/build_all.py` 改用 `git ls-files` 枚举输入，避免未跟踪本地文件进入清单；刷新 `evidence/smoke_reader_baseline.json`（指纹 `6b1c78b1aaa35642`、`canon_sha=e5299aa64249bcf9`）。回归证据：本地全量门禁与 Linux 无 CRLF 预演；远端最新结果以推送后的 Actions 为准。
+- **回退点**：改动前本地 tag `backup-20270101-before-ci-lf-fix` 指向 `7504f92`（按 `CONTRIBUTING.md` 不推送 backup 标签）。
+
 ---
 
 *本报告为 2027-01-01 快照复盘；所有计数随并行写入可能变化，引用时以文中命令复测为准。*

@@ -126,7 +126,7 @@ def write_library(entries, data):
                 "**English**", "", "```text", readable(e["optimized_text_en"], labels, "en"), "```", "",
             ]
     lines += ["---", "", "作者：池鱼cy · 让AI更会用AI", ""]
-    (ROOT / "library.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "library.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -139,7 +139,7 @@ def main():
         "by_category": dict(Counter(e["category"] for e in entries)),
         "by_action": dict(Counter(e["action"] for e in entries)),
     }
-    PROMPTS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    PROMPTS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     write_library(entries, data)
     print(json.dumps(data["stats"], ensure_ascii=False))
 

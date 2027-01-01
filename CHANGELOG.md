@@ -1,6 +1,13 @@
 # 更新记录
 
-## 2027-01-01 · 对外发布资产准备：R9–R11 文案与 v1.2.0 版本对齐（未对外发布）
+## 2027-01-01 · 对外发布执行（R10/R11 与 hello-agents 对账帖）与远端 CI 换行修复；R9 主稿暂缓
+
+- **R10 推送与 Release**：`main` 与 `v1.2.0` 标签推送到 `origin`（提交 `7504f92`）；通过 GitHub API 创建并发布 Release `v1.2.0`（id `506553361`，标题「v1.2.0 · 验收层与离线自证」，正文取 `docs/release/v1.2.0-release-notes.md`，4290 B）。Pages 首页 HTTP 200，下载片段命中新版关键词；curl 超时仅取到部分页面，完整字节哈希未比对。
+- **R11 社区页面**：新建标签 `repro`、`docs`；创建种子 Issue #2–#11 共 10 条（OPEN，均带 `good first issue` 与对应分类标签）；Discussions 分类只保留 `Show and tell`、`勘误`、`学习打卡` 3 个，创建欢迎帖 #12 并置顶到 `Show and tell`。
+- **R9 对账帖与主稿暂缓**：hello-agents `General` 发布 Discussion #1150；R9 两渠道主稿未发布，维护者随后明确暂缓扩平台（检查时本地 Edge/Chrome 对掘金、知乎、即刻无登录态，V2EX 停在 Cloudflare 校验）。
+- **远端 CI 换行修复**：首个 `validate` 运行在 `tools/build_all.py --check` 失败（`input_changed` 250 项），根因是本地 249 个 `w/crlf` 与 1 个 `w/mixed` 已跟踪文件按原始字节写入构建清单，而 Linux 检出为 LF。统一工作树为 LF（1051 个文本文件全部 `i/lf w/lf`），给 `prompt_lab/build_library.py`、`prompt_lab/evaluate_prompts.py` 的输出写入补 `newline="\n"`，重建 `evidence/build_manifest.json`（inputs=1055）；`tools/build_all.py` 的输入枚举改为 `git ls-files`，不再把未跟踪的本地文件计入清单。
+
+## 2027-01-01 · 对外发布资产准备：R9–R11 文案与 v1.2.0 版本对齐（发布前）
 
 - **R9 首发文与社区对账稿**：新增 `docs/release/r9-launch-article.md`（两渠道共用首发主稿、标题/摘要/标签与渠道提示，渠道仍待维护者从既定二选一中拍板）与 `docs/release/r9-hello-agents-reconciliation.md`（hello-agents 第 7 章固定 commit 计算器公开靶子离线对账稿，非广告、优先 Discussions）。
 - **R10 发版资产**：新增 `docs/release/v1.2.0-release-notes.md`（「60 秒自证 + 3 个新入口」可直接粘贴正文）；`CITATION.cff` 升至 `version: 1.2.0`、`date-released: "2027-01-01"`，既有 `v1.1.0` tag 不动；本地 `v1.2.0` tag 指向发布提交；远端推送、GitHub Release 页面与 Pages 验收留待发布窗口。

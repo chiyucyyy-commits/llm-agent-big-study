@@ -43,10 +43,19 @@ def sha256(path):
 
 
 def iter_input_paths():
-    for p in sorted(ROOT.rglob("*")):
+    try:
+        raw = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z"],
+            capture_output=True,
+            check=True,
+        ).stdout
+        rels = sorted({r for r in raw.decode("utf-8").split("\0") if r})
+    except Exception:
+        rels = [p.relative_to(ROOT).as_posix() for p in sorted(ROOT.rglob("*")) if p.is_file()]
+    for rel in rels:
+        p = ROOT / rel
         if not p.is_file():
             continue
-        rel = p.relative_to(ROOT).as_posix()
         if any(part in IGNORE_DIRS for part in p.parts):
             continue
         if rel == MANIFEST.relative_to(ROOT).as_posix() or rel in OUTPUT_SET:

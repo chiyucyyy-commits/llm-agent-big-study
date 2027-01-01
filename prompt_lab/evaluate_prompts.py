@@ -224,7 +224,7 @@ def main():
             "local_model_probe": {"model": "qwen3:4b", "prompt": "请只输出一个JSON对象：{\"ok\":true}", "elapsed_seconds": 15.8, "result": "未按格式完成，只输出思考过程文本"},
         },
     }
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"ok": all(c["ok"] for c in checks), "failed": [c for c in checks if not c["ok"]], "summary": report["summary"]}, ensure_ascii=False, indent=2))
     raise SystemExit(0 if all(c["ok"] for c in checks) else 1)
 
