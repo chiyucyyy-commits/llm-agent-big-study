@@ -440,6 +440,7 @@ agent/evals/redline_gate.py --selftest exit 0（13:12 记录；本轮未重跑�
 - **预算分轨（D10）**：`tools/audit_agent_surface.py` 将原「全部 Markdown 合计 3,200,000 B（余 731 B）」重构为「内嵌 Markdown 合计 2,200,000 B」（当前 ~1.86 MB，余量 >15%）；非内嵌归档（`research/`、`docs/audits/`、`qa-results/` 等）保留单篇 65,536 B 上限并输出 `non_embedded_markdown_bytes`，L05 三要素门禁继续严格生效。
 - **L21（ADR-002 第一步）**：新增单一数据化注册表 `studio/archs.json`（21 站），`studio/app.py` 与 `studio/build_workbench.py` 统一动态加载，`audit_agent_surface.py` 增注册表一致性核对；实测 `app.ARCHS == build_workbench.ARCHS` 且 `workbench.html` 与改造前逐字节一致（sha256 `d47cfcf40be5f99b`）。
 - **L24（30 天冷启动 P0：R1–R4）**：`README.md` 落地首屏定位句+数字证据（R1）、60 秒自证命令实测 0.048 s（R2）、适合/不适合双栏与官方外链（R3）、6 行导学表同步 `docs/roadmap.md`（R4）；README 严格守住 ≤16,384 B，不调预算；对外发布动作（R9–R11）按 D3 留待发布窗口。
+- **L24 P1（R5–R8）与 ADR-002 第二步**：新增 `docs/pre-test-guide.md`、`docs/course-verification-map.md`、`docs/teaching-pack-45min.md` 并登记内嵌（83→86 篇），Hero 模板与 `README.md` 接入前测默认 CTA 与 R8 Agent 读者入口（`README.md` 压至 14,704/16,384 B）；`studio/build_workbench.py` 移除 636 行内联 JS 字符串，抽离 `studio/static/workbench_shared.js` + `studio/static/workbench_core.js` 供静态/动态双入口共享。
 
 ---
 

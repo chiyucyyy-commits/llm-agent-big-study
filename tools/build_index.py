@@ -83,6 +83,8 @@ DOC_GROUPS = [
         ("docs/README.md", "文档导航"),
         ("docs/capabilities.md", "能力终点"),
         ("docs/roadmap.md", "五层骨架与路线对账"),
+        ("docs/course-verification-map.md", "头部教程对照与验收映射"),
+        ("docs/teaching-pack-45min.md", "1 课时离线教学包（45 分钟）"),
         ("docs/misconceptions.md", "常见误区清单"),
         ("CHANGELOG.md", "更新记录"),
     ]},
@@ -107,6 +109,7 @@ DOC_GROUPS = [
 ]
 EXTRA_DOC_GROUPS = [
     {"label": "评测与评分", "desc": "前测定位薄弱站，后测检验掌握度", "items": [
+        ("docs/pre-test-guide.md", "前测说明与画像读法"),
         ("eval/pre_test.md", "前测卷"),
         ("eval/post_test.md", "后测卷"),
         ("eval/criteria.md", "判据与观察点"),

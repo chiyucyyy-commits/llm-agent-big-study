@@ -1,38 +1,16 @@
 /* 多架构通用工作站前端：渲染 / 悬浮 / 详情 / 下钻 / 数据流 / 论文抽屉 / 双模式 */
 (function () {
+  const S = window.WBShared;
   const $ = id => document.getElementById(id);
   const ARCH = document.body.dataset.arch;
-  const SVGNS = "http://www.w3.org/2000/svg";
-  const el = (tag, attrs, parent) => {
-    const e = document.createElementNS(SVGNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  };
-
-  const THEME_KEY = "llm-agent-big-study-theme";
+  const el = S.svgEl;
+  const THEME_KEY = S.THEME_KEY;
   let graph = null, flow = [], currentMode = "pro", currentModule = null;
-  const FlowState = { IDLE: "idle", PLAYING: "playing", PAUSED: "paused", STEPPING: "stepping" };
-  let FLOW = { state: FlowState.IDLE, step: -1, speed: 1, token: 0, rafs: new Set(), timers: new Set(), waiters: new Set(), particles: new Set() };
-  Object.defineProperty(FLOW, "running", { get() { return this.state !== FlowState.IDLE; } });
-  function wait(ms) {
-    return new Promise(resolve => {
-      const cancel = () => { clearTimeout(timer); FLOW.timers.delete(timer); FLOW.waiters.delete(cancel); resolve(false); };
-      const timer = setTimeout(() => { FLOW.timers.delete(timer); FLOW.waiters.delete(cancel); resolve(true); }, ms / FLOW.speed);
-      FLOW.timers.add(timer); FLOW.waiters.add(cancel);
-    });
-  }
-  function clearAsync() {
-    const w = FLOW.wake; FLOW.wake = null; if (w) w();
-    FLOW.waiters.forEach(fn => fn()); FLOW.waiters.clear();
-    FLOW.timers.forEach(clearTimeout); FLOW.timers.clear();
-    FLOW.rafs.forEach(cancelAnimationFrame); FLOW.rafs.clear();
-    FLOW.particles.forEach(p => p.remove()); FLOW.particles.clear();
-  }
-
-  const ICO_PLAY = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
-  const ICO_STOP = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
-  const ICO_PAUSE = '<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  const FlowState = S.FlowState;
+  let FLOW = S.createFlowState();
+  const wait = ms => S.waitMs(FLOW, ms);
+  const clearAsync = () => S.clearFlowAsync(FLOW);
+  const ICO_PLAY = S.ICO_PLAY, ICO_STOP = S.ICO_STOP, ICO_PAUSE = S.ICO_PAUSE;
 
   const MODE_DESC = {
     pro: "专业版：严格术语、公式与论文数字，面向自学与教研。",
@@ -56,97 +34,15 @@
     $("arch-summary").textContent = document.querySelector(`meta[name=sum-${currentMode}]`)?.content || "";
   }
 
-  function applyTheme(theme, save) {
-    const next = theme === "night" ? "night" : "light";
-    document.documentElement.dataset.theme = next;
-    const btn = $("btn-theme");
-    if (btn) {
-      btn.setAttribute("aria-pressed", String(next === "night"));
-      btn.title = next === "night" ? "切换到浅色主题" : "切换到深色主题";
-    }
-    if (save) { try { localStorage.setItem(THEME_KEY, next); } catch (e) {} }
-  }
+  const applyTheme = S.applyTheme;
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
     applyTheme(saved || document.documentElement.dataset.theme || "light", false);
   }
 
-  function fit(svg, nodes) {
-    const list = svg._wbNodes || nodes;
-    const W = Math.max(...list.map(n => n.x + n.w)) + 48;
-    const H = Math.max(...list.map(n => n.y + n.h)) + 48;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("width", W);
-    svg.setAttribute("height", H);
-  }
-
-  /* ---------- 绘图 ---------- */
-  function positionTooltip(tip, anchorEl, wrapEl) {
-    if (!anchorEl) return;
-    const anchorRect = anchorEl.getBoundingClientRect();
-    const wrapRect = wrapEl.getBoundingClientRect();
-    const pad = 8;
-    const maxW = Math.max(140, Math.min(240, wrapRect.width - pad * 2));
-    tip.style.width = maxW + "px";
-    tip.style.maxWidth = maxW + "px";
-    const tipW = tip.offsetWidth || maxW;
-    const tipH = tip.offsetHeight || 90;
-    const acx = anchorRect.left + anchorRect.width / 2;
-    const acy = anchorRect.top + anchorRect.height / 2;
-
-    const overlapArea = (a, b) => {
-      const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-      const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      return w > 0 && h > 0 ? w * h : 0;
-    };
-    const nodeRects = [...wrapEl.querySelectorAll("#nodes .node-box")].map(b => {
-      const r = b.getBoundingClientRect();
-      return { left: r.left - 3, right: r.right + 3, top: r.top - 3, bottom: r.bottom + 3 };
-    });
-    const minL = wrapRect.left + pad, maxR = wrapRect.right - pad - tipW;
-    const minT = wrapRect.top + pad, maxB = wrapRect.bottom - pad - tipH;
-
-    const evalPos = (left, top) => {
-      const rect = { left, right: left + tipW, top, bottom: top + tipH };
-      let overlap = 0;
-      for (const nr of nodeRects) overlap += overlapArea(rect, nr);
-      return overlap;
-    };
-
-    const cands = [];
-    for (const d of [10, 24, 44, 72, 110, 150]) {
-      cands.push(
-        { left: acx - tipW / 2, top: anchorRect.bottom + d },
-        { left: acx - tipW / 2, top: anchorRect.top - tipH - d },
-        { left: anchorRect.right + d, top: acy - tipH / 2 },
-        { left: anchorRect.left - tipW - d, top: acy - tipH / 2 }
-      );
-    }
-    for (const c of cands) {
-      if (c.left >= minL && c.left <= maxR && c.top >= minT && c.top <= maxB && evalPos(c.left, c.top) === 0) {
-        tip.style.left = (c.left - wrapRect.left) + "px";
-        tip.style.top = (c.top - wrapRect.top) + "px";
-        return;
-      }
-    }
-
-    let best = null, bestD = Infinity;
-    const stepX = Math.max(22, Math.round(tipW / 7));
-    const stepY = 20;
-    for (let top = minT; top <= maxB; top += stepY) {
-      for (let left = minL; left <= maxR; left += stepX) {
-        if (evalPos(left, top) !== 0) continue;
-        const dist = Math.hypot(left + tipW / 2 - acx, top + tipH / 2 - acy);
-        if (dist < bestD) { bestD = dist; best = { left, top }; }
-      }
-    }
-    if (!best) {
-      best = { left: Math.max(minL, Math.min(acx - tipW / 2, maxR)), top: Math.max(minT, Math.min(anchorRect.bottom + 10, maxB)) };
-    }
-    tip.style.left = (best.left - wrapRect.left) + "px";
-    tip.style.top = (best.top - wrapRect.top) + "px";
-  }
+  const fit = S.fitSvg;
+  const positionTooltip = S.positionTooltip;
 
   function drawGraph(svg, edgesG, nodesG, g, interactive) {
     return window.WbGraph.drawGraph(svg, edgesG, nodesG, g, interactive, {
@@ -175,7 +71,7 @@
   /* ---------- 悬浮 ---------- */
   let hoverNode = null, hoverToken = 0;
   const hoverCache = new Map();
-  function escHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  const escHtml = S.esc;
   function hoverHtml(n, one) {
     return `<div class="ht-t">${escHtml(n.label)}</div>` +
       (one ? `<div>${escHtml(one)}</div>` : (n.en ? `<div>${escHtml(n.en)}</div>` : "")) +

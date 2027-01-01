@@ -2,9 +2,9 @@
 
 # LLM Agent Big Study
 
-**面向零基础小白、开发者与教学者的离线 LLM Agent 实战与验收手册**：用 10 站五层骨架手搓可验证的 Agent 基本功，把一次调用拆到工具、循环、记忆、治理与评测。零第三方依赖离线可跑，**21/21 个复现脚本**实跑一致、**64 条提示词**中英契约可评、**83 篇**内嵌讲义双击即读，60 秒即可在本机自证。
+**面向零基础小白、开发者与教学者的离线 LLM Agent 实战与验收手册**：用 10 站五层骨架手搓可验证的 Agent 基本功，把一次调用拆到工具、循环、记忆、治理与评测。零第三方依赖离线可跑，**21/21 个复现脚本**实跑一致、**64 条提示词**中英契约可评、**86 篇**内嵌讲义双击即读，60 秒即可在本机自证。
 
-> 副标：**让AI更会用AI。** 学完头部教程，来这里确认你是「真会」还是「看懂了」。
+> 副标：**让AI更会用AI。** 学完头部教程，来这里确认你是「真会」还是「看懂了」。 · **默认入口**：[先做前测 → 拿分站诊断画像](eval/pre_test.md)（[评分与画像读法](docs/pre-test-guide.md)）｜[头部教程对照验一验](docs/course-verification-map.md)｜[45 分钟离线教学包](docs/teaching-pack-45min.md)
 
 [![在线阅读](https://img.shields.io/badge/在线阅读-GitHub%20Pages-2ea44f?logo=github)](https://chiyucyyy-commits.github.io/llm-agent-big-study/)
 [![CI 校验](https://github.com/chiyucyyy-commits/llm-agent-big-study/actions/workflows/validate.yml/badge.svg)](https://github.com/chiyucyyy-commits/llm-agent-big-study/actions/workflows/validate.yml)
@@ -49,7 +49,15 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 | [李博杰《深入理解 AI Agent》](https://github.com/bojieli/ai-agent-book) | 10 章体系深度与大量代码实验 | **后修**深挖原理与大规模实验 |
 | [极客时间课程](https://time.geekbang.org/course/intro/100775901/intro) / [hello-agents](https://github.com/datawhalechina/hello-agents) | 低代码平台与产品化选读 | **选读**，不与底层基本功冲突 |
 
-快速入口：零基础走 [`human/00-roadmap.md`](human/00-roadmap.md) · 开发者走 [`human/01-concepts/`](human/01-concepts/01-agent-vs-chat.md) + [`examples/`](examples/01-hello-agent/README.md) · Agent / Harness 读 [`AGENTS.md`](AGENTS.md)。
+快速入口：零基础走 [`human/00-roadmap.md`](human/00-roadmap.md) · 开发者走 [`human/01-concepts/`](human/01-concepts/01-agent-vs-chat.md) + [`examples/`](examples/01-hello-agent/README.md) · 课程对账看 [`docs/course-verification-map.md`](docs/course-verification-map.md) · 课堂教学用 [`docs/teaching-pack-45min.md`](docs/teaching-pack-45min.md)。
+
+## 把仓库交给你的 AI 编程助手（Agent 读者入口）
+
+把本仓库直接交给 Claude Code / Codex / Cursor 等助手：先读 [`AGENTS.md`](AGENTS.md)，再跑 `python -X utf8 agent/evals/run_checks.py --selftest`（exit 0 即契约判定就绪）。可直接复制提示词：
+
+```text
+请先按仓库根 AGENTS.md 的读取顺序检查能力边界与契约，再运行 python -X utf8 agent/evals/run_checks.py --selftest 验证环境；随后带我精读第 0 站讲义并出 3 道诊断题（先不给答案，等我作答后再逐题对照依据批改）。
+```
 
 ## 它长什么样
 
@@ -57,7 +65,7 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 
 ![Light 模式文档阅读器](assets/readme/site-reader.png)
 
-`index.html` 为零外链单文件（`file://` 可用）：内置 60 个概念节点、141 条关系、280 条术语词典、交互导图（可导出 SVG）、28 张速记卡、Light/Night 皮肤、64 条双语提示词及内嵌 83 篇精选讲义（支持目录、全文检索、深链 `#/doc/…` 与「专注 / 证据」切换）。
+`index.html` 为零外链单文件（`file://` 可用）：内置 60 个概念节点、141 条关系、280 条术语词典、交互导图（可导出 SVG）、28 张速记卡、Light/Night 皮肤、64 条双语提示词及内嵌 86 篇精选讲义（支持目录、全文检索、深链 `#/doc/…` 与「专注 / 证据」切换）。
 
 ## 五层骨架：嵌套，不是并列
 
@@ -111,87 +119,30 @@ python -X utf8 examples/01-hello-agent/hello_agent.py --selftest
 
 ## 跑复现
 
-需要 Python 3.10+（标准库即可，无需第三方包或 API Key）。命令在根目录执行，PowerShell、macOS/Linux bash 与 Git Bash 通用：
+需要 Python 3.10+（标准库即可，无需第三方包或 API Key）：
 
 ```bash
 python -X utf8 stations/00_baseline/repro/llm_call_anatomy.py --selftest
-python -X utf8 stations/00_baseline/repro/llm_call_anatomy.py
 python -X utf8 tools/check_repro_offline.py
-python -X utf8 tools/build_repro_runs.py
 ```
 
-第 9 站公开靶子（离线评测 `hello-agents` 第 7 章计算器契约，无需参考项目）见[第 9 站讲义](stations/09_capstone/讲义.md) §7：
+第 9 站公开靶子（离线评测 `hello-agents` 第 7 章计算器，无需参考项目）见[第 9 站讲义](stations/09_capstone/讲义.md) §7：`python -X utf8 stations/09_capstone/repro/calc_bench.py --selftest`。
 
-```bash
-python -X utf8 stations/09_capstone/repro/calc_bench.py --selftest
-git clone --no-checkout https://github.com/datawhalechina/hello-agents.git ha_ch7_target
-git -C ha_ch7_target checkout 8e7cfaac1449512e12d85d8bf10271bfa39a8b9e -- code/chapter7/my_calculator_tool.py
-python -X utf8 stations/09_capstone/repro/calc_bench.py --target ha_ch7_target/code/chapter7/my_calculator_tool.py --out my_baseline.json
-```
+- 实跑：`evidence/repro_runs.json` 中 21/21 个复现脚本与预期一致（全 exit 0）；离线自检覆盖 18 个教学复现 + 公开靶子 + 4 个最小示例与契约自检 + 5 个调研复算；红线检查用 `python -X utf8 agent/evals/redline_gate.py --selftest`。第 8 站框架复现见[第 8 站讲义](stations/08_frameworks_finetune/讲义.md)，快照见 `evidence/environment.json` 与 `evidence/framework_runs.json`。
 
-- 实跑结果：`evidence/repro_runs.json` 中 21/21 个复现脚本与预期输出一致，selftest 均退出 0；离线自检覆盖 18 个标准库教学复现 + 公开靶子 + 4 个最小示例与 Agent 契约自检 + 5 个调研复算 `--selftest`（见 `tools/check_repro_offline.py`）；Agent 自检集 AC-01…AC-13 的离线判定器自检用 `python -X utf8 agent/evals/run_checks.py --selftest`，红线自动检查用 `python -X utf8 agent/evals/redline_gate.py --selftest`。第 8 站框架复现需联网装 `smolagents==1.26.1` 与 `langgraph==1.2.25`（见[第 8 站讲义](stations/08_frameworks_finetune/讲义.md)）；环境快照见 `evidence/environment.json` 与 `evidence/framework_runs.json`。
+## 测自己、提示词库与门禁
 
-## 测自己与评分
+- **前测评分**：`python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json`（详看 [前测说明与画像读法](docs/pre-test-guide.md)，脚本不猜分）。
+- **提示词库**（`prompt_lab/build_library.py` / `evaluate_prompts.py` / `run_ab.py --selftest`）：
+- 64 条：参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31（共 64 条提示词，中英双语）；10 维静态契约分 5.02 → 19.02（+14.00，10/10 不变量，见 `evidence/prompt_library_eval.json`）；台账与黑盒口径见 `data/intake_ledger.json`、[`eval/personal_paths.md`](eval/personal_paths.md)、[`docs/coverage-gap.md`](docs/coverage-gap.md)。
+- **全量构建与门禁**：改完文档跑 `python -X utf8 tools/build_all.py` 与 `python -X utf8 tools/validate_platform.py`（串联 `audit_agent_surface` / `repo_hygiene_check` / `intake_check` / `redline_gate`）。
 
-```powershell
-python -X utf8 tools/score_test.py eval/pre_test.json eval/answer_sheet.example.json --manual eval/manual_scores.example.json
-```
+## 证据、反馈与开源许可
 
-作答文件由 `eval/answer_sheet.example.json` 复制填写；开放题按 `eval/criteria.md`、`eval/rubric_blind.md` 评分后填进 `--manual`，脚本不猜分。
-
-## 提示词库与评测
-
-```powershell
-python -X utf8 prompt_lab/build_library.py
-python -X utf8 prompt_lab/evaluate_prompts.py
-python -X utf8 prompt_lab/run_ab.py --selftest
-```
-
-- 64 条：参考项目 9、独立调研 5、对话记录 6、平台原创 13、随手记 31（共 64 条提示词，中英双语）。
-- 静态契约分（10 维 × 0–2，满分 20）：原版均值 5.02，优化版均值 19.02，均值差 +14.00；10/10 条不变量通过，报告在 `evidence/prompt_library_eval.json`。
-- 非提示词思路在 `prompt_lab/notes/`；入库台账与机制见 `data/intake_ledger.json`、`tools/intake_check.py`、`prompt_lab/intake_playbook.md`；黑盒 A/B 与口径见 [`eval/personal_paths.md`](eval/personal_paths.md)、[`docs/coverage-gap.md`](docs/coverage-gap.md)。
-
-## 结构与门禁
-
-```powershell
-python -X utf8 tools/build_index.py
-python -X utf8 tools/repo_hygiene_check.py
-python -X utf8 agent/evals/redline_gate.py --selftest
-python -X utf8 tools/validate_platform.py
-```
-
-新增、改名或删除 md 后必须重跑 `tools/build_index.py` 重建 `index.html`（未登记到 `DOC_GROUPS` 会报错）；易变块筛选见 `tools/filter_volatile.py`。
-
-## 证据与规则
-
-- 证据标签：`【文】` 原文、`【推】` 推断、`【验】` 实跑、`【缺】` 未核实；结论回到一手出处或 `REF:` 行号复核。
-- 参考项目只读、改动只在副本；`evidence/anchor_snapshot.json` 记录哈希与行号范围（设 `REFERENCE_REPO` 可跑 `validate_platform.py` 查漂移）。
-- 写讲义前先冻结判据与盲评 rubric（见 `eval/rubric_blind.md`）；已知缺口与边界见[已知不确定](docs/known_uncertainties.md)与[覆盖差距](docs/coverage-gap.md)。
-
-## 问题反馈与参与贡献
-
-- **报告勘误、来源失效或复现不一致**：到 [Issues](https://github.com/chiyucyyy-commits/llm-agent-big-study/issues/new/choose) 提交「内容勘误或复现问题」，附原文链接、命令与终端输出（不要贴本机个人目录、密钥或聊天原文）。
-- **提交修改**：Fork 后开分支提 PR，先读 [CONTRIBUTING.md](.github/CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)。
-- **安全或隐私问题**：不要公开建 Issue，请走 [私密报告入口](https://github.com/chiyucyyy-commits/llm-agent-big-study/security/advisories/new)。
-
-## 引用与致谢
-
-```bibtex
-@misc{chiyu2026_llm_agent_big_study,
-  title  = {LLM Agent Big Study：从会用大模型到真正会做 LLM Agent},
-  author = {池鱼cy},
-  year   = {2026},
-  url    = {https://github.com/chiyucyyy-commits/llm-agent-big-study},
-  note   = {GitHub repository, v1.0.0}
-}
-```
-
-- [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)：第 2–7、9 站外部对照与第 9 站公开靶子来源（CC BY-NC-SA 4.0，固定 commit `8e7cfaac`，见[拆解报告](research/hello_agents/拆解报告.md)）。
-- 开源整改参考了 [generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners)、[agents-course](https://github.com/huggingface/agents-course) 与 [Contributor Covenant](https://www.contributor-covenant.org/)；逐项取舍见[原型对照](docs/open_source_prototypes.md)，其余来源见[来源清单](docs/sources.md)。
-
-## 开源许可证
-
-代码与内容分离双许可：**代码** [MIT](LICENSE)；**讲义、题目与文档** [CC BY 4.0](LICENSE-CONTENT)（署名「池鱼cy」并附仓库链接）；第三方材料遵循各自上游许可，参考项目不在授权范围。
+- **证据与规则**：`【文】` 原文 / `【推】` 推断 / `【验】` 实跑 / `【缺】` 未核实；参考项目只读、改动只在副本（`evidence/anchor_snapshot.json`）；边界见[已知不确定](docs/known_uncertainties.md)与[覆盖差距](docs/coverage-gap.md)。
+- **反馈与贡献**：勘误/复现问题提 [Issues](https://github.com/chiyucyyy-commits/llm-agent-big-study/issues/new/choose)；PR 请读 [CONTRIBUTING.md](.github/CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)；安全问题走 [私密报告入口](https://github.com/chiyucyyy-commits/llm-agent-big-study/security/advisories/new)。
+- **引用与致谢**：引用见 `CITATION.cff`；外部对照参考 [hello-agents](https://github.com/datawhalechina/hello-agents)（CC BY-NC-SA 4.0，固定 commit `8e7cfaac`，[拆解报告](research/hello_agents/拆解报告.md)）、[generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners)、[agents-course](https://github.com/huggingface/agents-course)（[原型对照](docs/open_source_prototypes.md)、[来源清单](docs/sources.md)）。
+- **双许可**：代码 [MIT](LICENSE)；讲义、题目与文档 [CC BY 4.0](LICENSE-CONTENT)（署名「池鱼cy」并附仓库链接）；第三方材料遵循上游许可。
 
 ---
 

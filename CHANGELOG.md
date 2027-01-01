@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2027-01-01 · L24 P1（R5–R8）与 ADR-002 第二步单渲染核心收口
+
+- **R5（前测默认 CTA 与画像说明）**：新增 `docs/pre-test-guide.md`（附 `tools/score_test.py` 实跑诊断画像样例），首页 Hero 模板与 `README.md` 顶栏接入前测默认 CTA（首页 1 点击直达）。
+- **R6（头部教程对照页）**：新增 `docs/course-verification-map.md`（12 项映射覆盖 hello-agents / 微软 / HF / 李博杰 ↔ 本站十站 ↔ 诊断题，附第 7 章公开靶子实测入口）。
+- **R7（1 课时离线教学包）**：新增 `docs/teaching-pack-45min.md`（45 分钟教案、无网自检、可打印资产清单，真人试讲标待补）；3 篇新文档均登记 `DOC_GROUPS`（内嵌文档 83→86 篇）。
+- **R8（Agent 读者入口）**：`README.md` 新增 AI 编程助手入口与可复制提示词块（指向 `AGENTS.md` + `run_checks.py --selftest`）；`README.md` 精简后 14,704/16,384 B（<90%，零预算告警）。
+- **ADR-002 第二步（单渲染核心）**：从 `studio/build_workbench.py` 移除 636 行内联 `STATIC_JS_TEMPLATE`，抽离 `studio/static/workbench_shared.js` 与 `studio/static/workbench_core.js`，`studio/static/station.js` 与 `workbench.html` 共用 `graph_core.js` + `workbench_shared.js`。
+
 ## 2027-01-01 · 方向拍板与收口：D1–D10、L21 注册表数据化、L24 首屏自证（R1–R4）与预算分轨
 
 - **D10（Markdown 预算分轨，不盲目上调）**：`tools/audit_agent_surface.py` 将原全仓 3,200,000 B 上限拆为「内嵌 Markdown 合计」2,200,000 B（当前 ~1.86 MB，余量 >15%），非内嵌归档保留单篇 65,536 B 上限并输出 `non_embedded_markdown_bytes`；严格保留 L05 三要素门禁。
