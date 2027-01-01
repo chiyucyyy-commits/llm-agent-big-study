@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "checked": 19,
+  "examples_checked": 4,
+  "research_selftests_checked": 5,
+  "results": {
+    "00_baseline": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "01_prompt": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "02_context_rag": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "02_context_rag__gssc": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "02_context_rag__state_check": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "02_context_rag__lazy_sweep": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "03_tools_interfaces": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "04_loop_harness": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "04_loop_harness__reflection": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "04_loop_harness__config_assembly": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "04_loop_harness__harness_self_edit": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "05_memory_state": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "05_memory_state__ops": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "06_multi_agent_graph": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "07_eval_evidence": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "07_eval_evidence__contract": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "07_eval_evidence__paired_reuse": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "09_capstone": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    },
+    "09_capstone__calc_bench": {
+      "ok": true,
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "matches_expected": true
+    }
+  },
+  "examples": {
+    "example_01_hello_agent": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "example_02_tool_calling": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "example_03_context_and_tools": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "agent_eval_contract_checker": {
+      "ok": true,
+      "exit_code": 0
+    }
+  },
+  "research_selftests": {
+    "repro_bigtech_primitives": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "repro_five_articles_math": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "repro_geneloop_speech_math": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "repro_concept_mechanisms": {
+      "ok": true,
+      "exit_code": 0
+    },
+    "repro_config_harness_check": {
+      "ok": true,
+      "exit_code": 0
+    }
+  },
+  "failures": []
+}

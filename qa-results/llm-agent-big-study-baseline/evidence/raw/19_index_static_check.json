@@ -1,0 +1,24 @@
+{
+  "index_chars": 1528363,
+  "script_src": [],
+  "external_script": [],
+  "link_href": [
+    "https://chiyucyyy-commits.github.io/llm-agent-big-study/",
+    "data:image/svg+xml,%3Csvg xmlns="
+  ],
+  "external_link": [
+    "https://chiyucyyy-commits.github.io/llm-agent-big-study/"
+  ],
+  "img_src_sample": [
+    "${escAttr(encodeURI(resolveRel(ctx.docPath, url)))}"
+  ],
+  "inline_script_blocks": 2,
+  "has_doc_lib": true,
+  "has_station_lib": true,
+  "has_placeholder": false,
+  "doc_groups": 6,
+  "station_groups": 4,
+  "doc_count": 43,
+  "station_docs": 40,
+  "snapshot_time": "2027-01-01T01:15:41+08:00"
+}

@@ -1,0 +1,320 @@
+{
+  "head": "aee554187ddb486eb818865ae2bcbbe84f671ea6",
+  "head_subject": "feat: 落地近期调研正文与 Agent 契约，新增架构工作台与概念依赖 DAG 重构",
+  "porcelain_count": 61,
+  "modified_count": 50,
+  "untracked_count": 11,
+  "modified": [
+    "CHANGELOG.md",
+    "docs/README.md",
+    "evidence/environment.json",
+    "evidence/repro_runs.json",
+    "evidence/runs/00_baseline.selftest.txt",
+    "evidence/runs/00_baseline.stdout.txt",
+    "evidence/runs/01_prompt.selftest.txt",
+    "evidence/runs/01_prompt.stdout.txt",
+    "evidence/runs/02_context_rag.selftest.txt",
+    "evidence/runs/02_context_rag.stdout.txt",
+    "evidence/runs/02_context_rag__gssc.selftest.txt",
+    "evidence/runs/02_context_rag__gssc.stdout.txt",
+    "evidence/runs/02_context_rag__lazy_sweep.selftest.txt",
+    "evidence/runs/02_context_rag__lazy_sweep.stdout.txt",
+    "evidence/runs/02_context_rag__state_check.selftest.txt",
+    "evidence/runs/02_context_rag__state_check.stdout.txt",
+    "evidence/runs/03_tools_interfaces.selftest.txt",
+    "evidence/runs/03_tools_interfaces.stdout.txt",
+    "evidence/runs/04_loop_harness.selftest.txt",
+    "evidence/runs/04_loop_harness.stdout.txt",
+    "evidence/runs/04_loop_harness__config_assembly.selftest.txt",
+    "evidence/runs/04_loop_harness__config_assembly.stdout.txt",
+    "evidence/runs/04_loop_harness__harness_self_edit.selftest.txt",
+    "evidence/runs/04_loop_harness__harness_self_edit.stdout.txt",
+    "evidence/runs/04_loop_harness__reflection.selftest.txt",
+    "evidence/runs/04_loop_harness__reflection.stdout.txt",
+    "evidence/runs/05_memory_state.selftest.txt",
+    "evidence/runs/05_memory_state.stdout.txt",
+    "evidence/runs/05_memory_state__ops.selftest.txt",
+    "evidence/runs/05_memory_state__ops.stdout.txt",
+    "evidence/runs/06_multi_agent_graph.selftest.txt",
+    "evidence/runs/06_multi_agent_graph.stdout.txt",
+    "evidence/runs/07_eval_evidence.selftest.txt",
+    "evidence/runs/07_eval_evidence.stdout.txt",
+    "evidence/runs/07_eval_evidence__contract.selftest.txt",
+    "evidence/runs/07_eval_evidence__contract.stdout.txt",
+    "evidence/runs/07_eval_evidence__paired_reuse.selftest.txt",
+    "evidence/runs/07_eval_evidence__paired_reuse.stdout.txt",
+    "evidence/runs/08_frameworks_finetune.selftest.txt",
+    "evidence/runs/08_frameworks_finetune.stdout.txt",
+    "evidence/runs/08_frameworks_finetune__langgraph.selftest.txt",
+    "evidence/runs/08_frameworks_finetune__langgraph.stdout.txt",
+    "evidence/runs/09_capstone.selftest.txt",
+    "evidence/runs/09_capstone.stdout.txt",
+    "index.html",
+    "\"stations/06_multi_agent_graph/\\350\\256\\262\\344\\271\\211.md\"",
+    "tools/audit_agent_surface.py",
+    "tools/build_repro_runs.py",
+    "tools/check_repro_offline.py",
+    "tools/public_text.py"
+  ],
+  "untracked": [
+    "docs/audits/2027-01-01-architecture-review.md",
+    "docs/audits/2027-01-01-perf-solution-research.md",
+    "docs/audits/ingestion_pipeline_20270101/",
+    "evidence/runs/06_multi_agent_graph__clean_context.selftest.txt",
+    "evidence/runs/06_multi_agent_graph__clean_context.stdout.txt",
+    "qa-results/",
+    "research/competitive_analysis_2027-01/",
+    "research/prd_2027-01/",
+    "research/product_proposal_2027-01/",
+    "stations/06_multi_agent_graph/repro/clean_context_review.py",
+    "stations/06_multi_agent_graph/repro/clean_context_review_expected.txt"
+  ],
+  "modified_file_hashes": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3bc382f9bff16eb8",
+      "mtime": "2027-01-01T01:14:39+08:00"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "0f549c670186715c",
+      "mtime": "2027-01-01T01:10:40+08:00"
+    },
+    {
+      "path": "evidence/environment.json",
+      "sha256": "bc6b9d029ac02c77",
+      "mtime": "2027-01-01T00:52:18+08:00"
+    },
+    {
+      "path": "evidence/repro_runs.json",
+      "sha256": "6e7921b51f005c37",
+      "mtime": "2027-01-01T00:52:18+08:00"
+    },
+    {
+      "path": "evidence/runs/00_baseline.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:22+08:00"
+    },
+    {
+      "path": "evidence/runs/00_baseline.stdout.txt",
+      "sha256": "f45194265fc0f4b1",
+      "mtime": "2027-01-01T00:50:22+08:00"
+    },
+    {
+      "path": "evidence/runs/01_prompt.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:24+08:00"
+    },
+    {
+      "path": "evidence/runs/01_prompt.stdout.txt",
+      "sha256": "4f1ccc94649849e2",
+      "mtime": "2027-01-01T00:50:24+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:26+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag.stdout.txt",
+      "sha256": "79108e67c2711fd0",
+      "mtime": "2027-01-01T00:50:26+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag__gssc.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:39+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag__gssc.stdout.txt",
+      "sha256": "986cb160b8e5974b",
+      "mtime": "2027-01-01T00:50:39+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag__lazy_sweep.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:49+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag__lazy_sweep.stdout.txt",
+      "sha256": "3136d8cdcb5e0a17",
+      "mtime": "2027-01-01T00:50:49+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag__state_check.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:40+08:00"
+    },
+    {
+      "path": "evidence/runs/02_context_rag__state_check.stdout.txt",
+      "sha256": "653061aba92e0114",
+      "mtime": "2027-01-01T00:50:40+08:00"
+    },
+    {
+      "path": "evidence/runs/03_tools_interfaces.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:53+08:00"
+    },
+    {
+      "path": "evidence/runs/03_tools_interfaces.stdout.txt",
+      "sha256": "573f10889663bf04",
+      "mtime": "2027-01-01T00:50:53+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:55+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness.stdout.txt",
+      "sha256": "d76349f9e1a4fe13",
+      "mtime": "2027-01-01T00:50:55+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness__config_assembly.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:57+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness__config_assembly.stdout.txt",
+      "sha256": "17ab887ed700aa51",
+      "mtime": "2027-01-01T00:50:57+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness__harness_self_edit.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:58+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness__harness_self_edit.stdout.txt",
+      "sha256": "72aac9d2fe948bf0",
+      "mtime": "2027-01-01T00:50:58+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness__reflection.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:50:56+08:00"
+    },
+    {
+      "path": "evidence/runs/04_loop_harness__reflection.stdout.txt",
+      "sha256": "b071346554db13db",
+      "mtime": "2027-01-01T00:50:56+08:00"
+    },
+    {
+      "path": "evidence/runs/05_memory_state.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:00+08:00"
+    },
+    {
+      "path": "evidence/runs/05_memory_state.stdout.txt",
+      "sha256": "6b4f5b643ea6dc8f",
+      "mtime": "2027-01-01T00:51:00+08:00"
+    },
+    {
+      "path": "evidence/runs/05_memory_state__ops.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:02+08:00"
+    },
+    {
+      "path": "evidence/runs/05_memory_state__ops.stdout.txt",
+      "sha256": "b9217b5228edd974",
+      "mtime": "2027-01-01T00:51:02+08:00"
+    },
+    {
+      "path": "evidence/runs/06_multi_agent_graph.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:03+08:00"
+    },
+    {
+      "path": "evidence/runs/06_multi_agent_graph.stdout.txt",
+      "sha256": "99bd27e175f92050",
+      "mtime": "2027-01-01T00:51:03+08:00"
+    },
+    {
+      "path": "evidence/runs/07_eval_evidence.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:06+08:00"
+    },
+    {
+      "path": "evidence/runs/07_eval_evidence.stdout.txt",
+      "sha256": "44d20a0bb4e764c1",
+      "mtime": "2027-01-01T00:51:06+08:00"
+    },
+    {
+      "path": "evidence/runs/07_eval_evidence__contract.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:08+08:00"
+    },
+    {
+      "path": "evidence/runs/07_eval_evidence__contract.stdout.txt",
+      "sha256": "1e49da82ed6d8841",
+      "mtime": "2027-01-01T00:51:08+08:00"
+    },
+    {
+      "path": "evidence/runs/07_eval_evidence__paired_reuse.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:09+08:00"
+    },
+    {
+      "path": "evidence/runs/07_eval_evidence__paired_reuse.stdout.txt",
+      "sha256": "219a29198ac6ce3f",
+      "mtime": "2027-01-01T00:51:09+08:00"
+    },
+    {
+      "path": "evidence/runs/08_frameworks_finetune.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:51:32+08:00"
+    },
+    {
+      "path": "evidence/runs/08_frameworks_finetune.stdout.txt",
+      "sha256": "1739f65963b5a52b",
+      "mtime": "2027-01-01T00:51:32+08:00"
+    },
+    {
+      "path": "evidence/runs/08_frameworks_finetune__langgraph.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:52:06+08:00"
+    },
+    {
+      "path": "evidence/runs/08_frameworks_finetune__langgraph.stdout.txt",
+      "sha256": "eb4b6562a77e095c",
+      "mtime": "2027-01-01T00:52:06+08:00"
+    },
+    {
+      "path": "evidence/runs/09_capstone.selftest.txt",
+      "sha256": "39e76c84c55e03ee",
+      "mtime": "2027-01-01T00:52:08+08:00"
+    },
+    {
+      "path": "evidence/runs/09_capstone.stdout.txt",
+      "sha256": "ef9c4a0012307f57",
+      "mtime": "2027-01-01T00:52:08+08:00"
+    },
+    {
+      "path": "index.html",
+      "sha256": "7201465178c731e4",
+      "mtime": "2027-01-01T01:14:49+08:00"
+    },
+    {
+      "path": "tools/audit_agent_surface.py",
+      "sha256": "e33c05fea909cb1f",
+      "mtime": "2027-01-01T01:14:27+08:00"
+    },
+    {
+      "path": "tools/build_repro_runs.py",
+      "sha256": "12b9f549a3350954",
+      "mtime": "2027-01-01T00:49:56+08:00"
+    },
+    {
+      "path": "tools/check_repro_offline.py",
+      "sha256": "93d664a165335fa5",
+      "mtime": "2027-01-01T00:49:55+08:00"
+    },
+    {
+      "path": "tools/public_text.py",
+      "sha256": "6b6f0426fec9b1f6",
+      "mtime": "2027-01-01T01:07:25+08:00"
+    }
+  ],
+  "snapshot_time": "2027-01-01T01:15:41+08:00"
+}

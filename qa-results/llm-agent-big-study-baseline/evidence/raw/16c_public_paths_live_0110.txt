@@ -1,0 +1,3 @@
+公开站点去路径门禁失败：2 处
+ - docs/README.md: product-proposal.json
+ - CHANGELOG.md: product-proposal.json

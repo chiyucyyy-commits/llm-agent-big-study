@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "port": 19699,
+  "arch_count": 21,
+  "checks": {
+    "hub": {
+      "status": 200,
+      "bytes": 30051
+    },
+    "stations_ok": 21,
+    "graph_ok": 21,
+    "api_errors": [],
+    "modules_ok": 177,
+    "modules_total": 177,
+    "static": {
+      "graph_core.js": {
+        "status": 200,
+        "bytes": 44145
+      },
+      "station.js": {
+        "status": 200,
+        "bytes": 21886
+      },
+      "style.css": {
+        "status": 200,
+        "bytes": 20059
+      }
+    },
+    "traversal": {
+      "encoded_%2F": 404,
+      "raw_dotdot": 404,
+      "unknown_station": 404
+    }
+  },
+  "failures": []
+}

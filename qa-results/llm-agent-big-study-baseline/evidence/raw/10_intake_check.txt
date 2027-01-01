@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "info": {
+    "ledger_batches": 10,
+    "ledger_items": 180,
+    "by_disposition": {
+      "source_registration": 148,
+      "resource_list": 10,
+      "lead_only": 8,
+      "prompt_entry": 6,
+      "note_idea": 4,
+      "duplicate": 3,
+      "process_meta": 1
+    },
+    "by_verify": {
+      "not_applicable": 12,
+      "partial": 3,
+      "unreachable": 8,
+      "verified": 157
+    },
+    "by_type": {
+      "article": 73,
+      "course": 1,
+      "image": 1,
+      "paper": 23,
+      "repo": 26,
+      "request": 1,
+      "shortlink": 5,
+      "site": 31,
+      "text": 11,
+      "tool": 1,
+      "x": 7
+    },
+    "prompt_entries_referenced": 8,
+    "note_prompts_not_in_ledger": 24
+  },
+  "errors": [],
+  "warnings": []
+}

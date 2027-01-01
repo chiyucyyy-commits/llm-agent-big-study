@@ -143,6 +143,7 @@ NON_EMBEDDED_PREFIXES = (
     "prompt_lab/batches/",
     "prompt_lab/notes/",
     "evidence/personal_runs/artifacts/",
+    "qa-results/",
 )
 NON_EMBEDDED_EXACT = {
     "prompt_lab/corpus_cleaning.md",

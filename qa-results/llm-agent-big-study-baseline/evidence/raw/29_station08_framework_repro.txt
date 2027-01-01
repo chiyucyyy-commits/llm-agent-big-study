@@ -1,0 +1,14 @@
+第 8 站框架复现（工作区 2027-01-01 CST，使用 stations/08_frameworks_finetune/.venv 自带解释器）
+
+解释器：stations\08_frameworks_finetune\.venv\Scripts\python.exe（Python 3.10.2）
+已装版本：smolagents 1.26.1；langgraph 1.2.25（与 repro/requirements.lock.txt 一致）
+
+[A] smolagents
+  命令：.venv\Scripts\python.exe smolagents_repro.py --selftest → 输出 "selftest ok"，EXIT=0
+  命令：.venv\Scripts\python.exe smolagents_repro.py → EXIT=0，stdout 写入 27_station08_smolagents_stdout.json
+  比对：与 repro/smolagents_expected.txt 逐字符相等（1131 字符，忽略换行差异后完全一致）
+
+[B] langgraph
+  命令：.venv\Scripts\python.exe langgraph_repro.py --selftest → 输出 "selftest ok"，EXIT=0
+  命令：.venv\Scripts\python.exe langgraph_repro.py → EXIT=0，stdout 写入 28_station08_langgraph_stdout.json
+  比对：与 repro/langgraph_expected.txt 逐字符相等（1391 字符，忽略换行差异后完全一致）

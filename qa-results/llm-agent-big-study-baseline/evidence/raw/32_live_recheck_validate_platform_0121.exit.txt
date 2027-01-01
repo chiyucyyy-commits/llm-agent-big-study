@@ -1,0 +1,2 @@
+EXIT=1
+started=01:23:28 finished=01:24:30

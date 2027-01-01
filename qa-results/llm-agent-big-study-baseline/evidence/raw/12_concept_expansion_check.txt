@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "glossary_entries": 280,
+  "jd": {
+    "docs": 11238,
+    "ai": 6309,
+    "agent": 4376,
+    "terms": 280,
+    "terms_with_ai_mentions": 163
+  },
+  "projects": {
+    "items": 39,
+    "layers": 8,
+    "by_project": {
+      "主工程": 28,
+      "场景工程": 4,
+      "共享知识中枢": 5,
+      "技能资产库": 1,
+      "环境运维工程": 1
+    }
+  },
+  "research": {
+    "items": 60,
+    "layers": 9,
+    "by_status": {
+      "primary": 46,
+      "local-measure": 2,
+      "secondary": 8,
+      "boundary": 4
+    }
+  },
+  "distinct_glossary_ids_referenced": 109,
+  "errors": [],
+  "error_count": 0
+}

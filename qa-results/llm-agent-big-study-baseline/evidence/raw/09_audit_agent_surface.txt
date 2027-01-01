@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "markdown_files": 161,
+  "markdown_bytes": 2828379,
+  "agent_rule_bytes": 1772,
+  "claim_checks": 11,
+  "claim_failures": 0,
+  "path_refs_checked": 90,
+  "evidence_items": 502,
+  "agent_eval_cases": 13,
+  "errors": [],
+  "warnings": []
+}

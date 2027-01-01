@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "entries": 280,
+  "by_layer": {
+    "L0": 36,
+    "L1": 28,
+    "L2": 37,
+    "L3": 30,
+    "L4": 32,
+    "L5": 22,
+    "L6": 24,
+    "L7": 35,
+    "L8": 36
+  },
+  "terms_with_jd_mentions": 163,
+  "md_bytes": 323217,
+  "errors": [],
+  "error_count": 0
+}

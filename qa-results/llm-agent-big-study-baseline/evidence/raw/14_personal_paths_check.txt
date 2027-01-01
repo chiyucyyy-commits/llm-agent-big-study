@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "tracks": {
+    "A": {
+      "status": "ready",
+      "passed": true
+    },
+    "B": {
+      "status": "ready",
+      "passed": true
+    },
+    "C": {
+      "status": "ready",
+      "passed": true
+    },
+    "A2": {
+      "status": "ready",
+      "passed": true
+    },
+    "A3": {
+      "status": "ready",
+      "passed": true
+    },
+    "A4": {
+      "status": "ready",
+      "passed": true
+    },
+    "v2_assertion": {
+      "models": [
+        "qwen2.5-coder-local:7b",
+        "minicpm-v:8b"
+      ],
+      "updated_on": "2026-12-21"
+    }
+  },
+  "errors": []
+}

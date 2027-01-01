@@ -1,0 +1,11 @@
+score_test 边界校验（2027-01-01 CST，工作区；构造的 --manual 文件仅存在于本次运行，不写入仓库）
+
+[A] 人工分越界：把 POST-21/POST21-C1 从 6 改成 7（该条 criteria.points=6）
+命令：python -X utf8 tools/score_test.py eval/post_test.json eval/results/post_example_answers.json --manual <tmp_badrange_manual.json>
+输出：POST-21/POST21-C1 分数越界：7 不在 0..6
+EXIT=1
+
+[B] post 作答但人工分全 0（checklist 口径：总分低于 80 且无否决票时应判 fail）
+命令：python -X utf8 tools/score_test.py eval/post_test.json eval/results/post_example_answers.json --manual <tmp_zero_manual.json> --out <tmp_zero_result.json>
+EXIT=0
+结果：{"test": "post", "total": 40, "mcq_score": 40, "scenario_score": 0, "verdict": "fail", "veto_hits": []}

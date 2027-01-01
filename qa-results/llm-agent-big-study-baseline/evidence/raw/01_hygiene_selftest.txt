@@ -1,0 +1,1 @@
+{"selftest": "ok", "caught_error_count_min": 8}
