@@ -1,0 +1,10 @@
+{
+  "added_nullable": "safe",
+  "added_required": "quarantine",
+  "removed": "breaking",
+  "type_widened": "safe",
+  "type_changed": "breaking",
+  "nullability_relaxed": "safe",
+  "nullability_tightened": "quarantine",
+  "renamed": "breaking"
+}

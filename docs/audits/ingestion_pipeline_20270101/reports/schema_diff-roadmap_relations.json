@@ -1,0 +1,9 @@
+{
+  "source": "roadmap_relations",
+  "baseline_fields": 5,
+  "current_fields": 5,
+  "changes": [],
+  "overall_verdict": "safe",
+  "exit_code": 0,
+  "summary": "0 safe, 0 quarantine, 0 breaking"
+}

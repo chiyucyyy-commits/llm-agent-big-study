@@ -1,0 +1,49 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "embedded",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "archive",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "lines",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "h1",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "h2_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "fenced_blocks",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "has_volatile_marker",
+      "type": "bool",
+      "nullable": false
+    }
+  ]
+}

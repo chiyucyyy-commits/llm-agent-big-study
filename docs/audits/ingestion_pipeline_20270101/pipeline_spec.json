@@ -1,0 +1,813 @@
+{
+  "pipeline": "llm-agent-big-study/content-ingestion-and-publish",
+  "scope_note": "受审范围：从原始材料/调研/提示词/术语/复现结果，到 data 与 prompt_lab 的结构化数据集，再到 index.html、workbench.html、docs/concept-glossary.md、prompt_lab/library.md 与 evidence/repro_runs.json 的入库-构建-门禁-发布链路。外链可达性探测（evidence/link_*）与人工 A/B 运行（evidence/personal_runs）属旁路证据，不在本账本范围。",
+  "datasets": [
+    {
+      "name": "ledger_items",
+      "source": "data/intake_ledger.json",
+      "extract": "ledger_items.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "整文件重写（主 Agent 编辑 data/intake_ledger.json）；按键 id 合并语义",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + id 唯一 180/180",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/ledger_items.jsonl",
+      "sla": {
+        "consumer": "tools/intake_check.py 门禁、docs/sources.md 编号溯源、批次报告",
+        "freshness": {
+          "max_staleness": "7d",
+          "measured_as": "data/intake_ledger.json 的 git 提交时间；10 批跨 2026-12-21..2026-12-31"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "intake_check：9 个必填字段 + 枚举 + placement 落点存在 + 报告覆盖每个 id",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1d",
+          "measured_as": "批次登记到提交的 git 时间差"
+        },
+        "availability": {
+          "target_pct": 100,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 0
+        },
+        "priority": "P1",
+        "owner": "内容主编排（批次入库会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "id",
+          "pattern": "^B[0-9]+-[0-9]{2}$"
+        },
+        {
+          "check": "not_null",
+          "column": "disposition"
+        },
+        {
+          "check": "not_null",
+          "column": "verify"
+        },
+        {
+          "check": "not_null",
+          "column": "status"
+        },
+        {
+          "check": "not_null",
+          "column": "type"
+        },
+        {
+          "check": "not_null",
+          "column": "title",
+          "severity": "warning",
+          "max_null_pct": 0.5,
+          "note": "filed 178/178 均非空；唯一空值在 deferred lead_only 条目 B6-28（unreachable），是否豁免待裁决"
+        },
+        {
+          "check": "accepted_values",
+          "column": "disposition",
+          "allowed": [
+            "prompt_entry",
+            "note_idea",
+            "source_registration",
+            "resource_list",
+            "duplicate",
+            "lead_only",
+            "process_meta"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "verify",
+          "allowed": [
+            "verified",
+            "unreachable",
+            "partial",
+            "not_applicable"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "status",
+          "allowed": [
+            "filed",
+            "deferred",
+            "rejected"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "type",
+          "allowed": [
+            "repo",
+            "site",
+            "x",
+            "shortlink",
+            "paper",
+            "article",
+            "course",
+            "tool",
+            "text",
+            "image",
+            "request"
+          ]
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 180,
+          "baseline_key": "ledger_items",
+          "method": "pct_delta",
+          "max_pct": 60
+        },
+        {
+          "check": "not_null",
+          "column": "placement",
+          "max_null_pct": 2.0,
+          "severity": "warning"
+        },
+        {
+          "check": "not_null",
+          "column": "dedupe_of",
+          "max_null_pct": 99.0,
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "name": "prompt_entries",
+      "source": "prompt_lab/prompts.json#entries",
+      "extract": "prompt_entries.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "prompt_lab/build_library.py 整文件重写 prompts.json（回写派生 stats）+ 渲染 library.md",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + 全量重建内容寻址（validate_platform 的 index.html 新鲜度比对）",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/prompt_entries.jsonl",
+      "sla": {
+        "consumer": "tools/build_index.py（首页提示词卡）、prompt_lab/build_library.py（library.md）、prompt_lab/evaluate_prompts.py",
+        "freshness": {
+          "max_staleness": "30d",
+          "measured_as": "prompt_lab/prompts.json 的 git 提交时间（随批次入库/修订变更）"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "build_library.validate：18 个必填字段、枚举合法、{{var}} 中英成对、英文 ≥ 40 词",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1d",
+          "measured_as": "条目定稿到 index.html 重建提交的时间差"
+        },
+        "availability": {
+          "target_pct": 100,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 0
+        },
+        "priority": "P1",
+        "owner": "内容主编排（批次入库会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "id",
+          "pattern": "^[A-Z]+-[0-9]+$"
+        },
+        {
+          "check": "not_null",
+          "column": "title"
+        },
+        {
+          "check": "not_null",
+          "column": "source_type"
+        },
+        {
+          "check": "not_null",
+          "column": "category"
+        },
+        {
+          "check": "not_null",
+          "column": "kind"
+        },
+        {
+          "check": "not_null",
+          "column": "action"
+        },
+        {
+          "check": "not_null",
+          "column": "risk"
+        },
+        {
+          "check": "accepted_values",
+          "column": "action",
+          "allowed": [
+            "revise",
+            "keep",
+            "new"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "source_type",
+          "allowed": [
+            "notes",
+            "platform",
+            "reference_project",
+            "chat_log",
+            "research"
+          ]
+        },
+        {
+          "check": "range",
+          "column": "zh_chars",
+          "min": 20
+        },
+        {
+          "check": "range",
+          "column": "en_chars",
+          "min": 200
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 64,
+          "baseline_key": "prompt_entries",
+          "method": "pct_delta",
+          "max_pct": 60
+        }
+      ]
+    },
+    {
+      "name": "glossary_entries",
+      "source": "data/concept_glossary.json#entries",
+      "extract": "glossary_entries.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "tools/build_glossary.py（--merge 从分片合并；默认只重渲染 docs/concept-glossary.md）",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + concept_lexicon_check 校验 md 与 json 同步",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/glossary_entries.jsonl",
+      "sla": {
+        "consumer": "tools/build_glossary.py（docs/concept-glossary.md）、tools/build_index.py（术语词典文档内嵌）",
+        "freshness": {
+          "max_staleness": "30d",
+          "measured_as": "data/concept_glossary.json 的 git 提交时间"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "build_glossary 融合规则 + concept_lexicon_check（id 唯一、分层枚举、md 同步）",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1d",
+          "measured_as": "词条合并到 docs/concept-glossary.md 重渲染提交的时间差"
+        },
+        "availability": {
+          "target_pct": 100,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 0
+        },
+        "priority": "P2",
+        "owner": "内容主编排（概念与词典会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "id",
+          "pattern": "^L[0-9]-[0-9]{2}$"
+        },
+        {
+          "check": "not_null",
+          "column": "zh"
+        },
+        {
+          "check": "not_null",
+          "column": "en"
+        },
+        {
+          "check": "not_null",
+          "column": "layer"
+        },
+        {
+          "check": "not_null",
+          "column": "group"
+        },
+        {
+          "check": "not_null",
+          "column": "station"
+        },
+        {
+          "check": "accepted_values",
+          "column": "layer",
+          "allowed": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "L7",
+            "L8"
+          ]
+        },
+        {
+          "check": "range",
+          "column": "definition_chars",
+          "min": 10
+        },
+        {
+          "check": "range",
+          "column": "elaboration_chars",
+          "min": 20
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 280,
+          "baseline_key": "glossary_entries",
+          "method": "pct_delta",
+          "max_pct": 40
+        }
+      ]
+    },
+    {
+      "name": "roadmap_nodes",
+      "source": "data/roadmap.json#nodes",
+      "extract": "roadmap_nodes.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "整文件重写 data/roadmap.json（概念图构建/修订脚本写入）",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + validate_platform 校验字段齐、无孤立节点、关系类型齐",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/roadmap_nodes.jsonl",
+      "sla": {
+        "consumer": "tools/build_index.py（首页概念图 NODES）、tools/validate_platform.py（roadmap 结构校验）",
+        "freshness": {
+          "max_staleness": "30d",
+          "measured_as": "data/roadmap.json 的 git 提交时间"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "validate_platform：10 个字段齐、id 唯一、无孤立节点、source 引用的 S 编号已登记",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1d",
+          "measured_as": "概念图修订到 index.html 重建提交的时间差"
+        },
+        "availability": {
+          "target_pct": 100,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 0
+        },
+        "priority": "P2",
+        "owner": "内容主编排（概念图谱会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "id",
+          "pattern": "^C[0-9]+$"
+        },
+        {
+          "check": "not_null",
+          "column": "title"
+        },
+        {
+          "check": "not_null",
+          "column": "domain"
+        },
+        {
+          "check": "not_null",
+          "column": "status"
+        },
+        {
+          "check": "accepted_values",
+          "column": "status",
+          "allowed": [
+            "核心",
+            "认知"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "domain",
+          "allowed": [
+            "Harness",
+            "Context",
+            "评测",
+            "Loop",
+            "Graph",
+            "元能力",
+            "基线",
+            "Prompt",
+            "集成"
+          ]
+        },
+        {
+          "check": "range",
+          "column": "purpose_chars",
+          "min": 10,
+          "note": "purpose 非空且 >= 10 字符（validate_platform 另查字段存在）"
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 60,
+          "baseline_key": "roadmap_nodes",
+          "method": "pct_delta",
+          "max_pct": 40
+        }
+      ]
+    },
+    {
+      "name": "roadmap_relations",
+      "source": "data/roadmap.json#relations",
+      "extract": "roadmap_relations.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "整文件重写 data/roadmap.json（与 nodes 同一文件，必须同事务提交）",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + 双向引用完整性（from/to 均指向已存在节点）",
+      "parent": "roadmap_nodes.json",
+      "quarantine_target": ".ctx/quarantine/roadmap_relations.jsonl",
+      "sla": {
+        "consumer": "tools/build_index.py（首页概念图 RELATIONS）、tools/validate_platform.py（关系类型与端点校验）",
+        "freshness": {
+          "max_staleness": "30d",
+          "measured_as": "data/roadmap.json 的 git 提交时间"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "validate_platform：type 属于 6 类枚举、from/to 都存在、6 种关系类型齐全",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1d",
+          "measured_as": "与 nodes 同提交，差值 0"
+        },
+        "availability": {
+          "target_pct": 100,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 0
+        },
+        "priority": "P2",
+        "owner": "内容主编排（概念图谱会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "type",
+          "allowed": [
+            "depends_on",
+            "verifies",
+            "produces",
+            "governs",
+            "repairs",
+            "maps_to"
+          ]
+        },
+        {
+          "check": "referential",
+          "column": "from",
+          "parent_table": "roadmap_nodes",
+          "parent_column": "id",
+          "max_orphan_pct": 0
+        },
+        {
+          "check": "referential",
+          "column": "to",
+          "parent_table": "roadmap_nodes",
+          "parent_column": "id",
+          "max_orphan_pct": 0
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 141,
+          "baseline_key": "roadmap_relations",
+          "method": "pct_delta",
+          "max_pct": 40
+        }
+      ]
+    },
+    {
+      "name": "repro_runs",
+      "source": "evidence/repro_runs.json#stations",
+      "extract": "repro_runs.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "tools/build_repro_runs.py 整文件重写 evidence/repro_runs.json 与 evidence/environment.json，并覆盖写 evidence/runs/*.txt",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + 产物无时间戳（重复运行内容一致）",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/repro_runs.jsonl",
+      "sla": {
+        "consumer": "tools/build_index.py（首页 REPRO_OK 统计）、tools/validate_platform.py（repro_runs 存在性）",
+        "freshness": {
+          "max_staleness": "7d",
+          "measured_as": "evidence/repro_runs.json 的 git 提交时间（每次复跑后提交）"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "build_repro_runs：21 个 SPECS 全部 status=pass、matches_expected=true、exit_code=selftest_exit_code=0",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1h",
+          "measured_as": "本地实跑 21 个复现脚本 + selftest 的墙钟"
+        },
+        "availability": {
+          "target_pct": 99,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 1
+        },
+        "priority": "P1",
+        "owner": "内容主编排（复现会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "not_null",
+          "column": "status"
+        },
+        {
+          "check": "accepted_values",
+          "column": "status",
+          "allowed": [
+            "pass",
+            "fail"
+          ]
+        },
+        {
+          "check": "range",
+          "column": "exit_code",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "check": "range",
+          "column": "selftest_exit_code",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "check": "range",
+          "column": "stderr_len",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 21,
+          "baseline_key": "repro_runs",
+          "method": "pct_delta",
+          "max_pct": 25
+        }
+      ]
+    },
+    {
+      "name": "research_evidence",
+      "source": "research/**/evidence.json#items",
+      "extract": "research_evidence.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "每篇调研包独立整文件写 research/<pack>/evidence.json（只增不改旧包）",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + audit_agent_surface 合同检查（字段/inference 枚举）",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/research_evidence.jsonl",
+      "sla": {
+        "consumer": "tools/audit_agent_surface.py（证据字段合同检查）、research/* 文档与概念抽取（evidence/concept_extraction_research.json）",
+        "freshness": {
+          "max_staleness": "30d",
+          "measured_as": "research/**/evidence.json 的 git 提交时间"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "audit_agent_surface：每条含 id/claim/confidence/authority/source/status 六字段",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "7d",
+          "measured_as": "调研完成到 evidence.json 提交的时间差"
+        },
+        "availability": {
+          "target_pct": 99,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 1
+        },
+        "priority": "P3",
+        "owner": "内容主编排（调研会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "not_null",
+          "column": "confidence"
+        },
+        {
+          "check": "not_null",
+          "column": "authority"
+        },
+        {
+          "check": "not_null",
+          "column": "status"
+        },
+        {
+          "check": "accepted_values",
+          "column": "confidence",
+          "allowed": [
+            "observed",
+            "derived",
+            "inferred"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "authority",
+          "allowed": [
+            "primary",
+            "secondary",
+            "local-measure",
+            "user-provided"
+          ]
+        },
+        {
+          "check": "range",
+          "column": "claim_chars",
+          "min": 4
+        },
+        {
+          "check": "range",
+          "column": "source_chars",
+          "min": 1
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 500,
+          "baseline_key": "research_evidence",
+          "method": "pct_delta",
+          "max_pct": 40
+        }
+      ]
+    },
+    {
+      "name": "md_docs",
+      "source": "**/*.md（内嵌清单 + 非内嵌归档清单）",
+      "extract": "md_docs.json",
+      "key": "id",
+      "load_mode": "merge",
+      "write_path": "人工/会话直接编辑 md；注册到 tools/build_index.py 的 DOC_GROUPS 或 NON_EMBEDDED_PREFIXES 后由 build_index 内嵌",
+      "idempotency_proof": "dq idempotency_rerun(id, merge) + validate_platform 的 index.html 新鲜度比对（重建内容与已提交一致）",
+      "parent": null,
+      "quarantine_target": ".ctx/quarantine/md_docs.jsonl",
+      "sla": {
+        "consumer": "tools/build_index.py（内嵌为阅读器文档）、tools/public_text.py（公开版去路径）、tools/validate_platform.py",
+        "freshness": {
+          "max_staleness": "30d",
+          "measured_as": "md 文件的 git 提交时间；与 index.html 的一致性由新鲜度比对强制"
+        },
+        "completeness": {
+          "min_pct": 100,
+          "expected_basis": "audit_agent_surface 未登记 md 检查 + validate_platform 文档存在性、卷标配对、S 编号登记",
+          "tolerance_rows": 0
+        },
+        "latency": {
+          "max_extract_to_publish": "1d",
+          "measured_as": "md 提交到 index.html 重建提交的时间差"
+        },
+        "availability": {
+          "target_pct": 100,
+          "window": "每次 push/PR 的 validate job",
+          "error_budget_min": 0
+        },
+        "priority": "P2",
+        "owner": "内容主编排（各主题会话）"
+      },
+      "checks": [
+        {
+          "check": "unique",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "embedded",
+          "allowed": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "check": "accepted_values",
+          "column": "archive",
+          "allowed": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "check": "range",
+          "column": "chars",
+          "min": 200
+        },
+        {
+          "check": "range",
+          "column": "lines",
+          "min": 5
+        },
+        {
+          "check": "idempotency_rerun",
+          "idempotency_key": "id",
+          "load_mode": "merge"
+        },
+        {
+          "check": "row_count_anomaly",
+          "min_rows": 150,
+          "baseline_key": "md_docs",
+          "method": "pct_delta",
+          "max_pct": 40
+        },
+        {
+          "check": "accepted_values",
+          "column": "h1",
+          "allowed": [
+            "True"
+          ],
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# 契约（人读版；机器基线见 contracts/roadmap_relations.schema.json）
+dataset: roadmap_relations
+source: data/roadmap.json#relations
+grain: 一条记录一行（141 行）
+key: id
+load_mode: merge
+write_path: 整文件重写 data/roadmap.json（与 nodes 同一文件，必须同事务提交）
+idempotency_proof: dq idempotency_rerun(id, merge) + 双向引用完整性（from/to 均指向已存在节点）
+required_non_null: []
+enums:
+  type: [depends_on, verifies, produces, governs, repairs, maps_to]
+warnings:
+  []
+columns: [id, from, to, type, note_chars]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/roadmap_relations.schema.json
+quarantine_target: .ctx/quarantine/roadmap_relations.jsonl
+owner: 内容主编排（概念图谱会话）

@@ -1,0 +1,94 @@
+{
+  "suite_name": "md_docs-dq",
+  "ran_at": "2026-12-31T17:13:46Z",
+  "rows_evaluated": 161,
+  "overall": "PASS",
+  "exit_code": 0,
+  "gates": [
+    {
+      "gate": "default",
+      "placement": null,
+      "results": [
+        {
+          "check": "unique",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "columns": [
+            "id"
+          ],
+          "sample_keys": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "embedded",
+          "sample_bad": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "archive",
+          "sample_bad": []
+        },
+        {
+          "check": "range",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "chars",
+          "min": 200,
+          "max": null,
+          "sample_bad": []
+        },
+        {
+          "check": "range",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "lines",
+          "min": 5,
+          "max": null,
+          "sample_bad": []
+        },
+        {
+          "check": "idempotency_rerun",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "idempotency_key": [
+            "id"
+          ],
+          "load_mode": "merge",
+          "rows_first_load": 161,
+          "distinct_keys": 161,
+          "delta_rows_second_load": 0,
+          "expect_delta_rows": 0,
+          "reason": "merge keyed on ['id']: second load adds 0 rows"
+        },
+        {
+          "check": "row_count_anomaly",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "rows": 161,
+          "note": "no baseline yet; only min_rows enforced"
+        },
+        {
+          "check": "accepted_values",
+          "severity": "warning",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "h1",
+          "sample_bad": []
+        }
+      ]
+    }
+  ],
+  "blocking_failures": 0,
+  "warning_failures": 0
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "roadmap_nodes",
+    "type": "json",
+    "connection": {
+      "method": "file",
+      "path": "<work>/extract/roadmap_nodes.json（由 extract_records.py 从 data/roadmap.json#nodes 抽取，工作目录不入库）"
+    },
+    "profiled_at": "2026-12-31T17:13:42Z",
+    "sample_rows": 60,
+    "sample_method": "json records, first 60 rows"
+  },
+  "schema": [
+    {
+      "name": "id",
+      "physical_type": "string",
+      "semantic_type": "identifier",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 60,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "title",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 60,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "domain",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 9,
+      "distinct_pct": 15.0
+    },
+    {
+      "name": "status",
+      "physical_type": "string",
+      "semantic_type": "enum",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "distinct_pct": 3.3333,
+      "accepted_values": [
+        "核心",
+        "认知"
+      ]
+    },
+    {
+      "name": "purpose_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 37,
+      "distinct_pct": 61.6667
+    },
+    {
+      "name": "trigger_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 31,
+      "distinct_pct": 51.6667
+    },
+    {
+      "name": "inputs_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "distinct_pct": 3.3333
+    },
+    {
+      "name": "outputs_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "distinct_pct": 5.0
+    },
+    {
+      "name": "evidence",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 59,
+      "distinct_pct": 98.3333
+    },
+    {
+      "name": "source",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 60,
+      "distinct_pct": 100.0
+    }
+  ],
+  "volume": {
+    "rows_total_estimate": 60,
+    "rows_per_day_steady": null,
+    "rows_per_day_peak": null,
+    "updates_per_day_estimate": null,
+    "bytes_per_row_estimate": 377,
+    "bytes_per_day_estimate": null,
+    "backfill_rows_total": null,
+    "_note": "row/day + total estimates require the human to supply true counts; only bytes_per_row is measurable from the sample."
+  },
+  "keys": {
+    "candidate_keys": [
+      "id",
+      "title",
+      "evidence",
+      "source"
+    ],
+    "idempotency_key_recommended": "id",
+    "composite_fallback": null
+  },
+  "update_pattern": {
+    "detected": "snapshot_replace",
+    "evidence": "构建脚本整文件覆盖写；样本无 created/updated/deleted 列（公开版 lint 禁止在数据里写时间戳键）",
+    "confidence": "medium",
+    "soft_delete_signal": "status 等状态字段（如台账 status=deferred/rejected）",
+    "resolved_by": "审查者人工裁决（profile_source 启发式因无时间戳列判 unknown）"
+  },
+  "watermark": {
+    "candidate": null,
+    "monotonic": null,
+    "covers": null,
+    "notes": "无时间戳列；新鲜度由 git 提交时间与 CI 运行记录提供"
+  },
+  "arrival": {
+    "cadence": "release（随每次入库提交整文件重写）",
+    "ordering_guarantee": "n/a（快照文件，无事件顺序）",
+    "delivery_semantics": "full snapshot replace",
+    "late_out_of_order": "不适用；迟到材料=人工补登新条目并重跑门禁"
+  },
+  "limits": {
+    "rate_limit": null,
+    "replica_lag_seconds": null,
+    "replayable": true,
+    "retention": "git 历史（全量快照，可回放到任意提交）"
+  },
+  "pii": [],
+  "owner": {
+    "team": "内容主编排（概念图谱会话）",
+    "contact": null,
+    "change_comms": "变更随同一次提交落地并重跑本目录门禁"
+  },
+  "sla": {
+    "consumer": "tools/build_index.py（首页概念图 NODES）、tools/validate_platform.py（roadmap 结构校验）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "data/roadmap.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "validate_platform：10 个字段齐、id 唯一、无孤立节点、source 引用的 S 编号已登记",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "概念图修订到 index.html 重建提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P2",
+    "owner": "内容主编排（概念图谱会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "blockers": [],
+  "load_semantics": {
+    "key": "id",
+    "load_mode": "merge",
+    "write_path": "整文件重写 data/roadmap.json（概念图构建/修订脚本写入）",
+    "idempotency_proof": "dq idempotency_rerun(id, merge) + validate_platform 校验字段齐、无孤立节点、关系类型齐"
+  }
+}

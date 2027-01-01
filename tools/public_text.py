@@ -327,6 +327,7 @@ AUX_LABELS.update({
     "stations/04_loop_harness/repro/reflection_anchor.py": "第 4 站复现（反思锚点）", "reflection_anchor.py": "反思锚点脚本",
     "stations/05_memory_state/repro/memory_lifecycle.py": "第 5 站复现（记忆生命周期）", "memory_lifecycle.py": "记忆生命周期脚本",
     "stations/06_multi_agent_graph/repro/mini_graph.py": "第 6 站复现（最小多角色图）", "mini_graph.py": "最小多角色图脚本",
+    "stations/06_multi_agent_graph/repro/clean_context_review.py": "第 6 站干净上下文复核脚本", "clean_context_review.py": "干净上下文复核脚本",
     "stations/07_eval_evidence/repro/mini_eval.py": "第 7 站复现（最小评测）", "mini_eval.py": "最小评测脚本",
     "stations/08_frameworks_finetune/repro/smolagents_repro.py": "第 8 站复现（smolagents）", "smolagents_repro.py": "smolagents 复现脚本",
     "stations/08_frameworks_finetune/repro/langgraph_repro.py": "第 8 站复现（LangGraph）", "langgraph_repro.py": "LangGraph 复现脚本",

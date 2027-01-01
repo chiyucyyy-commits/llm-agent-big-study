@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "glossary_entries",
+    "type": "json",
+    "connection": {
+      "method": "file",
+      "path": "<work>/extract/glossary_entries.json（由 extract_records.py 从 data/concept_glossary.json#entries 抽取，工作目录不入库）"
+    },
+    "profiled_at": "2026-12-31T17:13:41Z",
+    "sample_rows": 280,
+    "sample_method": "json records, first 280 rows"
+  },
+  "schema": [
+    {
+      "name": "id",
+      "physical_type": "string",
+      "semantic_type": "identifier",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 280,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "layer",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 9,
+      "distinct_pct": 3.2143
+    },
+    {
+      "name": "group",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 66,
+      "distinct_pct": 23.5714
+    },
+    {
+      "name": "station",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 9,
+      "distinct_pct": 3.2143
+    },
+    {
+      "name": "zh",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 280,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "en",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 280,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "definition_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 39,
+      "distinct_pct": 13.9286
+    },
+    {
+      "name": "elaboration_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 129,
+      "distinct_pct": 46.0714
+    },
+    {
+      "name": "has_confusable",
+      "physical_type": "bool",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "distinct_pct": 0.3571
+    },
+    {
+      "name": "related_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "distinct_pct": 1.0714
+    },
+    {
+      "name": "source_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 4,
+      "distinct_pct": 1.4286
+    },
+    {
+      "name": "jd_all",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 94,
+      "distinct_pct": 33.5714
+    },
+    {
+      "name": "jd_ai_share",
+      "physical_type": "float64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 84,
+      "distinct_pct": 30.0
+    }
+  ],
+  "volume": {
+    "rows_total_estimate": 280,
+    "rows_per_day_steady": null,
+    "rows_per_day_peak": null,
+    "updates_per_day_estimate": null,
+    "bytes_per_row_estimate": 308,
+    "bytes_per_day_estimate": null,
+    "backfill_rows_total": null,
+    "_note": "row/day + total estimates require the human to supply true counts; only bytes_per_row is measurable from the sample."
+  },
+  "keys": {
+    "candidate_keys": [
+      "id",
+      "zh",
+      "en"
+    ],
+    "idempotency_key_recommended": "id",
+    "composite_fallback": null
+  },
+  "update_pattern": {
+    "detected": "snapshot_replace",
+    "evidence": "构建脚本整文件覆盖写；样本无 created/updated/deleted 列（公开版 lint 禁止在数据里写时间戳键）",
+    "confidence": "medium",
+    "soft_delete_signal": "status 等状态字段（如台账 status=deferred/rejected）",
+    "resolved_by": "审查者人工裁决（profile_source 启发式因无时间戳列判 unknown）"
+  },
+  "watermark": {
+    "candidate": null,
+    "monotonic": null,
+    "covers": null,
+    "notes": "无时间戳列；新鲜度由 git 提交时间与 CI 运行记录提供"
+  },
+  "arrival": {
+    "cadence": "release（随每次入库提交整文件重写）",
+    "ordering_guarantee": "n/a（快照文件，无事件顺序）",
+    "delivery_semantics": "full snapshot replace",
+    "late_out_of_order": "不适用；迟到材料=人工补登新条目并重跑门禁"
+  },
+  "limits": {
+    "rate_limit": null,
+    "replica_lag_seconds": null,
+    "replayable": true,
+    "retention": "git 历史（全量快照，可回放到任意提交）"
+  },
+  "pii": [],
+  "owner": {
+    "team": "内容主编排（概念与词典会话）",
+    "contact": null,
+    "change_comms": "变更随同一次提交落地并重跑本目录门禁"
+  },
+  "sla": {
+    "consumer": "tools/build_glossary.py（docs/concept-glossary.md）、tools/build_index.py（术语词典文档内嵌）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "data/concept_glossary.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "build_glossary 融合规则 + concept_lexicon_check（id 唯一、分层枚举、md 同步）",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "词条合并到 docs/concept-glossary.md 重渲染提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P2",
+    "owner": "内容主编排（概念与词典会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "blockers": [],
+  "load_semantics": {
+    "key": "id",
+    "load_mode": "merge",
+    "write_path": "tools/build_glossary.py（--merge 从分片合并；默认只重渲染 docs/concept-glossary.md）",
+    "idempotency_proof": "dq idempotency_rerun(id, merge) + concept_lexicon_check 校验 md 与 json 同步"
+  }
+}

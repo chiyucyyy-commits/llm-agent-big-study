@@ -1,0 +1,9 @@
+{
+  "source": "roadmap_nodes",
+  "baseline_fields": 10,
+  "current_fields": 10,
+  "changes": [],
+  "overall_verdict": "safe",
+  "exit_code": 0,
+  "summary": "0 safe, 0 quarantine, 0 breaking"
+}

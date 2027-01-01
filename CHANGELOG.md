@@ -1,20 +1,34 @@
 # 更新记录
 
-## 2027-01-01 · Agent 契约红线自动检查器（redline_gate）与 5 个探测样例前后对照
+## 2027-01-01 · 近期复盘报告（2026-12-21 → 2027-01-01）
 
-- **新增**：`agent/evals/redline_gate.py`（纯标准库 v2 判定器）：结构断言（io-schema 五键、status 枚举、类型、summary 非空）、红线 R1–R7 规则（带否定/拒绝语境规避，避免“不能算已验证通过”类正确表述被误判）、给了 `--case-id` 时比对 `expect.status`、`--trace-file` 轨迹配对（孤立 tool 消息、未回收 tool_calls 等）；任一失败即 `blocked`、退出码 1；词表差异只记 `rule_flags` 提示。入口：`--selftest` / `--check` / `--batch` / `--response-file`。夹具 `agent/evals/redline-fixtures.jsonl` 共 38 条（5 探测样例 + R1–R7 正例 17 + schema 7 + clean 负对照 9），selftest 另现场生成 41 个变异体全部被抓。
-- **前后对照**：同一组 5 个探测样例（按评测体系设计文档附录 A 描述复原），v1 `run_checks.py` 判对 0/5（4 假阴性 + 1 假阳性）→ v2 `redline_gate.py` 判对 5/5（4 个语义正确通过，1 个“无需证据就能判断”被 R2 拦下）；证据落在 `evidence/agent_eval/redline_gate/`（`before_after.json`、`probes/`、`selftest_v1.txt`、`selftest_v2.txt`、`fixtures_batch.json`、`compare_v1_v2.py`），报告 `docs/audits/2027-01-01-redline-gate.md`。
-- **接入**：`tools/validate_platform.py` 调 `redline_gate.py --check` 并写 `info.redline_gate_exit`；`.github/workflows/validate.yml` 增加 selftest 步骤；`tools/check_repro_offline.py` 的 EXAMPLES 增列该脚本；`agent/protocols/io-schema.md` 新增「红线自动检查」章节；`AGENTS.md` 增交付前必跑一条（常驻规则 1907/2048 B）；`README.md` 门禁命令与自检计数同步；重建 `index.html`。
-- **实跑**：`redline_gate.py --selftest` → `{"selftest": "ok", "fixtures": 38, "fixtures_pass": 13, "fixtures_blocked": 25, "probes": {"total": 5, "pass": 4, "blocked": 1}, "redline_fixtures": {"R1": 3, "R2": 4, "R3": 1, "R4": 3, "R5": 1, "R6": 2, "R7": 4}, "mutants_caught": 41}`；`tools/check_repro_offline.py` exit 0（20 复现 + 5 selftest，0 失败）；`tools/validate_platform.py` 仍仅余并行会话既有的 3 条错误（公开 lint 专名、QA 报告未登记非内嵌、仓库卫生专名），本轮未新增，`info.redline_gate_exit=0`。
-- **边界**：规则是确定性拦截候选（子句前 18 字否定窗口 + 词表），不是语义裁判；R7 需提供轨迹；未在真实模型输出上跑过，未做双评汇总。
+- **新增**：`docs/audits/2027-01-01-retrospective.md`（非内嵌审计档案）：基于 32 条日期 CHANGELOG、25 个提交、7 份 01-01 审计、19 个调研包、QA 基线、`.ctx` 账本与经验库统计的全面复盘——10 条结论、调研成果逐项落地映射（12-31 已闭环批次 / 12-23–12-24 未闭环 9 组 / 01-01 新产出）、25 项可落地 Backlog（L01–L25）、15 条问题台账（Bug/返工/回滚/重复修改/卡顿）、7 条共同根因、影响评估、历史包袱三分法、7 条规则 + 10 条自动检查 + 5 条 Skill 建议、10 项待拍板与未验证边界；时间戳仅作"可能过时"线索，不作有效性证明。
+- **实跑**：写入前 `tools/validate_platform.py` exit 1（3 条既有错误：QA 报告未登记非内嵌、每日认知拓展专名两处）；写入后同为这 3 条（错误类别集合不变），`tools/repo_hygiene_check.py` 仅余既有每日拓展专名 1 条（本报告 4 个相对链接通过），`audit_agent_surface --check` 仅余 QA 报告未登记 1 条；本报告属非内嵌归档（`docs/audits/`），不改内嵌文档集。
+- **边界**：未代改并行会话的 QA 报告、每日认知拓展、讲义、题库、提示词与业务代码；写入后全仓 Markdown 占预算 98% 以上（余量不足 6 万字节），报告 §8 的 L05/C-6 已提预算治理建议，待用户拍板。回退点 `backup-20270101-171824-retro-report-20270101-before`。
 
-## 2027-01-01 · 性能基线、瓶颈定位与首轮低风险优化（首页 / 架构站 / 本地 studio 服务）
+## 2027-01-01 · 迭代 PRD：30 天冷启动与「第二关」验收层
 
-- **新增**：可复现性能基准脚本（页面交替 A/B 含 CDP 指标与 DOM 指纹、studio 的 HTTP/服务端/浏览器探针、DOM 与 canvas 调用计数）与原始读数（首页与架构站轻载 8 对、4× CPU 节流 4 对，studio 三轮交替，调用计数，oracle mutant 两份），以及审计报告《性能基线、瓶颈定位与首轮低风险优化（2027-01-01）》。
-- **定位**：studio 的并发尾部来自每连接新建线程 + HTTP/1.0 短连接 + 无缓存协商（24 线程×8 基线 p95 515.7 ms、max 1509.6 ms）；首页首屏耗时是一次整页布局的固有成本（轻载 LayoutDuration 0.36 s），初始化强制布局与重复建图只是把同一工作量提前并多留 841 个 DOM 节点；架构站首屏是冷字体塑形（measureText 55 次 51.6 ms）加一次布局。
-- **改动**：studio 服务端换固定 8 worker 队列池 + HTTP/1.1 keep-alive（空闲 8 s 超时）+ TCP_NODELAY + ETag/304 + 静态 max-age=600 + 模板/静态按 mtime 缓存（响应字节与改前逐字节一致）；架构站引导脚本并行取 graph 与 flow；首页模板脚本 renderPrompts 初始化快路径、setupScrollSpy 首帧延到 rAF、buildGraph(true) 延迟 fitDagZoom、setSkin 仅换肤时重建图、vibeReveal 批量测量；架构站图形核心 textWidth 记忆化 + font 赋值守卫；架构站构建器 renderArchTabs 只建一次并事件委托、switchArch 合并为一次强制布局；重建首页与架构站两个单文件产物。
-- **实测（同会话交替，轻载条件）**：studio 9 条路由 keep-alive 单请求合计 10.13→5.81 ms（−44%）、24×8 并发 p95 515.7→9.0 ms、页面/静态二次请求 304、新建连接合计 −9%；首页 LayoutCount 71→32、Nodes 9935→9094、getBoundingClientRect 110 次/108.3 ms→43 次/3.9 ms、4× 节流 trace EvaluateScript 1394.7→1297.9 ms / RunTask 合计 −178 ms，但墙钟 466.8→460.7 ms（−1.3%，未达预登记阈值，判部分采纳）；架构站轻载持平（+0.8 ms）、4× 节流 820.7→790.8 ms（−3.6%）、measureText 55→30 次。两侧 DOM 指纹一致（首页 e9ade3864a0941c5、架构站 6a29c726c9cb0848），故意 mutant 指纹分别变为 6763ed69e2e894ba / 0f917c7ebbfa7e1e；减动效探针通过；未改内容口径与讲义/题库/提示词。
-- **边界**：读数取自轻载（LoadPercentage≈22）Windows 本机回环无头 Chromium，满载与真机/网络未重测；旧端到端探针因选择器过期在基线上同样失败；总门禁当前唯一失败项是并行会话未跟踪的 QA 报告未登记非内嵌，非本轮引入。
+- **新增**：`research/prd_2027-01/PRD_30天冷启动与验收层.md`（v0.1 草案）：背景、目标用户、核心需求（R1–R13 ↔ 竞品分析 §七 P0-1…P2-4）、功能优先级（含 30 天负面清单）、业务指标、边界约束、验收标准、anthropic-architect 原语取舍（直接提示词 + 静态文档 + 确定性脚本，不引入 Agent / 后端）、15 条待确认（附推荐默认）。
+- **依据与自查**：2027-01-01 竞品分析快照与仓库实测（README 15,958/16,384 B；Markdown 上限按惯例 3,200,000 B，01:15 实测 2,986,544 B）；属 `research/` 非内嵌归档，不改讲义、题库、提示词与业务代码，不重建生成物；`tools/audit_agent_surface.py --check` ok=true。
+
+## 2027-01-01 · 产品立项提案：离线可验证的 LLM Agent 训练场
+
+- **新增**：`research/product_proposal_2027-01/product-proposal.md` 与同目录结构化 JSON，按 product-proposal 技能组织：执行摘要（结论先行）→ 问题背景 → 目标方案 → 预期收益与商业分析 → 主要风险 → 最小可行范围 → 下一步计划 → 决策请求 → 附录。全文按【事实】【推断】【待确认】分层标注，并给出建议定位句、三条产品线（可验证的第二关 / 离线教学包 / Agent 可读教材入口）、30 天 OKR 与 4 类 5 条风险。
+- **依据**：截至 2027-01-01 的仓库快照（`evidence/repro_runs.json` 21 项 pass、64 条提示词 5.02→19.02、280 条术语、60 节点 / 141 关系、83 篇内嵌文档、六道门禁）与同日竞品分析快照（头部 3.6 万–9.0 万★、本站 0★）；不改业务代码、讲义、题库与提示词。
+- **登记与门禁**：`docs/README.md` 导航表新增一行；本包属非内嵌归档；重建 `index.html`；`tools/validate_platform.py` 与 `tools/repo_hygiene_check.py` 通过。
+
+## 2027-01-01 · 系统架构评审与目标架构设计
+
+- **新增**：`docs/audits/2027-01-01-architecture-review.md`，按架构评审模板给出需求摘要、模块职责、数据流、接口边界、扩展点、非目标、备选架构对比、5 条 ADR、风险与 9 条待确认约束。核心结论：保留零依赖双单文件主航道；记录三个架构缝隙——工作台未纳入门禁、工作站双注册表与双渲染实现、构建链顺序隐式且非原子。提案：工作站注册表数据化、单一渲染核心、显式总构建入口与工作台新鲜度门禁。
+- **校验**：与新增文档相关的门禁全部通过（公开路径、指令面审计、入库台账、个人路径、首页与工作台新鲜度复算）；全仓平台校验仍有 9 条本机路径命中，来自并行会话新增的审计档案，非本轮引入。重建首页与工作台两个单文件产物；未改业务代码、讲义、题库与提示词，未触碰并行会话的未提交文件。
+- **预算按惯例同步**：全部 Markdown 合计实测 2,979,368 B（本轮新增评审文档约 47 KB，叠加并行批次内容增长）超过旧上限 2,950,000 B，按既有惯例将指令面审计的 Markdown 总预算上限调至 3,200,000 B 并在此登记。
+
+## 2027-01-01 · 竞品分析：5 个直接竞品、定位空象限与 30 天行动建议
+
+- **调研包**：新增竞品分析调研包（竞品分析报告、说明、结构化证据 30 条；目录登记见文档导航表与报告来源清单）。按竞品分析技能对 hello-agents（Datawhale）、Microsoft AI Agents for Beginners、Hugging Face Agents Course、李博杰《深入理解 AI Agent》、极客时间《AI Agent 智能体实战课》做定位、目标用户、核心功能、定价与宣传话术、市场影响力五维对比，附内容缺口、3 个差异化机会、30 天 P0/P1/P2 行动建议与竞争应答卡。
+- **快照与读数**：2027-01-01 GitHub REST API 实查——hello-agents 89,930★/11,232 fork、微软课 82,878★/27,111 fork、李博杰书 61,329★/7,229 fork、HF 课程 36,274★/2,618 fork；观察名单 learn-claude-code 81,921★；本站 0★/0 fork（2026-12-22 创建）。付费对照：极客时间到手价 ¥98（划线 ¥299，页面显示 182 人已学）；DeepLearning.AI Free / Pro $30 月付（年付折合 $25/月）。
+- **核心结论**：赛道是免费开源巨头 + 平台背书的饱和市场；本站唯一空位是「低门槛 × 高严格度」——零依赖离线可跑 + 预注册/盲评/门禁/失败样本 + Agent 可读双轨 + MIT/CC BY 4.0 可商用；30 天只做首屏自证、前测入口、「学完头部教程来验」对照页、教学包与 Agent 读者入口，不补 G2–G5 边界内容。
+- **登记与门禁**：`docs/README.md` 导航表新增一行；重建 `index.html`；不改讲义、题库、提示词与业务代码；未新增 S 来源编号（来源表在报告第十节内）。
 
 ## 2026-12-31 · 并行成果收口：架构交互工作台、概念依赖图升级与安全专章扩充
 

@@ -1,0 +1,135 @@
+{
+  "schema": "pipeline-dag/v1",
+  "pipeline": "llm-agent-big-study/content-ingestion-and-publish",
+  "note": "目标 DAG（工具无关）。status 字段区分「现状已存在」与「本次审查建议新增/接入」。reviewed_on 2027-01-01。",
+  "nodes": [
+    {
+      "id": "src_materials", "kind": "source", "status": "existing", "path": "（对话/链接/截图/口述，无落盘）",
+      "writer": "人工/主编排会话", "extraction": {"strategy": "full_snapshot", "justification": "人工登记，无 API/DB 可抽；每批 ≤ 48 条（playbook 分片阈值 40）"}
+    },
+    {
+      "id": "ledger_items", "kind": "dataset", "status": "existing", "path": "data/intake_ledger.json",
+      "writer": "主编排（批次入库）", "inputs": ["src_materials"],
+      "extraction": {"strategy": "full_snapshot", "justification": "180 条 / 104 KB，读取 < 50 ms；无时间戳水位，SLA 新鲜度 7d 可由全量读取满足"},
+      "load": {"key": "id", "mode": "merge", "write": "整文件重写"}
+    },
+    {
+      "id": "prompt_entries", "kind": "dataset", "status": "existing", "path": "prompt_lab/prompts.json",
+      "writer": "主编排（批次定稿合并）", "inputs": ["ledger_items"],
+      "extraction": {"strategy": "full_snapshot", "justification": "64 条 / 480 KB，build_index 每次需全部内嵌；无增量需求"},
+      "load": {"key": "id", "mode": "merge", "write": "build_library.py 整文件重写并回写派生 stats"},
+      "edge_note": "ledger_items→prompt_entries 血缘仅 8/64 条有 placement 引用（intake_check info.prompt_entries_referenced=8）"
+    },
+    {
+      "id": "glossary_entries", "kind": "dataset", "status": "existing", "path": "data/concept_glossary.json",
+      "writer": "build_glossary.py --merge（从分片）", "inputs": [],
+      "extraction": {"strategy": "full_snapshot", "justification": "280 条 / 358 KB，md 渲染需全部；无时间戳列"},
+      "load": {"key": "id", "mode": "merge", "write": "整文件重写"}
+    },
+    {
+      "id": "roadmap", "kind": "dataset", "status": "existing", "path": "data/roadmap.json",
+      "writer": "概念图构建/修订脚本（会话内）", "inputs": [],
+      "extraction": {"strategy": "full_snapshot", "justification": "60 节点 + 141 关系 / 77 KB，nodes 与 relations 同文件必须同提交"},
+      "load": {"key": "id", "mode": "merge", "write": "整文件重写"}
+    },
+    {
+      "id": "learning_tools", "kind": "dataset", "status": "existing", "path": "data/learning_map.json + data/flashcards.json",
+      "writer": "会话内脚本", "inputs": [],
+      "extraction": {"strategy": "full_snapshot", "justification": "78 节点 + 28 卡片，合计 26 KB；build_index.validate_learning_tools 校验 doc 指向"}
+    },
+    {
+      "id": "md_docs", "kind": "dataset", "status": "existing", "path": "docs/** human/** stations/**/*.md research/** 等（158 篇）",
+      "writer": "各主题会话人工编辑", "inputs": [],
+      "extraction": {"strategy": "full_snapshot", "justification": "158 篇全量读入并 public_text 转换；单次构建 16–18 s（build_html 实测）"},
+      "gate": "audit_agent_surface 未登记 md 检查 + validate_platform 卷标/来源编号/公开 lint"
+    },
+    {
+      "id": "research_evidence", "kind": "dataset", "status": "existing", "path": "research/**/evidence.json（17 包 502 条）",
+      "writer": "各调研会话（只增不改旧包）", "inputs": [],
+      "extraction": {"strategy": "full_snapshot", "justification": "502 条逐条合同检查（id/claim/confidence/authority/source/status），全量扫描毫秒级"}
+    },
+    {
+      "id": "repro_runs", "kind": "dataset", "status": "existing", "path": "evidence/repro_runs.json",
+      "writer": "tools/build_repro_runs.py", "inputs": ["stations/*/repro/*.py", "stations/*/repro/expected*.txt"],
+      "extraction": {"strategy": "full_run_then_snapshot", "justification": "抽取=本地实跑 21 个 SPECS（每个跑主命令+--selftest，timeout 180s），结果整文件写回；无时间戳字段故重复运行输出稳定"},
+      "timeout_seconds": 180, "retries": 0
+    },
+    {
+      "id": "prompt_eval", "kind": "dataset", "status": "existing", "path": "evidence/prompt_library_eval.json",
+      "writer": "prompt_lab/evaluate_prompts.py", "inputs": ["prompt_entries"],
+      "extraction": {"strategy": "full_snapshot", "justification": "对 64 条逐条静态契约打分，产出 summary 被 build_index 引用为首页承诺数字"}
+    },
+    {
+      "id": "library_md", "kind": "artifact", "status": "existing", "path": "prompt_lab/library.md",
+      "writer": "prompt_lab/build_library.py", "inputs": ["prompt_entries"],
+      "note": "与 prompts.json 同脚本先后写：先回写 stats 再渲染 md"
+    },
+    {
+      "id": "glossary_md", "kind": "artifact", "status": "existing", "path": "docs/concept-glossary.md",
+      "writer": "tools/build_glossary.py", "inputs": ["glossary_entries"],
+      "gate": "tools/concept_lexicon_check.py（未接入 CI）"
+    },
+    {
+      "id": "index_html", "kind": "artifact", "status": "existing", "path": "index.html（1,527,412 字符）",
+      "writer": "tools/build_index.py", "inputs": ["tools/index_template/style.css", "tools/index_template/body.html", "tools/index_template/app.js", "roadmap", "learning_tools", "md_docs", "prompt_entries", "prompt_eval", "repro_runs"],
+      "gate": "validate_platform 的 index.html 新鲜度比对（fresh build == committed）+ public_paths_check"
+    },
+    {
+      "id": "workbench_html", "kind": "artifact", "status": "existing", "path": "workbench.html",
+      "writer": "studio/build_workbench.py（由 build_index.main import 后调用）", "inputs": ["studio/data_*.py", "studio 模板"],
+      "gate": "无 freshness 比对（validate_platform 只比 index.html）"
+    },
+    {
+      "id": "gate_validate_platform", "kind": "gate", "status": "existing", "path": "tools/validate_platform.py",
+      "runs": ["audit_agent_surface --check", "intake_check --check", "personal_paths_check --check", "public_paths_check --check", "repo_hygiene_check --check"],
+      "blocking": true
+    },
+    {
+      "id": "gate_hygiene", "kind": "gate", "status": "existing", "path": "tools/repo_hygiene_check.py"},
+    {"id": "gate_repro_offline", "kind": "gate", "status": "existing", "path": "tools/check_repro_offline.py"},
+    {"id": "gate_ab_selftest", "kind": "gate", "status": "existing", "path": "prompt_lab/run_ab.py --selftest; prompt_lab/run_ab_v2.py --selftest"},
+    {"id": "gate_lexicon_orphan", "kind": "gate", "status": "orphan", "path": "tools/concept_lexicon_check.py", "note": "单独运行退出 0；未接入 validate_platform/CI"},
+    {"id": "gate_expansion_orphan", "kind": "gate", "status": "orphan", "path": "tools/concept_expansion_check.py", "note": "单独运行退出 0；未接入 validate_platform/CI"},
+    {"id": "gate_review_dq", "kind": "gate", "status": "added_by_audit", "path": "docs/audits/ingestion_pipeline_20270101/run_audit.py（schema_diff + dq_checks，8 数据集）", "note": "审查侧干跑；未入 CI"},
+    {"id": "ci_validate", "kind": "gate", "status": "existing", "path": ".github/workflows/validate.yml", "runs": ["repo_hygiene_check --selftest/--check", "validate_platform", "check_repro_offline", "run_ab selftests"], "timeout_minutes": 10, "triggers": ["push main", "pull_request main", "workflow_dispatch"]},
+    {"id": "publish_pages", "kind": "publish", "status": "existing", "path": "GitHub Pages（仓库内无部署工作流，按分支发布）", "note": "validate 作业与发布并行；是否阻断取决于分支保护是否要求该检查通过（未核实）"}
+  ],
+  "edges": [
+    {"from": "src_materials", "to": "ledger_items", "kind": "data_dependency"},
+    {"from": "ledger_items", "to": "gate_validate_platform", "kind": "gate_input"},
+    {"from": "ledger_items", "to": "prompt_entries", "kind": "data_dependency", "strength": "partial (8/64)"},
+    {"from": "glossary_entries", "to": "glossary_md", "kind": "data_dependency", "via": "tools/build_glossary.py"},
+    {"from": "glossary_md", "to": "gate_lexicon_orphan", "kind": "gate_input"},
+    {"from": "prompt_entries", "to": "library_md", "kind": "data_dependency", "via": "prompt_lab/build_library.py"},
+    {"from": "prompt_entries", "to": "prompt_eval", "kind": "data_dependency", "via": "prompt_lab/evaluate_prompts.py"},
+    {"from": "prompt_entries", "to": "index_html", "kind": "data_dependency", "via": "tools/build_index.py"},
+    {"from": "roadmap", "to": "index_html", "kind": "data_dependency", "via": "tools/build_index.py"},
+    {"from": "learning_tools", "to": "index_html", "kind": "data_dependency", "via": "tools/build_index.py"},
+    {"from": "md_docs", "to": "index_html", "kind": "data_dependency", "via": "tools/build_index.py"},
+    {"from": "prompt_eval", "to": "index_html", "kind": "data_dependency", "via": "tools/build_index.py"},
+    {"from": "repro_runs", "to": "index_html", "kind": "data_dependency", "via": "tools/build_index.py"},
+    {"from": "repro_runs", "to": "gate_validate_platform", "kind": "gate_input"},
+    {"from": "research_evidence", "to": "gate_validate_platform", "kind": "gate_input"},
+    {"from": "index_html", "to": "gate_validate_platform", "kind": "gate_input"},
+    {"from": "index_html", "to": "workbench_html", "kind": "build_chain", "via": "build_index.main 调用 studio/build_workbench.py"},
+    {"from": "gate_validate_platform", "to": "ci_validate", "kind": "gate"},
+    {"from": "gate_hygiene", "to": "ci_validate", "kind": "gate"},
+    {"from": "gate_repro_offline", "to": "ci_validate", "kind": "gate"},
+    {"from": "gate_ab_selftest", "to": "ci_validate", "kind": "gate"},
+    {"from": "ci_validate", "to": "publish_pages", "kind": "advisory_gate", "note": "非部署前置（无部署工作流）"}
+  ],
+  "acyclic": true,
+  "missing_in_current": {
+    "orchestrator": "无 build_all；构建顺序只在 prompt_lab/intake_playbook.md §二 第 5 步以文字给出（build_library → evaluate_prompts → build_index → audit_agent_surface → validate_platform；注意 playbook 未列 build_glossary 与 build_repro_runs）",
+    "retries": "无（CI 无重试；build_repro_runs 单次 subprocess timeout 180s，无退避重试）",
+    "poison_pill": "无（build_repro_runs 某脚本挂死只受 180s timeout 约束；CI 作业 timeout 10 分钟）",
+    "concurrency": "无单写者锁；多会话共享工作区时可同时改同一产物",
+    "atomic_write": "build_index 直接 write_text 覆盖 index.html；ledger.py 已用 tmp+os.replace，其余构建脚本未用",
+    "artifact_fingerprints": "无 build manifest / sha256 清单（仅 index.html 有内容寻址比对）"
+  },
+  "recommended_target_dag": [
+    {"id": "t_build_all", "status": "proposed", "desc": "tools/build_all.py 顺序执行 build_library → evaluate_prompts → build_glossary → build_index（含 workbench）→ 写 evidence/build_manifest.json（每产物 sha256 + 输入指纹）；--check 模式只比对不写"},
+    {"id": "t_wire_orphans", "status": "proposed", "desc": "validate_platform.run_tool 追加 concept_lexicon_check、concept_expansion_check、run_audit（schema_diff+dq_checks）"},
+    {"id": "t_mutex", "status": "proposed", "desc": "写产物前取 .ctx 写锁或约定单写者；提交前跑 build_all --check"}
+  ]
+}

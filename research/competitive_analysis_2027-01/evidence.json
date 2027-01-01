@@ -1,0 +1,248 @@
+{
+  "schema": "evidence/v1",
+  "author": "池鱼cy",
+  "collected_at": "2027-01-01",
+  "scope": "LLM Agent Big Study 竞品分析：hello-agents、Microsoft AI Agents for Beginners、Hugging Face Agents Course、李博杰《深入理解 AI Agent》、极客时间《AI Agent 智能体实战课》与观察名单 learn-claude-code；2027-01-01 GitHub REST API 与官方页面快照",
+  "items": [
+    {
+      "id": "EV-CA-01",
+      "claim": "datawhalechina/hello-agents 在 2027-01-01 API 快照为 89,930 star、11,232 fork、202 open issues，创建于 2025-09-07，最近 push 2026-12-07，许可显示 NOASSERTION（Other）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/datawhalechina/hello-agents",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-CA-02",
+      "claim": "hello-agents README 自述为 Datawhale 社区『系统性智能体学习教程』《从零开始构建智能体》，分 5 部分 16 章（含低代码、框架、自研框架 HelloAgents、记忆与检索、上下文工程、通信协议、Agentic-RL、性能评估、4 个综合项目），面向有 Python 基础的 AI 开发者/软件工程师/在校学生/自学者，完全免费，并提到续作 How-Agentic 与 Agent Learning Hub",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/datawhalechina/hello-agents/main/README.md",
+      "status": "verified_primary_readme"
+    },
+    {
+      "id": "EV-CA-03",
+      "claim": "microsoft/ai-agents-for-beginners 在 2027-01-01 API 快照为 82,878 star、27,111 fork、0 open issues，创建于 2024-11-28，最近 push 2026-12-11，许可 MIT",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/microsoft/ai-agents-for-beginners",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-CA-04",
+      "claim": "Microsoft AI Agents for Beginners README 自述『18 Lessons to Get Started Building AI Agents』『A course teaching everything you need to know to start building AI Agents』，提供 50+ 语言翻译（含简体中文），每课含文字、尽量配视频与 Python/.NET 样例，主线为 Microsoft Agent Framework 与 Microsoft Foundry Agent Service，云端样例需要 Azure 订阅",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/microsoft/ai-agents-for-beginners/main/README.md",
+      "status": "verified_primary_readme"
+    },
+    {
+      "id": "EV-CA-05",
+      "claim": "huggingface/agents-course 在 2027-01-01 API 快照为 36,274 star、2,618 fork、211 open issues，创建于 2025-01-16，最近 push 2026-12-01，许可 Apache-2.0",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/huggingface/agents-course",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-CA-06",
+      "claim": "Hugging Face Agents Course README 列出 4 个单元（Introduction to Agents、Frameworks 覆盖 smolagents / LlamaIndex / LangGraph、Agentic RAG、Final Project 含自动评测与 leaderboard）与 3 个加餐（function-calling 微调、Observability and Evaluation、Agents in Games with Pokemon）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/huggingface/agents-course/main/README.md",
+      "status": "verified_primary_readme"
+    },
+    {
+      "id": "EV-CA-07",
+      "claim": "HF Agents Course 单元 0 页面自述免费课程『from beginner to expert』，认证完全免费，分三条路径（旁听 / 完成 Unit 1 得 fundamentals 证书 / 再加一个 use case 作业与 final challenge 得 completion 证书），无截止日期，建议每周 3–4 小时、约 6 周，需电脑与 Hugging Face 账号，配 Discord 学习小组与排行榜",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://huggingface.co/learn/agents-course/en/unit0/introduction",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-CA-08",
+      "claim": "bojieli/ai-agent-book 在 2027-01-01 API 快照为 61,329 star、7,229 fork、9 open issues，创建于 2025-09-09，最近 push 2026-12-10，许可 Apache-2.0",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/bojieli/ai-agent-book",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-CA-09",
+      "claim": "李博杰《深入理解 AI Agent：设计原理与工程实践》README 以『Agent = LLM + 上下文 + 工具』为主轴，10 章正文、111 个配套实验、PDF/EPUB 离线版与 15 种以上语言版本，实验需 Python 3.11–3.13、uv/pip 及自备模型 API Key（部分可走 Ollama）",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://raw.githubusercontent.com/bojieli/ai-agent-book/main/README.md",
+      "status": "verified_primary_readme"
+    },
+    {
+      "id": "EV-CA-10",
+      "claim": "极客时间《AI Agent 智能体实战课》目录页显示：周文洋（微软 MVP）主讲，视频课已完结共 56 讲，到手价 98（划线 299），新人学习立返 50% 购课币，飙升榜第 6 名，182 人已学",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://time.geekbang.org/course/intro/100775901/catalog",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-CA-11",
+      "claim": "极客时间课程介绍页宣传语为『手把手带你搭建属于自己的智能体』，『你将获得』为 AI Agent 基本概念 / 主流 Agent 框架 / AI 产品设计思想 / 成为 AI 时代稀缺人才，适合人群为产品经理、项目经理、开发人员、CTO、计算机专业学生，并称配套模板与实验手册",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://time.geekbang.org/course/intro/100775901/intro",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-CA-12",
+      "claim": "极客时间课程目录 8 章 56 讲主线为 GPTs、智能客服（Assistants API）、FastGPT 知识库、AutoGen、模型部署与 RAG、商业落地与 ChatGLM3 微调、DB-GPT 数据分析",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://time.geekbang.org/course/intro/100775901/catalog",
+      "status": "verified_primary_page"
+    },
+    {
+      "id": "EV-CA-13",
+      "claim": "观察名单 shareAI-lab/learn-claude-code 在 2027-01-01 API 快照为 81,921 star、13,005 fork、127 open issues，许可 MIT，描述为『Bash is all you need - A nano claude code–like agent harness, built from 0 to 1』，创建于 2025-06-29，最近 push 2026-11-15",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/repos/shareAI-lab/learn-claude-code",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-CA-14",
+      "claim": "付费锚点 DeepLearning.AI：Free $0 可看课程视频；Pro 月付 $30/月，年付折合 $25/月（$300/年），含 hands-on labs、Professional Certificates 等",
+      "confidence": "observed",
+      "authority": "secondary",
+      "source": "https://learn.deeplearning.ai/membership",
+      "status": "search_snippet_membership_paywall_not_checked"
+    },
+    {
+      "id": "EV-CA-15",
+      "claim": "本站 chiyucyyy-commits/llm-agent-big-study 在 2027-01-01 API 查询为 0 star、0 fork、0 open issues，创建于 2026-12-22，最近 push 2026-12-31，许可 MIT，homepage 为 GitHub Pages 在线地址",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://api.github.com/search/repositories?q=repo:chiyucyyy-commits/llm-agent-big-study",
+      "status": "verified_primary_api"
+    },
+    {
+      "id": "EV-CA-16",
+      "claim": "本站 README 自述：五层骨架（Prompt / Context / Harness / Loop / Graph）与十站五件套；20/20 复现与预期一致；64 条中英提示词（原版均值 5.02 → 优化版 19.02）；83 篇内嵌文档、280 条术语、60 概念节点 / 141 关系、28 张速记卡；前测 22 题 100 分、后测 80 分及格 + 三条一票否决、第 9 站 80 分 + 5 条硬门禁；代码 MIT、讲义与文档 CC BY 4.0",
+      "confidence": "observed",
+      "authority": "primary",
+      "source": "https://github.com/chiyucyyy-commits/llm-agent-big-study/blob/main/README.md",
+      "status": "verified_primary_readme"
+    },
+    {
+      "id": "EV-CA-17",
+      "claim": "既有拆解报告记录 hello-agents 第 4/7/8/9/10/11/12 章本地示例的实跑结果：部分跑通、部分因缺 API Key、Neo4j、TF-IDF 未 fit、依赖或接口错位失败；该结论只对该固定 commit 成立",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "research/hello_agents/拆解报告.md",
+      "status": "prior_local_run_record"
+    },
+    {
+      "id": "EV-CA-18",
+      "claim": "本站开源原型对照记录：hello-agents 的 LICENSE.txt 为 CC BY-NC-SA 4.0（GitHub 显示 NOASSERTION）；本站为代码 MIT + 内容 CC BY 4.0；本站第 9 站公开靶子为 hello-agents 第 7 章 my_calculator_tool.py，实测复现 -5 + 3 等失败",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "docs/open_source_prototypes.md",
+      "status": "repo_doc_verified"
+    },
+    {
+      "id": "EV-CA-19",
+      "claim": "本站覆盖差距已登记 G1–G9：多模态/浏览器/游戏、生产部署、微调训练、框架全景、rerank 实测、三权分离理论、BFCL/GAIA 基准等；并列出『平台比公开课程多做的部分』：失败样本、证据与冻结、治理层、可复核输出",
+      "confidence": "observed",
+      "authority": "local-measure",
+      "source": "docs/coverage-gap.md",
+      "status": "repo_doc_verified"
+    },
+    {
+      "id": "EV-CA-20",
+      "claim": "按 2027-01-01 快照与创建日计算：hello-agents 481 天、日均约 186.97 star；微软课 764 天、约 108.48；李博杰书 479 天、约 128.04；HF 课程 715 天、约 50.73；learn-claude-code 551 天、约 148.68；本站 10 天、0",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "S1/S3/S5/S8/S12/S14 GitHub API 快照，2027-01-01",
+      "status": "computed_from_snapshot"
+    },
+    {
+      "id": "EV-CA-21",
+      "claim": "fork/star 比例：hello-agents 12.5%、微软课 32.7%、HF 课程 7.2%、李博杰书 11.8%、learn-claude-code 15.9%；微软课最高，提示大量 fork 运行代码的行为",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "S1/S3/S5/S8/S12 GitHub API 快照，2027-01-01",
+      "status": "computed_from_snapshot"
+    },
+    {
+      "id": "EV-CA-22",
+      "claim": "定位图判断：五家竞品分别占据付费低门槛低严格度（极客时间）、官方入门（微软）、平台证书（HF）、中文社区广度（hello-agents）、体系书深度（李博杰书）；『低门槛 × 高严格度』象限为空，是本站相对空位",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "本报告第四节 4.1 与 4.3 的对比表",
+      "status": "analysis_inference"
+    },
+    {
+      "id": "EV-CA-23",
+      "claim": "话术诊断：五家竞品主标题均为具体对象+结果+形态（从零开始构建智能体 / 18 课 / from beginner to expert / 10 章 111 实验 / 手把手搭建），本站主标题『让AI更会用AI』为抽象口号，缺对象、结果、证据前置",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "S2/S4/S7/S9/S11 与本报告 4.4 话术矩阵",
+      "status": "analysis_inference"
+    },
+    {
+      "id": "EV-CA-24",
+      "claim": "差异化机会 1（可验证的『第二关』）：竞品均未提供预注册判据、冻结 rubric、硬门禁与失败样本组合；本站具备前测诊断、每站诊断题、rubric 硬门禁与公开靶子实测，可承接头部教程的存量学习者与教学者",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "本报告第六节 机会 1；README.md；docs/coverage-gap.md",
+      "status": "analysis_inference"
+    },
+    {
+      "id": "EV-CA-25",
+      "claim": "差异化机会 2（零依赖离线课堂）：微软需 Azure 订阅与账号、HF 需账号与在线 Spaces、hello-agents 与李博杰书多数实验需 API Key 与依赖，极客时间为视频；只有本站可在无网无账号环境以 Python 标准库跑通 20 个复现并配教学包",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "S4/S6/S7/S9/S10 与本站 README.md",
+      "status": "analysis_inference"
+    },
+    {
+      "id": "EV-CA-26",
+      "claim": "差异化机会 3（Agent 可读教材与证据品牌）：竞品未提供 AGENTS.md、能力规范、IO/失败回退契约与可机检自检集；本站具备 AGENTS.md、agent/ 契约、AC-01…AC-13 与 run_checks.py 离线判定器，并可用 20/20 复现、5.02→19.02 提示词分等硬读数背书",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "本报告第六节 机会 3；AGENTS.md；agent/evals/basic-checks.jsonl",
+      "status": "analysis_inference"
+    },
+    {
+      "id": "EV-CA-27",
+      "claim": "30 天行动建议按 P0 首屏与自证、P1 前测入口/对照页/教学包/Agent 入口/两渠道首发、P2 发版/种子 issue/指标看板/可选英文 README 排序，并附验收标准与『不做什么』负面清单",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "本报告第七节",
+      "status": "analysis_recommendation"
+    },
+    {
+      "id": "EV-CA-28",
+      "claim": "极客时间课程主线工具（GPTs、Assistants API、FastGPT、AutoGen、ChatGLM3、DB-GPT）相对 2026–2027 年的 Harness / Coding Agent 话题偏早期，工具时效性是其内容风险",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "https://time.geekbang.org/course/intro/100775901/catalog（目录逐讲标题）",
+      "status": "analysis_inference"
+    },
+    {
+      "id": "EV-CA-29",
+      "claim": "本站应坚持既有边界（G2 多模态/浏览器/游戏、G3 生产部署、G4 微调训练、G5 框架全景与低代码、G1 在线大模型横向实验），不因竞品覆盖广而扩张主线",
+      "confidence": "derived",
+      "authority": "local-measure",
+      "source": "docs/coverage-gap.md 第五节 G1–G9",
+      "status": "derived_from_repo_policy"
+    },
+    {
+      "id": "EV-CA-30",
+      "claim": "竞争应答卡覆盖 6 类常见异议（为何不选 hello-agents / 微软 / HF / 李博杰书 / 极客时间 / 你们 0 星），并给出 3 条反向提问与赢单/丢单主题",
+      "confidence": "inferred",
+      "authority": "local-measure",
+      "source": "本报告第八节",
+      "status": "analysis_recommendation"
+    }
+  ]
+}

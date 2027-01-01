@@ -1,0 +1,9 @@
+{
+  "source": "md_docs",
+  "baseline_fields": 9,
+  "current_fields": 9,
+  "changes": [],
+  "overall_verdict": "safe",
+  "exit_code": 0,
+  "summary": "0 safe, 0 quarantine, 0 breaking"
+}

@@ -1,0 +1,19 @@
+# 契约（人读版；机器基线见 contracts/md_docs.schema.json）
+dataset: md_docs
+source: **/*.md（内嵌清单 + 非内嵌归档清单）
+grain: 一条记录一行（161 行）
+key: id
+load_mode: merge
+write_path: 人工/会话直接编辑 md；注册到 tools/build_index.py 的 DOC_GROUPS 或 NON_EMBEDDED_PREFIXES 后由 build_index 内嵌
+idempotency_proof: dq idempotency_rerun(id, merge) + validate_platform 的 index.html 新鲜度比对（重建内容与已提交一致）
+required_non_null: []
+enums:
+  embedded: [True, False]
+  archive: [True, False]
+warnings:
+  - accepted_values h1: 
+columns: [id, embedded, archive, chars, lines, h1, h2_count, fenced_blocks, has_volatile_marker]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/md_docs.schema.json
+quarantine_target: .ctx/quarantine/md_docs.jsonl
+owner: 内容主编排（各主题会话）

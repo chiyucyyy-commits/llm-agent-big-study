@@ -1,0 +1,44 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "exit_code",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "selftest_exit_code",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "matches_expected",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "expected_sha256",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "stdout_path",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "stderr_len",
+      "type": "int64",
+      "nullable": false
+    }
+  ]
+}

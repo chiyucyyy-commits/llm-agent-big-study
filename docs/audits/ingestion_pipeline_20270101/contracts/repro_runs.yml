@@ -1,0 +1,18 @@
+# 契约（人读版；机器基线见 contracts/repro_runs.schema.json）
+dataset: repro_runs
+source: evidence/repro_runs.json#stations
+grain: 一条记录一行（21 行）
+key: id
+load_mode: merge
+write_path: tools/build_repro_runs.py 整文件重写 evidence/repro_runs.json 与 evidence/environment.json，并覆盖写 evidence/runs/*.txt
+idempotency_proof: dq idempotency_rerun(id, merge) + 产物无时间戳（重复运行内容一致）
+required_non_null: [status]
+enums:
+  status: [pass, fail]
+warnings:
+  []
+columns: [id, status, exit_code, selftest_exit_code, matches_expected, expected_sha256, stdout_path, stderr_len]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/repro_runs.schema.json
+quarantine_target: .ctx/quarantine/repro_runs.jsonl
+owner: 内容主编排（复现会话）

@@ -1,0 +1,50 @@
+{
+  "suite_name": "roadmap_relations-dq",
+  "quarantine_target": ".ctx/quarantine/roadmap_relations.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "type",
+      "allowed": [
+        "depends_on",
+        "verifies",
+        "produces",
+        "governs",
+        "repairs",
+        "maps_to"
+      ]
+    },
+    {
+      "check": "referential",
+      "column": "from",
+      "parent_table": "roadmap_nodes",
+      "parent_column": "id",
+      "max_orphan_pct": 0
+    },
+    {
+      "check": "referential",
+      "column": "to",
+      "parent_table": "roadmap_nodes",
+      "parent_column": "id",
+      "max_orphan_pct": 0
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 141,
+      "baseline_key": "roadmap_relations",
+      "method": "pct_delta",
+      "max_pct": 40
+    }
+  ]
+}

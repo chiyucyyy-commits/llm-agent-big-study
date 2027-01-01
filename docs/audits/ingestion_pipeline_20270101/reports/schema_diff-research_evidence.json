@@ -1,0 +1,9 @@
+{
+  "source": "research_evidence",
+  "baseline_fields": 8,
+  "current_fields": 8,
+  "changes": [],
+  "overall_verdict": "safe",
+  "exit_code": 0,
+  "summary": "0 safe, 0 quarantine, 0 breaking"
+}

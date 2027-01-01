@@ -1,0 +1,20 @@
+# 契约（人读版；机器基线见 contracts/roadmap_nodes.schema.json）
+dataset: roadmap_nodes
+source: data/roadmap.json#nodes
+grain: 一条记录一行（60 行）
+key: id
+load_mode: merge
+write_path: 整文件重写 data/roadmap.json（概念图构建/修订脚本写入）
+idempotency_proof: dq idempotency_rerun(id, merge) + validate_platform 校验字段齐、无孤立节点、关系类型齐
+required_non_null: [title, domain, status]
+enums:
+  id: /^C[0-9]+$/
+  status: [核心, 认知]
+  domain: [Harness, Context, 评测, Loop, Graph, 元能力, 基线, Prompt, 集成]
+warnings:
+  []
+columns: [id, title, domain, status, purpose_chars, trigger_chars, inputs_count, outputs_count, evidence, source]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/roadmap_nodes.schema.json
+quarantine_target: .ctx/quarantine/roadmap_nodes.jsonl
+owner: 内容主编排（概念图谱会话）

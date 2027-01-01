@@ -1,0 +1,109 @@
+{
+  "schema": "dq-suite/v1",
+  "pipeline": "llm-agent-big-study/content-ingestion-and-publish",
+  "runner": "docs/audits/ingestion_pipeline_20270101/run_audit.py（内部调用 dq_checks.py --config dq/<ds>.json --data <work>/extract/<ds>.json）",
+  "gates_policy": {
+    "blocking_failure": "halt（DQ FAIL 即停构建，不得放行到下游）",
+    "warning": "记录并进入遗留清单，不阻断",
+    "quarantine": "失败行走 .ctx/quarantine/<ds>.jsonl，不修改源数据"
+  },
+  "datasets": [
+    {
+      "dataset": "ledger_items",
+      "config": "dq/ledger_items.json",
+      "data": "<work>/extract/ledger_items.json",
+      "source": "data/intake_ledger.json",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/ledger_items.jsonl",
+      "rows": 180,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 1
+    },
+    {
+      "dataset": "prompt_entries",
+      "config": "dq/prompt_entries.json",
+      "data": "<work>/extract/prompt_entries.json",
+      "source": "prompt_lab/prompts.json#entries",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/prompt_entries.jsonl",
+      "rows": 64,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    {
+      "dataset": "glossary_entries",
+      "config": "dq/glossary_entries.json",
+      "data": "<work>/extract/glossary_entries.json",
+      "source": "data/concept_glossary.json#entries",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/glossary_entries.jsonl",
+      "rows": 280,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    {
+      "dataset": "roadmap_nodes",
+      "config": "dq/roadmap_nodes.json",
+      "data": "<work>/extract/roadmap_nodes.json",
+      "source": "data/roadmap.json#nodes",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/roadmap_nodes.jsonl",
+      "rows": 60,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    {
+      "dataset": "roadmap_relations",
+      "config": "dq/roadmap_relations.json",
+      "data": "<work>/extract/roadmap_relations.json",
+      "source": "data/roadmap.json#relations",
+      "parent_data": "roadmap_nodes.json",
+      "quarantine_target": ".ctx/quarantine/roadmap_relations.jsonl",
+      "rows": 141,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    {
+      "dataset": "repro_runs",
+      "config": "dq/repro_runs.json",
+      "data": "<work>/extract/repro_runs.json",
+      "source": "evidence/repro_runs.json#stations",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/repro_runs.jsonl",
+      "rows": 21,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    {
+      "dataset": "research_evidence",
+      "config": "dq/research_evidence.json",
+      "data": "<work>/extract/research_evidence.json",
+      "source": "research/**/evidence.json#items",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/research_evidence.jsonl",
+      "rows": 502,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    {
+      "dataset": "md_docs",
+      "config": "dq/md_docs.json",
+      "data": "<work>/extract/md_docs.json",
+      "source": "**/*.md（内嵌清单 + 非内嵌归档清单）",
+      "parent_data": null,
+      "quarantine_target": ".ctx/quarantine/md_docs.jsonl",
+      "rows": 161,
+      "overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    }
+  ],
+  "all_pass": true
+}

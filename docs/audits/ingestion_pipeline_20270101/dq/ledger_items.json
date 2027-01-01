@@ -1,0 +1,113 @@
+{
+  "suite_name": "ledger_items-dq",
+  "quarantine_target": ".ctx/quarantine/ledger_items.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "id",
+      "pattern": "^B[0-9]+-[0-9]{2}$"
+    },
+    {
+      "check": "not_null",
+      "column": "disposition"
+    },
+    {
+      "check": "not_null",
+      "column": "verify"
+    },
+    {
+      "check": "not_null",
+      "column": "status"
+    },
+    {
+      "check": "not_null",
+      "column": "type"
+    },
+    {
+      "check": "not_null",
+      "column": "title",
+      "severity": "warning",
+      "max_null_pct": 0.5,
+      "note": "filed 178/178 均非空；唯一空值在 deferred lead_only 条目 B6-28（unreachable），是否豁免待裁决"
+    },
+    {
+      "check": "accepted_values",
+      "column": "disposition",
+      "allowed": [
+        "prompt_entry",
+        "note_idea",
+        "source_registration",
+        "resource_list",
+        "duplicate",
+        "lead_only",
+        "process_meta"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "verify",
+      "allowed": [
+        "verified",
+        "unreachable",
+        "partial",
+        "not_applicable"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "status",
+      "allowed": [
+        "filed",
+        "deferred",
+        "rejected"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "type",
+      "allowed": [
+        "repo",
+        "site",
+        "x",
+        "shortlink",
+        "paper",
+        "article",
+        "course",
+        "tool",
+        "text",
+        "image",
+        "request"
+      ]
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 180,
+      "baseline_key": "ledger_items",
+      "method": "pct_delta",
+      "max_pct": 60
+    },
+    {
+      "check": "not_null",
+      "column": "placement",
+      "max_null_pct": 2.0,
+      "severity": "warning"
+    },
+    {
+      "check": "not_null",
+      "column": "dedupe_of",
+      "max_null_pct": 99.0,
+      "severity": "warning"
+    }
+  ]
+}

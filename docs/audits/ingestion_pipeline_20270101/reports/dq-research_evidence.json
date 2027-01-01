@@ -1,0 +1,113 @@
+{
+  "suite_name": "research_evidence-dq",
+  "ran_at": "2026-12-31T17:13:45Z",
+  "rows_evaluated": 502,
+  "overall": "PASS",
+  "exit_code": 0,
+  "gates": [
+    {
+      "gate": "default",
+      "placement": null,
+      "results": [
+        {
+          "check": "unique",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "columns": [
+            "id"
+          ],
+          "sample_keys": []
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "confidence",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "authority",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "status",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "confidence",
+          "sample_bad": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "authority",
+          "sample_bad": []
+        },
+        {
+          "check": "range",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "claim_chars",
+          "min": 4,
+          "max": null,
+          "sample_bad": []
+        },
+        {
+          "check": "range",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "source_chars",
+          "min": 1,
+          "max": null,
+          "sample_bad": []
+        },
+        {
+          "check": "idempotency_rerun",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "idempotency_key": [
+            "id"
+          ],
+          "load_mode": "merge",
+          "rows_first_load": 502,
+          "distinct_keys": 502,
+          "delta_rows_second_load": 0,
+          "expect_delta_rows": 0,
+          "reason": "merge keyed on ['id']: second load adds 0 rows"
+        },
+        {
+          "check": "row_count_anomaly",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "rows": 502,
+          "note": "no baseline yet; only min_rows enforced"
+        }
+      ]
+    }
+  ],
+  "blocking_failures": 0,
+  "warning_failures": 0
+}

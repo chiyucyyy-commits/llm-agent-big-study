@@ -1,0 +1,194 @@
+{
+  "ledger_items": {
+    "consumer": "tools/intake_check.py 门禁、docs/sources.md 编号溯源、批次报告",
+    "freshness": {
+      "max_staleness": "7d",
+      "measured_as": "data/intake_ledger.json 的 git 提交时间；10 批跨 2026-12-21..2026-12-31"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "intake_check：9 个必填字段 + 枚举 + placement 落点存在 + 报告覆盖每个 id",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "批次登记到提交的 git 时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P1",
+    "owner": "内容主编排（批次入库会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "prompt_entries": {
+    "consumer": "tools/build_index.py（首页提示词卡）、prompt_lab/build_library.py（library.md）、prompt_lab/evaluate_prompts.py",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "prompt_lab/prompts.json 的 git 提交时间（随批次入库/修订变更）"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "build_library.validate：18 个必填字段、枚举合法、{{var}} 中英成对、英文 ≥ 40 词",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "条目定稿到 index.html 重建提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P1",
+    "owner": "内容主编排（批次入库会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "glossary_entries": {
+    "consumer": "tools/build_glossary.py（docs/concept-glossary.md）、tools/build_index.py（术语词典文档内嵌）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "data/concept_glossary.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "build_glossary 融合规则 + concept_lexicon_check（id 唯一、分层枚举、md 同步）",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "词条合并到 docs/concept-glossary.md 重渲染提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P2",
+    "owner": "内容主编排（概念与词典会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "roadmap_nodes": {
+    "consumer": "tools/build_index.py（首页概念图 NODES）、tools/validate_platform.py（roadmap 结构校验）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "data/roadmap.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "validate_platform：10 个字段齐、id 唯一、无孤立节点、source 引用的 S 编号已登记",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "概念图修订到 index.html 重建提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P2",
+    "owner": "内容主编排（概念图谱会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "roadmap_relations": {
+    "consumer": "tools/build_index.py（首页概念图 RELATIONS）、tools/validate_platform.py（关系类型与端点校验）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "data/roadmap.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "validate_platform：type 属于 6 类枚举、from/to 都存在、6 种关系类型齐全",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "与 nodes 同提交，差值 0"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P2",
+    "owner": "内容主编排（概念图谱会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "repro_runs": {
+    "consumer": "tools/build_index.py（首页 REPRO_OK 统计）、tools/validate_platform.py（repro_runs 存在性）",
+    "freshness": {
+      "max_staleness": "7d",
+      "measured_as": "evidence/repro_runs.json 的 git 提交时间（每次复跑后提交）"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "build_repro_runs：21 个 SPECS 全部 status=pass、matches_expected=true、exit_code=selftest_exit_code=0",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1h",
+      "measured_as": "本地实跑 21 个复现脚本 + selftest 的墙钟"
+    },
+    "availability": {
+      "target_pct": 99,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 1
+    },
+    "priority": "P1",
+    "owner": "内容主编排（复现会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "research_evidence": {
+    "consumer": "tools/audit_agent_surface.py（证据字段合同检查）、research/* 文档与概念抽取（evidence/concept_extraction_research.json）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "research/**/evidence.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "audit_agent_surface：每条含 id/claim/confidence/authority/source/status 六字段",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "7d",
+      "measured_as": "调研完成到 evidence.json 提交的时间差"
+    },
+    "availability": {
+      "target_pct": 99,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 1
+    },
+    "priority": "P3",
+    "owner": "内容主编排（调研会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "md_docs": {
+    "consumer": "tools/build_index.py（内嵌为阅读器文档）、tools/public_text.py（公开版去路径）、tools/validate_platform.py",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "md 文件的 git 提交时间；与 index.html 的一致性由新鲜度比对强制"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "audit_agent_surface 未登记 md 检查 + validate_platform 文档存在性、卷标配对、S 编号登记",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "md 提交到 index.html 重建提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P2",
+    "owner": "内容主编排（各主题会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  }
+}

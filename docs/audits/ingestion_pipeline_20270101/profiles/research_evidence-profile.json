@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "research_evidence",
+    "type": "json",
+    "connection": {
+      "method": "file",
+      "path": "<work>/extract/research_evidence.json（由 extract_records.py 从 research/**/evidence.json#items 抽取，工作目录不入库）"
+    },
+    "profiled_at": "2026-12-31T17:13:44Z",
+    "sample_rows": 502,
+    "sample_method": "json records, first 502 rows"
+  },
+  "schema": [
+    {
+      "name": "id",
+      "physical_type": "string",
+      "semantic_type": "identifier",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 502,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "pack",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 17,
+      "distinct_pct": 3.3865
+    },
+    {
+      "name": "claim_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 227,
+      "distinct_pct": 45.2191
+    },
+    {
+      "name": "confidence",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "distinct_pct": 0.5976
+    },
+    {
+      "name": "authority",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 4,
+      "distinct_pct": 0.7968
+    },
+    {
+      "name": "status",
+      "physical_type": "string",
+      "semantic_type": "enum",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 80,
+      "distinct_pct": 15.9363
+    },
+    {
+      "name": "source_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 105,
+      "distinct_pct": 20.9163
+    },
+    {
+      "name": "has_location",
+      "physical_type": "bool",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "distinct_pct": 0.3984
+    }
+  ],
+  "volume": {
+    "rows_total_estimate": 502,
+    "rows_per_day_steady": null,
+    "rows_per_day_peak": null,
+    "updates_per_day_estimate": null,
+    "bytes_per_row_estimate": 221,
+    "bytes_per_day_estimate": null,
+    "backfill_rows_total": null,
+    "_note": "row/day + total estimates require the human to supply true counts; only bytes_per_row is measurable from the sample."
+  },
+  "keys": {
+    "candidate_keys": [
+      "id"
+    ],
+    "idempotency_key_recommended": "id",
+    "composite_fallback": null
+  },
+  "update_pattern": {
+    "detected": "snapshot_replace",
+    "evidence": "构建脚本整文件覆盖写；样本无 created/updated/deleted 列（公开版 lint 禁止在数据里写时间戳键）",
+    "confidence": "medium",
+    "soft_delete_signal": "status 等状态字段（如台账 status=deferred/rejected）",
+    "resolved_by": "审查者人工裁决（profile_source 启发式因无时间戳列判 unknown）"
+  },
+  "watermark": {
+    "candidate": null,
+    "monotonic": null,
+    "covers": null,
+    "notes": "无时间戳列；新鲜度由 git 提交时间与 CI 运行记录提供"
+  },
+  "arrival": {
+    "cadence": "release（随每次入库提交整文件重写）",
+    "ordering_guarantee": "n/a（快照文件，无事件顺序）",
+    "delivery_semantics": "full snapshot replace",
+    "late_out_of_order": "不适用；迟到材料=人工补登新条目并重跑门禁"
+  },
+  "limits": {
+    "rate_limit": null,
+    "replica_lag_seconds": null,
+    "replayable": true,
+    "retention": "git 历史（全量快照，可回放到任意提交）"
+  },
+  "pii": [],
+  "owner": {
+    "team": "内容主编排（调研会话）",
+    "contact": null,
+    "change_comms": "变更随同一次提交落地并重跑本目录门禁"
+  },
+  "sla": {
+    "consumer": "tools/audit_agent_surface.py（证据字段合同检查）、research/* 文档与概念抽取（evidence/concept_extraction_research.json）",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "research/**/evidence.json 的 git 提交时间"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "audit_agent_surface：每条含 id/claim/confidence/authority/source/status 六字段",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "7d",
+      "measured_as": "调研完成到 evidence.json 提交的时间差"
+    },
+    "availability": {
+      "target_pct": 99,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 1
+    },
+    "priority": "P3",
+    "owner": "内容主编排（调研会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "blockers": [],
+  "load_semantics": {
+    "key": "id",
+    "load_mode": "merge",
+    "write_path": "每篇调研包独立整文件写 research/<pack>/evidence.json（只增不改旧包）",
+    "idempotency_proof": "dq idempotency_rerun(id, merge) + audit_agent_surface 合同检查（字段/inference 枚举）"
+  }
+}

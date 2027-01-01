@@ -1,0 +1,112 @@
+{
+  "intake_check": {
+    "exit": 0,
+    "ok": true,
+    "info": {
+      "ledger_batches": 10,
+      "ledger_items": 180,
+      "by_disposition": {
+        "source_registration": 148,
+        "resource_list": 10,
+        "lead_only": 8,
+        "prompt_entry": 6,
+        "note_idea": 4,
+        "duplicate": 3,
+        "process_meta": 1
+      },
+      "by_verify": {
+        "not_applicable": 12,
+        "partial": 3,
+        "unreachable": 8,
+        "verified": 157
+      },
+      "by_type": {
+        "article": 73,
+        "course": 1,
+        "image": 1,
+        "paper": 23,
+        "repo": 26,
+        "request": 1,
+        "shortlink": 5,
+        "site": 31,
+        "text": 11,
+        "tool": 1,
+        "x": 7
+      },
+      "prompt_entries_referenced": 8,
+      "note_prompts_not_in_ledger": 24
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "public_paths_check": {
+    "exit": 0,
+    "note": "首次运行即通过（本次审查未改 index.html / 内嵌文档）"
+  },
+  "agent_surface": {
+    "ok": true,
+    "markdown_files": 159,
+    "markdown_bytes": 2774275,
+    "agent_rule_bytes": 1772,
+    "claim_checks": 11,
+    "claim_failures": 0,
+    "path_refs_checked": 73,
+    "evidence_items": 472,
+    "agent_eval_cases": 13,
+    "errors": [],
+    "warnings": []
+  },
+  "repo_hygiene_check": {
+    "ok": true,
+    "files_checked": 861,
+    "relative_links_checked": 252,
+    "error_count": 0,
+    "errors": []
+  },
+  "validate_platform_runs": [
+    {
+      "run": "first (审查开始)",
+      "reading": {
+        "ok": false,
+        "errors": [
+          "public paths check failed: 公开站点去路径门禁失败：3 处 |  - CHANGELOG.md: research/competitive_analysis_2027-01/ |  - stations/06_multi_agent_graph/讲义.md: clean_context_review.py |  - stations/06_multi_agent_graph/讲义.md: clean_context_review.py"
+        ],
+        "warnings": [],
+        "info": {
+          "index_html_chars": 1526065,
+          "embedded_docs": 83,
+          "public_lint_hits": [],
+          "agent_surface_audit_exit": 0,
+          "intake_check_exit": 0,
+          "personal_paths_check_exit": 0,
+          "public_paths_check_exit": 1,
+          "repo_hygiene_check_exit": 0
+        }
+      }
+    },
+    {
+      "run": "final (审查收尾)",
+      "reading": {
+        "ok": false,
+        "errors": [
+          "public release lint: docs/audits/2027-01-01-perf-solution-research.md: 本地绝对路径 (<abs>/Python\\)",
+          "public paths check failed: 公开站点去路径门禁失败：2 处 |  - docs/README.md: product-proposal.json |  - CHANGELOG.md: product-proposal.json",
+          "repo hygiene check failed: { |   \"ok\": false, |   \"files_checked\": 959, |   \"relative_links_checked\": 255, |   \"error_count\": 1, |   \"errors\": [ |     \"本机绝对路径命中: docs/audits/2027-01-01-perf-solution-research.md:47\" |   ] | }"
+        ],
+        "warnings": [],
+        "info": {
+          "index_html_chars": 1528363,
+          "embedded_docs": 83,
+          "public_lint_hits": [
+            "docs/audits/2027-01-01-perf-solution-research.md: 本地绝对路径 (<abs>/)"
+          ],
+          "agent_surface_audit_exit": 0,
+          "intake_check_exit": 0,
+          "personal_paths_check_exit": 0,
+          "public_paths_check_exit": 1,
+          "repo_hygiene_check_exit": 1
+        }
+      }
+    }
+  ]
+}

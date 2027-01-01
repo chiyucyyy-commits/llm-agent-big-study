@@ -1,0 +1,153 @@
+{
+  "suite_name": "ledger_items-dq",
+  "ran_at": "2026-12-31T17:13:40Z",
+  "rows_evaluated": 180,
+  "overall": "PASS",
+  "exit_code": 0,
+  "gates": [
+    {
+      "gate": "default",
+      "placement": null,
+      "results": [
+        {
+          "check": "unique",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "columns": [
+            "id"
+          ],
+          "sample_keys": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "id",
+          "sample_bad": []
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "disposition",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "verify",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "status",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "type",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "warning",
+          "passed": false,
+          "offending_rows": 1,
+          "column": "title",
+          "null_pct": 0.5556,
+          "max_null_pct": 0.5
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "disposition",
+          "sample_bad": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "verify",
+          "sample_bad": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "status",
+          "sample_bad": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "type",
+          "sample_bad": []
+        },
+        {
+          "check": "idempotency_rerun",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "idempotency_key": [
+            "id"
+          ],
+          "load_mode": "merge",
+          "rows_first_load": 180,
+          "distinct_keys": 180,
+          "delta_rows_second_load": 0,
+          "expect_delta_rows": 0,
+          "reason": "merge keyed on ['id']: second load adds 0 rows"
+        },
+        {
+          "check": "row_count_anomaly",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "rows": 180,
+          "note": "no baseline yet; only min_rows enforced"
+        },
+        {
+          "check": "not_null",
+          "severity": "warning",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "placement",
+          "null_pct": 0.0,
+          "max_null_pct": 2.0
+        },
+        {
+          "check": "not_null",
+          "severity": "warning",
+          "passed": true,
+          "offending_rows": 174,
+          "column": "dedupe_of",
+          "null_pct": 96.6667,
+          "max_null_pct": 99.0
+        }
+      ]
+    }
+  ],
+  "blocking_failures": 0,
+  "warning_failures": 1
+}

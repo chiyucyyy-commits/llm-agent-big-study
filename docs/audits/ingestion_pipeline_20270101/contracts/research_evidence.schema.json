@@ -1,0 +1,44 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "pack",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "claim_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "confidence",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "authority",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "source_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "has_location",
+      "type": "bool",
+      "nullable": false
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "suite_name": "research_evidence-dq",
+  "quarantine_target": ".ctx/quarantine/research_evidence.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "not_null",
+      "column": "confidence"
+    },
+    {
+      "check": "not_null",
+      "column": "authority"
+    },
+    {
+      "check": "not_null",
+      "column": "status"
+    },
+    {
+      "check": "accepted_values",
+      "column": "confidence",
+      "allowed": [
+        "observed",
+        "derived",
+        "inferred"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "authority",
+      "allowed": [
+        "primary",
+        "secondary",
+        "local-measure",
+        "user-provided"
+      ]
+    },
+    {
+      "check": "range",
+      "column": "claim_chars",
+      "min": 4
+    },
+    {
+      "check": "range",
+      "column": "source_chars",
+      "min": 1
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 500,
+      "baseline_key": "research_evidence",
+      "method": "pct_delta",
+      "max_pct": 40
+    }
+  ]
+}

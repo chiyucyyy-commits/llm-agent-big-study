@@ -1,0 +1,9 @@
+{
+  "source": "prompt_entries",
+  "baseline_fields": 18,
+  "current_fields": 18,
+  "changes": [],
+  "overall_verdict": "safe",
+  "exit_code": 0,
+  "summary": "0 safe, 0 quarantine, 0 breaking"
+}

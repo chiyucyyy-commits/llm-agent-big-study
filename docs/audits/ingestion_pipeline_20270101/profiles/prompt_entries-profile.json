@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "prompt_entries",
+    "type": "json",
+    "connection": {
+      "method": "file",
+      "path": "<work>/extract/prompt_entries.json（由 extract_records.py 从 prompt_lab/prompts.json#entries 抽取，工作目录不入库）"
+    },
+    "profiled_at": "2026-12-31T17:13:40Z",
+    "sample_rows": 64,
+    "sample_method": "json records, first 64 rows"
+  },
+  "schema": [
+    {
+      "name": "id",
+      "physical_type": "string",
+      "semantic_type": "identifier",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 64,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "id_prefix",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 5,
+      "distinct_pct": 7.8125
+    },
+    {
+      "name": "title",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 64,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "source_type",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 5,
+      "distinct_pct": 7.8125
+    },
+    {
+      "name": "category",
+      "physical_type": "string",
+      "semantic_type": "enum",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 10,
+      "distinct_pct": 15.625,
+      "accepted_values": [
+        "仓库审计",
+        "元提示词",
+        "学术写作",
+        "工程编码",
+        "技术方案",
+        "数据分析",
+        "研究调研",
+        "系统契约",
+        "视觉设计",
+        "风格约束"
+      ]
+    },
+    {
+      "name": "kind",
+      "physical_type": "string",
+      "semantic_type": "enum",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 6,
+      "distinct_pct": 9.375,
+      "accepted_values": [
+        "judge",
+        "meta",
+        "style",
+        "system",
+        "task",
+        "workflow"
+      ]
+    },
+    {
+      "name": "action",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "distinct_pct": 4.6875
+    },
+    {
+      "name": "risk",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 3,
+      "distinct_pct": 4.6875
+    },
+    {
+      "name": "task",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 64,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "scope",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 64,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "tags_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "distinct_pct": 3.125
+    },
+    {
+      "name": "variables_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 9,
+      "distinct_pct": 14.0625
+    },
+    {
+      "name": "has_en",
+      "physical_type": "bool",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "distinct_pct": 1.5625
+    },
+    {
+      "name": "zh_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 61,
+      "distinct_pct": 95.3125
+    },
+    {
+      "name": "en_chars",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 63,
+      "distinct_pct": 98.4375
+    },
+    {
+      "name": "slots_zh",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 10,
+      "distinct_pct": 15.625
+    },
+    {
+      "name": "slots_en",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 10,
+      "distinct_pct": 15.625
+    },
+    {
+      "name": "optimized_version",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 1,
+      "distinct_pct": 1.5625
+    }
+  ],
+  "volume": {
+    "rows_total_estimate": 64,
+    "rows_per_day_steady": null,
+    "rows_per_day_peak": null,
+    "updates_per_day_estimate": null,
+    "bytes_per_row_estimate": 852,
+    "bytes_per_day_estimate": null,
+    "backfill_rows_total": null,
+    "_note": "row/day + total estimates require the human to supply true counts; only bytes_per_row is measurable from the sample."
+  },
+  "keys": {
+    "candidate_keys": [
+      "id",
+      "title",
+      "task",
+      "scope",
+      "zh_chars",
+      "en_chars"
+    ],
+    "idempotency_key_recommended": "id",
+    "composite_fallback": null
+  },
+  "update_pattern": {
+    "detected": "snapshot_replace",
+    "evidence": "构建脚本整文件覆盖写；样本无 created/updated/deleted 列（公开版 lint 禁止在数据里写时间戳键）",
+    "confidence": "medium",
+    "soft_delete_signal": "status 等状态字段（如台账 status=deferred/rejected）",
+    "resolved_by": "审查者人工裁决（profile_source 启发式因无时间戳列判 unknown）"
+  },
+  "watermark": {
+    "candidate": null,
+    "monotonic": null,
+    "covers": null,
+    "notes": "无时间戳列；新鲜度由 git 提交时间与 CI 运行记录提供"
+  },
+  "arrival": {
+    "cadence": "release（随每次入库提交整文件重写）",
+    "ordering_guarantee": "n/a（快照文件，无事件顺序）",
+    "delivery_semantics": "full snapshot replace",
+    "late_out_of_order": "不适用；迟到材料=人工补登新条目并重跑门禁"
+  },
+  "limits": {
+    "rate_limit": null,
+    "replica_lag_seconds": null,
+    "replayable": true,
+    "retention": "git 历史（全量快照，可回放到任意提交）"
+  },
+  "pii": [],
+  "owner": {
+    "team": "内容主编排（批次入库会话）",
+    "contact": null,
+    "change_comms": "变更随同一次提交落地并重跑本目录门禁"
+  },
+  "sla": {
+    "consumer": "tools/build_index.py（首页提示词卡）、prompt_lab/build_library.py（library.md）、prompt_lab/evaluate_prompts.py",
+    "freshness": {
+      "max_staleness": "30d",
+      "measured_as": "prompt_lab/prompts.json 的 git 提交时间（随批次入库/修订变更）"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "build_library.validate：18 个必填字段、枚举合法、{{var}} 中英成对、英文 ≥ 40 词",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "条目定稿到 index.html 重建提交的时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P1",
+    "owner": "内容主编排（批次入库会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "blockers": [],
+  "load_semantics": {
+    "key": "id",
+    "load_mode": "merge",
+    "write_path": "prompt_lab/build_library.py 整文件重写 prompts.json（回写派生 stats）+ 渲染 library.md",
+    "idempotency_proof": "dq idempotency_rerun(id, merge) + 全量重建内容寻址（validate_platform 的 index.html 新鲜度比对）"
+  }
+}

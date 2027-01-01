@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "ledger_items",
+    "type": "json",
+    "connection": {
+      "method": "file",
+      "path": "<work>/extract/ledger_items.json（由 extract_records.py 从 data/intake_ledger.json 抽取，工作目录不入库）"
+    },
+    "profiled_at": "2026-12-31T17:13:40Z",
+    "sample_rows": 180,
+    "sample_method": "json records, first 180 rows"
+  },
+  "schema": [
+    {
+      "name": "id",
+      "physical_type": "string",
+      "semantic_type": "identifier",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 180,
+      "distinct_pct": 100.0
+    },
+    {
+      "name": "batch",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 10,
+      "distinct_pct": 5.5556
+    },
+    {
+      "name": "raw",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 178,
+      "distinct_pct": 98.8889
+    },
+    {
+      "name": "type",
+      "physical_type": "string",
+      "semantic_type": "enum",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 11,
+      "distinct_pct": 6.1111,
+      "accepted_values": [
+        "article",
+        "course",
+        "image",
+        "paper",
+        "repo",
+        "request",
+        "shortlink",
+        "site",
+        "text",
+        "tool",
+        "x"
+      ]
+    },
+    {
+      "name": "title",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": true,
+      "null_pct": 0.5556,
+      "distinct": 179,
+      "distinct_pct": 99.4444
+    },
+    {
+      "name": "disposition",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 7,
+      "distinct_pct": 3.8889
+    },
+    {
+      "name": "verify",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 4,
+      "distinct_pct": 2.2222
+    },
+    {
+      "name": "status",
+      "physical_type": "string",
+      "semantic_type": "enum",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "distinct_pct": 1.1111,
+      "accepted_values": [
+        "deferred",
+        "filed"
+      ]
+    },
+    {
+      "name": "placement_count",
+      "physical_type": "int64",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 6,
+      "distinct_pct": 3.3333
+    },
+    {
+      "name": "placement",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 143,
+      "distinct_pct": 79.4444
+    },
+    {
+      "name": "dedupe_of",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": true,
+      "null_pct": 96.6667,
+      "distinct": 6,
+      "distinct_pct": 3.3333
+    },
+    {
+      "name": "has_url",
+      "physical_type": "bool",
+      "semantic_type": "value",
+      "nullable": false,
+      "null_pct": 0.0,
+      "distinct": 2,
+      "distinct_pct": 1.1111
+    },
+    {
+      "name": "note",
+      "physical_type": "string",
+      "semantic_type": "value",
+      "nullable": true,
+      "null_pct": 96.6667,
+      "distinct": 1,
+      "distinct_pct": 0.5556
+    }
+  ],
+  "volume": {
+    "rows_total_estimate": 180,
+    "rows_per_day_steady": 16,
+    "rows_per_day_peak": 47,
+    "updates_per_day_estimate": 16,
+    "bytes_per_row_estimate": 498,
+    "bytes_per_day_estimate": null,
+    "backfill_rows_total": null,
+    "_note": "row/day + total estimates require the human to supply true counts; only bytes_per_row is measurable from the sample.",
+    "rows_per_day_note": "10 批 180 条，批次日期 2026-12-21..2026-12-31；单批峰值 B4 48 条、B9 47 条"
+  },
+  "keys": {
+    "candidate_keys": [
+      "id",
+      "raw",
+      "title"
+    ],
+    "idempotency_key_recommended": "id",
+    "composite_fallback": null
+  },
+  "update_pattern": {
+    "detected": "snapshot_replace",
+    "evidence": "构建脚本整文件覆盖写；样本无 created/updated/deleted 列（公开版 lint 禁止在数据里写时间戳键）",
+    "confidence": "medium",
+    "soft_delete_signal": "status 等状态字段（如台账 status=deferred/rejected）",
+    "resolved_by": "审查者人工裁决（profile_source 启发式因无时间戳列判 unknown）"
+  },
+  "watermark": {
+    "candidate": null,
+    "monotonic": null,
+    "covers": null,
+    "notes": "无时间戳列；新鲜度由 git 提交时间与 CI 运行记录提供"
+  },
+  "arrival": {
+    "cadence": "release（随每次入库提交整文件重写）",
+    "ordering_guarantee": "n/a（快照文件，无事件顺序）",
+    "delivery_semantics": "full snapshot replace",
+    "late_out_of_order": "不适用；迟到材料=人工补登新条目并重跑门禁"
+  },
+  "limits": {
+    "rate_limit": null,
+    "replica_lag_seconds": null,
+    "replayable": true,
+    "retention": "git 历史（全量快照，可回放到任意提交）"
+  },
+  "pii": [],
+  "owner": {
+    "team": "内容主编排（批次入库会话）",
+    "contact": null,
+    "change_comms": "变更随同一次提交落地并重跑本目录门禁"
+  },
+  "sla": {
+    "consumer": "tools/intake_check.py 门禁、docs/sources.md 编号溯源、批次报告",
+    "freshness": {
+      "max_staleness": "7d",
+      "measured_as": "data/intake_ledger.json 的 git 提交时间；10 批跨 2026-12-21..2026-12-31"
+    },
+    "completeness": {
+      "min_pct": 100,
+      "expected_basis": "intake_check：9 个必填字段 + 枚举 + placement 落点存在 + 报告覆盖每个 id",
+      "tolerance_rows": 0
+    },
+    "latency": {
+      "max_extract_to_publish": "1d",
+      "measured_as": "批次登记到提交的 git 时间差"
+    },
+    "availability": {
+      "target_pct": 100,
+      "window": "每次 push/PR 的 validate job",
+      "error_budget_min": 0
+    },
+    "priority": "P1",
+    "owner": "内容主编排（批次入库会话）",
+    "_source": "docs/audits/ingestion_pipeline_20270101/pipeline_spec.json"
+  },
+  "blockers": [],
+  "load_semantics": {
+    "key": "id",
+    "load_mode": "merge",
+    "write_path": "整文件重写（主 Agent 编辑 data/intake_ledger.json）；按键 id 合并语义",
+    "idempotency_proof": "dq idempotency_rerun(id, merge) + id 唯一 180/180"
+  }
+}

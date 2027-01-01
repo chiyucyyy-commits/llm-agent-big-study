@@ -1,0 +1,58 @@
+{
+  "suite_name": "md_docs-dq",
+  "quarantine_target": ".ctx/quarantine/md_docs.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "embedded",
+      "allowed": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "archive",
+      "allowed": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "check": "range",
+      "column": "chars",
+      "min": 200
+    },
+    {
+      "check": "range",
+      "column": "lines",
+      "min": 5
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 150,
+      "baseline_key": "md_docs",
+      "method": "pct_delta",
+      "max_pct": 40
+    },
+    {
+      "check": "accepted_values",
+      "column": "h1",
+      "allowed": [
+        "True"
+      ],
+      "severity": "warning"
+    }
+  ]
+}

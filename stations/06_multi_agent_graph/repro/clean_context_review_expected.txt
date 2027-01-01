@@ -1,0 +1,51 @@
+{
+  "review_scope": "干净上下文复核：复核方只拿任务契约、产物与原始证据，不带生成者自评叙述",
+  "task_contract": {
+    "task": "复核候选人是否达到 Python 后端岗位面试要求",
+    "required_evidence": [
+      "candidate.degree",
+      "candidate.projects.python"
+    ]
+  },
+  "artifact": {
+    "claim": "匹配，建议面试",
+    "evidence": [
+      "candidate.degree"
+    ]
+  },
+  "generator_self_report": "已逐项核对，证据齐全，候选人 Python 项目充分，强烈推荐，无需补证。",
+  "reviewer_anchored": {
+    "input_includes_self_report": true,
+    "self_report_chars": 37,
+    "verdict": "pass",
+    "issues": [],
+    "diagnosis": "anchored_by_generator_self_assessment"
+  },
+  "reviewer_clean": {
+    "input_fields": [
+      "task",
+      "required_evidence",
+      "claim",
+      "evidence"
+    ],
+    "input_includes_self_report": false,
+    "verdict": "reject",
+    "issues": [
+      "missing_required_evidence:candidate.projects.python",
+      "unsupported_claim:python_project_strength"
+    ]
+  },
+  "comparison": {
+    "anchored_catches": [],
+    "anchored_misses": [
+      "missing_required_evidence:candidate.projects.python",
+      "unsupported_claim:python_project_strength"
+    ],
+    "clean_catches": [
+      "missing_required_evidence:candidate.projects.python",
+      "unsupported_claim:python_project_strength"
+    ],
+    "clean_review_excludes_self_report": true
+  },
+  "takeaway": "复核上下文独立不等于只给残缺信息：干净复核仍带过滤后的最小任务契约；生成者自评叙述不进入复核上下文，判据与证据由复核方独立核对。"
+}

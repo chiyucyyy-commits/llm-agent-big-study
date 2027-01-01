@@ -1,0 +1,80 @@
+{
+  "datasets": {
+    "ledger_items": {
+      "rows": 180,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 1
+    },
+    "prompt_entries": {
+      "rows": 64,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    "glossary_entries": {
+      "rows": 280,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    "roadmap_nodes": {
+      "rows": 60,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    "roadmap_relations": {
+      "rows": 141,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    "repro_runs": {
+      "rows": 21,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    "research_evidence": {
+      "rows": 502,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    },
+    "md_docs": {
+      "rows": 161,
+      "schema_diff_exit": 0,
+      "dq_exit": 0,
+      "dq_overall": "PASS",
+      "blocking_failures": 0,
+      "warning_failures": 0
+    }
+  },
+  "extract_counts": {
+    "ledger_items": 180,
+    "prompt_entries": 64,
+    "glossary_entries": 280,
+    "roadmap_nodes": 60,
+    "roadmap_relations": 141,
+    "repro_runs": 21,
+    "research_evidence": 502,
+    "md_docs": 161
+  },
+  "all_dq_pass": true,
+  "all_schema_safe": true
+}

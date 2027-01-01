@@ -185,6 +185,19 @@
       "stdout_path": "evidence/runs/06_multi_agent_graph.stdout.txt",
       "stderr_tail": ""
     },
+    "06_multi_agent_graph__clean_context": {
+      "status": "pass",
+      "command": "python -X utf8 \"stations/06_multi_agent_graph/repro/clean_context_review.py\"",
+      "selftest_command": "python -X utf8 \"stations/06_multi_agent_graph/repro/clean_context_review.py\" --selftest",
+      "exit_code": 0,
+      "selftest_exit_code": 0,
+      "selftest_output": "selftest ok",
+      "matches_expected": true,
+      "expected_path": "stations/06_multi_agent_graph/repro/clean_context_review_expected.txt",
+      "expected_sha256": "d94b7ecf9fdecdc3",
+      "stdout_path": "evidence/runs/06_multi_agent_graph__clean_context.stdout.txt",
+      "stderr_tail": ""
+    },
     "07_eval_evidence": {
       "status": "pass",
       "command": "python -X utf8 \"stations/07_eval_evidence/repro/mini_eval.py\"",

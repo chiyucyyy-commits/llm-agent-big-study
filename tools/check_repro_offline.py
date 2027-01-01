@@ -25,6 +25,7 @@ SPECS = [
     ("05_memory_state", "repro/memory_lifecycle.py", "repro/expected.txt"),
     ("05_memory_state__ops", "repro/memory_ops_hallucination.py", "repro/memory_ops_hallucination_expected.txt"),
     ("06_multi_agent_graph", "repro/mini_graph.py", "repro/expected.txt"),
+    ("06_multi_agent_graph__clean_context", "repro/clean_context_review.py", "repro/clean_context_review_expected.txt"),
     ("07_eval_evidence", "repro/mini_eval.py", "repro/expected.txt"),
     ("07_eval_evidence__contract", "repro/eval_contract_portability.py", "repro/eval_contract_portability_expected.txt"),
     ("07_eval_evidence__paired_reuse", "repro/paired_reuse_ledger.py", "repro/paired_reuse_ledger_expected.txt"),

@@ -1,0 +1,9 @@
+{
+  "source": "glossary_entries",
+  "baseline_fields": 13,
+  "current_fields": 13,
+  "changes": [],
+  "overall_verdict": "safe",
+  "exit_code": 0,
+  "summary": "0 safe, 0 quarantine, 0 breaking"
+}

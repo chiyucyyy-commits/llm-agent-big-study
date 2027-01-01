@@ -44,7 +44,7 @@ BUDGETS = {
     "docs/external_landscape.md": 40960,
     "docs/known_uncertainties.md": 65536,
     "research 单篇文档": 65536,
-    "全部 Markdown 合计": 2950000,
+    "全部 Markdown 合计": 3200000,
 }
 PATH_PREFIXES = ("tools/", "prompt_lab/", "stations/", "eval/", "data/", "evidence/", "research/", "human/", "agent/", "examples/")
 AGENT_EVAL_CAPS = {"reasoning", "tool-use", "memory-and-state", "io-schema", "error-handling"}

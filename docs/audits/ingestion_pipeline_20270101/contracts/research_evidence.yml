@@ -1,0 +1,19 @@
+# 契约（人读版；机器基线见 contracts/research_evidence.schema.json）
+dataset: research_evidence
+source: research/**/evidence.json#items
+grain: 一条记录一行（502 行）
+key: id
+load_mode: merge
+write_path: 每篇调研包独立整文件写 research/<pack>/evidence.json（只增不改旧包）
+idempotency_proof: dq idempotency_rerun(id, merge) + audit_agent_surface 合同检查（字段/inference 枚举）
+required_non_null: [confidence, authority, status]
+enums:
+  confidence: [observed, derived, inferred]
+  authority: [primary, secondary, local-measure, user-provided]
+warnings:
+  []
+columns: [id, pack, claim_chars, confidence, authority, status, source_chars, has_location]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/research_evidence.schema.json
+quarantine_target: .ctx/quarantine/research_evidence.jsonl
+owner: 内容主编排（调研会话）

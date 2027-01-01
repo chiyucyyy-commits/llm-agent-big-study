@@ -1,0 +1,94 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "id_prefix",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "source_type",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "risk",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "task",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "tags_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "variables_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "has_en",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "zh_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "en_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "slots_zh",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "slots_en",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "optimized_version",
+      "type": "string",
+      "nullable": false
+    }
+  ]
+}

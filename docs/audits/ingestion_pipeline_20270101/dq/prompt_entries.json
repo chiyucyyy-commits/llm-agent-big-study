@@ -1,0 +1,83 @@
+{
+  "suite_name": "prompt_entries-dq",
+  "quarantine_target": ".ctx/quarantine/prompt_entries.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "id",
+      "pattern": "^[A-Z]+-[0-9]+$"
+    },
+    {
+      "check": "not_null",
+      "column": "title"
+    },
+    {
+      "check": "not_null",
+      "column": "source_type"
+    },
+    {
+      "check": "not_null",
+      "column": "category"
+    },
+    {
+      "check": "not_null",
+      "column": "kind"
+    },
+    {
+      "check": "not_null",
+      "column": "action"
+    },
+    {
+      "check": "not_null",
+      "column": "risk"
+    },
+    {
+      "check": "accepted_values",
+      "column": "action",
+      "allowed": [
+        "revise",
+        "keep",
+        "new"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "source_type",
+      "allowed": [
+        "notes",
+        "platform",
+        "reference_project",
+        "chat_log",
+        "research"
+      ]
+    },
+    {
+      "check": "range",
+      "column": "zh_chars",
+      "min": 20
+    },
+    {
+      "check": "range",
+      "column": "en_chars",
+      "min": 200
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 64,
+      "baseline_key": "prompt_entries",
+      "method": "pct_delta",
+      "max_pct": 60
+    }
+  ]
+}

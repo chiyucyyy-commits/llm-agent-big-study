@@ -1,0 +1,54 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "domain",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "purpose_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "trigger_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "inputs_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "outputs_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "evidence",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "nullable": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# 契约（人读版；机器基线见 contracts/glossary_entries.schema.json）
+dataset: glossary_entries
+source: data/concept_glossary.json#entries
+grain: 一条记录一行（280 行）
+key: id
+load_mode: merge
+write_path: tools/build_glossary.py（--merge 从分片合并；默认只重渲染 docs/concept-glossary.md）
+idempotency_proof: dq idempotency_rerun(id, merge) + concept_lexicon_check 校验 md 与 json 同步
+required_non_null: [zh, en, layer, group, station]
+enums:
+  id: /^L[0-9]-[0-9]{2}$/
+  layer: [L0, L1, L2, L3, L4, L5, L6, L7, L8]
+warnings:
+  []
+columns: [id, layer, group, station, zh, en, definition_chars, elaboration_chars, has_confusable, related_count, source_count, jd_all, jd_ai_share]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/glossary_entries.schema.json
+quarantine_target: .ctx/quarantine/glossary_entries.jsonl
+owner: 内容主编排（概念与词典会话）

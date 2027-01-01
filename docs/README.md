@@ -29,6 +29,8 @@
 | [2026-12-31 两篇文章全文深读与回源](../research/geneloop_luoping_1231/调研报告_两篇文章全文深读与回源.md) | 2026-12-31 对机器之心 GeneLoop 效率自进化与 AI科技评论 罗平 GAIR 2026 演讲全文深读：56 行回源核验、52 条证据台账、六处口径纠偏（总 Token、两组视频案例、10 万小时 vs EgoWild 538.9 h、MM-Hand 成本等）、REA 六层拆解与离线复算（已落地第 3/4/5/7/8/9 站正文、S182–S186、台账 B12 与配对账本复现） |
 | [核心概念补全与全文回源调研（47 篇新一手源）](../research/agent_concepts_1231/调研报告_核心概念补全与全文回源.md) | 2026-12-31 深读 Manus、Breunig、LangChain、ACE、Cognition、Cursor、Anthropic 工具与评测、OpenAI Codex 与 Harness 工程、Stripe Minions、Cloudflare、Willison 六模式与 CaMeL、Armin Ronacher、Huyen、Lilian Weng、PRM、Hamel 等一手文献：回源纠偏清单、跨篇张力、REA 六层拆解与离线机制复算 |
 | [2026-12-31 京东技术《配置即架构：Agent Harness 的装配式哲学》全文深读与回源](../research/jd_config_harness_1231/调研报告_配置即架构AgentHarness装配式哲学.md) | 2026-12-31 全文深读京东技术「灵境 Agent」配置化方法论：五问题→五部件、四层配置（runtime/sandbox/spec/governance）、切换三步与安全三条；33 行回源核验、40 条证据台账、4 处纠偏（Anthropc 拼写、灵境 Agent 同名不同物、JoyAgent SDK 名、四底座宽口径），与 DSH「一切皆插件」对照及离线复算（已落地第 4 站 §12 等正文、Agent 契约、S187–S189、台账 B13 与配置装配回滚复现） |
+| [竞品分析：5 个直接竞品与差异化机会](../research/competitive_analysis_2027-01/竞品分析报告.md) | 2027-01-01 快照：hello-agents / 微软 AI Agents for Beginners / HF Agents Course / 李博杰《深入理解 AI Agent》/ 极客时间《AI Agent 智能体实战课》五维对比、定位空象限、3 个差异化机会与 30 天行动建议 |
+| [产品立项提案：离线可验证的 LLM Agent 训练场](../research/product_proposal_2027-01/product-proposal.md) | 2027-01-01 产品提案（结论先行，区分事实/推断/待确认）：问题背景、目标方案、预期收益与商业分析、主要风险、最小可行范围与 30 天下一步计划；同目录附结构化 JSON |
 
 ## 双轨入口
 

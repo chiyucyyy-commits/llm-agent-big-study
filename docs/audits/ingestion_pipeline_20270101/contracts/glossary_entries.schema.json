@@ -1,0 +1,69 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "layer",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "group",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "station",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "zh",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "en",
+      "type": "string",
+      "nullable": false
+    },
+    {
+      "name": "definition_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "elaboration_chars",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "has_confusable",
+      "type": "bool",
+      "nullable": false
+    },
+    {
+      "name": "related_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "source_count",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "jd_all",
+      "type": "int64",
+      "nullable": false
+    },
+    {
+      "name": "jd_ai_share",
+      "type": "float64",
+      "nullable": false
+    }
+  ]
+}

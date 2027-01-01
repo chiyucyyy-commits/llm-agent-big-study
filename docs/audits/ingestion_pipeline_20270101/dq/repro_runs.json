@@ -1,0 +1,54 @@
+{
+  "suite_name": "repro_runs-dq",
+  "quarantine_target": ".ctx/quarantine/repro_runs.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "not_null",
+      "column": "status"
+    },
+    {
+      "check": "accepted_values",
+      "column": "status",
+      "allowed": [
+        "pass",
+        "fail"
+      ]
+    },
+    {
+      "check": "range",
+      "column": "exit_code",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "range",
+      "column": "selftest_exit_code",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "range",
+      "column": "stderr_len",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 21,
+      "baseline_key": "repro_runs",
+      "method": "pct_delta",
+      "max_pct": 25
+    }
+  ]
+}

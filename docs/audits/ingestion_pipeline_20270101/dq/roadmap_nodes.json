@@ -1,0 +1,70 @@
+{
+  "suite_name": "roadmap_nodes-dq",
+  "quarantine_target": ".ctx/quarantine/roadmap_nodes.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "id",
+      "pattern": "^C[0-9]+$"
+    },
+    {
+      "check": "not_null",
+      "column": "title"
+    },
+    {
+      "check": "not_null",
+      "column": "domain"
+    },
+    {
+      "check": "not_null",
+      "column": "status"
+    },
+    {
+      "check": "accepted_values",
+      "column": "status",
+      "allowed": [
+        "核心",
+        "认知"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "domain",
+      "allowed": [
+        "Harness",
+        "Context",
+        "评测",
+        "Loop",
+        "Graph",
+        "元能力",
+        "基线",
+        "Prompt",
+        "集成"
+      ]
+    },
+    {
+      "check": "range",
+      "column": "purpose_chars",
+      "min": 10,
+      "note": "purpose 非空且 >= 10 字符（validate_platform 另查字段存在）"
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 60,
+      "baseline_key": "roadmap_nodes",
+      "method": "pct_delta",
+      "max_pct": 40
+    }
+  ]
+}

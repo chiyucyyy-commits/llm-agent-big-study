@@ -1,0 +1,375 @@
+{
+  "$schema_version": "1.0",
+  "pipeline_name": "llm-agent-big-study/content-ingestion-and-publish",
+  "created_at": "2026-12-31T17:14:54Z",
+  "updated_at": "2026-12-31T17:14:55Z",
+  "sources": [
+    "data/intake_ledger.json",
+    "prompt_lab/prompts.json",
+    "data/concept_glossary.json",
+    "data/roadmap.json",
+    "evidence/repro_runs.json",
+    "research/**/evidence.json",
+    "md_docs"
+  ],
+  "sinks": [
+    "index.html",
+    "workbench.html",
+    "docs/concept-glossary.md",
+    "prompt_lab/library.md",
+    "evidence/prompt_library_eval.json"
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Source & Sink Profiling",
+      "status": "PASS",
+      "gate_hardness": "normal",
+      "gate_evidence": {
+        "gate": "P0 源与汇画像",
+        "script": "profile_source.py（技能脚本）+ 审查者按 pipeline_spec.json 填 SLA",
+        "profiles": "docs/audits/ingestion_pipeline_20270101/profiles/<ds>-profile.json",
+        "sources_profiled": 8,
+        "rows": {
+          "ledger_items": 180,
+          "prompt_entries": 64,
+          "glossary_entries": 280,
+          "roadmap_nodes": 60,
+          "roadmap_relations": 141,
+          "repro_runs": 21,
+          "research_evidence": 502,
+          "md_docs": 158
+        },
+        "missing_sla": 0,
+        "blockers": 0,
+        "note": "8/8 数据集有 schema/null/volume/keys/update_pattern 画像与 freshness/completeness/latency/availability/priority/owner 六项 SLA；profile_source 对无时间戳列的快照判 update_pattern=unknown 的 blocker，已由审查者按构建脚本行为裁决为 snapshot_replace 并写 resolved_by"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/profiles/",
+      "checked_by": "profile_source.py + SLA",
+      "checked_at": "2026-12-31T17:14:54Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P1",
+      "name": "Extraction Strategy",
+      "status": "PASS",
+      "gate_hardness": "normal",
+      "gate_evidence": {
+        "gate": "P1 抽取策略",
+        "strategy": "full_snapshot（8/8 数据集）",
+        "justification": "全部源是 git 跟踪的本地快照文件（21–502 条/集，单文件 ≤ 480 KB），无时间戳水位列，全量读取 < 1s；SLA 新鲜度 7–30 天，全量抽取即可满足，不存在可增量/CDC 的源。台账是只增批次数组，但读取取全量快照、按 id 键合并去重。",
+        "watermark": "none（无时间戳列；公开版 lint 禁止在数据里写 generated_at/captured_at/reviewed_at 类键）",
+        "late_policy": "迟到材料=人工补登新条目（批次数组追加）后重跑门禁；不覆盖旧批次结论",
+        "detail": "pipeline-dag.json 每个 dataset 节点的 extraction 字段；profiles/<ds>-profile.json 的 update_pattern / watermark / arrival"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/pipeline-dag.json",
+      "checked_by": "review-structural",
+      "checked_at": "2026-12-31T17:14:54Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P2",
+      "name": "Schema Contracts & Evolution",
+      "status": "PASS",
+      "gate_hardness": "normal",
+      "gate_evidence": {
+        "gate": "P2 模式契约与演化",
+        "baselines": "docs/audits/ingestion_pipeline_20270101/contracts/<ds>.schema.json × 8",
+        "policy": "docs/audits/ingestion_pipeline_20270101/contracts/drift-policy.json",
+        "schema_diff": "schema_diff.py 8/8 退出 0（safe，0 changes，基线=当前）",
+        "reports": "reports/schema_diff-<ds>.json",
+        "human_contracts": "contracts/<ds>.yml",
+        "caveat": "基线为本次审查建立；漂移比对尚未接入 CI（见 failure-mode-matrix stale_data/schema_drift 行）"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/contracts/",
+      "checked_by": "schema_diff.py",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P3",
+      "name": "Idempotency & Load Semantics",
+      "status": "PASS",
+      "gate_hardness": "hard",
+      "gate_evidence": {
+        "gate": "P3 幂等性与装载语义",
+        "per_dataset": {
+          "key": "id",
+          "load_mode": "merge",
+          "write_path": "整文件重写（等价 delete-insert 整分区）",
+          "append_only": false
+        },
+        "unique_id": "8/8 数据集 unique(id) 通过（distinct == rows）",
+        "idempotency_rerun": "8/8 通过（dq_checks idempotency_rerun, idempotency_key=id, load_mode=merge）",
+        "caveat": "dq_checks 的 idempotency_rerun 对 merge 模式恒判通过（源码：passed = distinct==n or load_mode in merge/upsert/...），因此实证以 unique(id) 与整文件重写为准",
+        "no_append_for_updatable": "所有源均可更新（人工编辑或脚本重写），写路径均为整文件重写，无 append-only 装载",
+        "evidence": "reports/dq-<ds>.json"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/dq-suite.json",
+      "checked_by": "dq_checks.py",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P4",
+      "name": "Data-Quality Gates",
+      "status": "PASS",
+      "gate_hardness": "hard",
+      "gate_evidence": {
+        "datasets": {
+          "ledger_items": {
+            "rows": 180,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 1
+          },
+          "prompt_entries": {
+            "rows": 64,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          },
+          "glossary_entries": {
+            "rows": 280,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          },
+          "roadmap_nodes": {
+            "rows": 60,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          },
+          "roadmap_relations": {
+            "rows": 141,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          },
+          "repro_runs": {
+            "rows": 21,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          },
+          "research_evidence": {
+            "rows": 502,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          },
+          "md_docs": {
+            "rows": 161,
+            "schema_diff_exit": 0,
+            "dq_exit": 0,
+            "dq_overall": "PASS",
+            "blocking_failures": 0,
+            "warning_failures": 0
+          }
+        },
+        "extract_counts": {
+          "ledger_items": 180,
+          "prompt_entries": 64,
+          "glossary_entries": 280,
+          "roadmap_nodes": 60,
+          "roadmap_relations": 141,
+          "repro_runs": 21,
+          "research_evidence": 502,
+          "md_docs": 161
+        },
+        "all_dq_pass": true,
+        "all_schema_safe": true
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/dq/",
+      "checked_by": "dq_checks.py",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P5",
+      "name": "Orchestration & Dependencies",
+      "status": "FAIL",
+      "gate_hardness": "normal",
+      "gate_evidence": {
+        "gate": "P5 编排与依赖",
+        "verdict": "FAIL",
+        "current": "人工五阶段 playbook（prompt_lab/intake_playbook.md §二）+ .github/workflows/validate.yml 单作业（仅校验不重建，timeout-minutes 10）",
+        "missing": [
+          "无编排器串起 build_library→evaluate_prompts→build_glossary→build_index",
+          "任务无重试/退避",
+          "无 poison-pill 上限",
+          "无并发/单写者上限（多会话共享工作区）"
+        ],
+        "observed": "审查期间（并行会话在建文件）validate_platform 曾退出 1：public_paths_check 红 3 条（CHANGELOG.md 引用 research/competitive_analysis_2027-01/；stations/06_multi_agent_graph/讲义.md 两处引用 clean_context_review.py），见 .ctx/ingestion_audit_20270101/gate_validate_platform.json",
+        "target_dag": "docs/audits/ingestion_pipeline_20270101/pipeline-dag.json",
+        "orphan_gates": "concept_lexicon_check.py 与 concept_expansion_check.py 单独跑 --check 均退出 0，但未被 validate_platform 或 CI 调用"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/pipeline-dag.json",
+      "checked_by": "review-structural",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P6",
+      "name": "Backfill & Reprocessing",
+      "status": "FAIL",
+      "gate_hardness": "hard",
+      "gate_evidence": {
+        "gate": "P6 回填与重放",
+        "verdict": "FAIL",
+        "covered": "全量重建幂等、有界：build_index.build_html() 两次内存构建一致（sha256 前缀 3ba2f1fc，1,527,412 字符，单次 16–18 s）且等于当时已提交 index.html；写路径均为整文件覆盖",
+        "gaps": [
+          "无窗口参数化/分块回填脚本（只能全量重建）",
+          "evidence/*.json 无产物指纹，无法证明某次回填后的 evidence 与源一致",
+          "无 --dry-run 模式",
+          "回滚只能靠 git checkout 具体路径"
+        ],
+        "plan": "docs/audits/ingestion_pipeline_20270101/backfill-plan.md"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/backfill-plan.md",
+      "checked_by": "review-structural",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P7",
+      "name": "Observability & Lineage",
+      "status": "FAIL",
+      "gate_hardness": "normal",
+      "gate_evidence": {
+        "gate": "P7 可观测性与血缘",
+        "verdict": "FAIL",
+        "covered": [
+          "validate_platform 的 index.html 内容寻址新鲜度比对（fresh build == committed）",
+          "build_library.validate / concept_lexicon_check 的 md↔json 同步检查（但未入 CI）"
+        ],
+        "gaps": [
+          "无构建 manifest 与产物 sha256",
+          "无 freshness/volume/latency 落盘指标（数据内不写时间戳，只能靠 git 提交时间）",
+          "台账→提示词血缘：64 条提示词仅 8 条被台账 placement 引用，24 个 NOTE- 前缀条目无台账引用",
+          "外链快照四份并存（link_reachability / link_recheck / round2 / round3）无 latest 指针"
+        ],
+        "artifacts": [
+          "docs/audits/ingestion_pipeline_20270101/monitoring.json",
+          "docs/audits/ingestion_pipeline_20270101/runbook.md"
+        ]
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/monitoring.json",
+      "checked_by": "review-structural",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    },
+    {
+      "id": "P8",
+      "name": "Production-Readiness Audit",
+      "status": "FAIL",
+      "gate_hardness": "normal",
+      "gate_evidence": {
+        "gate": "P8 生产就绪审计",
+        "verdict": "FAIL",
+        "failure_mode_coverage": "5/9",
+        "uncovered": [
+          "stale_data",
+          "unsafe_backfill",
+          "dag_dependency_error",
+          "rate_limit_extract_failure"
+        ],
+        "residual_gaps": [
+          "构建链无编排与构建清单",
+          "concept_lexicon_check / concept_expansion_check / evaluate_prompts 门槛 / schema_diff+dq_checks 未接入 CI",
+          "无落盘可观测指标",
+          "台账血缘 8/64 且 dedupe_of 不校验指向",
+          "多会话共享工作区无单写者互斥",
+          "Markdown 总量 2,774,275 B / 预算 2,950,000 B（余量约 175 KB）"
+        ],
+        "next_action": "把 concept_lexicon_check.py 与 concept_expansion_check.py 接入 tools/validate_platform.py 的 run_tool 清单（并补一条 schema_diff/dq_checks 调用），改动 < 20 行；验证：validate_platform 退出 0，且故意改坏 frozen 项时能红",
+        "artifact": "docs/audits/ingestion_pipeline_20270101/failure-mode-matrix.md"
+      },
+      "artifact_path": "docs/audits/ingestion_pipeline_20270101/failure-mode-matrix.md",
+      "checked_by": "review-structural",
+      "checked_at": "2026-12-31T17:14:55Z",
+      "evidence_history": []
+    }
+  ],
+  "failure_modes": [
+    {
+      "class": "schema_drift",
+      "covered": true,
+      "covering_artifact": "contracts/<ds>.schema.json + contracts/drift-policy.json + reports/schema_diff-<ds>.json",
+      "residual_risk": "漂移比对只在审查侧运行，未接入 CI（见 failure-mode-matrix #1）",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "duplicate_rows",
+      "covered": true,
+      "covering_artifact": "reports/dq-<ds>.json unique(id)+idempotency_rerun；tools/intake_check.py id 唯一与 URL 规范化去重",
+      "residual_risk": "dedupe_of 不校验指向存在；URL 归一化忽略查询串",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "bad_data_poisoning",
+      "covered": true,
+      "covering_artifact": "tools/validate_platform.py + intake_check.py + build_library.validate + audit_agent_surface.py",
+      "residual_risk": "台账 title 空值 1/180（B6-28，warning）；本次 dq 断言未接 CI",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "stale_data",
+      "covered": false,
+      "covering_artifact": null,
+      "residual_risk": "index.html 有新鲜度比对；evidence/*.json、concept-glossary.md、workbench.html 无阻断；无 SLA 超时检查",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "late_out_of_order",
+      "covered": true,
+      "covering_artifact": "profiles/* update_pattern=snapshot_replace；全量快照整文件重写，无事件流",
+      "residual_risk": null,
+      "owner": "内容主编排"
+    },
+    {
+      "class": "unsafe_backfill",
+      "covered": false,
+      "covering_artifact": null,
+      "residual_risk": "无窗口脚本/dry-run/产物指纹/原子写；全量重建幂等有界已实测；回滚仅 git",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "dag_dependency_error",
+      "covered": false,
+      "covering_artifact": null,
+      "residual_risk": "无编排器，顺序只在 playbook 文字且漏列 build_glossary/build_repro_runs；漏跑 build_library/evaluate_prompts 不报错",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "rate_limit_extract_failure",
+      "covered": false,
+      "covering_artifact": null,
+      "residual_risk": "快照管道无外网抽取；外链探测与调研回源在账本范围外且无定时重试",
+      "owner": "内容主编排"
+    },
+    {
+      "class": "cost_blowout",
+      "covered": true,
+      "covering_artifact": "validate.yml timeout-minutes: 10；复现单脚本 timeout 180 s；CI 无付费调用",
+      "residual_risk": "人工 Ollama A/B 不在约束内",
+      "owner": "内容主编排"
+    }
+  ],
+  "slas": []
+}

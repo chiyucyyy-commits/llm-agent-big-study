@@ -1,0 +1,32 @@
+{
+  "schema": "monitoring/v1",
+  "pipeline": "llm-agent-big-study/content-ingestion-and-publish",
+  "reviewed_on": "2027-01-01",
+  "baselines_note": "基线取本次审查实测（docs/audits/ingestion_pipeline_20270101/reports/summary.json 与 profiles/*）；数据内不写时间戳，时间维度一律以 git 提交时间与 CI 运行记录为准。",
+  "metrics": [
+    {"id": "index_freshness", "what": "index.html 内容寻址一致性：build_index.build_html() 输出 sha256 == 已提交 index.html", "target": "每次提交一致（不一致即阻断）", "measure": "tools/validate_platform.py 的新鲜度比对（fresh_html != html 报错）", "baseline": "sha256 前缀 3ba2f1fc，1,527,412 字符；单次构建 16–18 s", "alert": "CI validate job 失败", "status": "in_repo_blocking"},
+    {"id": "workbench_freshness", "what": "workbench.html 与 studio/build_workbench.py 重建结果一致", "target": "每次提交一致", "measure": "无（validate_platform 只比 index.html）", "baseline": "workbench.html 623,166 B（2026-12-31 20:15）", "alert": "无", "status": "gap"},
+    {"id": "schema_drift", "what": "8 个数据集相对契约基线的字段漂移", "target": "schema_diff 全部退出 0（safe）", "measure": "run_audit.py → schema_diff.py --baseline contracts/<ds>.schema.json", "baseline": "8/8 safe，0 changes", "alert": "退出 2（quarantine）人工裁决；退出 3（breaking）阻断", "status": "audit_side_only"},
+    {"id": "dq_blocking", "what": "8 套 DQ 断言（唯一/非空/枚举/范围/引用/行数/idempotency）", "target": "blocking_failures = 0", "measure": "run_audit.py → dq_checks.py --config dq/<ds>.json", "baseline": "8/8 PASS，blocking 0，warning 1（ledger title 空值 B6-28）", "alert": "任一 blocking 失败 → 停构建", "status": "audit_side_only"},
+    {"id": "row_counts", "what": "各数据集行数带（防空载/半载）", "target": "见 dq row_count_anomaly：ledger ≥180 且 ±60%、prompts ≥64 ±60%、glossary ≥280 ±40%、nodes ≥60 ±40%、relations ≥141 ±40%、repro ≥21 ±25%、research ≥500 ±40%、md ≥150 ±40%", "measure": "dq_checks row_count_anomaly（pct_delta，baseline_key 已建但首跑无历史序列，仅 min_rows 生效）", "baseline": "180 / 64 / 280 / 60 / 141 / 21 / 502 / 158", "alert": "越界 → blocking", "status": "audit_side_only"},
+    {"id": "repro_all_pass", "what": "21 个复现 SPEC 全部 status=pass、exit_code=0、matches_expected=true", "target": "21/21", "measure": "build_repro_runs.py 产物 evidence/repro_runs.json；首页 REPRO_OK 显示 n/21；CI 未对其阻断", "baseline": "21/21 pass", "alert": "首页数字变化；无 CI 阻断", "status": "partial"},
+    {"id": "freshness_sla", "what": "各数据集距最近一次提交的时长 vs SLA（7d 或 30d）", "target": "ledger ≤7d；repro ≤7d；其余 ≤30d", "measure": "git log -1 --format=%cI -- <path>", "baseline": "ledger 2026-12-31T20:16+08:00；prompts 2026-12-22T23:05+08:00；其余 2026-12-31", "alert": "超出 SLA 告警（建议在 CI 加一步比较）", "status": "gap"},
+    {"id": "build_latency", "what": "build_index.build_html 单次耗时", "target": "< 60 s", "measure": "run_audit 或 build_all 记录", "baseline": "16–18 s（1,527,412 字符）", "alert": "> 60 s", "status": "gap"},
+    {"id": "markdown_budget", "what": "全部 Markdown 合计字节 / 2,950,000 预算", "target": "< 97%", "measure": "tools/audit_agent_surface.py info.markdown_bytes", "baseline": "2,774,275 B（94%，余量约 175 KB；未含本审查目录）", "alert": "audit_agent_surface 预算超限即失败", "status": "in_repo_blocking"},
+    {"id": "orphan_gates", "what": "concept_lexicon_check 与 concept_expansion_check 是否通过", "target": "均退出 0", "measure": "单独运行（本次均退出 0）", "baseline": "lexicon error_count 0；md_bytes 323,217", "alert": "无（未接入 CI）", "status": "gap"},
+    {"id": "link_snapshots", "what": "外链可达性快照（link_reachability / link_recheck / round2 / round3）的新鲜度", "target": "单一 latest 指针 + 复查周期", "measure": "无（四份文件并存，最新靠文件名与 mtime 推断）", "baseline": "out of scope 的证据，仅记录缺口", "alert": "无", "status": "gap"}
+  ],
+  "lineage": [
+    {"from": "data/intake_ledger.json", "to": "prompt_lab/prompts.json", "via": "placement 引用（8/64 条提示词被引用；24 个 NOTE- 前缀条目无台账引用）", "strength": "partial"},
+    {"from": "data/intake_ledger.json", "to": "docs/sources.md", "via": "placement 形如 docs/sources.md#S<编号>，intake_check 校验编号存在", "strength": "full"},
+    {"from": "prompt_lab/prompts.json", "to": "prompt_lab/library.md", "via": "prompt_lab/build_library.py", "strength": "full"},
+    {"from": "prompt_lab/prompts.json", "to": "evidence/prompt_library_eval.json", "via": "prompt_lab/evaluate_prompts.py", "strength": "full"},
+    {"from": "prompt_lab/prompts.json", "to": "index.html", "via": "tools/build_index.py collect_prompts()", "strength": "full"},
+    {"from": "data/concept_glossary.json", "to": "docs/concept-glossary.md", "via": "tools/build_glossary.py（同步由 concept_lexicon_check 检查，未入 CI）", "strength": "full"},
+    {"from": "data/roadmap.json", "to": "index.html", "via": "tools/build_index.py NODES / RELATIONS", "strength": "full"},
+    {"from": "stations/*/repro/*.py", "to": "evidence/repro_runs.json", "via": "tools/build_repro_runs.py（实跑 21 个 SPECS）", "strength": "full"},
+    {"from": "evidence/repro_runs.json + evidence/prompt_library_eval.json", "to": "index.html", "via": "build_index.render_stats_values / EVAL_CLAIM", "strength": "full"},
+    {"from": "md 文档（158 篇）", "to": "index.html", "via": "build_index.collect_docs → public_text.transform", "strength": "full"},
+    {"from": "index.html", "to": "workbench.html", "via": "build_index.main → studio/build_workbench.py（无一致性校验）", "strength": "build_chain"}
+  ]
+}

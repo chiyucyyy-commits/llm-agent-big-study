@@ -1,0 +1,281 @@
+{
+  "proposal_metadata": {
+    "product_name": "LLM Agent Big Study：离线可验证的 LLM Agent 训练场",
+    "generated\u005fat": "2027-01-01T01:15:00+08:00",
+    "data_sources": [
+      "README.md",
+      "docs/roadmap.md",
+      "evidence/repro_runs.json",
+      "evidence/prompt_library_eval.json",
+      "prompt_lab/prompts.json",
+      "data/roadmap.json",
+      "data/concept_glossary.json",
+      "data/learning_map.json",
+      "data/flashcards.json",
+      "docs/coverage-gap.md",
+      "docs/known_uncertainties.md",
+      "research/competitive_analysis_2027-01/竞品分析报告.md"
+    ],
+    "overall_confidence": 0.68,
+    "assumptions": [
+      "A1 待确认：需求未附想法原文，本提案把「当前想法」界定为 LLM Agent Big Study 的产品化推进",
+      "A2 推断：TAM/SAM/SOM 为量级推断，无一手市场调研数据",
+      "A3 待确认：30 天指标目标值没有历史基线，属建议值",
+      "A4 待确认：每周可投入工时未知，按每周约 6–8 小时排期",
+      "A5 事实：竞品 star、价格与学员数为 2027-01-01 快照值"
+    ]
+  },
+  "executive_summary": {
+    "product_name": "LLM Agent Big Study",
+    "target_user": "中文 LLM Agent 学习者与教学者",
+    "core_value": "离线零依赖、每站带失败样本与评分门禁的十站训练场",
+    "business_model": "免费开源（MIT+CC BY 4.0），无直接收入，边际成本约 0",
+    "market_opportunity": "供给饱和、验收缺位，低门槛×高严格度象限空着；0★ 冷启动",
+    "competitive_advantage": "零依赖离线可跑且每站可评分可复核，20/20 复现对账",
+    "key_metrics": {"repro": "21/21", "prompt": "5.02→19.02", "docs": 83, "terms": 280},
+    "resource_needs": {"team": "1 人+AI", "budget": "0 元", "timeline": "30 天"},
+    "key_risks": ["冷启动无社会证明", "门禁预算紧", "单人时间冲突", "渠道与试教外部依赖"],
+    "decision_requests": ["定位句与首屏", "不做清单", "渠道署名", "教学包首推", "30 天指标"]
+  },
+  "product_definition": {
+    "vision": "让想真正学会做可靠 LLM Agent 的中文学习者与教学者，有一块不依赖账号、网络与 API Key，且每站都能被验证的训练场",
+    "target_users": [
+      {
+        "segment_name": "存量学习者（第二关人群）",
+        "description": "已看过 hello-agents、微软 18 课、HF 课程、李博杰书或自学到一半的中文学习者",
+        "core_needs": [
+          "知道自己哪一站不会",
+          "用可复核的判据确认真会还是看懂"
+        ],
+        "scenarios": [
+          "5 分钟前测拿到分站诊断画像",
+          "逐站诊断题与第 9 站 rubric 硬门禁验收"
+        ]
+      },
+      {
+        "segment_name": "教学者与学习小组",
+        "description": "高校教师/助教、学习小组组长、企业内网培训组织者",
+        "core_needs": [
+          "无网机房可开课",
+          "可打印试卷、可评分、可复现"
+        ],
+        "scenarios": [
+          "45 分钟 1 课时教学包",
+          "前测/后测与离线自检命令"
+        ]
+      },
+      {
+        "segment_name": "Agent 工具用户",
+        "description": "用 AI 编程工具自学的开发者、想复用「AGENTS.md + 契约 + 自检」模板的团队",
+        "core_needs": [
+          "让 Agent 按边界带读仓库",
+          "能机检对错"
+        ],
+        "scenarios": [
+          "把仓库交给 AI 助手，先读 AGENTS.md",
+          "运行 agent/evals/run_checks.py --selftest"
+        ]
+      }
+    ],
+    "core_value_proposition": "学完头部教程，来这里确认你是真会，还是看懂了：可离线复跑（零依赖、零账号、零 API 费用）、可验证（失败样本 + 预注册 rubric + 硬门禁 + 20/20 复现对账）、可交给 Agent 读（AGENTS.md 常驻规则 ≤ 2 KB + 13 条自检用例）",
+    "feature_scope": {
+      "mvp_features": [
+        {
+          "name": "首屏定位句 + 60 秒自证 + 适合谁/不适合谁 + 头部教程关系导学表",
+          "priority": "must",
+          "description": "README 三行内说清给谁、学完能做什么、凭什么信；一条可复制自证命令；README ≤ 16,384 B 且首屏 ≥ 3 个数字证据"
+        },
+        {
+          "name": "前测诊断默认入口",
+          "priority": "must",
+          "description": "README 与首页 Hero 放「先做 5 分钟前测 → 拿到分站诊断画像」；补前测说明页与示例答题卡、示例诊断输出；首页到提交前测 ≤ 3 次点击"
+        },
+        {
+          "name": "「学完头部教程，来这验一验」对照页",
+          "priority": "should",
+          "description": "≥ 10 个竞品章节到本站站点的映射，附第 9 站公开靶子实测引用；登记 tools/build_index.py 并通过 tools/validate_platform.py"
+        },
+        {
+          "name": "1 课时离线教学包",
+          "priority": "should",
+          "description": "45 分钟教案 + 可打印前测/后测 + 答案卡 + rubric + 离线自检命令 + 无网说明；非作者教师照文档能上完 45 分钟"
+        },
+        {
+          "name": "Agent 读者入口",
+          "priority": "should",
+          "description": "README 增加「先读 AGENTS.md，再跑 agent/evals/run_checks.py --selftest」与可复制提示词块；用任一样本 AI 工具实测一次"
+        },
+        {
+          "name": "v1.1.0 发版与种子 issue、月度指标看板",
+          "priority": "could",
+          "description": "GitHub Release v1.1.0；8–10 个 good-first-issue 与 Discussions 分类；月末 1 页 30 天复盘"
+        }
+      ],
+      "v2_features": [
+        "离线成绩单 JSON + sha256 哈希，可交给老师验真",
+        "课堂试点 2 轮迭代（1 位非作者教师起）",
+        "英文 README（出现海外 referrer 再做）",
+        "竞品快照季度复查与定位复核"
+      ]
+    }
+  },
+  "business_analysis": {
+    "market_analysis": {
+      "tam": "中文为主、有 Python 基础、想系统学 LLM Agent 的学习者与教学者，量级 10 万+ 人（推断：以头部开源教程 3.6 万–9.0 万 star 体量作代理，存在重叠，非精确计数）",
+      "sam": "其中需要可验证、离线、零依赖的人群：高校课堂、学习小组、企业内网培训、被头部深度劝退的自学者（推断，无公开调研数据，待确认）",
+      "som": "30 天内 GitHub 自然流量 + 2 篇渠道首发 + 1 次社区对账能触达的人（推断；建议目标 stars ≥ 50、14 天 views ≥ 500，无历史基线）",
+      "growth_trend": "Agent 工具普及带来学习需求增长，但入门内容供给已被免费头部占满、付费课下探到 ¥98；增量机会在验收层、离线教学与 Agent 可读教材，不在再出一门入门课（推断）"
+    },
+    "business_model": {
+      "revenue_model": "无直接收入：免费开源，代码 MIT、讲义与文档 CC BY 4.0；30 天内不做收费或付费社群（主动选择）",
+      "pricing_strategy": "全部免费，无账号、无 API 费用；以免费可复跑与付费课（¥98）形成对照；双许可允许学校与企业直接改写讲义",
+      "cost_structure": [
+        "维护者时间（单人）",
+        "AI 助手（既有成本）",
+        "GitHub Pages 与 Actions 免费额度",
+        "零服务器、零第三方依赖"
+      ],
+      "unit_economics": "边际分发成本约等于 0（静态文件）；一位教师带一个班属组织型传播，边际成本同样约等于 0（推断）"
+    },
+    "competitive_analysis": {
+      "key_competitors": [
+        "hello-agents（Datawhale，89,930★）",
+        "Microsoft AI Agents for Beginners（82,878★）",
+        "Hugging Face Agents Course（36,274★）",
+        "李博杰《深入理解 AI Agent》（61,329★）",
+        "极客时间《AI Agent 智能体实战课》（到手价 ¥98，182 人已学）",
+        "观察名单：learn-claude-code"
+      ],
+      "differentiation": "占住「低门槛 × 高严格度」空象限：零依赖离线可跑，同时每站可评分、可复核、带失败样本与门禁；头部四家没有把验收层做成产品",
+      "competitive_moat": "可验证的证据链（预注册判据、冻结 rubric、硬门禁、20/20 复现对账）+ Agent 可读契约 + MIT/CC BY 4.0 双许可 + 教学包带来的课堂口碑（待建设）"
+    }
+  },
+  "execution_plan": {
+    "okr": {
+      "objective": "30 天内把 LLM Agent Big Study 从内容完整的学习手册推进为可被发现的离线可验证训练场，完成第一次可验证的冷启动转化",
+      "key_results": [
+        {
+          "kr": "首屏自证上线",
+          "metric": "README 字节数、首屏数字证据数、自证命令可否复验",
+          "target": "≤ 16,384 B；≥ 3 个数字证据；tools/check_repro_offline.py 通过"
+        },
+        {
+          "kr": "前测成为默认入口",
+          "metric": "首页到提交前测点击数、示例答题卡与示例诊断输出数",
+          "target": "≤ 3 次点击；各 1 份；tools/validate_platform.py 通过"
+        },
+        {
+          "kr": "对照页与教学包可交付",
+          "metric": "章节到站点映射数、教学包离线命令覆盖、非作者试教反馈",
+          "target": "≥ 10 个映射；1 份 45 分钟教学包；1 位非作者试教反馈"
+        },
+        {
+          "kr": "冷启动有可观测读数",
+          "metric": "GitHub stars、14 天 traffic views、有效 issue/讨论、外部反馈",
+          "target": "stars ≥ 50；views ≥ 500；issue/讨论 ≥ 5；反馈 ≥ 1（待确认建议值）"
+        }
+      ]
+    },
+    "roadmap": {
+      "now": [
+        "P0-1 重写首屏定位句（README ≤ 16,384 B，≥ 3 个数字证据）",
+        "P0-2 加 60 秒自证区块（一条可复制命令 + 预期输出）",
+        "P0-3 加适合谁/不适合谁双栏",
+        "P0-4 写清与头部教程关系的 6 行导学表"
+      ],
+      "next": [
+        "P1-1 前测默认入口与前测说明页",
+        "P1-2 学完头部教程来这验一验对照页",
+        "P1-3 1 课时离线教学包",
+        "P1-4 Agent 读者入口与真实 AI 工具实测"
+      ],
+      "later": [
+        "P2-1 GitHub Release v1.1.0",
+        "P2-2 8–10 个 good-first-issue 与 Discussions 分类",
+        "P2-3 月度指标看板与 30 天复盘",
+        "V2.0 离线成绩单、课堂试点、英文 README（视数据决定）"
+      ]
+    },
+    "resource_needs": {
+      "team": "1 人（作者）+ AI 助手（沿用现有 harness 流程），无新增人力",
+      "budget": "0 元现金；GitHub Pages 与 Actions 免费额度；AI 工具订阅为既有成本",
+      "timeline": "2027-01-01 至 2027-01-31（30 天），每周约 6–8 小时（待确认）"
+    },
+    "dependencies": [
+      "主毕设论文（2027-03-20 提交）与求职的时间排期",
+      "GitHub 账号与 GitHub Pages 可用",
+      "1 位非作者试教教师或学习小组组织者",
+      "2 个首发渠道账号（掘金、知乎、V2EX、即刻中选 2）",
+      "六道门禁保持全绿；并行会话改动先收口"
+    ]
+  },
+  "risk_assessment": {
+    "risks": [
+      {
+        "category": "market",
+        "description": "冷启动无社会证明：0★ 与头部 3.6 万–9.0 万★ 差 4–5 个数量级；第二关人群要先学完第一关",
+        "severity": "high",
+        "probability": "medium",
+        "mitigation": "不跟头部比多；用 60 秒自证与可复核命令替代社会证明；与头部教程互链导学、写明分工；2 个渠道首发"
+      },
+      {
+        "category": "technology",
+        "description": "门禁预算紧：全部 Markdown 2,828,379 B / 快照上限 2,950,000 B（余量约 4.1%，该上限按惯例可随合理增长上调）；README 15,958 B / 16,384 B（余量 426 B），首屏重写极易触线",
+        "severity": "medium",
+        "probability": "high",
+        "mitigation": "首屏改写以精简为主不新增字数；新增长文放 research 非内嵌归档；确属合理增长按惯例改预算并记 CHANGELOG"
+      },
+      {
+        "category": "technology",
+        "description": "单文件首页约 2.5 MB，首屏性能与维护复杂度上升；多会话并行改共享文件（CHANGELOG、docs/README、index.html）有冲突风险",
+        "severity": "medium",
+        "probability": "medium",
+        "mitigation": "改动最小化、每次重建后跑门禁；性能后续动作以同日的性能排查结论为准，本提案不预支结论"
+      },
+      {
+        "category": "resource",
+        "description": "单人维护，与主毕设论文（2027-03-20 提交）和求职时间冲突",
+        "severity": "high",
+        "probability": "medium",
+        "mitigation": "30 天范围冻结，只做 P0 与 P1 最小集；英文 README 等 P2 可砍"
+      },
+      {
+        "category": "execution",
+        "description": "首发渠道、署名与时机未定；教学包要非作者教师试教才知真假；离线前测完成率无法追踪",
+        "severity": "medium",
+        "probability": "medium",
+        "mitigation": "决策请求明确责任人与时间窗；先找 1 位熟人教师或同学试教；度量化只用可观测代理指标（stars、traffic、referrers、issues）"
+      }
+    ],
+    "risk_matrix_summary": "高严重度两项（冷启动转化、时间挤压）决定 30 天成败；门禁预算与共享文件冲突是日常最易触发的工程风险；渠道、试教与上游教程读者属外部依赖，需在决策请求中写明责任人与时间窗"
+  },
+  "decision_requests": [
+    "D1 对外定位句：是否批准用建议定位句替换 README 首屏与首页 Hero 的主文案（品牌句保留作副标）",
+    "D2 30 天范围冻结：是否批准 30 天不做清单（不新增站、不补 G2–G5 边界外、不做视频/证书/付费社群）",
+    "D3 首发渠道与署名：是否批准从掘金、知乎、V2EX、即刻中选 2 个首发，署名池鱼cy，时间窗在第 4 周",
+    "D4 教学包是否首推：是否把 1 课时教学包作为面向教师与学习小组的首推主打，并授权联系 1 位非作者教师试教",
+    "D5 30 天指标目标值：是否接受 stars ≥ 50、views ≥ 500、issue/讨论 ≥ 5、外部反馈 ≥ 1 作为 30 天复盘口径"
+  ],
+  "evidence_layers": {
+    "facts": [
+      "2027-01-01 竞品快照：hello-agents 89,930★、Microsoft AI Agents for Beginners 82,878★、李博杰《深入理解 AI Agent》61,329★、HF Agents Course 36,274★、极客时间课程 ¥98 / 182 人已学",
+      "仓库 2026-12-22 创建，2027-01-01 实查 0★ / 0 fork / 0 open issues",
+      "evidence/repro_runs.json 21 项全部 pass；README 口径 20/20 与预期输出一致",
+      "64 条双语提示词静态契约 5.02→19.02（+14.00）；280 条术语；60 概念节点 / 141 关系；28 张速记卡；83 篇内嵌文档；21 站架构工作台；13 条自检用例 AC-01…AC-13",
+      "全部 Markdown 2,828,379 B / 2,950,000 B；README 15,958 B / 16,384 B",
+      "已知边界：G2–G5 边界外（多模态/低代码/框架全景/RL 训练/生产部署）；无真实在线 LLM 横向对比实验；Graph 层三权分离缺一手论文"
+    ],
+    "inferences": [
+      "定位空象限为「低门槛 × 高严格度」，机会在验收层、离线课堂与 Agent 可读教材",
+      "TAM 量级 10 万+ 人、SAM 与 SOM 无一手数据，属量级推断",
+      "不改入口，新增内容对冷启动的边际作用接近零",
+      "现金流为零、边际分发成本约等于 0；个人作品证据价值可观"
+    ],
+    "to_confirm": [
+      "当前想法是否即 LLM Agent Big Study 的产品化推进（需求未附想法原文）",
+      "TAM / SAM / SOM 的正式口径与一手数据",
+      "30 天指标目标值（KR4）与每周可投入工时",
+      "首发渠道、署名、发布时间窗与是否首推教学包"
+    ]
+  }
+}

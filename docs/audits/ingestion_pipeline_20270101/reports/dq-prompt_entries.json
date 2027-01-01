@@ -1,0 +1,148 @@
+{
+  "suite_name": "prompt_entries-dq",
+  "ran_at": "2026-12-31T17:13:41Z",
+  "rows_evaluated": 64,
+  "overall": "PASS",
+  "exit_code": 0,
+  "gates": [
+    {
+      "gate": "default",
+      "placement": null,
+      "results": [
+        {
+          "check": "unique",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "columns": [
+            "id"
+          ],
+          "sample_keys": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "id",
+          "sample_bad": []
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "title",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "source_type",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "category",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "kind",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "action",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "not_null",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "risk",
+          "null_pct": 0.0,
+          "max_null_pct": 0.0
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "action",
+          "sample_bad": []
+        },
+        {
+          "check": "accepted_values",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "source_type",
+          "sample_bad": []
+        },
+        {
+          "check": "range",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "zh_chars",
+          "min": 20,
+          "max": null,
+          "sample_bad": []
+        },
+        {
+          "check": "range",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "column": "en_chars",
+          "min": 200,
+          "max": null,
+          "sample_bad": []
+        },
+        {
+          "check": "idempotency_rerun",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "idempotency_key": [
+            "id"
+          ],
+          "load_mode": "merge",
+          "rows_first_load": 64,
+          "distinct_keys": 64,
+          "delta_rows_second_load": 0,
+          "expect_delta_rows": 0,
+          "reason": "merge keyed on ['id']: second load adds 0 rows"
+        },
+        {
+          "check": "row_count_anomaly",
+          "severity": "blocking",
+          "passed": true,
+          "offending_rows": 0,
+          "rows": 64,
+          "note": "no baseline yet; only min_rows enforced"
+        }
+      ]
+    }
+  ],
+  "blocking_failures": 0,
+  "warning_failures": 0
+}

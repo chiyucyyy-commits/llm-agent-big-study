@@ -1,0 +1,20 @@
+# 契约（人读版；机器基线见 contracts/prompt_entries.schema.json）
+dataset: prompt_entries
+source: prompt_lab/prompts.json#entries
+grain: 一条记录一行（64 行）
+key: id
+load_mode: merge
+write_path: prompt_lab/build_library.py 整文件重写 prompts.json（回写派生 stats）+ 渲染 library.md
+idempotency_proof: dq idempotency_rerun(id, merge) + 全量重建内容寻址（validate_platform 的 index.html 新鲜度比对）
+required_non_null: [title, source_type, category, kind, action, risk]
+enums:
+  id: /^[A-Z]+-[0-9]+$/
+  action: [revise, keep, new]
+  source_type: [notes, platform, reference_project, chat_log, research]
+warnings:
+  []
+columns: [id, id_prefix, title, source_type, category, kind, action, risk, task, scope, tags_count, variables_count, has_en, zh_chars, en_chars, slots_zh, slots_en, optimized_version]
+drift_policy: contracts/drift-policy.json（新增可空列 safe / 新增必填列 quarantine / 删列或改类型 breaking）
+baseline: contracts/prompt_entries.schema.json
+quarantine_target: .ctx/quarantine/prompt_entries.jsonl
+owner: 内容主编排（批次入库会话）

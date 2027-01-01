@@ -1,0 +1,74 @@
+{
+  "suite_name": "glossary_entries-dq",
+  "quarantine_target": ".ctx/quarantine/glossary_entries.jsonl",
+  "checks": [
+    {
+      "check": "unique",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "check": "accepted_values",
+      "column": "id",
+      "pattern": "^L[0-9]-[0-9]{2}$"
+    },
+    {
+      "check": "not_null",
+      "column": "zh"
+    },
+    {
+      "check": "not_null",
+      "column": "en"
+    },
+    {
+      "check": "not_null",
+      "column": "layer"
+    },
+    {
+      "check": "not_null",
+      "column": "group"
+    },
+    {
+      "check": "not_null",
+      "column": "station"
+    },
+    {
+      "check": "accepted_values",
+      "column": "layer",
+      "allowed": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8"
+      ]
+    },
+    {
+      "check": "range",
+      "column": "definition_chars",
+      "min": 10
+    },
+    {
+      "check": "range",
+      "column": "elaboration_chars",
+      "min": 20
+    },
+    {
+      "check": "idempotency_rerun",
+      "idempotency_key": "id",
+      "load_mode": "merge"
+    },
+    {
+      "check": "row_count_anomaly",
+      "min_rows": 280,
+      "baseline_key": "glossary_entries",
+      "method": "pct_delta",
+      "max_pct": 40
+    }
+  ]
+}
